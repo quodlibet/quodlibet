@@ -62,18 +62,18 @@ def add_appdata_release(text: str, version: str, day: date) -> str:
 
 
 def update(path: Path, new_text: str) -> None:
-    if path.read_text() == new_text:
+    if path.read_text(encoding="utf-8") == new_text:
         sys.exit(f"Couldn't update {path.relative_to(ROOT)} (or already set)")
-    path.write_text(new_text)
+    path.write_text(new_text, encoding="utf-8")
 
 
 def main(version: str) -> None:
     numbers = parse(version)
-    update(PYPROJECT, set_pyproject(PYPROJECT.read_text(), version))
-    update(CONST, set_const(CONST.read_text(), numbers))
+    update(PYPROJECT, set_pyproject(PYPROJECT.read_text(encoding="utf-8"), version))
+    update(CONST, set_const(CONST.read_text(encoding="utf-8"), numbers))
     if numbers[-1] != -1:
         for path in APPDATA:
-            update(path, add_appdata_release(path.read_text(), version, date.today()))
+            update(path, add_appdata_release(path.read_text(encoding="utf-8"), version, date.today()))
     print(f"Set version to {version} {numbers}")
 
 

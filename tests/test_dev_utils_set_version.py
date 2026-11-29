@@ -67,8 +67,8 @@ def test_add_appdata_release_is_idempotent():
 
 def test_patterns_match_the_real_files():
     root = _PATH.parent.parent
-    pyproject = (root / "pyproject.toml").read_text()
-    const = (root / "quodlibet" / "const.py").read_text()
+    pyproject = (root / "pyproject.toml").read_text(encoding="utf-8")
+    const = (root / "quodlibet" / "const.py").read_text(encoding="utf-8")
 
     assert 'version = "9.9.9"' in set_version.set_pyproject(pyproject, "9.9.9")
     assert 'Version("", 9, 9, 9)' in set_version.set_const(const, (9, 9, 9))
