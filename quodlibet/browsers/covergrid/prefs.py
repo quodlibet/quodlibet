@@ -96,7 +96,7 @@ class Preferences(qltk.UniqueWindow, EditDisplayPatternMixin):
             config.set("browsers", "covergrid_magnification", mag.get_value())
             browser.update_mag()
 
-        mag_scale = Gtk.HScale(
+        mag_scale = Gtk.Scale(
             adjustment=Gtk.Adjustment.new(
                 config.getfloat("browsers", "covergrid_magnification", 3),
                 1,

@@ -84,7 +84,7 @@ class Preferences(Gtk.Box):
             max_value = max_values[idx]
             step = steps[idx]
             page = pages[idx]
-            scale = Gtk.HScale(
+            scale = Gtk.Scale(
                 adjustment=Gtk.Adjustment.new(0, 0, max_value, step, page, 0)
             )
             scales[key] = scale

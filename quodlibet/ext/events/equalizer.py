@@ -420,7 +420,7 @@ class Equalizer(EventPlugin):
             adj = Gtk.Adjustment.new(levels[i], -24.0, 12.0, 0.5, 3, 0)
             adj.connect("value-changed", set_band, i)
             adjustments.append(adj)
-            hs = Gtk.HScale(adjustment=adj)
+            hs = Gtk.Scale(adjustment=adj)
             right_click = Gtk.GestureClick(button=Gdk.BUTTON_SECONDARY)
             right_click.connect("pressed", self.__rightclick, hs)
             hs.add_controller(right_click)

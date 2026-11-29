@@ -92,7 +92,7 @@ class Preferences(Gtk.Box):
                 page_increment=1,
                 page_size=0,
             )
-            scale = Gtk.HScale(adjustment=adjustment)
+            scale = Gtk.Scale(adjustment=adjustment)
             scale.set_digits(2)
             scale.add_mark(1.0, Gtk.PositionType.BOTTOM, None)
             labels[key].set_mnemonic_widget(scale)

@@ -76,7 +76,7 @@ class Preferences(Gtk.Box):
                 xoptions=Gtk.AttachOptions.FILL | Gtk.AttachOptions.SHRINK,
             )
 
-        threshold_scale = Gtk.HScale(
+        threshold_scale = Gtk.Scale(
             adjustment=Gtk.Adjustment.new(0, 0, 1, 0.01, 0.1, 0)
         )
         threshold_scale.set_digits(2)
@@ -97,7 +97,7 @@ class Preferences(Gtk.Box):
         threshold_scale.connect("value-changed", threshold_changed)
         threshold_scale.set_value(get_cfg("threshold"))
 
-        ratio_scale = Gtk.HScale(adjustment=Gtk.Adjustment.new(0, 0, 1, 0.01, 0.1, 0))
+        ratio_scale = Gtk.Scale(adjustment=Gtk.Adjustment.new(0, 0, 1, 0.01, 0.1, 0))
         ratio_scale.set_digits(2)
         labels["ratio"].set_mnemonic_widget(ratio_scale)
         ratio_scale.set_value_pos(Gtk.PositionType.RIGHT)

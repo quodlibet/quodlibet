@@ -104,7 +104,7 @@ class Preferences(Gtk.Box):
         preset_combo.set_active(-1)
         table.attach(preset_combo, 1, 2, 0, 1)
 
-        fcut_scale = Gtk.HScale(
+        fcut_scale = Gtk.Scale(
             adjustment=Gtk.Adjustment.new(700, 300, 2000, 10, 100, 0)
         )
         fcut_scale.set_tooltip_text(_SETTINGS["fcut"][1])
@@ -126,7 +126,7 @@ class Preferences(Gtk.Box):
         fcut_scale.connect("value-changed", fcut_changed)
         fcut_scale.set_value(get_cfg("fcut"))
 
-        level_scale = Gtk.HScale(adjustment=Gtk.Adjustment.new(45, 10, 150, 1, 5, 0))
+        level_scale = Gtk.Scale(adjustment=Gtk.Adjustment.new(45, 10, 150, 1, 5, 0))
         level_scale.set_tooltip_text(_SETTINGS["feed"][1])
         labels["feed"].set_mnemonic_widget(level_scale)
         level_scale.set_value_pos(Gtk.PositionType.RIGHT)

@@ -259,7 +259,7 @@ class ImportExportTagsAndTrackUserDataPlugin(SongsMenuPlugin):
             return _("%d %%") % (value * 100)
 
         def add_perc_scale_with_label(ratio, col, lbl_text, tooltip_text, on_change):
-            scale = Gtk.HScale(adjustment=Gtk.Adjustment.new(0, 0, 1, 0.01, 0.01, 0))
+            scale = Gtk.Scale(adjustment=Gtk.Adjustment.new(0, 0, 1, 0.01, 0.01, 0))
             scale.set_digits(2)
             scale.set_tooltip_text(tooltip_text)
             scale.set_value_pos(Gtk.PositionType.RIGHT)

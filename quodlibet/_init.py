@@ -280,35 +280,6 @@ def _init_gtk():  # noqa: C901
 
     Gtk.Image.new_from_icon_name = _image_new_from_icon_name_compat
 
-    # GTK4: HScale/VScale removed - use Scale with orientation
-    if not hasattr(Gtk, "HScale"):
-
-        class HScaleCompat(Gtk.Scale):
-            def __init__(self, adjustment=None):
-                super().__init__(orientation=Gtk.Orientation.HORIZONTAL)
-                if adjustment:
-                    self.set_adjustment(adjustment)
-
-            @staticmethod
-            def new(adjustment):
-                return Gtk.Scale.new(Gtk.Orientation.HORIZONTAL, adjustment)
-
-        Gtk.HScale = HScaleCompat
-
-    if not hasattr(Gtk, "VScale"):
-
-        class VScaleCompat(Gtk.Scale):
-            def __init__(self, adjustment=None):
-                super().__init__(orientation=Gtk.Orientation.VERTICAL)
-                if adjustment:
-                    self.set_adjustment(adjustment)
-
-            @staticmethod
-            def new(adjustment):
-                return Gtk.Scale.new(Gtk.Orientation.VERTICAL, adjustment)
-
-        Gtk.VScale = VScaleCompat
-
     if not hasattr(Gtk.Window, "add_accel_group"):
         Gtk.Window.add_accel_group = lambda self, group: None
     if not hasattr(Gtk.Window, "remove_accel_group"):
