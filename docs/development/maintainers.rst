@@ -76,7 +76,7 @@ On the branch
 
 The tag push then runs the ``release`` workflow, which:
 
-* TODO: checks the tag matches the version in the source
+* checks the tag matches the version in ``pyproject.toml``
 * builds the source dist, Windows installer and portable build, and macOS DMG
 * TODO: adds a ``.sha256`` for each (sdist only so far)
 * creates a **draft** `GitHub release <https://github.com/quodlibet/quodlibet/releases/>`_
