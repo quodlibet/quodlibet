@@ -227,8 +227,8 @@ class LibraryBrowser(Window, util.InstanceTracker, PersistentWindowMixin):
             view.enable_drop()
         elif browser.dropped:
             view.enable_drop(False)
-        if browser.accelerators:
-            self.add_accel_group(browser.accelerators)
+        if browser.accelerators is not None:
+            self.add_controller(browser.accelerators)
 
         self.__container = browser.pack(sw)
         self.get_child().append(self.__container)

@@ -193,9 +193,9 @@ class PlaylistsBrowser(Browser, DisplayPatternMixin):
         return qltk.ConfigRHPaned("browsers", "playlistsbrowser_pos", 0.4)
 
     def __create_searchbar(self, library):
-        self.accelerators = Gtk.AccelGroup()
+        self.accelerators = Gtk.ShortcutController(scope=Gtk.ShortcutScope.GLOBAL)
         completion = LibraryTagCompletion(library.librarian)
-        sbb = SearchBarBox(completion=completion, accel_group=self.accelerators)
+        sbb = SearchBarBox(completion=completion, shortcuts=self.accelerators)
         sbb.connect("query-changed", self.__text_parse)
         sbb.connect("focus-out", self.__focus)
         return sbb

@@ -174,10 +174,18 @@ class ExFalsoWindow(Window, PersistentWindowMixin, AppWindow):
 
         self.get_child().show()
 
-        self.__ag = Gtk.AccelGroup()
-        key, mod = Gtk.accelerator_parse("<Primary>Q")
-        self.__ag.connect(key, mod, 0, lambda *x: self.destroy())
-        self.add_accel_group(self.__ag)
+        def quit(*args):
+            self.destroy()
+            return True
+
+        shortcuts = Gtk.ShortcutController(scope=Gtk.ShortcutScope.GLOBAL)
+        shortcuts.add_shortcut(
+            Gtk.Shortcut(
+                trigger=Gtk.ShortcutTrigger.parse_string("<Primary>Q"),
+                action=Gtk.CallbackAction.new(quit),
+            )
+        )
+        self.add_controller(shortcuts)
 
         # macOS native menu integration is not currently supported in GTK4;
         # keep a placeholder so set_as_osx_window() has something to pass.

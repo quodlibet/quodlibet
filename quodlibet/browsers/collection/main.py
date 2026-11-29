@@ -235,9 +235,9 @@ class CollectionBrowser(Browser, util.InstanceTracker):
 
         prefs = PreferencesButton(self, model_sort)
 
-        self.accelerators = Gtk.AccelGroup()
+        self.accelerators = Gtk.ShortcutController(scope=Gtk.ShortcutScope.GLOBAL)
         search = SearchBarBox(
-            completion=AlbumTagCompletion(), accel_group=self.accelerators
+            completion=AlbumTagCompletion(), shortcuts=self.accelerators
         )
         search.connect("query-changed", self.__update_filter)
         connect_obj(search, "focus-out", lambda w: w.grab_focus(), view)

@@ -1098,8 +1098,8 @@ class QuodLibetWindow(Window, PersistentWindowMixin, AppWindow):
                 self.songlist.clear()
             container = self.browser.__container
             self.browser.unpack(container, self.songpane)
-            if self.browser.accelerators:
-                self.remove_accel_group(self.browser.accelerators)
+            if self.browser.accelerators is not None:
+                self.remove_controller(self.browser.accelerators)
             # GTK4: destroy() removed - container cleaned up automatically
             # GTK4: self.destroy() removed - browser cleaned up automatically
         self.browser = Browser(library)
@@ -1117,8 +1117,8 @@ class QuodLibetWindow(Window, PersistentWindowMixin, AppWindow):
             self.songlist.enable_drop(False)
         else:
             self.songlist.disable_drop()
-        if self.browser.accelerators:
-            self.add_accel_group(self.browser.accelerators)
+        if self.browser.accelerators is not None:
+            self.add_controller(self.browser.accelerators)
         self.set_sortability()
         container = self.browser.__container = self.browser.pack(self.songpane)
 

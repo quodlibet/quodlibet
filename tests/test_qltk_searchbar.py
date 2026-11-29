@@ -3,6 +3,8 @@
 # the Free Software Foundation; either version 2 of the License, or
 # (at your option) any later version.
 
+from gi.repository import Gtk
+
 from quodlibet.qltk.searchbar import SearchBarBox
 from quodlibet.query import Query
 
@@ -27,3 +29,9 @@ class TSearchBarBox(TestCase):
         self.assertEqual(
             sbb.get_query(star=another_star), Query(text, star=another_star)
         )
+
+    def test_primary_l_shortcut_registered(self):
+        shortcuts = Gtk.ShortcutController()
+        SearchBarBox(shortcuts=shortcuts)
+        (shortcut,) = list(shortcuts)
+        assert shortcut.get_trigger().to_string() == "<Control>l"

@@ -44,7 +44,7 @@ class SearchBarBox(Gtk.Box):
         self,
         filename=None,
         completion=None,
-        accel_group=None,
+        shortcuts=None,
         timeout=DEFAULT_TIMEOUT,
         validator=Query.validator,
         star=None,
@@ -112,9 +112,15 @@ class SearchBarBox(Gtk.Box):
         combo.enable_clear_button()
         self.append(combo)
 
-        if accel_group:
-            key, mod = Gtk.accelerator_parse("<Primary>L")
-            accel_group.connect(key, mod, 0, lambda *x: entry.mnemonic_activate(True))
+        if shortcuts is not None:
+            shortcuts.add_shortcut(
+                Gtk.Shortcut(
+                    trigger=Gtk.ShortcutTrigger.parse_string("<Primary>L"),
+                    action=Gtk.CallbackAction.new(
+                        lambda *x: entry.mnemonic_activate(True)
+                    ),
+                )
+            )
 
     def set_enabled(self, enabled=True):
         self._entry.set_sensitive(enabled)

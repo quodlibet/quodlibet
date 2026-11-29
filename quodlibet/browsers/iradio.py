@@ -581,9 +581,9 @@ class InternetRadio(Browser, util.InstanceTracker):
         self.connect("destroy", self.__destroy)
 
         completion = LibraryTagCompletion(self.__stations)
-        self.accelerators = Gtk.AccelGroup()
+        self.accelerators = Gtk.ShortcutController(scope=Gtk.ShortcutScope.GLOBAL)
         self.__searchbar = search = SearchBarBox(
-            completion=completion, accel_group=self.accelerators
+            completion=completion, shortcuts=self.accelerators
         )
         search.connect("query-changed", self.__filter_changed)
 

@@ -89,13 +89,13 @@ class TrackList(Browser):
         self._library = library
 
         completion = LibraryTagCompletion(library.librarian)
-        self.accelerators = Gtk.AccelGroup()
+        self.accelerators = Gtk.ShortcutController(scope=Gtk.ShortcutScope.GLOBAL)
 
         show_limit = config.getboolean("browsers", "search_limit")
         show_multi = config.getboolean("browsers", "multiple_queries")
         sbb = MultiSearchBarBox(
             completion=completion,
-            accel_group=self.accelerators,
+            shortcuts=self.accelerators,
             show_limit=show_limit,
             show_multi=show_multi,
         )

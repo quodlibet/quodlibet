@@ -254,8 +254,8 @@ class Browser(qltk.Destroyable, Gtk.Box, Filter):
         return False
 
     accelerators = None
-    """An AccelGroup that is added to / removed from the window where
-    the browser is.
+    """A Gtk.ShortcutController that is added to / removed from the window
+    where the browser is.
     """
 
     def menu(self, songs, library, items) -> Gtk.PopoverMenu:

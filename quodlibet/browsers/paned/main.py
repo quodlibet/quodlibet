@@ -79,8 +79,8 @@ class PanedBrowser(Browser, util.InstanceTracker):
         self.set_orientation(Gtk.Orientation.VERTICAL)
 
         completion = LibraryTagCompletion(library.librarian)
-        self.accelerators = Gtk.AccelGroup()
-        sbb = SearchBarBox(completion=completion, accel_group=self.accelerators)
+        self.accelerators = Gtk.ShortcutController(scope=Gtk.ShortcutScope.GLOBAL)
+        sbb = SearchBarBox(completion=completion, shortcuts=self.accelerators)
         sbb.connect("query-changed", self.__text_parse)
         sbb.connect("focus-out", self.__focus)
         key_controller = Gtk.EventControllerKey()
@@ -91,8 +91,12 @@ class PanedBrowser(Browser, util.InstanceTracker):
         align = Align(sbb, left=6, right=6, top=0)
         self.append(align)
 
-        keyval, mod = Gtk.accelerator_parse("<Primary>Home")
-        self.accelerators.connect(keyval, mod, 0, self.__select_all)
+        self.accelerators.add_shortcut(
+            Gtk.Shortcut(
+                trigger=Gtk.ShortcutTrigger.parse_string("<Primary>Home"),
+                action=Gtk.CallbackAction.new(self.__select_all_shortcut),
+            )
+        )
         select = Gtk.Button(label=_("Select _All"), use_underline=True)
         select.connect("clicked", self.__select_all)
         sbb.append(select)
@@ -156,6 +160,10 @@ class PanedBrowser(Browser, util.InstanceTracker):
 
     def get_filter_text(self):
         return self._get_text()
+
+    def __select_all_shortcut(self, *args):
+        self.__select_all()
+        return True
 
     def __select_all(self, *args):
         self._panes[-1].inhibit()
