@@ -401,13 +401,17 @@ On 29 Nov the `Gtk.Table`, `AttachOptions` and `Gtk.HScale` / `VScale` shims wen
 Plugin prefs now use `Gtk.Grid`, and `EXPAND` attach options became `set_hexpand`.
 The shim had been silently ignoring them.
 
-Remaining shim fronts, largest first — `_init.py` is 775 lines with 27
-patched attributes (2026-11-29):
+Also on 29 Nov: the `AccelGroup` shim had been silently swallowing three shortcuts.
+These are Ctrl+L (focus search, every browser), Ctrl+Home (Paned select all) and Ex Falso's Ctrl+Q.
+`Browser.accelerators` is now a global-scope `Gtk.ShortcutController` that the window adds and removes.
+The context-menu accel hints (`add_fake_accel`) are gone; each site has a `TODO GTK4` to restore them
+via the `accel` attribute once its menu is a `Gio.Menu`.
 
-- The `Gtk.PopoverMenu` compat patches (`__init__`, `append`, `popup`, `attach_to_widget`,
-  `get_children`) and the last 20 `Gtk.Menu*` occurrences.
-  `add_accelerator` / `AccelGroup` / `add_fake_accel` go with them:
-  they only label shim menu items, which `Gio.Menu` does via the `accel` attribute.
+Remaining shim fronts, largest first — `_init.py` is 705 lines (2026-11-29):
+
+- The `Gtk.PopoverMenu` compat patches (`__init__`, `append`, `popup`, `get_children`),
+  which back ~26 widget-based `Gtk.PopoverMenu()` menus, plus the `Gtk.MenuItem` shim
+  (14 sites and `EditTagsPlugin`) and `Gtk.ImageMenuItem`.
 - `Gtk.Dialog.run` / `Gtk.NativeDialog.run` and the `events_pending` / `main_iteration` loop shims.
 - Small ones: `Box.set_layout`, `Image.new_from_icon_name` size, `accelerator_parse`,
   `AttachOptions`, `GLib.CURRENT_TIME`, `Gdk.WindowState`, `ButtonBoxStyle`,
