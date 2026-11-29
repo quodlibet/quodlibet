@@ -535,28 +535,6 @@ def _init_gtk():  # noqa: C901
 
         Gtk.main_iteration_do = _main_iteration_do
 
-    # GTK4: SeparatorMenuItem removed - use Separator
-    if not hasattr(Gtk, "SeparatorMenuItem"):
-
-        class SeparatorMenuItem(Gtk.Separator):
-            def __init__(self):
-                super().__init__(orientation=Gtk.Orientation.HORIZONTAL)
-
-        Gtk.SeparatorMenuItem = SeparatorMenuItem
-
-    # GTK4: CellRendererText.set_margin_start doesn't exist - it's a Widget method
-    # CellRenderer is not a widget in GTK4, margins don't apply the same way
-
-    # GTK4: PopoverMenu.attach_to_widget removed
-    if not hasattr(Gtk.PopoverMenu, "attach_to_widget"):
-
-        def _popover_attach_to_widget(self, widget, detacher=None):
-            if self.get_parent() is not None:
-                self.unparent()
-            self.set_parent(widget)
-
-        Gtk.PopoverMenu.attach_to_widget = _popover_attach_to_widget
-
     # GTK4: PopoverMenu.get_children() compatibility
     if not hasattr(Gtk.PopoverMenu, "get_children"):
 
