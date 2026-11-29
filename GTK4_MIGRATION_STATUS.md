@@ -397,16 +397,18 @@ Two open items from the same session, neither reproduced in a harness:
 - **CoverGrid's context menu is over-tall** while the song list's is fine — see
   `GTK4_POST_MIGRATION_CLEANUP.md`, which lists what has been ruled out.
 
-Remaining shim fronts, largest first — `_init.py` is 879 lines with 31
-patched attributes (2026-11-22):
+On 29 Nov the `Gtk.Table`, `AttachOptions` and `Gtk.HScale` / `VScale` shims went.
+Plugin prefs now use `Gtk.Grid`, and `EXPAND` attach options became `set_hexpand`.
+The shim had been silently ignoring them.
+
+Remaining shim fronts, largest first — `_init.py` is 775 lines with 27
+patched attributes (2026-11-29):
 
 - The `Gtk.PopoverMenu` compat patches (`__init__`, `append`, `popup`, `attach_to_widget`,
   `get_children`) and the last 20 `Gtk.Menu*` occurrences.
   `add_accelerator` / `AccelGroup` / `add_fake_accel` go with them:
   they only label shim menu items, which `Gio.Menu` does via the `accel` attribute.
 - `Gtk.Dialog.run` / `Gtk.NativeDialog.run` and the `events_pending` / `main_iteration` loop shims.
-- `Gtk.Table` (25 sites, mostly plugin prefs) → `Gtk.Grid`;
-  `Gtk.HScale` / `VScale` (9 sites) → `Gtk.Scale`.
 - Small ones: `Box.set_layout`, `Image.new_from_icon_name` size, `accelerator_parse`,
   `AttachOptions`, `GLib.CURRENT_TIME`, `Gdk.WindowState`, `ButtonBoxStyle`,
   `cairo_surface_create_from_pixbuf`, `rc_get_theme_dir`.
