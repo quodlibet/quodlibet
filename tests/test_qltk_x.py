@@ -46,6 +46,11 @@ class Button(TestCase):
     def test_ctr(self):
         assert x.Button("foo", Icons.EDIT_FIND)
 
+    def test_icon_button_mnemonic_targets_button(self):
+        button = x.Button("_Remove", Icons.LIST_REMOVE)
+        label = button.get_child().get_first_child().get_last_child()
+        assert label.get_mnemonic_widget() is button
+
 
 class TAlign(TestCase):
     def test_ctr(self):

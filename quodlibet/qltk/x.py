@@ -240,8 +240,9 @@ def _Button(
         hbox.append(label)
     align.append(hbox)
     button = type_()
-    # GTK4: use set_child() instead of add() for single-child containers
     button.set_child(align)
+    if text is not None:
+        label.set_mnemonic_widget(button)
     return button
 
 
