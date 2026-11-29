@@ -202,17 +202,19 @@ class AnimOsdPrefs(Gtk.Box):
         self.append(frame)
 
         def build_text_widget():
-            t = Gtk.Table(n_rows=2, n_columns=2)
-            t.props.expand = False
-            t.set_col_spacings(6)
-            t.set_row_spacings(3)
+            t = Gtk.Grid()
+            t.set_hexpand(False)
+            t.set_vexpand(False)
+            t.set_column_spacing(6)
+            t.set_row_spacing(3)
 
             font = Gtk.FontButton()
             font.set_font(self.Conf.font)
             font.connect("font-set", set_font)
             lbl = ConfigLabel(_("_Font:"), font)
-            t.attach(lbl, 0, 1, 0, 1, xoptions=Gtk.AttachOptions.FILL)
-            t.attach(font, 1, 2, 0, 1)
+            t.attach(lbl, 0, 0, 1, 1)
+            font.set_hexpand(True)
+            t.attach(font, 1, 0, 1, 1)
 
             align = Gtk.ComboBoxText()
             align.append_text(_("Left"))
@@ -222,8 +224,9 @@ class AnimOsdPrefs(Gtk.Box):
             align.connect("changed", change_align)
             lbl = ConfigLabel(_("_Align text:"), align)
 
-            t.attach(lbl, 0, 1, 1, 2, xoptions=Gtk.AttachOptions.FILL)
-            t.attach(align, 1, 2, 1, 2)
+            t.attach(lbl, 0, 1, 1, 1)
+            align.set_hexpand(True)
+            t.attach(align, 1, 1, 1, 1)
             return t
 
         frame = qltk.Frame(label=_("Text"), child=build_text_widget())
@@ -231,23 +234,26 @@ class AnimOsdPrefs(Gtk.Box):
         self.append(frame)
 
         def build_colors_widget():
-            t = Gtk.Table(n_rows=2, n_columns=2)
-            t.props.expand = False
-            t.set_col_spacings(6)
-            t.set_row_spacings(3)
+            t = Gtk.Grid()
+            t.set_hexpand(False)
+            t.set_vexpand(False)
+            t.set_column_spacing(6)
+            t.set_row_spacing(3)
             b = Gtk.ColorButton(rgba=Gdk.RGBA(*self.Conf.text))
             l = ConfigLabel(_("_Text:"), b)
 
-            t.attach(l, 0, 1, 0, 1, xoptions=Gtk.AttachOptions.FILL)
-            t.attach(b, 1, 2, 0, 1)
+            t.attach(l, 0, 0, 1, 1)
+            b.set_hexpand(True)
+            t.attach(b, 1, 0, 1, 1)
             b.connect("color-set", set_text)
             fill = self.Conf.fill
             b = Gtk.ColorButton(rgba=Gdk.RGBA(*fill))
             b.set_use_alpha(True)
             b.connect("color-set", set_fill)
             l = ConfigLabel(_("_Fill:"), b)
-            t.attach(l, 0, 1, 1, 2, xoptions=Gtk.AttachOptions.FILL)
-            t.attach(b, 1, 2, 1, 2)
+            t.attach(l, 0, 1, 1, 1)
+            b.set_hexpand(True)
+            t.attach(b, 1, 1, 1, 1)
             return t
 
         f = qltk.Frame(label=_("Colors"), child=build_colors_widget())

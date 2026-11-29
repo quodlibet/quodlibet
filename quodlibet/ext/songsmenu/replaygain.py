@@ -606,10 +606,11 @@ class ReplayGain(SongsMenuPlugin, PluginConfigMixin):
         vb = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=12)
 
         # Tabulate all settings for neatness
-        table = Gtk.Table(n_rows=1, n_columns=2)
-        table.props.expand = False
-        table.set_col_spacings(6)
-        table.set_row_spacings(6)
+        table = Gtk.Grid()
+        table.set_hexpand(False)
+        table.set_vexpand(False)
+        table.set_column_spacing(6)
+        table.set_row_spacing(6)
         rows = []
 
         def process_option_changed(combo):
@@ -649,8 +650,9 @@ class ReplayGain(SongsMenuPlugin, PluginConfigMixin):
             label.set_yalign(0.5)
             label.set_use_underline(True)
             label.set_mnemonic_widget(entry)
-            table.attach(label, 0, 1, row, row + 1, xoptions=Gtk.AttachOptions.FILL)
-            table.attach(entry, 1, 2, row, row + 1)
+            table.attach(label, 0, row, 1, 1)
+            entry.set_hexpand(True)
+            table.attach(entry, 1, row, 1, 1)
 
         # Server settings Frame
         frame = Frame(_("Existing Tags"), table)

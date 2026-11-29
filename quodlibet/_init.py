@@ -297,18 +297,6 @@ def _init_gtk():  # noqa: C901
 
     Gtk.accelerator_parse = _accelerator_parse_compat
 
-    # GTK4 compatibility: Add Gtk.AttachOptions for Table compatibility
-    # (Gtk.Table removed in GTK4, but plugins still use it)
-    if not hasattr(Gtk, "AttachOptions"):
-        from enum import IntFlag
-
-        class AttachOptions(IntFlag):
-            EXPAND = 1 << 0
-            SHRINK = 1 << 1
-            FILL = 1 << 2
-
-        Gtk.AttachOptions = AttachOptions
-
     from gi.repository import Gdk, GLib
 
     # GTK4: GLib.CURRENT_TIME removed - use constant 0
@@ -633,69 +621,6 @@ def _init_gtk():  # noqa: C901
             return get_children(child)
 
         Gtk.PopoverMenu.get_children = _popover_get_children
-
-    # GTK4: Table removed - wrap Grid to provide Table API
-    class Table(Gtk.Grid):
-        def __init__(
-            self, rows=1, columns=1, homogeneous=False, n_rows=None, n_columns=None
-        ):
-            super().__init__()
-            self._rows = n_rows if n_rows is not None else rows
-            self._columns = n_columns if n_columns is not None else columns
-            self.set_row_homogeneous(homogeneous)
-            self.set_column_homogeneous(homogeneous)
-
-        @property
-        def props(self):
-            class Props:
-                def __init__(self, parent):
-                    self._parent = parent
-
-                @property
-                def n_rows(self):
-                    return self._parent._rows
-
-                @property
-                def n_columns(self):
-                    return self._parent._columns
-
-            if not hasattr(self, "_props"):
-                self._props = Props(self)
-            return self._props
-
-        def attach(
-            self,
-            child,
-            left,
-            right,
-            top,
-            bottom,
-            xoptions=0,
-            yoptions=0,
-            xpadding=0,
-            ypadding=0,
-        ):
-            child.set_margin_start(xpadding)
-            child.set_margin_end(xpadding)
-            child.set_margin_top(ypadding)
-            child.set_margin_bottom(ypadding)
-
-            width = right - left
-            height = bottom - top
-
-            super().attach(child, left, top, width, height)
-
-        def set_row_spacings(self, spacing):
-            self.set_row_spacing(spacing)
-
-        def set_col_spacings(self, spacing):
-            self.set_column_spacing(spacing)
-
-        def set_col_spacing(self, column, spacing):
-            # Grid doesn't support per-column spacing, use uniform spacing
-            self.set_column_spacing(spacing)
-
-    Gtk.Table = Table
 
     # Force menu/button image related settings. We might show too many atm
     # but this makes sure we don't miss cases where we forgot to force them

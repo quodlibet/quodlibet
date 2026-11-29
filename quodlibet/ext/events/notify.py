@@ -51,9 +51,9 @@ class PreferencesWidget(Gtk.Box):
         self.plugin_instance = plugin_instance
 
         # notification text settings
-        table = Gtk.Table(n_rows=2, n_columns=3)
-        table.set_col_spacings(6)
-        table.set_row_spacings(6)
+        table = Gtk.Grid()
+        table.set_column_spacing(6)
+        table.set_row_spacing(6)
 
         text_frame = qltk.Frame(_("Notification text"), child=table)
 
@@ -64,20 +64,14 @@ class PreferencesWidget(Gtk.Box):
             pconfig.settext(cfgname, entry.get_text())
 
         title_entry.connect("changed", on_entry_changed, "titlepattern")
-        table.attach(title_entry, 1, 2, 0, 1)
+        title_entry.set_hexpand(True)
+        table.attach(title_entry, 1, 0, 1, 1)
 
         title_label = Gtk.Label(label=_("_Title:"))
         title_label.set_use_underline(True)
         title_label.set_xalign(0)
         title_label.set_mnemonic_widget(title_entry)
-        table.attach(
-            title_label,
-            0,
-            1,
-            0,
-            1,
-            xoptions=Gtk.AttachOptions.FILL | Gtk.AttachOptions.SHRINK,
-        )
+        table.attach(title_label, 0, 0, 1, 1)
 
         title_revert = Gtk.Button()
         title_revert.set_child(
@@ -88,7 +82,7 @@ class PreferencesWidget(Gtk.Box):
             "clicked",
             lambda *x: title_entry.set_text(pconfig.defaults.gettext("titlepattern")),
         )
-        table.attach(title_revert, 2, 3, 0, 1, xoptions=Gtk.AttachOptions.SHRINK)
+        table.attach(title_revert, 2, 0, 1, 1)
 
         body_textbuffer = TextBuffer()
         body_textview = TextView(buffer=body_textbuffer)
@@ -104,7 +98,8 @@ class PreferencesWidget(Gtk.Box):
         body_scrollarea = Gtk.ScrolledWindow()
         body_scrollarea.set_policy(Gtk.PolicyType.AUTOMATIC, Gtk.PolicyType.AUTOMATIC)
         body_scrollarea.set_child(body_textview)
-        table.attach(body_scrollarea, 1, 2, 1, 2)
+        body_scrollarea.set_hexpand(True)
+        table.attach(body_scrollarea, 1, 1, 1, 1)
 
         body_label = Gtk.Label(label=_("_Body:"))
         # GTK4: set_padding() removed, use margins
@@ -116,7 +111,7 @@ class PreferencesWidget(Gtk.Box):
         body_label.set_xalign(0)
         body_label.set_yalign(0)
         body_label.set_mnemonic_widget(body_textview)
-        table.attach(body_label, 0, 1, 1, 2, xoptions=Gtk.AttachOptions.SHRINK)
+        table.attach(body_label, 0, 1, 1, 1)
 
         body_revert = Gtk.Button()
         body_revert.set_child(
@@ -129,15 +124,7 @@ class PreferencesWidget(Gtk.Box):
                 pconfig.defaults.gettext("bodypattern")
             ),
         )
-        table.attach(
-            body_revert,
-            2,
-            3,
-            1,
-            2,
-            xoptions=Gtk.AttachOptions.SHRINK,
-            yoptions=Gtk.AttachOptions.FILL | Gtk.AttachOptions.SHRINK,
-        )
+        table.attach(body_revert, 2, 1, 1, 1)
 
         # preview button
         preview_button = qltk.Button(_("_Show notification"), Icons.SYSTEM_RUN)
@@ -150,14 +137,7 @@ class PreferencesWidget(Gtk.Box):
             ),
         ]
 
-        table.attach(
-            preview_button,
-            0,
-            3,
-            2,
-            3,
-            xoptions=Gtk.AttachOptions.FILL | Gtk.AttachOptions.SHRINK,
-        )
+        table.attach(preview_button, 0, 2, 3, 1)
 
         self.append(text_frame)
 

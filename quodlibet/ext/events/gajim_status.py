@@ -177,7 +177,7 @@ class GajimStatusMessage(EventPlugin):
             _("If checked, '[paused]' will be added to status message on pause")
         )
 
-        table = Gtk.Table()
+        table = Gtk.Grid()
         self.list = []
         i = 0
         j = 0
@@ -188,7 +188,8 @@ class GajimStatusMessage(EventPlugin):
                 button.set_active(True)
             button.connect("toggled", self.statuses_changed)
             self.list.append(button)
-            table.attach(button, i, i + 1, j, j + 1)
+            button.set_hexpand(True)
+            table.attach(button, i, j, 1, 1)
             if i == 2:
                 i = 0
                 j += 1

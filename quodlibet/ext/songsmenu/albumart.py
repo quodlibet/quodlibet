@@ -655,38 +655,29 @@ class AlbumArtWindow(qltk.Window, PersistentWindowMixin, PluginConfigMixin):
         self.search_button.set_valign(Gtk.Align.START)
         search_button_box.append(self.search_button)
 
-        search_table = Gtk.Table(rows=3, columns=4, homogeneous=False)
-        search_table.set_col_spacings(6)
-        search_table.set_row_spacings(6)
-        search_table.attach(
-            search_labelraw, 0, 1, 0, 1, xoptions=Gtk.AttachOptions.FILL, xpadding=6
-        )
-        search_table.attach(self.search_radioraw, 1, 2, 0, 1, xoptions=0, xpadding=0)
-        search_table.attach(self.search_fieldraw, 2, 4, 0, 1)
-        search_table.attach(
-            search_labelclean, 0, 1, 1, 2, xoptions=Gtk.AttachOptions.FILL, xpadding=6
-        )
-        search_table.attach(self.search_radioclean, 1, 2, 1, 2, xoptions=0, xpadding=0)
-        search_table.attach(self.search_fieldclean, 2, 4, 1, 2, xpadding=4)
-        search_table.attach(
-            search_labelresultsmax,
-            0,
-            2,
-            2,
-            3,
-            xoptions=Gtk.AttachOptions.FILL,
-            xpadding=6,
-        )
-        search_table.attach(
-            self.search_spinresultsmax,
-            2,
-            3,
-            2,
-            3,
-            xoptions=Gtk.AttachOptions.FILL,
-            xpadding=0,
-        )
-        search_table.attach(search_button_box, 3, 4, 2, 3)
+        search_table = Gtk.Grid()
+        search_table.set_column_spacing(6)
+        search_table.set_row_spacing(6)
+        search_labelraw.set_margin_start(6)
+        search_labelraw.set_margin_end(6)
+        search_table.attach(search_labelraw, 0, 0, 1, 1)
+        search_table.attach(self.search_radioraw, 1, 0, 1, 1)
+        self.search_fieldraw.set_hexpand(True)
+        search_table.attach(self.search_fieldraw, 2, 0, 2, 1)
+        search_labelclean.set_margin_start(6)
+        search_labelclean.set_margin_end(6)
+        search_table.attach(search_labelclean, 0, 1, 1, 1)
+        search_table.attach(self.search_radioclean, 1, 1, 1, 1)
+        self.search_fieldclean.set_hexpand(True)
+        self.search_fieldclean.set_margin_start(4)
+        self.search_fieldclean.set_margin_end(4)
+        search_table.attach(self.search_fieldclean, 2, 1, 2, 1)
+        search_labelresultsmax.set_margin_start(6)
+        search_labelresultsmax.set_margin_end(6)
+        search_table.attach(search_labelresultsmax, 0, 2, 2, 1)
+        search_table.attach(self.search_spinresultsmax, 2, 2, 1, 1)
+        search_button_box.set_hexpand(True)
+        search_table.attach(search_button_box, 3, 2, 1, 1)
 
         widget_space = 5
 

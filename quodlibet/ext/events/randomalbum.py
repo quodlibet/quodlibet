@@ -71,7 +71,7 @@ class RandomAlbum(EventPlugin):
             config.set("plugins", "randomalbum_use_weights", str(int(self.use_weights)))
 
         vbox = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=12)
-        table = Gtk.Table(n_rows=len(self.keys) + 1, n_columns=3)
+        table = Gtk.Grid()
         set_margins(table, 3)
 
         hbox = Gtk.Box(spacing=6)
@@ -106,7 +106,9 @@ class RandomAlbum(EventPlugin):
         hb = Gtk.Box(spacing=0)
         hb.append(arr)
         hb.append(less_lbl)
-        table.attach(hb, 1, 2, 0, 1, xpadding=3, xoptions=Gtk.AttachOptions.FILL)
+        hb.set_margin_start(3)
+        hb.set_margin_end(3)
+        table.attach(hb, 1, 0, 1, 1)
         # More label
         more_lbl = Gtk.Label()
         arr = Gtk.Image.new_from_icon_name("pan-end-symbolic")
@@ -117,22 +119,19 @@ class RandomAlbum(EventPlugin):
         hb = Gtk.Box(spacing=0)
         hb.append(more_lbl)
         hb.append(arr)
-        table.attach(hb, 2, 3, 0, 1, xpadding=3, xoptions=Gtk.AttachOptions.FILL)
+        hb.set_margin_start(3)
+        hb.set_margin_end(3)
+        table.attach(hb, 2, 0, 1, 1)
 
         for idx, (key, text, _func) in enumerate(self.keys):
             lbl = Gtk.Label(label=text)
             lbl.set_xalign(0)
             lbl.set_yalign(0)
-            table.attach(
-                lbl,
-                0,
-                1,
-                idx + 1,
-                idx + 2,
-                xoptions=Gtk.AttachOptions.FILL,
-                xpadding=3,
-                ypadding=3,
-            )
+            lbl.set_margin_start(3)
+            lbl.set_margin_end(3)
+            lbl.set_margin_top(3)
+            lbl.set_margin_bottom(3)
+            table.attach(lbl, 0, idx + 1, 1, 1)
             adj = Gtk.Adjustment(lower=-1.0, upper=1.0, step_increment=0.1)
             hscale = Gtk.Scale(orientation=Gtk.Orientation.HORIZONTAL, adjustment=adj)
             hscale.set_value(self.weights[key])
@@ -140,7 +139,12 @@ class RandomAlbum(EventPlugin):
             hscale.set_show_fill_level(False)
             hscale.connect("value-changed", changed_cb, key)
             lbl.set_mnemonic_widget(hscale)
-            table.attach(hscale, 1, 3, idx + 1, idx + 2, xpadding=3, ypadding=3)
+            hscale.set_hexpand(True)
+            hscale.set_margin_start(3)
+            hscale.set_margin_end(3)
+            hscale.set_margin_top(3)
+            hscale.set_margin_bottom(3)
+            table.attach(hscale, 1, idx + 1, 2, 1)
 
         return vbox
 

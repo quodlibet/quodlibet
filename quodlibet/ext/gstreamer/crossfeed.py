@@ -68,10 +68,11 @@ class Preferences(Gtk.Box):
     def __init__(self):
         super().__init__(orientation=Gtk.Orientation.VERTICAL, spacing=12)
 
-        table = Gtk.Table(n_rows=3, n_columns=2)
-        table.props.expand = False
-        table.set_col_spacings(6)
-        table.set_row_spacings(6)
+        table = Gtk.Grid()
+        table.set_hexpand(False)
+        table.set_vexpand(False)
+        table.set_column_spacing(6)
+        table.set_row_spacing(6)
 
         labels = {}
         for idx, key in enumerate(["preset", "fcut", "feed"]):
@@ -87,14 +88,7 @@ class Preferences(Gtk.Box):
             label.set_margin_top(6)
             label.set_margin_bottom(6)
             label.set_use_underline(True)
-            table.attach(
-                label,
-                0,
-                1,
-                idx,
-                idx + 1,
-                xoptions=Gtk.AttachOptions.FILL | Gtk.AttachOptions.SHRINK,
-            )
+            table.attach(label, 0, idx, 1, 1)
 
         preset_combo = Gtk.ComboBoxText()
         self.__combo = preset_combo
@@ -102,7 +96,8 @@ class Preferences(Gtk.Box):
         for preset in _PRESETS:
             preset_combo.append_text(preset[1])
         preset_combo.set_active(-1)
-        table.attach(preset_combo, 1, 2, 0, 1)
+        preset_combo.set_hexpand(True)
+        table.attach(preset_combo, 1, 0, 1, 1)
 
         fcut_scale = Gtk.Scale(
             adjustment=Gtk.Adjustment.new(700, 300, 2000, 10, 100, 0)
@@ -115,7 +110,8 @@ class Preferences(Gtk.Box):
             return _("%d Hz") % value
 
         fcut_scale.set_format_value_func(format_hz)
-        table.attach(fcut_scale, 1, 2, 1, 2)
+        fcut_scale.set_hexpand(True)
+        table.attach(fcut_scale, 1, 1, 1, 1)
 
         def fcut_changed(scale):
             value = int(scale.get_value())
@@ -135,7 +131,8 @@ class Preferences(Gtk.Box):
             return _("%.1f dB") % (value / 10.0)
 
         level_scale.set_format_value_func(format_db)
-        table.attach(level_scale, 1, 2, 2, 3)
+        level_scale.set_hexpand(True)
+        table.attach(level_scale, 1, 2, 1, 1)
 
         def level_changed(scale):
             value = int(scale.get_value())

@@ -39,9 +39,6 @@ from quodlibet.plugins import PluginConfigMixin
 from quodlibet.util.dprint import print_d, print_w
 from quodlibet.qltk import Icons, ErrorMessage, Message
 
-EXPAND = Gtk.AttachOptions.EXPAND
-FILL = Gtk.AttachOptions.FILL
-
 
 class Config:
     STATUS_SONGLESS = "no_song_text", ""
@@ -180,9 +177,9 @@ class MqttPublisherPlugin(EventPlugin, PluginConfigMixin):
         return outer_vb
 
     def config_table_for(self, config_data):
-        t = Gtk.Table(n_rows=2, n_columns=len(config_data))
-        t.set_col_spacings(6)
-        t.set_row_spacings(6)
+        t = Gtk.Grid()
+        t.set_column_spacing(6)
+        t.set_row_spacing(6)
         for i, (label, cfg, tooltip) in enumerate(config_data):
             entry = (
                 ValidatingEntry(validator=validator)
@@ -198,8 +195,9 @@ class MqttPublisherPlugin(EventPlugin, PluginConfigMixin):
             if tooltip is not None:
                 entry.set_tooltip_markup(tooltip)
             lbl.set_mnemonic_widget(entry)
-            t.attach(lbl, 0, 1, i, i + 1, xoptions=FILL)
-            t.attach(entry, 1, 2, i, i + 1, xoptions=FILL | EXPAND)
+            t.attach(lbl, 0, i, 1, 1)
+            entry.set_hexpand(True)
+            t.attach(entry, 1, i, 1, 1)
         return t
 
     def _on_changed(self, entry, cfg):

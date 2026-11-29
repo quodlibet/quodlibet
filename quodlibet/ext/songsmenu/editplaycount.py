@@ -66,13 +66,15 @@ class EditPlaycount(SongsMenuPlugin):
         skip.set_numeric(True)
 
         # Put all this stuff in a pretty table.
-        table = Gtk.Table(rows=2, columns=2)
-        table.set_row_spacings(4)
-        table.set_col_spacings(4)
-        table.attach(Gtk.Label(label=_("Play Count")), 0, 1, 0, 1)
-        table.attach(Gtk.Label(label=_("Skip Count")), 0, 1, 1, 2)
-        table.attach(play, 1, 2, 0, 1)
-        table.attach(skip, 1, 2, 1, 2)
+        table = Gtk.Grid()
+        table.set_row_spacing(4)
+        table.set_column_spacing(4)
+        table.attach(Gtk.Label(label=_("Play Count")), 0, 0, 1, 1)
+        table.attach(Gtk.Label(label=_("Skip Count")), 0, 1, 1, 1)
+        play.set_hexpand(True)
+        table.attach(play, 1, 0, 1, 1)
+        skip.set_hexpand(True)
+        table.attach(skip, 1, 1, 1, 1)
         dlg.vbox.append(table)
 
         # Make a couple tweaks based on the current mode.

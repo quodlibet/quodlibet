@@ -250,9 +250,9 @@ class ImportExportTagsAndTrackUserDataPlugin(SongsMenuPlugin):
             "optionally change which track is matched with which."
         )
 
-        perc_table = Gtk.Table(n_rows=2, n_columns=2)
-        perc_table.set_col_spacings(6)
-        perc_table.set_row_spacings(6)
+        perc_table = Gtk.Grid()
+        perc_table.set_column_spacing(6)
+        perc_table.set_row_spacing(6)
         manual_box.append(perc_table)
 
         def format_perc(scale, value):
@@ -277,9 +277,9 @@ class ImportExportTagsAndTrackUserDataPlugin(SongsMenuPlugin):
             label.set_margin_bottom(6)
             label.set_mnemonic_widget(scale)
 
-            xoptions = Gtk.AttachOptions.FILL | Gtk.AttachOptions.SHRINK
-            perc_table.attach(label, 0, 1, col, col + 1, xoptions=xoptions)
-            perc_table.attach(scale, 1, 2, col, col + 1)
+            perc_table.attach(label, 0, col, 1, 1)
+            scale.set_hexpand(True)
+            perc_table.attach(scale, 1, col, 1, 1)
 
         add_perc_scale_with_label(
             CONFIG.max_track_similarity_to_need_user_check,

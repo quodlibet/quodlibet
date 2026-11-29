@@ -388,8 +388,8 @@ class Equalizer(EventPlugin):
             print_w("Number of bands didn't match current. Using flat EQ.")
             levels = [0.0] * len(bands)
 
-        table = Gtk.Table(rows=len(bands), columns=3)
-        table.set_col_spacings(6)
+        table = Gtk.Grid()
+        table.set_column_spacing(6)
 
         def set_band(adj, idx):
             rounded = int(adj.get_value() * 2) / 2.0
@@ -412,11 +412,11 @@ class Equalizer(EventPlugin):
             lbl.set_margin_end(0)
             lbl.set_margin_top(4)
             lbl.set_margin_bottom(4)
-            table.attach(lbl, 0, 1, i, i + 1, xoptions=Gtk.AttachOptions.FILL)
+            table.attach(lbl, 0, i, 1, 1)
             lbl = Gtk.Label(label=band.split()[1])
             lbl.set_xalign(1)
             lbl.set_yalign(0.5)
-            table.attach(lbl, 1, 2, i, i + 1, xoptions=Gtk.AttachOptions.FILL)
+            table.attach(lbl, 1, i, 1, 1)
             adj = Gtk.Adjustment.new(levels[i], -24.0, 12.0, 0.5, 3, 0)
             adj.connect("value-changed", set_band, i)
             adjustments.append(adj)
@@ -427,7 +427,8 @@ class Equalizer(EventPlugin):
             hs.set_draw_value(True)
             hs.set_value_pos(Gtk.PositionType.RIGHT)
             hs.set_format_value_func(lambda s, v: _("%.1f dB") % v)
-            table.attach(hs, 2, 3, i, i + 1)
+            hs.set_hexpand(True)
+            table.attach(hs, 2, i, 1, 1)
         main_vbox.append(table)
 
         # Reset EQ button

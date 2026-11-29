@@ -73,10 +73,11 @@ class MusicBrainzSyncPlugin(EventPlugin):
         box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=12)
 
         # first frame
-        table = Gtk.Table(n_rows=5, n_columns=2)
-        table.props.expand = False
-        table.set_col_spacings(6)
-        table.set_row_spacings(6)
+        table = Gtk.Grid()
+        table.set_hexpand(False)
+        table.set_vexpand(False)
+        table.set_column_spacing(6)
+        table.set_row_spacing(6)
 
         labels = []
         label_names = [_("User_name:"), _("_Password:")]
@@ -84,14 +85,7 @@ class MusicBrainzSyncPlugin(EventPlugin):
             label = Gtk.Label(label=name)
             label.set_xalign(0.0)
             label.set_use_underline(True)
-            table.attach(
-                label,
-                0,
-                1,
-                idx,
-                idx + 1,
-                xoptions=Gtk.AttachOptions.FILL | Gtk.AttachOptions.SHRINK,
-            )
+            table.attach(label, 0, idx, 1, 1)
             labels.append(label)
 
         row = 0
@@ -100,7 +94,8 @@ class MusicBrainzSyncPlugin(EventPlugin):
         entry = UndoEntry()
         entry.set_text(plugin_config.get("username"))
         entry.connect("changed", changed, "username")
-        table.attach(entry, 1, 2, row, row + 1)
+        entry.set_hexpand(True)
+        table.attach(entry, 1, row, 1, 1)
         labels[row].set_mnemonic_widget(entry)
         row += 1
 
@@ -109,7 +104,8 @@ class MusicBrainzSyncPlugin(EventPlugin):
         entry.set_text(plugin_config.get("password"))
         entry.set_visibility(False)
         entry.connect("changed", changed, "password")
-        table.attach(entry, 1, 2, row, row + 1)
+        entry.set_hexpand(True)
+        table.attach(entry, 1, row, 1, 1)
         labels[row].set_mnemonic_widget(entry)
         row += 1
 

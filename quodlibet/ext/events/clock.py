@@ -92,8 +92,8 @@ class Alarm(EventPlugin):
         return True
 
     def PluginPreferences(self, parent):
-        t = Gtk.Table(n_rows=2, n_columns=7)
-        t.set_col_spacings(6)
+        t = Gtk.Grid()
+        t.set_column_spacing(6)
         entries = []
         for i in range(7):
             e = ValidatingEntry(Alarm.is_valid_time)
@@ -105,8 +105,8 @@ class Alarm(EventPlugin):
             day.set_mnemonic_widget(e)
             day.set_use_underline(True)
             day.set_xalign(0.0)
-            t.attach(day, 0, 1, i, i + 1, xoptions=Gtk.AttachOptions.FILL)
-            t.attach(e, 1, 2, i, i + 1, xoptions=Gtk.AttachOptions.FILL)
+            t.attach(day, 0, i, 1, 1)
+            t.attach(e, 1, i, 1, 1)
             entries.append(e)
         for e in entries:
             connect_obj(e, "changed", self._entry_changed, entries)

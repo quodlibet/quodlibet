@@ -72,21 +72,14 @@ class MPDServerPlugin(EventPlugin, PluginConfigMixin):
     _server = None
 
     def PluginPreferences(self, parent):
-        table = Gtk.Table(n_rows=3, n_columns=3)
-        table.set_col_spacings(6)
-        table.set_row_spacings(6)
+        table = Gtk.Grid()
+        table.set_column_spacing(6)
+        table.set_row_spacing(6)
 
         label = Gtk.Label(label=_("_Port:"), use_underline=True)
         label.set_xalign(0.0)
         label.set_yalign(0.5)
-        table.attach(
-            label,
-            0,
-            1,
-            1,
-            2,
-            xoptions=Gtk.AttachOptions.FILL | Gtk.AttachOptions.SHRINK,
-        )
+        table.attach(label, 0, 1, 1, 1)
 
         entry = UndoEntry()
         entry.set_text(str(get_port_num()))
@@ -114,7 +107,8 @@ class MPDServerPlugin(EventPlugin, PluginConfigMixin):
         focus.connect("leave", lambda *_: port_activate(entry))
         entry.add_controller(focus)
 
-        table.attach(entry, 1, 2, 1, 2)
+        entry.set_hexpand(True)
+        table.attach(entry, 1, 1, 1, 1)
 
         port_revert = Gtk.Button()
         port_revert.set_child(
@@ -126,37 +120,24 @@ class MPDServerPlugin(EventPlugin, PluginConfigMixin):
             entry.emit("activate")
 
         port_revert.connect("clicked", port_revert_cb, entry)
-        table.attach(port_revert, 2, 3, 1, 2, xoptions=Gtk.AttachOptions.SHRINK)
+        table.attach(port_revert, 2, 1, 1, 1)
 
         label = Gtk.Label(label=_("Local _IP:"), use_underline=True)
         label.set_xalign(0.0)
         label.set_yalign(0.5)
-        table.attach(
-            label,
-            0,
-            1,
-            0,
-            1,
-            xoptions=Gtk.AttachOptions.FILL | Gtk.AttachOptions.SHRINK,
-        )
+        table.attach(label, 0, 0, 1, 1)
 
         label = Gtk.Label(label=_("P_assword:"), use_underline=True)
         label.set_xalign(0.0)
         label.set_yalign(0.5)
-        table.attach(
-            label,
-            0,
-            1,
-            2,
-            3,
-            xoptions=Gtk.AttachOptions.FILL | Gtk.AttachOptions.SHRINK,
-        )
+        table.attach(label, 0, 2, 1, 1)
 
         entry = UndoEntry()
         entry.set_text(self.config_get("password"))
         entry.connect("changed", self.config_entry_changed, "password")
 
-        table.attach(entry, 1, 3, 2, 3)
+        entry.set_hexpand(True)
+        table.attach(entry, 1, 2, 2, 1)
 
         label = Gtk.Label()
         # GTK4: set_padding() removed, use margins
@@ -168,7 +149,8 @@ class MPDServerPlugin(EventPlugin, PluginConfigMixin):
         label.set_yalign(0.5)
         label.set_selectable(True)
         label.set_label("...")
-        table.attach(label, 1, 3, 0, 1)
+        label.set_hexpand(True)
+        table.attach(label, 1, 0, 2, 1)
 
         cancel = Cancellable()
         label.connect("destroy", lambda *x: cancel.cancel())
