@@ -15,6 +15,7 @@ from quodlibet import browsers
 from quodlibet import app
 from quodlibet import _
 
+from quodlibet.qltk import get_children
 from quodlibet.qltk.songlist import SongList
 from quodlibet.qltk.x import ScrolledWindow
 from quodlibet.qltk.window import Window, PersistentWindowMixin
@@ -270,8 +271,6 @@ class LibraryBrowser(Window, util.InstanceTracker, PersistentWindowMixin):
         if browser.headers is not None:
             view.connect("columns-changed", self.__cols_changed, browser)
             self.__cols_changed(view, browser)
-        # GTK4: get_children() removed, use helper
-        from quodlibet.qltk import get_children
 
         for c in get_children(self.get_child()):
             c.show()
