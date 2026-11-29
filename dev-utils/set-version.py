@@ -73,7 +73,8 @@ def main(version: str) -> None:
     update(CONST, set_const(CONST.read_text(encoding="utf-8"), numbers))
     if numbers[-1] != -1:
         for path in APPDATA:
-            update(path, add_appdata_release(path.read_text(encoding="utf-8"), version, date.today()))
+            text = path.read_text(encoding="utf-8")
+            update(path, add_appdata_release(text, version, date.today()))
     print(f"Set version to {version} {numbers}")
 
 
