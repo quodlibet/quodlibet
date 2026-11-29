@@ -46,7 +46,6 @@ class JSONBasedEditor(qltk.UniqueWindow):
 
         self.set_child(Gtk.Box(spacing=6))
         self.get_child().set_homogeneous(True)
-        self.accels = Gtk.AccelGroup()
 
         # Set up the model for this widget
         self.model = Gtk.ListStore(object)

@@ -321,49 +321,6 @@ def _init_gtk():  # noqa: C901
 
         Gdk.WindowState = WindowState
 
-    from gi.repository import GObject
-
-    # GTK4: AccelGroup removed - create dummy for compatibility
-    class AccelGroup(GObject.Object):
-        """Dummy AccelGroup for GTK4 compatibility.
-
-        In GTK4, AccelGroup was removed in favor of application-wide
-        keyboard shortcuts via GtkApplication. This dummy allows
-        code to continue creating AccelGroups without crashing.
-        """
-
-        def __init__(self):
-            super().__init__()
-
-        def connect(self, *args, **kwargs):
-            """Dummy connect - does nothing in GTK4"""
-
-        def disconnect(self, *args, **kwargs):
-            """Dummy disconnect - does nothing in GTK4"""
-
-    Gtk.AccelGroup = AccelGroup
-
-    # GTK4: AccelFlags removed - add dummy enum
-    if not hasattr(Gtk, "AccelFlags"):
-        from enum import IntFlag
-
-        class AccelFlags(IntFlag):
-            """Dummy AccelFlags for GTK4 compatibility."""
-
-            VISIBLE = 1 << 0
-            LOCKED = 1 << 1
-            MASK = 0x07
-
-        Gtk.AccelFlags = AccelFlags
-
-    # GTK4: Widget.add_accelerator() removed - add no-op shim
-    if not hasattr(Gtk.Widget, "add_accelerator"):
-
-        def _widget_add_accelerator(self, signal, accel_group, key, mod, flags):
-            """No-op shim: GTK4 uses Application.set_accels_for_action."""
-
-        Gtk.Widget.add_accelerator = _widget_add_accelerator
-
     # GTK4: MenuItem removed - create Button-based replacement
     if not hasattr(Gtk, "MenuItem"):
 

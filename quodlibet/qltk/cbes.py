@@ -87,7 +87,7 @@ class _KeyValueEditor(qltk.Window):
         menu = Gtk.PopoverMenu()
         remove = qltk.MenuItem(_("_Remove"), Icons.LIST_REMOVE)
         connect_obj(remove, "activate", self.__remove, view)
-        qltk.add_fake_accel(remove, "Delete")
+        # TODO GTK4: show the Delete accel once this is a Gio.Menu
         menu.append(remove)
 
         bbox = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL)

@@ -114,7 +114,6 @@ class EditBookmarksPane(Gtk.Box):
         sw.set_vexpand(True)
         self.append(sw)
         add_css(self, "* { margin: 12px; }")
-        self.accels = Gtk.AccelGroup()
 
         hbox = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL)
         self.remove = remove = qltk.Button(_("_Remove"), Icons.LIST_REMOVE)
@@ -149,10 +148,7 @@ class EditBookmarksPane(Gtk.Box):
         menu = Gtk.PopoverMenu()
         remove = qltk.MenuItem(_("_Remove"), Icons.LIST_REMOVE)
         remove.connect("activate", self.__remove, selection, library)
-        keyval, mod = Gtk.accelerator_parse("Delete")
-        remove.add_accelerator(
-            "activate", self.accels, keyval, mod, Gtk.AccelFlags.VISIBLE
-        )
+        # TODO GTK4: show the Delete accel once this is a Gio.Menu
         menu.append(remove)
         sw.get_child().connect("popup-menu", self.__popup, menu)
         key_controller = Gtk.EventControllerKey()

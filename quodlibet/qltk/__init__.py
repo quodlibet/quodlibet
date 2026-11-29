@@ -303,28 +303,6 @@ def popup_menu_at(menu, widget, x, y, parent=None):
     menu_popup(menu, None, None, None)
 
 
-def add_fake_accel(widget, accel):
-    """Accelerators are only for window menus and global keyboard shortcuts.
-
-    Since we want to use them in context menus as well, to indicate which
-    key events the parent widget knows about, we use a global fake
-    accelgroup without any actions..
-    """
-
-    # GTK4: Accelerators system completely redesigned
-    # For menu items, shortcuts are handled differently
-    # This function is mainly for display purposes, so we can skip it in GTK4
-    if hasattr(widget, "add_accelerator"):
-        if not hasattr(add_fake_accel, "_group"):
-            add_fake_accel._group = Gtk.AccelGroup()
-        group = add_fake_accel._group
-
-        key, val = Gtk.accelerator_parse(accel)
-        assert key is not None
-        assert val is not None
-        widget.add_accelerator("activate", group, key, val, Gtk.AccelFlags.VISIBLE)
-
-
 def is_accel_pressed(keyval, state, *accels):
     """Checks if a (keyval, state) pair from EventControllerKey matches any
     of the accelerator strings.

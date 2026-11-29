@@ -756,12 +756,12 @@ class EditTags(Gtk.Box):
 
         copy_b = MenuItem(_("_Copy Value(s)"), Icons.EDIT_COPY)
         copy_b.connect("activate", self.__copy_tag_value, view)
-        qltk.add_fake_accel(copy_b, "<Primary>c")
+        # TODO GTK4: show the <Primary>c accel once this is a Gio.Menu
         menu.append(copy_b)
 
         remove_b = MenuItem(_("_Remove"), Icons.LIST_REMOVE)
         remove_b.connect("activate", self.__remove_tag, view)
-        qltk.add_fake_accel(remove_b, "Delete")
+        # TODO GTK4: show the Delete accel once this is a Gio.Menu
         menu.append(remove_b)
 
         # Setting the menu itself to be insensitive causes it to not

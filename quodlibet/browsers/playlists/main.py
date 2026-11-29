@@ -470,7 +470,7 @@ class PlaylistsBrowser(Browser, DisplayPatternMixin):
             self._start_rename(path)
 
         ren = qltk.MenuItem(_("_Rename"), Icons.EDIT)
-        qltk.add_fake_accel(ren, "F2")
+        # TODO GTK4: show the F2 accel once this is a Gio.Menu
         connect_obj(ren, "activate", _rename, model.get_path(itr))
         menu.prepend(ren)
 
