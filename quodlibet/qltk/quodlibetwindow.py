@@ -1320,6 +1320,14 @@ class QuodLibetWindow(Window, PersistentWindowMixin, AppWindow):
         if song is None:
             return
 
+        if (
+            not force_scroll
+            and explicit
+            and songlist is self.songlist
+            and self.browser.scroll_on_explicit_jump
+        ):
+            force_scroll = True
+
         if not force_scroll:
             ok = songlist.jump_to_song(song, select=explicit)
         else:
