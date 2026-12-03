@@ -87,6 +87,9 @@ SUPPORT_EMAIL = "quod-libet-development@googlegroups.com"
 
 # about dialog, --version etc.
 WEBSITE = "https://quodlibet.readthedocs.org/"
+
+USER_AGENT = f"Quodlibet/{VERSION} (+{WEBSITE})"
+"""User-Agent header sent with outgoing HTTP requests"""
 COPYRIGHT = "Copyright 2004-2025"
 
 AUTHORS = sorted(
