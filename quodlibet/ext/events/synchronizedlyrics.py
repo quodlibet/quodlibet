@@ -18,7 +18,7 @@ from quodlibet import qltk
 from quodlibet.formats import AudioFile
 from quodlibet.plugins import PluginConfigMixin
 from quodlibet.plugins.events import EventPlugin
-from quodlibet.qltk import Icons
+from quodlibet.qltk import Icons, set_margins
 from quodlibet.util.dprint import print_d
 
 
@@ -55,53 +55,63 @@ class SynchronizedLyrics(EventPlugin, PluginConfigMixin):
         self.scrolled_window = None
 
     def PluginPreferences(self, window):
-        vb = Gtk.VBox(spacing=6)
-        vb.set_border_width(6)
+        vb = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=6)
+        set_margins(vb, 6)
 
-        t = Gtk.Table(n_rows=5, n_columns=2, homogeneous=True)
-        t.set_col_spacings(6)
-        t.set_row_spacings(3)
+        t = Gtk.Grid()
+        t.set_row_homogeneous(True)
+        t.set_column_homogeneous(True)
+        t.set_column_spacing(6)
+        t.set_row_spacing(3)
 
         clr_section = Gtk.Label()
         clr_section.set_markup(util.bold(_("Colors")))
-        t.attach(clr_section, 0, 2, 0, 1)
+        clr_section.set_hexpand(True)
+        t.attach(clr_section, 0, 0, 2, 1)
 
         l = Gtk.Label(label=_("Text:"))
-        l.set_alignment(xalign=1.0, yalign=0.5)
-        t.attach(l, 0, 1, 1, 2, xoptions=Gtk.AttachOptions.FILL)
+        l.set_halign(Gtk.Align.END)
+        l.set_valign(Gtk.Align.CENTER)
+        t.attach(l, 0, 1, 1, 1)
 
         c = Gdk.RGBA()
         c.parse(self._get_text_color())
         b = Gtk.ColorButton(rgba=c)
-        t.attach(b, 1, 2, 1, 2)
+        b.set_hexpand(True)
+        t.attach(b, 1, 1, 1, 1)
         b.connect("color-set", self._set_text_color)
 
         l = Gtk.Label(label=_("Background:"))
-        l.set_alignment(xalign=1.0, yalign=0.5)
-        t.attach(l, 0, 1, 2, 3, xoptions=Gtk.AttachOptions.FILL)
+        l.set_halign(Gtk.Align.END)
+        l.set_valign(Gtk.Align.CENTER)
+        t.attach(l, 0, 2, 1, 1)
 
         c = Gdk.RGBA()
         c.parse(self._get_background_color())
         b = Gtk.ColorButton(rgba=c)
-        t.attach(b, 1, 2, 2, 3)
+        b.set_hexpand(True)
+        t.attach(b, 1, 2, 1, 1)
         b.connect("color-set", self._set_background_color)
 
         font_section = Gtk.Label()
         font_section.set_markup(util.bold(_("Font")))
-        t.attach(font_section, 0, 2, 3, 4)
+        font_section.set_hexpand(True)
+        t.attach(font_section, 0, 3, 2, 1)
 
         l = Gtk.Label(label=_("Size (px):"))
-        l.set_alignment(xalign=1.0, yalign=0.5)
-        t.attach(l, 0, 1, 4, 5, xoptions=Gtk.AttachOptions.FILL)
+        l.set_halign(Gtk.Align.END)
+        l.set_valign(Gtk.Align.CENTER)
+        t.attach(l, 0, 4, 1, 1)
 
         a = Gtk.Adjustment.new(self._get_font_size(), 10, 72, 2, 3, 0)
         s = Gtk.SpinButton(adjustment=a)
         s.set_numeric(True)
         s.set_text(str(self._get_font_size()))
-        t.attach(s, 1, 2, 4, 5)
+        s.set_hexpand(True)
+        t.attach(s, 1, 4, 1, 1)
         s.connect("value-changed", self._set_font_size)
 
-        vb.pack_start(t, False, False, 0)
+        vb.append(t)
         return vb
 
     @classmethod
@@ -142,13 +152,17 @@ class SynchronizedLyrics(EventPlugin, PluginConfigMixin):
         self.textview.set_cursor_visible(False)
         self.textview.set_wrap_mode(Gtk.WrapMode.WORD)
         self.textview.set_justification(Gtk.Justification.CENTER)
-        self.scrolled_window.add_with_viewport(self.textview)
+        # GTK4: add_with_viewport removed, use set_child (viewport auto-created)
+        self.scrolled_window.set_child(self.textview)
+        self.scrolled_window.set_hexpand(True)
+        # Match the GTK3 height (textview natural size); avoid vexpand so
+        # the plugin doesn't elbow the rest of the window.
+        self.scrolled_window.set_min_content_height(48)
 
-        vb = Gtk.HBox()
-        vb.pack_start(self.scrolled_window, True, True, 6)
-        vb.show_all()
-        app.window.get_child().pack_start(vb, False, True, 0)
-        app.window.get_child().reorder_child(vb, 2)
+        vb = Gtk.Box()
+        vb.set_hexpand(True)
+        vb.append(self.scrolled_window)
+        app.window.get_child().insert_child_after(vb, app.window.top_bar)
 
         self._style_lyrics_window()
         self.scrolled_window.show()
@@ -161,9 +175,7 @@ class SynchronizedLyrics(EventPlugin, PluginConfigMixin):
     def disabled(self):
         self._clear_timers()
         GLib.source_remove(self._sync_timer)
-        self.textview.destroy()
         self.textview = None
-        self.scrolled_window.destroy()
         self.scrolled_window = None
 
     def _style_lyrics_window(self):

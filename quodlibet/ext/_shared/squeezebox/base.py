@@ -95,15 +95,15 @@ class SqueezeboxPluginMixin(PluginConfigMixin):
                 cls.server.config[key] = entry.get_text()
                 config.set("plugins", "squeezebox_" + key, entry.get_text())
 
-        vb = Gtk.VBox(spacing=12)
+        vb = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=12)
         if not cls.server:
             cls.init_server()
         cfg = cls.server.config
 
         # Tabulate all settings for neatness
-        table = Gtk.Table(n_rows=3, n_columns=2)
-        table.set_col_spacings(6)
-        table.set_row_spacings(6)
+        table = Gtk.Grid()
+        table.set_column_spacing(6)
+        table.set_row_spacing(6)
         rows = []
 
         ve = UndoEntry()
@@ -144,22 +144,25 @@ class SqueezeboxPluginMixin(PluginConfigMixin):
         rows.append((lbl, ve))
 
         for row, (label, entry) in enumerate(rows):
-            label.set_alignment(0.0, 0.5)
-            table.attach(label, 0, 1, row, row + 1, xoptions=Gtk.AttachOptions.FILL)
-            table.attach(entry, 1, 2, row, row + 1)
+            label.set_xalign(0.0)
+            label.set_yalign(0.5)
+            table.attach(label, 0, row, 1, 1)
+            entry.set_hexpand(True)
+            table.attach(entry, 1, row, 1, 1)
 
         # Add verify button
         button = Gtk.Button(label=_("_Verify settings"), use_underline=True)
         button.set_sensitive(cls.server is not None)
         button.connect("clicked", cls.check_settings)
-        table.attach(button, 0, 2, row + 1, row + 2)
+        button.set_hexpand(True)
+        table.attach(button, 0, row + 1, 2, 1)
 
         # Server settings Frame
         cfg_frame = Frame(_("Squeezebox Server"), table)
 
-        vb.pack_start(cfg_frame, True, True, 0)
+        vb.append(cfg_frame)
         debug = cls.ConfigCheckButton(_("Debug"), "debug")
-        vb.pack_start(debug, True, True, 0)
+        vb.append(debug)
         return vb
 
     @classmethod

@@ -451,28 +451,23 @@ class ListenbrainzSubmission(EventPlugin):
             if entry.get_property("sensitive"):
                 plugin_config.set(key, entry.get_text())
 
-        box = Gtk.VBox(spacing=12)
+        box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=12)
 
         # first frame
-        table = Gtk.Table(n_rows=2, n_columns=2)
-        table.props.expand = False
-        table.set_col_spacings(6)
-        table.set_row_spacings(6)
+        table = Gtk.Grid()
+        table.set_hexpand(False)
+        table.set_vexpand(False)
+        table.set_column_spacing(6)
+        table.set_row_spacing(6)
 
         labels = []
         label_names = [_("User _token:")]
         for idx, name in enumerate(label_names):
             label = Gtk.Label(label=name)
-            label.set_alignment(0.0, 0.5)
+            label.set_xalign(0.0)
+            label.set_yalign(0.5)
             label.set_use_underline(True)
-            table.attach(
-                label,
-                0,
-                1,
-                idx,
-                idx + 1,
-                xoptions=Gtk.AttachOptions.FILL | Gtk.AttachOptions.SHRINK,
-            )
+            table.attach(label, 0, idx, 1, 1)
             labels.append(label)
 
         row = 0
@@ -481,17 +476,21 @@ class ListenbrainzSubmission(EventPlugin):
         entry = UndoEntry()
         entry.set_text(plugin_config.get("user_token"))
         entry.connect("changed", changed, "user_token")
-        table.attach(entry, 1, 2, row, row + 1)
+        entry.set_hexpand(True)
+        table.attach(entry, 1, row, 1, 1)
         labels[row].set_mnemonic_widget(entry)
         row += 1
 
-        box.pack_start(qltk.Frame(_("Account"), child=table), True, True, 0)
+        frame = qltk.Frame(_("Account"), child=table)
+        frame.set_vexpand(True)
+        box.append(frame)
 
         # second frame
-        table = Gtk.Table(n_rows=5, n_columns=2)
-        table.props.expand = False
-        table.set_col_spacings(6)
-        table.set_row_spacings(6)
+        table = Gtk.Grid()
+        table.set_hexpand(False)
+        table.set_vexpand(False)
+        table.set_column_spacing(6)
+        table.set_row_spacing(6)
 
         label_names = [
             _("_Artist pattern:"),
@@ -503,16 +502,10 @@ class ListenbrainzSubmission(EventPlugin):
         labels = []
         for idx, name in enumerate(label_names):
             label = Gtk.Label(label=name)
-            label.set_alignment(0.0, 0.5)
+            label.set_xalign(0.0)
+            label.set_yalign(0.5)
             label.set_use_underline(True)
-            table.attach(
-                label,
-                0,
-                1,
-                idx,
-                idx + 1,
-                xoptions=Gtk.AttachOptions.FILL | Gtk.AttachOptions.SHRINK,
-            )
+            table.attach(label, 0, idx, 1, 1)
             labels.append(label)
 
         row = 0
@@ -520,7 +513,8 @@ class ListenbrainzSubmission(EventPlugin):
         entry = UndoEntry()
         entry.set_text(plugin_config.get("artistpat"))
         entry.connect("changed", changed, "artistpat")
-        table.attach(entry, 1, 2, row, row + 1)
+        entry.set_hexpand(True)
+        table.attach(entry, 1, row, 1, 1)
         entry.set_tooltip_text(
             _(
                 "The pattern used to format "
@@ -534,7 +528,8 @@ class ListenbrainzSubmission(EventPlugin):
         entry = UndoEntry()
         entry.set_text(plugin_config.get("titlepat"))
         entry.connect("changed", changed, "titlepat")
-        table.attach(entry, 1, 2, row, row + 1)
+        entry.set_hexpand(True)
+        table.attach(entry, 1, row, 1, 1)
         entry.set_tooltip_text(
             _(
                 "The pattern used to format "
@@ -548,7 +543,8 @@ class ListenbrainzSubmission(EventPlugin):
         entry = UndoEntry()
         entry.set_text(plugin_config.get("tags"))
         entry.connect("changed", changed, "tags")
-        table.attach(entry, 1, 2, row, row + 1)
+        entry.set_hexpand(True)
+        table.attach(entry, 1, row, 1, 1)
         entry.set_tooltip_text(
             _(
                 "List of tags to include in the submission. "
@@ -563,7 +559,8 @@ class ListenbrainzSubmission(EventPlugin):
         entry.set_text(plugin_config.get("exclude"))
         entry.set_tooltip_text(_("Songs matching this filter will not be submitted."))
         entry.connect("changed", changed, "exclude")
-        table.attach(entry, 1, 2, row, row + 1)
+        entry.set_hexpand(True)
+        table.attach(entry, 1, row, 1, 1)
         labels[row].set_mnemonic_widget(entry)
         row += 1
 
@@ -571,8 +568,11 @@ class ListenbrainzSubmission(EventPlugin):
         offline = plugin_config.ConfigCheckButton(
             _("_Offline mode (don't submit anything)"), "offline", populate=True
         )
-        table.attach(offline, 0, 2, row, row + 1)
+        offline.set_hexpand(True)
+        table.attach(offline, 0, row, 2, 1)
 
-        box.pack_start(qltk.Frame(_("Submission"), child=table), True, True, 0)
+        frame = qltk.Frame(_("Submission"), child=table)
+        frame.set_vexpand(True)
+        box.append(frame)
 
         return box

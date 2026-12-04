@@ -17,7 +17,7 @@ from quodlibet.plugins.events import EventPlugin
 from quodlibet import util
 from quodlibet.util import print_d
 from quodlibet.browsers.playlists import PlaylistsBrowser
-from quodlibet.qltk import notif, Icons
+from quodlibet.qltk import notif, Icons, set_margins
 
 
 class RandomAlbum(EventPlugin):
@@ -70,72 +70,81 @@ class RandomAlbum(EventPlugin):
                 w.set_sensitive(self.use_weights)
             config.set("plugins", "randomalbum_use_weights", str(int(self.use_weights)))
 
-        vbox = Gtk.VBox(spacing=12)
-        table = Gtk.Table(n_rows=len(self.keys) + 1, n_columns=3)
-        table.set_border_width(3)
+        vbox = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=12)
+        table = Gtk.Grid()
+        set_margins(table, 3)
 
-        hbox = Gtk.HBox(spacing=6)
+        hbox = Gtk.Box(spacing=6)
         spin = Gtk.SpinButton(
             adjustment=Gtk.Adjustment.new(self.delay, 0, 3600, 1, 10, 0)
         )
         spin.connect("value-changed", delay_changed_cb)
-        hbox.pack_start(spin, False, True, 0)
+        hbox.append(spin)
         lbl = Gtk.Label(label=_("seconds before starting next album"))
-        hbox.pack_start(lbl, False, True, 0)
-        vbox.pack_start(hbox, True, True, 0)
+        hbox.append(lbl)
+        vbox.append(hbox)
 
         frame = Gtk.Frame(label=_("Weights"))
 
         check = Gtk.CheckButton(label=_("Play some albums more than others"))
-        vbox.pack_start(check, False, True, 0)
+        vbox.append(check)
         # Toggle both frame and contained table; frame doesn't always work?
         check.connect("toggled", toggled_cb, [frame, table])
         check.set_active(self.use_weights)
         toggled_cb(check, [frame, table])
 
-        frame.add(table)
-        vbox.pack_start(frame, True, True, 0)
+        frame.set_child(table)
+        vbox.append(frame)
 
         # Less label
         less_lbl = Gtk.Label()
-        arr = Gtk.Arrow(arrow_type=Gtk.ArrowType.LEFT, shadow_type=Gtk.ShadowType.OUT)
+        arr = Gtk.Image.new_from_icon_name("pan-start-symbolic")
         less_lbl.set_markup(util.italic(_("avoid")))
-        less_lbl.set_alignment(0, 0)
-        hb = Gtk.HBox(spacing=0)
-        hb.pack_start(arr, False, True, 0)
-        hb.pack_start(less_lbl, True, True, 0)
-        table.attach(hb, 1, 2, 0, 1, xpadding=3, xoptions=Gtk.AttachOptions.FILL)
+        less_lbl.set_xalign(0)
+        less_lbl.set_yalign(0)
+        less_lbl.set_hexpand(True)
+        hb = Gtk.Box(spacing=0)
+        hb.append(arr)
+        hb.append(less_lbl)
+        hb.set_margin_start(3)
+        hb.set_margin_end(3)
+        table.attach(hb, 1, 0, 1, 1)
         # More label
         more_lbl = Gtk.Label()
-        arr = Gtk.Arrow(arrow_type=Gtk.ArrowType.RIGHT, shadow_type=Gtk.ShadowType.OUT)
+        arr = Gtk.Image.new_from_icon_name("pan-end-symbolic")
         more_lbl.set_markup(util.italic(_("prefer")))
-        more_lbl.set_alignment(1, 0)
-        hb = Gtk.HBox(spacing=0)
-        hb.pack_end(arr, False, True, 0)
-        hb.pack_end(more_lbl, True, True, 0)
-        table.attach(hb, 2, 3, 0, 1, xpadding=3, xoptions=Gtk.AttachOptions.FILL)
+        more_lbl.set_xalign(1)
+        more_lbl.set_yalign(0)
+        more_lbl.set_hexpand(True)
+        hb = Gtk.Box(spacing=0)
+        hb.append(more_lbl)
+        hb.append(arr)
+        hb.set_margin_start(3)
+        hb.set_margin_end(3)
+        table.attach(hb, 2, 0, 1, 1)
 
         for idx, (key, text, _func) in enumerate(self.keys):
             lbl = Gtk.Label(label=text)
-            lbl.set_alignment(0, 0)
-            table.attach(
-                lbl,
-                0,
-                1,
-                idx + 1,
-                idx + 2,
-                xoptions=Gtk.AttachOptions.FILL,
-                xpadding=3,
-                ypadding=3,
-            )
+            lbl.set_xalign(0)
+            lbl.set_yalign(0)
+            lbl.set_margin_start(3)
+            lbl.set_margin_end(3)
+            lbl.set_margin_top(3)
+            lbl.set_margin_bottom(3)
+            table.attach(lbl, 0, idx + 1, 1, 1)
             adj = Gtk.Adjustment(lower=-1.0, upper=1.0, step_increment=0.1)
-            hscale = Gtk.HScale(adjustment=adj)
+            hscale = Gtk.Scale(orientation=Gtk.Orientation.HORIZONTAL, adjustment=adj)
             hscale.set_value(self.weights[key])
             hscale.set_draw_value(False)
             hscale.set_show_fill_level(False)
             hscale.connect("value-changed", changed_cb, key)
             lbl.set_mnemonic_widget(hscale)
-            table.attach(hscale, 1, 3, idx + 1, idx + 2, xpadding=3, ypadding=3)
+            hscale.set_hexpand(True)
+            hscale.set_margin_start(3)
+            hscale.set_margin_end(3)
+            hscale.set_margin_top(3)
+            hscale.set_margin_bottom(3)
+            table.attach(hscale, 1, idx + 1, 2, 1)
 
         return vbox
 

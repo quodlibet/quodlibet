@@ -45,33 +45,31 @@ def set_cfg(option, value):
         config.set("plugins", cfg_option, value)
 
 
-class Preferences(Gtk.VBox):
+class Preferences(Gtk.Box):
     __gsignals__: GSignals = {
         "changed": (GObject.SignalFlags.RUN_LAST, None, ()),
     }
 
     def __init__(self):
-        super().__init__(spacing=12)
+        super().__init__(orientation=Gtk.Orientation.VERTICAL, spacing=12)
 
-        table = Gtk.Table(n_rows=3, n_columns=3)
-        table.set_col_spacings(6)
-        table.set_row_spacings(6)
+        table = Gtk.Grid()
+        table.set_column_spacing(6)
+        table.set_row_spacing(6)
 
         labels = {}
         for idx, key in enumerate(["tempo", "rate", "pitch"]):
             label = Gtk.Label(label=_SETTINGS[key][0])
             labels[key] = label
-            label.set_alignment(0.0, 0.5)
-            label.set_padding(0, 6)
+            label.set_xalign(0.0)
+            label.set_yalign(0.5)
+            # GTK4: set_padding() removed, use margins
+            label.set_margin_start(0)
+            label.set_margin_end(0)
+            label.set_margin_top(6)
+            label.set_margin_bottom(6)
             label.set_use_underline(True)
-            table.attach(
-                label,
-                0,
-                1,
-                idx,
-                idx + 1,
-                xoptions=Gtk.AttachOptions.FILL | Gtk.AttachOptions.SHRINK,
-            )
+            table.attach(label, 0, idx, 1, 1)
 
         def scale_changed(scale, option):
             value = scale.get_value()
@@ -79,27 +77,30 @@ class Preferences(Gtk.VBox):
             self.emit("changed")
 
         for idx, key in enumerate(["tempo", "rate", "pitch"]):
-            adjustment = Gtk.Adjustment(0, 0.1, 3, 0.1, 1, 0)
-            scale = Gtk.HScale(adjustment=adjustment)
+            adjustment = Gtk.Adjustment(
+                value=0,
+                lower=0.1,
+                upper=3,
+                step_increment=0.1,
+                page_increment=1,
+                page_size=0,
+            )
+            scale = Gtk.Scale(adjustment=adjustment)
             scale.set_digits(2)
             scale.add_mark(1.0, Gtk.PositionType.BOTTOM, None)
             labels[key].set_mnemonic_widget(scale)
             scale.set_draw_value(False)
-            table.attach(scale, 1, 2, idx, idx + 1)
+            scale.set_hexpand(True)
+            table.attach(scale, 1, idx, 1, 1)
             spin = Gtk.SpinButton(adjustment=adjustment)
             spin.set_digits(2)
-            table.attach(
-                spin,
-                2,
-                3,
-                idx,
-                idx + 1,
-                xoptions=Gtk.AttachOptions.FILL | Gtk.AttachOptions.SHRINK,
-            )
+            table.attach(spin, 2, idx, 1, 1)
             scale.connect("value-changed", scale_changed, key)
             scale.set_value(get_cfg(key))
 
-        self.pack_start(qltk.Frame(_("Preferences"), child=table), True, True, 0)
+        frame = qltk.Frame(_("Preferences"), child=table)
+        frame.set_vexpand(True)
+        self.append(frame)
 
 
 class Pitch(GStreamerPlugin):

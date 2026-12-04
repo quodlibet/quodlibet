@@ -22,7 +22,7 @@ from gi.repository import Gtk
 from quodlibet import _
 from quodlibet.plugins.events import EventPlugin
 from quodlibet.pattern import Pattern
-from quodlibet.qltk import Frame, Icons
+from quodlibet.qltk import Frame, Icons, set_margins
 from quodlibet import config
 
 # Translators: statuses relating to Instant Messenger apps
@@ -145,18 +145,18 @@ class GajimStatusMessage(EventPlugin):
         config.set("plugins", self.c_statuses, " ".join(self.statuses))
 
     def PluginPreferences(self, parent):
-        vb = Gtk.VBox(spacing=6)
+        vb = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=6)
 
-        pattern_box = Gtk.HBox(spacing=6)
-        pattern_box.set_border_width(3)
+        pattern_box = Gtk.Box(spacing=6)
+        set_margins(pattern_box, 3)
         pattern = Gtk.Entry()
         pattern.set_text(self.pattern)
         pattern.connect("changed", self.pattern_changed)
-        pattern_box.pack_start(Gtk.Label(label=_("Pattern:")), False, True, 0)
-        pattern_box.pack_start(pattern, True, True, 0)
+        pattern_box.append(Gtk.Label(label=_("Pattern:")))
+        pattern_box.append(pattern)
 
-        accounts_box = Gtk.HBox(spacing=3)
-        accounts_box.set_border_width(3)
+        accounts_box = Gtk.Box(spacing=3)
+        set_margins(accounts_box, 3)
         accounts = Gtk.Entry()
         accounts.set_text(" ".join(self.accounts))
         accounts.connect("changed", self.accounts_changed)
@@ -167,8 +167,8 @@ class GajimStatusMessage(EventPlugin):
                 "status message of all accounts will be changed."
             )
         )
-        accounts_box.pack_start(Gtk.Label(label=_("Accounts:")), False, True, 0)
-        accounts_box.pack_start(accounts, True, True, 0)
+        accounts_box.append(Gtk.Label(label=_("Accounts:")))
+        accounts_box.append(accounts)
 
         c = Gtk.CheckButton(label=_("Add '[paused]'"))
         c.set_active(self.paused)
@@ -177,7 +177,7 @@ class GajimStatusMessage(EventPlugin):
             _("If checked, '[paused]' will be added to status message on pause")
         )
 
-        table = Gtk.Table()
+        table = Gtk.Grid()
         self.list = []
         i = 0
         j = 0
@@ -188,18 +188,19 @@ class GajimStatusMessage(EventPlugin):
                 button.set_active(True)
             button.connect("toggled", self.statuses_changed)
             self.list.append(button)
-            table.attach(button, i, i + 1, j, j + 1)
+            button.set_hexpand(True)
+            table.attach(button, i, j, 1, 1)
             if i == 2:
                 i = 0
                 j += 1
             else:
                 i += 1
 
-        vb.pack_start(pattern_box, True, True, 0)
-        vb.pack_start(accounts_box, True, True, 0)
-        vb.pack_start(c, True, True, 0)
+        vb.append(pattern_box)
+        vb.append(accounts_box)
+        vb.append(c)
         frame = Frame(
             label=_("Statuses for which message will be changed"), child=table
         )
-        vb.pack_start(frame, True, True, 6)
+        vb.append(frame)
         return vb
