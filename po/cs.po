@@ -10,8 +10,8 @@ msgstr ""
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2021-04-25 11:38+0100\n"
 "PO-Revision-Date: 2026-10-28 00:44+0000\n"
-"Last-Translator: Jindřich Šesták <khagaroth@users.noreply.hosted.weblate.org>"
-"\n"
+"Last-Translator: Jindřich Šesták "
+"<khagaroth@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Czech <https://hosted.weblate.org/projects/quodlibet/"
 "quodlibet/cs/>\n"
 "Language: cs\n"
@@ -4477,8 +4477,9 @@ msgid "_Remove all Images"
 msgstr "_Odstranit všechny obrázky"
 
 #: quodlibet/ext/songsmenu/embedded.py:115
-msgid "_Embed Current Image"
-msgstr "Vložit _aktuální obrázek"
+#, fuzzy
+msgid "_Embed Detected Cover Art"
+msgstr "Přiložit přebal"
 
 #: quodlibet/ext/songsmenu/embedded.py:119
 msgid "_Choose Image…"
@@ -8236,6 +8237,9 @@ msgstr "Seznam alb"
 msgid "Track list"
 msgstr "Seznam skladeb"
 
+#~ msgid "_Embed Current Image"
+#~ msgstr "Vložit _aktuální obrázek"
+
 #~ msgid ""
 #~ "The album art image file(s) to use when available (supports wildcards). "
 #~ "If you want to supply more than one, separate them with commas."
@@ -8789,9 +8793,6 @@ msgstr "Seznam skladeb"
 
 #~ msgid "Rate the selected songs with 0-4 stars"
 #~ msgstr "Hodnotit vybrané skladby 0–4 hvězdičkami"
-
-#~ msgid "Embed cover"
-#~ msgstr "Přiložit přebal"
 
 #~ msgid "D:"
 #~ msgstr "D:"
