@@ -222,6 +222,9 @@ class Browser(Gtk.Box, Filter):
     def scroll(self, song):
         """Scroll to something related to the given song."""
 
+    scroll_on_explicit_jump = False
+    """Scroll the browser on an explicit jump even if the main list shows the song."""
+
     def activate(self):
         """Do whatever is needed to emit songs-selected again."""
         raise NotImplementedError

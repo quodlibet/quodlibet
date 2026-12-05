@@ -42,6 +42,7 @@ class PanedBrowser(Browser, util.InstanceTracker):
     accelerated_name = _("_Paned Browser")
     keys = ["Paned", "PanedBrowser"]
     priority = 3
+    scroll_on_explicit_jump = True
 
     def pack(self, songpane):
         container = Gtk.HBox()
