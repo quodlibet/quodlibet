@@ -4485,8 +4485,8 @@ msgid "_Remove all Images"
 msgstr "_Уклони све слике"
 
 #: quodlibet/ext/songsmenu/embedded.py:115
-msgid "_Embed Current Image"
-msgstr "_Угради тренутну слику"
+msgid "_Embed Detected Cover Art"
+msgstr ""
 
 #: quodlibet/ext/songsmenu/embedded.py:119
 msgid "_Choose Image…"
@@ -8279,6 +8279,9 @@ msgstr "Листа албума"
 #, fuzzy
 msgid "Track list"
 msgstr "Листа записа"
+
+#~ msgid "_Embed Current Image"
+#~ msgstr "_Угради тренутну слику"
 
 #~ msgid "Edit _Tags"
 #~ msgstr "Измени _ознаке"
