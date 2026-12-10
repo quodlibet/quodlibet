@@ -85,6 +85,13 @@ though, you have to add something to your search:
 These tag suffixes work for any numeric search.  The options are ``min``, 
 ``max``, ``sum``, and ``avg`` (the default).
 
+Album browsers search across all the songs in an album rather than
+searching each song individually. This means that different parts of
+a query can match different songs within the same album. As a result,
+songs that do not match the query themselves may still appear in the
+results. If you only want songs that individually match your query,
+use the Track List or Paned browser instead.
+
 For string tags, the values which get searched are created by joining all 
 of the underlying songs' values together. The albums in an Album List also 
 have a few tags which are computed in a particular manner. A few of the 
