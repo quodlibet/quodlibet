@@ -42,6 +42,27 @@ def _pattern_is_valid(text):
     return True
 
 
+REPLACE_ATTEMPTS = 10
+REPLACE_RETRY_DELAY = 0.01
+
+
+def _replace(src, dst):
+    """os.replace(), retried for a moment if `dst` is busy.
+
+    On Windows a file can't be replaced while a reader has it open, so a
+    reader polling the file makes the replace fail now and then.
+    """
+
+    for attempt in range(REPLACE_ATTEMPTS):
+        try:
+            os.replace(src, dst)
+            return
+        except PermissionError:
+            if attempt == REPLACE_ATTEMPTS - 1:
+                raise
+            time.sleep(REPLACE_RETRY_DELAY)
+
+
 def write_atomic(path, data):
     """Writes `data` (str) to `path` so readers never see a partial file.
 
@@ -59,7 +80,7 @@ def write_atomic(path, data):
         with open(fd, "w", encoding="utf-8", newline="\n") as f:
             fd = None
             f.write(data)
-        os.replace(tmp_path, path)
+        _replace(tmp_path, path)
         tmp_path = None
     except OSError as e:
         print_w(f"Couldn't write {path!r} ({e})")
@@ -86,7 +107,8 @@ class NowPlayingExport(EventPlugin, PluginConfigMixin):
 
     @classmethod
     def get_path(cls):
-        return cls.config_get("path", "") or default_path()
+        path = cls.config_get("path", "").strip()
+        return os.path.expanduser(path) if path else default_path()
 
     @classmethod
     def get_format(cls):
@@ -150,9 +172,17 @@ class NowPlayingExport(EventPlugin, PluginConfigMixin):
 
     _seekable_id = None
     _enabled = True
+    _active = False
+
+    def _rewrite(self):
+        """Rewrites the file after a settings change, if the plugin is on"""
+
+        if self._active:
+            self._write()
 
     def enabled(self):
         self._enabled = True
+        self._active = True
         # Stop tears down the playback pipeline, which flips "seekable" to
         # False, also when the player was already paused (no "paused" signal).
         self._seekable_id = app.player.connect(
@@ -165,6 +195,7 @@ class NowPlayingExport(EventPlugin, PluginConfigMixin):
             app.player.disconnect(self._seekable_id)
             self._seekable_id = None
         self._enabled = False
+        self._active = False
         self._write(STATE_STOPPED)
 
     def plugin_on_song_started(self, song):
@@ -208,11 +239,14 @@ class NowPlayingExport(EventPlugin, PluginConfigMixin):
             if button.get_active():
                 self.config_set("format", fmt)
                 pattern_entry.set_sensitive(fmt == FORMAT_TEXT)
+                self._rewrite()
 
         def pattern_changed(entry):
             text = entry.get_text()
             if _pattern_is_valid(text):
                 self.config_set("pattern", text)
+                if self.get_format() == FORMAT_TEXT:
+                    self._rewrite()
 
         table = Gtk.Table(n_rows=3, n_columns=2)
         table.set_col_spacings(6)

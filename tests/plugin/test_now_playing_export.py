@@ -165,6 +165,59 @@ class TNowPlayingExport(PluginTestCase):
         self._play()
         self.assertTrue(os.path.isfile(path))
 
+    def test_path_expands_user(self):
+        self.plugin.config_set("path", os.path.join("~", "np.json"))
+        self.assertEqual(
+            self.plugin.get_path(), os.path.join(os.path.expanduser("~"), "np.json")
+        )
+
+    def test_replace_retried_while_file_busy(self):
+        real_replace = os.replace
+        calls = []
+
+        def flaky_replace(src, dst):
+            calls.append(src)
+            if len(calls) < 3:
+                raise PermissionError("busy")
+            real_replace(src, dst)
+
+        with (
+            mock.patch.object(self.mod.os, "replace", flaky_replace),
+            mock.patch.object(self.mod, "REPLACE_RETRY_DELAY", 0),
+        ):
+            self._play()
+        self.assertEqual(len(calls), 3)
+        self.assertEqual(self._read_json()["state"], "playing")
+
+    def test_replace_gives_up_when_file_stays_busy(self):
+        def busy_replace(src, dst):
+            raise PermissionError("busy")
+
+        with (
+            mock.patch.object(self.mod.os, "replace", busy_replace),
+            mock.patch.object(self.mod, "REPLACE_RETRY_DELAY", 0),
+        ):
+            self._play()
+        self.assertEqual(os.listdir(self.temp_dir), [])
+
+    def test_settings_change_rewrites_only_when_enabled(self):
+        self._play()
+        self.plugin.config_set("format", "text")
+        self.plugin._rewrite()
+        self.assertEqual(self._read_json()["state"], "playing")
+
+        self.plugin.config_set("format", "json")
+        self.plugin.enabled()
+        self.plugin.config_set("format", "text")
+        self.plugin._rewrite()
+        self.assertEqual(self._read(), "Some Title - Some Album")
+
+        self.plugin.disabled()
+        self.assertEqual(self._read(), "")
+        self.plugin.config_set("format", "json")
+        self.plugin._rewrite()
+        self.assertEqual(self._read(), "")
+
     def test_write_error_is_ignored(self):
         # A directory can't be replaced by a file
         os.mkdir(os.path.join(self.temp_dir, "blocked"))
