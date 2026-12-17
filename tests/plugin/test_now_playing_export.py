@@ -1,4 +1,4 @@
-# Copyright 2026 Now Playing OSD contributors
+# Copyright 2026 ferrum.dev
 #
 # This program is free software; you can redistribute it and/or modify
 # it under the terms of the GNU General Public License as published by
