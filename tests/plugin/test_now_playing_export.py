@@ -1,3 +1,5 @@
+# Copyright 2026 Now Playing OSD contributors
+#
 # This program is free software; you can redistribute it and/or modify
 # it under the terms of the GNU General Public License as published by
 # the Free Software Foundation; either version 2 of the License, or
@@ -34,8 +36,10 @@ class TNowPlayingExport(PluginTestCase):
         self.path = os.path.join(self.temp_dir, "now_playing.json")
         self.plugin = self.mod.NowPlayingExport()
         self.plugin.config_set("path", self.path)
+        self.plugin.enabled()
 
     def tearDown(self):
+        self.plugin.disabled()
         app.player.song = None
         shutil.rmtree(self.temp_dir)
         destroy_fake_app()
@@ -101,6 +105,7 @@ class TNowPlayingExport(PluginTestCase):
         self.assertEqual(self._read_json()["position"], 61.5)
 
     def test_enabled_disabled(self):
+        self.plugin.disabled()
         app.player.song = SONG
         app.player.paused = True
         self.plugin.enabled()
@@ -140,6 +145,7 @@ class TNowPlayingExport(PluginTestCase):
         self.assertEqual(self._read_json()["state"], "playing")
 
     def test_enabled_without_song(self):
+        self.plugin.disabled()
         app.player.song = None
         self.plugin.enabled()
         self.assertEqual(self._read_json()["state"], "stopped")
@@ -198,16 +204,12 @@ class TNowPlayingExport(PluginTestCase):
             mock.patch.object(self.mod, "REPLACE_RETRY_DELAY", 0),
         ):
             self._play()
-        self.assertEqual(os.listdir(self.temp_dir), [])
+        # The old file is kept and no temporary file is left behind
+        self.assertEqual(os.listdir(self.temp_dir), ["now_playing.json"])
+        self.assertEqual(self._read_json()["state"], "stopped")
 
     def test_settings_change_rewrites_only_when_enabled(self):
         self._play()
-        self.plugin.config_set("format", "text")
-        self.plugin._rewrite()
-        self.assertEqual(self._read_json()["state"], "playing")
-
-        self.plugin.config_set("format", "json")
-        self.plugin.enabled()
         self.plugin.config_set("format", "text")
         self.plugin._rewrite()
         self.assertEqual(self._read(), "Some Title - Some Album")
@@ -218,9 +220,18 @@ class TNowPlayingExport(PluginTestCase):
         self.plugin._rewrite()
         self.assertEqual(self._read(), "")
 
+    def test_queued_stop_check_ignored_after_disable(self):
+        self._play()
+        self.plugin.disabled()
+        os.remove(self.path)
+        self._check_stopped_with(paused=True, song=SONG, seekable=False, position=0)
+        self.assertFalse(os.path.exists(self.path))
+
     def test_write_error_is_ignored(self):
         # A directory can't be replaced by a file
         os.mkdir(os.path.join(self.temp_dir, "blocked"))
         self.plugin.config_set("path", os.path.join(self.temp_dir, "blocked"))
         self._play()
-        self.assertEqual(os.listdir(self.temp_dir), ["blocked"])
+        self.assertEqual(
+            sorted(os.listdir(self.temp_dir)), ["blocked", "now_playing.json"]
+        )

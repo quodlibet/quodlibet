@@ -105,6 +105,9 @@ class NowPlayingExport(EventPlugin, PluginConfigMixin):
 
     DEFAULT_PATTERN = "<title> - <album>"
 
+    _enabled = False
+    _seekable_id = None
+
     @classmethod
     def get_path(cls):
         path = cls.config_get("path", "").strip()
@@ -170,19 +173,14 @@ class NowPlayingExport(EventPlugin, PluginConfigMixin):
         print_d(f"Exporting state {state!r}")
         write_atomic(self.get_path(), self._render(state, song, position))
 
-    _seekable_id = None
-    _enabled = True
-    _active = False
-
     def _rewrite(self):
         """Rewrites the file after a settings change, if the plugin is on"""
 
-        if self._active:
+        if self._enabled:
             self._write()
 
     def enabled(self):
         self._enabled = True
-        self._active = True
         # Stop tears down the playback pipeline, which flips "seekable" to
         # False, also when the player was already paused (no "paused" signal).
         self._seekable_id = app.player.connect(
@@ -195,7 +193,6 @@ class NowPlayingExport(EventPlugin, PluginConfigMixin):
             app.player.disconnect(self._seekable_id)
             self._seekable_id = None
         self._enabled = False
-        self._active = False
         self._write(STATE_STOPPED)
 
     def plugin_on_song_started(self, song):
@@ -215,6 +212,9 @@ class NowPlayingExport(EventPlugin, PluginConfigMixin):
         GLib.idle_add(self._check_stopped)
 
     def _check_stopped(self):
+        if not self._enabled:
+            # Queued before the plugin was disabled
+            return False
         player = app.player
         if (
             player.paused
