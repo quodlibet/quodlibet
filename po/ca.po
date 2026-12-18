@@ -7,8 +7,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"PO-Revision-Date: 2026-09-14 09:51+0000\n"
-"Last-Translator: Marc Riera <marcriera@softcatala.org>\n"
+"PO-Revision-Date: 2026-12-18 21:51+0000\n"
+"Last-Translator: Marc Riera <marcriera@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Catalan <https://hosted.weblate.org/projects/quodlibet/"
 "quodlibet/ca/>\n"
 "Language: ca\n"
@@ -16,7 +16,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 2026.10.dev0\n"
+"X-Generator: Weblate 2027.1.0.dev0\n"
 
 #: quodlibet/browsers/albums/main.py:222
 msgid "_Title"
@@ -4508,7 +4508,7 @@ msgstr "Sup_rimeix totes les imatges"
 
 #: quodlibet/ext/songsmenu/embedded.py:115
 msgid "_Embed Detected Cover Art"
-msgstr ""
+msgstr "_Incrusta la imatge de la caràtula detectada"
 
 #: quodlibet/ext/songsmenu/embedded.py:119
 msgid "_Choose Image…"
