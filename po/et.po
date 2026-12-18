@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"PO-Revision-Date: 2025-12-27 10:00+0000\n"
+"PO-Revision-Date: 2026-12-08 18:51+0000\n"
 "Last-Translator: Priit Jõerüüt <jrthwlate@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Estonian <https://hosted.weblate.org/projects/quodlibet/"
 "quodlibet/et/>\n"
@@ -16,7 +16,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 5.15.1\n"
+"X-Generator: Weblate 2026.12.2.dev0\n"
 
 #: quodlibet/browsers/albums/main.py:222
 msgid "_Title"
@@ -1890,13 +1890,12 @@ msgid "Inhibit Screensaver/Suspend"
 msgstr "Ekraanisäästja või arvuti unumise keelamine"
 
 #: quodlibet/ext/events/inhibit.py:54
-#, fuzzy
 msgid ""
 "When a song is playing, prevents either the screensaver from activating, or "
 "prevents the computer from suspending."
 msgstr ""
-"Kui kasutusel on GNOME'i töölaud, siis see lisamoodul võimaldab keelata "
-"ekraanisäästja käivitamise või arvuti uinumise."
+"Loo esitamisel see lisamoodul võimaldab keelata ekraanisäästja käivitamise "
+"või arvuti uinumise."
 
 #: quodlibet/ext/events/inhibit.py:80
 msgid "Music is playing"
@@ -2905,11 +2904,10 @@ msgid "Synchronized Lyrics"
 msgstr "Sünkroniseeritud laulusõnad"
 
 #: quodlibet/ext/events/synchronizedlyrics.py:29
-#, fuzzy
 msgid "Shows synchronized lyrics from embedded lyrics, or a lyrics (lrc) file."
 msgstr ""
-"Näitab sünkroniseeritud laulusõnu looga sama (või väga sarnase) nimega .lrc "
-"failist."
+"Näitab sünkroonitud laulusõnu muusikafailist või looga sama (või väga "
+"sarnase) nimega .lrc failist."
 
 #: quodlibet/ext/events/synchronizedlyrics.py:69
 msgid "Text:"
@@ -3115,9 +3113,8 @@ msgid "Automatically displays tag or file-based lyrics in a sidebar."
 msgstr ""
 
 #: quodlibet/ext/events/viewlyrics.py:55
-#, fuzzy
 msgid "Edit Lyrics"
-msgstr "Näita laulusõnu"
+msgstr "Muuda laulusõnu"
 
 #: quodlibet/ext/events/viewlyrics.py:126
 #, python-format
