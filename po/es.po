@@ -4506,8 +4506,8 @@ msgid "_Remove all Images"
 msgstr "_Quitar todas las imágenes"
 
 #: quodlibet/ext/songsmenu/embedded.py:115
-msgid "_Embed Current Image"
-msgstr "_Incrustar imagen actual"
+msgid "_Embed Detected Cover Art"
+msgstr ""
 
 #: quodlibet/ext/songsmenu/embedded.py:119
 msgid "_Choose Image…"
@@ -8256,6 +8256,9 @@ msgstr "Vista de lista de álbumes"
 #: data/io.github.quodlibet.QuodLibet.appdata.xml.in:39
 msgid "Track list"
 msgstr "Lista de pistas"
+
+#~ msgid "_Embed Current Image"
+#~ msgstr "_Incrustar imagen actual"
 
 #~ msgid ""
 #~ "The album art image file(s) to use when available (supports wildcards). "

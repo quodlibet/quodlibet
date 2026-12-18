@@ -11,7 +11,7 @@ msgstr ""
 "POT-Creation-Date: 2021-04-25 11:38+0100\n"
 "PO-Revision-Date: 2021-11-05 03:34+0000\n"
 "Last-Translator: Allan Nordhøy <epost@anotheragency.no>\n"
-"Language-Team: Serbian (latin) <https://hosted.weblate.org/projects/"
+"Language-Team: Serbian (Latin script) <https://hosted.weblate.org/projects/"
 "quodlibet/quodlibet/sr_Latn/>\n"
 "Language: sr_RS@latin\n"
 "MIME-Version: 1.0\n"
@@ -4486,8 +4486,8 @@ msgid "_Remove all Images"
 msgstr "_Ukloni sve slike"
 
 #: quodlibet/ext/songsmenu/embedded.py:115
-msgid "_Embed Current Image"
-msgstr "_Ugradi trenutnu sliku"
+msgid "_Embed Detected Cover Art"
+msgstr ""
 
 #: quodlibet/ext/songsmenu/embedded.py:119
 msgid "_Choose Image…"
@@ -8281,6 +8281,9 @@ msgstr "Lista albuma"
 #, fuzzy
 msgid "Track list"
 msgstr "Lista zapisa"
+
+#~ msgid "_Embed Current Image"
+#~ msgstr "_Ugradi trenutnu sliku"
 
 #~ msgid "Edit _Tags"
 #~ msgstr "Izmeni _oznake"

@@ -10,7 +10,8 @@ msgstr ""
 "POT-Creation-Date: 2021-04-25 11:38+0100\n"
 "PO-Revision-Date: 2019-10-28 13:13+0200\n"
 "Last-Translator: Avi Markovitz <avi.markovitz@gmail.com>\n"
-"Language-Team: Hebrew\n"
+"Language-Team: Hebrew <https://hosted.weblate.org/projects/quodlibet/"
+"quodlibet/he/>\n"
 "Language: he\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -4426,8 +4427,8 @@ msgid "_Remove all Images"
 msgstr "_הסרת כל התמונות"
 
 #: quodlibet/ext/songsmenu/embedded.py:115
-msgid "_Embed Current Image"
-msgstr "_שיבוץ תמונה נוכחית"
+msgid "_Embed Detected Cover Art"
+msgstr ""
 
 #: quodlibet/ext/songsmenu/embedded.py:119
 msgid "_Choose Image…"
@@ -8144,6 +8145,9 @@ msgstr "רשימת אלבומים"
 #, fuzzy
 msgid "Track list"
 msgstr "רשימת רצועות"
+
+#~ msgid "_Embed Current Image"
+#~ msgstr "_שיבוץ תמונה נוכחית"
 
 #~ msgid "Edit _Tags"
 #~ msgstr "עריכת _תגים"
