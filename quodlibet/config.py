@@ -3,6 +3,7 @@
 #           2011-2014 Christoph Reiter
 #           2018-2019 Peter Strulo
 #                2022 Jej@github
+#                2026 Quod Libet contributors
 #
 # This program is free software; you can redistribute it and/or modify
 # it under the terms of the GNU General Public License as published by
@@ -42,6 +43,7 @@ INITIAL: dict[str, dict[str, str]] = {
         "gst_buffer": "3",
         "gst_device": "",
         "gst_disable_gapless": "false",
+        "gst_reconnect_radio": "false",
         # Use WASAPI exclusive mode on Windows
         "gst_exclusive_mode": "false",
         # Use Jack sink (via Gstreamer) if available
