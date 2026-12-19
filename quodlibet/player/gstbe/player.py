@@ -1,6 +1,7 @@
 # Copyright 2004-2011 Joe Wreschnig, Michael Urman, Steven Robertson,
 #           2011-2014 Christoph Reiter
 #           2020-2021 Nick Boultbee
+#                2026 Quod Libet contributors
 #
 # This program is free software; you can redistribute it and/or modify
 # it under the terms of the GNU General Public License as published by
@@ -339,6 +340,8 @@ class Seeker:
 
 
 class GStreamerPlayer(BasePlayer, GStreamerPluginHandler):
+    _INITIAL_RETRY_DELAY = 5
+
     def PlayerPreferences(self):  # noqa
         return GstPlayerPreferences(self, const.DEBUG)
 
@@ -353,6 +356,8 @@ class GStreamerPlayer(BasePlayer, GStreamerPluginHandler):
 
         self._volume = 1.0
         self._paused = True
+        self._retry_id = None
+        self._retry_delay = self._INITIAL_RETRY_DELAY
         self._mute = False
         self._ext_state_known = False
 
@@ -379,6 +384,7 @@ class GStreamerPlayer(BasePlayer, GStreamerPluginHandler):
             self._reset_replaygain()
 
     def _destroy(self):
+        self._cancel_radio_retry()
         self._librarian.disconnect(self._lib_id)
         self._runner.abort()
         self.__destroy_pipeline()
@@ -644,6 +650,64 @@ class GStreamerPlayer(BasePlayer, GStreamerPluginHandler):
         self.paused = paused
         self.seek(pos)
 
+    def _cancel_radio_retry(self):
+        if self._retry_id is not None:
+            GLib.source_remove(self._retry_id)
+            self._retry_id = None
+        self._retry_delay = self._INITIAL_RETRY_DELAY
+
+    @staticmethod
+    def _is_retryable_radio_error(message, error):
+        resource = Gst.ResourceError.quark()
+        if error.matches(resource, Gst.ResourceError.NOT_FOUND):
+            # libsoup 2 reports DNS failures with a transport status below 100.
+            details = message.parse_error_details()
+            return (
+                details is None
+                or not details.has_field("http-status-code")
+                or details.get_value("http-status-code") < 100
+            )
+        if error.matches(Gst.StreamError.quark(), Gst.StreamError.FAILED):
+            # With libsoup 3, a disconnect can surface as a generic source error.
+            src = message.src
+            factory = src.get_factory() if isinstance(src, Gst.Element) else None
+            return factory is not None and factory.get_name() == "souphttpsrc"
+        return error.matches(resource, Gst.ResourceError.READ) or error.matches(
+            resource, Gst.ResourceError.OPEN_READ
+        )
+
+    def _retry_radio(self, message, error):
+        station = self.song
+        if (
+            self.paused
+            or station is None
+            or not station.multisong
+            or not config.getboolean("player", "gst_reconnect_radio")
+            or not self._is_retryable_radio_error(message, error)
+        ):
+            return False
+
+        if self._retry_id is not None:
+            return True
+
+        def reconnect():
+            if self._retry_id != retry_id:
+                return False
+            self._retry_id = None
+            if self.song is station and not self.paused:
+                if not config.getboolean("player", "gst_reconnect_radio"):
+                    self.paused = True
+                elif self.__init_pipeline():
+                    self.bin.set_state(Gst.State.PLAYING)
+            return False
+
+        print_w(f"{error.message} Retrying radio in {self._retry_delay}s")
+        self.__destroy_pipeline()
+        retry_id = GLib.timeout_add_seconds(self._retry_delay, reconnect)
+        self._retry_id = retry_id
+        self._retry_delay = min(60, self._retry_delay * 2)
+        return True
+
     def __message(self, bus, message, librarian):
         if message.type == Gst.MessageType.EOS:
             print_d("Stream EOS")
@@ -654,6 +718,8 @@ class GStreamerPlayer(BasePlayer, GStreamerPluginHandler):
             self.__tag(message.parse_tag(), librarian)
         elif message.type == Gst.MessageType.ERROR:
             gerror, debug_info = message.parse_error()
+            if gerror and self._retry_radio(message, gerror):
+                return
             message = ""
             if gerror:
                 message = gerror.message.rstrip(".")
@@ -665,6 +731,12 @@ class GStreamerPlayer(BasePlayer, GStreamerPluginHandler):
                 details = debug_info
             self._error(PlayerError(message, details))
         elif message.type == Gst.MessageType.STATE_CHANGED:
+            if (
+                self.bin
+                and message.src is self.bin.bin
+                and message.parse_state_changed()[1] == Gst.State.PLAYING
+            ):
+                self._retry_delay = self._INITIAL_RETRY_DELAY
             # pulsesink doesn't notify a volume change on startup
             # and the volume is only valid in > paused states.
             if message.src is self._ext_vol_element:
@@ -817,6 +889,10 @@ class GStreamerPlayer(BasePlayer, GStreamerPluginHandler):
         print_d("About to finish (async): done")
 
     def stop(self):
+        if self._retry_id is not None:
+            # BasePlayer.stop() would seek and reopen the failed stream.
+            self.paused = True
+            return
         super().stop()
         print_d("Stop playing")
         self.__destroy_pipeline()
@@ -894,6 +970,8 @@ class GStreamerPlayer(BasePlayer, GStreamerPluginHandler):
         if paused == self._paused:
             return
 
+        if paused:
+            self._cancel_radio_retry()
         self._paused = paused
         self.emit((paused and "paused") or "unpaused")
         # in case a signal handler changed the paused state, abort this
@@ -960,6 +1038,7 @@ class GStreamerPlayer(BasePlayer, GStreamerPluginHandler):
                     pass
 
     def _end(self, stopped, next_song=None):
+        self._cancel_radio_retry()
         print_d("End song")
         song, info = self.song, self.info
 

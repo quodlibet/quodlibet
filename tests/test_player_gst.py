@@ -1,3 +1,5 @@
+# Copyright 2026 Quod Libet contributors
+#
 # This program is free software; you can redistribute it and/or modify
 # it under the terms of the GNU General Public License as published by
 # the Free Software Foundation; either version 2 of the License, or
@@ -6,9 +8,10 @@
 import os
 import sys
 import contextlib
+from unittest.mock import Mock, patch
 
 try:
-    from gi.repository import Gst
+    from gi.repository import GLib, Gst
 except ImportError:
     Gst = None
 
@@ -19,6 +22,7 @@ try:
     from quodlibet.player.gstbe.util import parse_gstreamer_taglist
     from quodlibet.player.gstbe.util import find_audio_sink
     from quodlibet.player.gstbe.prefs import GstPlayerPreferences
+    from quodlibet.player.gstbe.player import GStreamerPlayer
 except ImportError:
     pass
 
@@ -47,6 +51,162 @@ class TGstPlayerPrefs(TestCase):
     def test_main(self):
         widget = GstPlayerPreferences(None, True)
         widget.destroy()
+
+
+@skipUnless(Gst, "GStreamer missing")
+class TRadioReconnect(TestCase):
+    def setUp(self):
+        config.init()
+        self.addCleanup(config.quit)
+        config.set("player", "gst_reconnect_radio", "true")
+        timer = patch("quodlibet.player.gstbe.player.GLib")
+        self.glib = timer.start()
+        self.addCleanup(timer.stop)
+        self.glib.timeout_add_seconds.return_value = 42
+        self.player = player = GStreamerPlayer(Mock())
+        self.station = player.song = player.info = Mock(multisong=True)
+        player._source = Mock()
+        self.errors = Mock()
+        player.connect("error", self.errors)
+        self.message = player._GStreamerPlayer__message
+
+        def init_pipeline():
+            player.bin = Mock()
+            return True
+
+        self.init_pipeline = Mock(side_effect=init_pipeline)
+        player._GStreamerPlayer__init_pipeline = self.init_pipeline
+        player.paused = False
+        self.init_pipeline.reset_mock()
+
+    def tearDown(self):
+        if self.player is not None:
+            self.player.destroy()
+
+    def fail_stream(self, code=None, source="souphttpsrc", status=None):
+        if code is None:
+            code = Gst.ResourceError.READ
+        error = GLib.Error.new_literal(type(code).quark(), "Failed", int(code))
+        message = Mock(type=Gst.MessageType.ERROR)
+        message.src = Mock(spec=Gst.Element)
+        message.src.get_factory.return_value.get_name.return_value = source
+        details = None
+        if status is not None:
+            details = Gst.Structure.new_empty("error-details")
+            details.set_value("http-status-code", status)
+        message.parse_error_details.return_value = details
+        message.parse_error.return_value = error, None
+        self.message(None, message, None)
+
+    def test_retry_same_station(self):
+        old_bin = self.player.bin
+        self.fail_stream()
+        self.fail_stream()
+        old_bin.destroy.assert_called_once_with()
+        assert self.player.bin is None
+        assert not self.player.paused
+        self.errors.assert_not_called()
+        self.glib.timeout_add_seconds.assert_called_once()
+        delay, retry = self.glib.timeout_add_seconds.call_args.args
+        assert delay == 5
+        assert not retry()
+        self.init_pipeline.assert_called_once_with()
+        assert self.player.song is self.station
+        self.player.bin.set_state.assert_called_once_with(Gst.State.PLAYING)
+        self.player._source.next_ended.assert_not_called()
+
+    def test_backoff(self):
+        for expected in (5, 10, 20, 40, 60, 60):
+            self.fail_stream(Gst.ResourceError.OPEN_READ)
+            delay, retry = self.glib.timeout_add_seconds.call_args.args
+            assert delay == expected
+            assert not retry()
+        message = Mock(type=Gst.MessageType.STATE_CHANGED, src=self.player.bin.bin)
+        message.parse_state_changed.return_value = (
+            Gst.State.PAUSED,
+            Gst.State.PLAYING,
+            Gst.State.VOID_PENDING,
+        )
+        self.message(None, message, None)
+        self.fail_stream()
+        assert self.glib.timeout_add_seconds.call_args.args[0] == 5
+
+    def check_cancelled(self):
+        self.glib.source_remove.assert_called_once_with(42)
+        retry = self.glib.timeout_add_seconds.call_args.args[1]
+        assert not retry()
+        self.init_pipeline.assert_not_called()
+
+    def test_pause(self):
+        self.fail_stream()
+        self.player.paused = True
+        self.check_cancelled()
+
+    def test_stop(self):
+        self.fail_stream()
+        self.player.stop()
+        self.check_cancelled()
+
+    def test_station_change(self):
+        self.fail_stream()
+        self.player._end(True, Mock(multisong=True))
+        self.init_pipeline.reset_mock()
+        self.check_cancelled()
+
+    def test_destroy(self):
+        self.fail_stream()
+        self.player.destroy()
+        self.player = None
+        self.check_cancelled()
+
+    def test_disabled_while_waiting(self):
+        self.fail_stream()
+        config.set("player", "gst_reconnect_radio", "false")
+        assert not self.glib.timeout_add_seconds.call_args.args[1]()
+        self.init_pipeline.assert_not_called()
+        assert self.player.paused
+
+    def test_http_source_disconnect(self):
+        self.fail_stream(Gst.StreamError.FAILED)
+        self.glib.timeout_add_seconds.assert_called_once()
+        self.errors.assert_not_called()
+
+    def test_dns_failure(self):
+        self.fail_stream(Gst.ResourceError.NOT_FOUND, status=2)
+        self.glib.timeout_add_seconds.assert_called_once()
+        self.errors.assert_not_called()
+
+    def test_missing_status(self):
+        self.fail_stream(Gst.ResourceError.NOT_FOUND)
+        self.glib.timeout_add_seconds.assert_called_once()
+        self.errors.assert_not_called()
+
+    def check_error(self, code=None, **kwargs):
+        self.fail_stream(code, **kwargs)
+        self.glib.timeout_add_seconds.assert_not_called()
+        self.errors.assert_called_once()
+        assert isinstance(self.errors.call_args.args[2], PlayerError)
+        assert self.player.paused
+
+    def test_disabled(self):
+        config.set("player", "gst_reconnect_radio", "false")
+        self.check_error()
+
+    def test_regular_file(self):
+        self.station.multisong = False
+        self.check_error()
+
+    def test_http_not_found(self):
+        self.check_error(Gst.ResourceError.NOT_FOUND, status=404)
+
+    def test_decoder_failure(self):
+        self.check_error(Gst.StreamError.FAILED, source="decodebin")
+
+    def test_permanent_errors(self):
+        for code in (Gst.ResourceError.NOT_AUTHORIZED, Gst.StreamError.DECODE):
+            self.player.paused = False
+            self.errors.reset_mock()
+            self.check_error(code)
 
 
 @skipUnless(Gst, "GStreamer missing")
