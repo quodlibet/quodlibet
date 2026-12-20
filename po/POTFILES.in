@@ -27,6 +27,7 @@ quodlibet/browsers/soundcloud/library.py
 quodlibet/browsers/soundcloud/main.py
 quodlibet/browsers/soundcloud/util.py
 quodlibet/cli.py
+quodlibet/commands.py
 quodlibet/errorreport/ui.py
 quodlibet/exfalso.py
 quodlibet/ext/covers/artwork_url.py
