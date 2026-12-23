@@ -195,15 +195,16 @@ class NowPlayingExport(EventPlugin, PluginConfigMixin):
         self._enabled = False
         self._write(STATE_STOPPED)
 
+    # No plugin_on_song_ended(): its "stopped" flag is also set when the user
+    # skips to another song, and "song-started" always follows (with None at
+    # the end of the playlist). On quit the plugin gets disabled(), which
+    # writes "stopped".
+
     def plugin_on_song_started(self, song):
         if song is None:
             self._write(STATE_STOPPED)
         else:
             self._write(song=song, position=0)
-
-    def plugin_on_song_ended(self, song, stopped):
-        if stopped:
-            self._write(STATE_STOPPED)
 
     def plugin_on_paused(self):
         self._write(STATE_PAUSED)

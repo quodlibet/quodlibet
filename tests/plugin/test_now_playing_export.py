@@ -81,12 +81,16 @@ class TNowPlayingExport(PluginTestCase):
         self.assertEqual(info["state"], "stopped")
         self.assertEqual(info["title"], "")
 
-    def test_song_ended_stopped(self):
+    def test_skip_to_next_song_is_not_stop(self):
+        # Skipping emits song-ended(stopped=True), then song-started(next)
         self._play()
-        self.plugin.plugin_on_song_ended(SONG, False)
-        self.assertEqual(self._read_json()["state"], "playing")
+        other = AudioFile(dict(SONG, title="Next Title"))
         self.plugin.plugin_on_song_ended(SONG, True)
-        self.assertEqual(self._read_json()["state"], "stopped")
+        self.assertEqual(self._read_json()["state"], "playing")
+        self._play(other)
+        info = self._read_json()
+        self.assertEqual(info["state"], "playing")
+        self.assertEqual(info["title"], "Next Title")
 
     def test_pause_unpause(self):
         self._play()
