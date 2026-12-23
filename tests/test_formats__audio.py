@@ -1232,6 +1232,16 @@ class TAudioFileLyrics(TestCase):
         assert af("~lyrics").splitlines() == lyrics
         lf.unlink()
 
+    def test_lyrics_from_file_with_bom(self):
+        # https://github.com/quodlibet/quodlibet/issues/3613
+        lyrics = "[00:01.00]Blasé 😬\n[00:02.00]Second"
+        with temp_filename(suffix=".lrc", as_path=True) as filename:
+            af = AudioFile(artist="Motörhead", title="The Ace of Spades")
+            af.sanitize(str(filename))
+            for encoding in ("utf-8", "utf-16-le", "utf-16-be"):
+                filename.write_bytes(f"\ufeff{lyrics}".encode(encoding))
+                assert af("~lyrics") == lyrics, encoding
+
     def test_lyrics_mp3_is_not_a_valid_lyrics_file(self):
         # https://github.com/quodlibet/quodlibet/issues/3395
         fn = get_data_path("silence-44-s.mp3")

@@ -6,6 +6,8 @@
 # the Free Software Foundation; either version 2 of the License, or
 # (at your option) any later version.
 
+import codecs
+
 
 def isascii(string):
     """Returns if the passed str/unicode is an ascii encoded string or
@@ -31,6 +33,17 @@ def decode(s, charset="utf-8"):
         from quodlibet import _
 
         return s.decode(charset, "replace") + " " + _("[Invalid Encoding]")
+
+
+def decode_text_file(data: bytes) -> str:
+    """Decode the contents of a text file from an unknown source.
+
+    UTF-16 is used if there's a byte order mark (BOM) for it, UTF-8 otherwise.
+    The BOM itself is removed, and any invalid data is replaced.
+    """
+
+    is_utf16 = data.startswith((codecs.BOM_UTF16_LE, codecs.BOM_UTF16_BE))
+    return data.decode("utf-16" if is_utf16 else "utf-8-sig", "replace")
 
 
 def encode(s, charset="utf-8"):
