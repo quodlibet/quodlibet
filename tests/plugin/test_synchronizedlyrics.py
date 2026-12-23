@@ -5,6 +5,7 @@
 # the Free Software Foundation; either version 2 of the License, or
 # (at your option) any later version.
 
+import codecs
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
@@ -69,3 +70,35 @@ class TSynchronizedlyrics(PluginTestCase):
             )
             data = self.plugin._build_data(song)
             assert data == self.EXPECTED_LYRICS
+
+    def _build_data_for_lrc_file(self, contents: bytes, **tags):
+        with TemporaryDirectory() as dir_:
+            song = AudioFile({"~filename": f"{dir_}/song.mp3", **tags})
+            (Path(dir_) / "song.lrc").write_bytes(contents)
+            return self.plugin._build_data(song)
+
+    def test_build_data_for_utf16_file(self):
+        # https://github.com/quodlibet/quodlibet/issues/3613
+        lrc = "[00:01.00]Blasé 😬\r\n[00:02.00]Second\r\n"
+        expected = [(1000, "Blasé 😬"), (2000, "Second")]
+        for bom, encoding in [
+            (codecs.BOM_UTF16_LE, "utf-16-le"),
+            (codecs.BOM_UTF16_BE, "utf-16-be"),
+        ]:
+            contents = bom + lrc.encode(encoding)
+            assert self._build_data_for_lrc_file(contents) == expected
+            # An empty tag shouldn't stop the file from being used
+            assert self._build_data_for_lrc_file(contents, lyrics="") == expected
+
+    def test_build_data_for_utf8_file_with_bom(self):
+        contents = "[00:01.00]First\n[00:02.00]Second".encode("utf-8-sig")
+        expected = [(1000, "First"), (2000, "Second")]
+        assert self._build_data_for_lrc_file(contents) == expected
+        assert self._build_data_for_lrc_file(contents, lyrics="") == expected
+
+    def test_build_data_for_undecodable_file(self):
+        assert self._build_data_for_lrc_file(b"\xff\x00\x00\xfe[00:01.00]") == []
+        contents = "[00:01.00]Blasé".encode("latin-1")
+        expected = [(1000, "Blas\N{REPLACEMENT CHARACTER}")]
+        assert self._build_data_for_lrc_file(contents) == expected
+        assert self._build_data_for_lrc_file(contents, lyrics="") == expected

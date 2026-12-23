@@ -20,6 +20,7 @@ from quodlibet.plugins import PluginConfigMixin
 from quodlibet.plugins.events import EventPlugin
 from quodlibet.qltk import Icons
 from quodlibet.util.dprint import print_d
+from quodlibet.util.string import decode_text_file
 
 
 class SynchronizedLyrics(EventPlugin, PluginConfigMixin):
@@ -199,7 +200,7 @@ class SynchronizedLyrics(EventPlugin, PluginConfigMixin):
             if path is None:
                 return []
             try:
-                lyrics = path.read_text(encoding="utf-8")
+                lyrics = decode_text_file(path.read_bytes())
                 print_d(f"Found lyrics file: {path}")
             except FileNotFoundError:
                 print_d(f"No lyrics found for {path}")
