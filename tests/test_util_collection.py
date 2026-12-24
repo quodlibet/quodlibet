@@ -617,7 +617,7 @@ class TFileBackedPlaylist(TPlaylist):
 
     def test_symmetric(self):
         pcls = self.Playlist
-        for name in ("bar & foo?", "100% cool.now 😀", "COM:", "a/b"):
+        for name in ("bar & foo?", "100% cool.now 😀", "COM:", "a/b", "a/b/", "/"):
             new_name = pcls.name_for(pcls.filename_for(name))
             assert new_name == name
 
