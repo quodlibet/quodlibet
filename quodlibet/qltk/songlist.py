@@ -1078,7 +1078,9 @@ class SongList(AllTreeView, SongListDnDMixin, DragScroll, util.InstanceTracker):
 
             # if not all songs were in the selection, search the whole view
             if not complete:
-                removed_songs = []
+                # the selection pass may already have found some rows;
+                # start over so no row is removed twice
+                iters, removed_songs = [], []
                 for iter_, value in self.model.iterrows():
                     if value in songs:
                         iters.append(iter_)
