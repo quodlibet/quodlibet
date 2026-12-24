@@ -771,10 +771,11 @@ class XSPFBackedPlaylist(FileBackedPlaylist):
 
     @classmethod
     def name_for(cls, file_path: fsnative) -> str:
-        filename, ext = splitext(unescape_filename(file_path))
+        # Split before unescaping, as names can end in a path separator
+        filename, ext = splitext(file_path)
         if not ext or ext.lower() != f".{cls.EXT}":
             raise TypeError(f"XSPFs should end in '{cls.EXT}', not {ext}")
-        return filename
+        return unescape_filename(filename)
 
     def write(self):
         track_list = Element("trackList")
