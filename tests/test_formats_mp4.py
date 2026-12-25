@@ -161,6 +161,21 @@ class TMP4File(TestCase):
     def test_write(self):
         self.song.write()
 
+    def test_read_lyrics(self):
+        tag = mutagen.mp4.MP4(self.f)
+        tag["\xa9lyr"] = ["first line\nsecond line"]
+        tag.save()
+        song = MP4File(self.f)
+        self.assertEqual(song("~lyrics"), "first line\nsecond line")
+
+    def test_write_lyrics(self):
+        self.song["lyrics"] = "first line\nsecond line"
+        self.song.write()
+        tag = mutagen.mp4.MP4(self.f)
+        self.assertEqual(tag["\xa9lyr"], ["first line\nsecond line"])
+        self.song.reload()
+        self.assertEqual(self.song("~lyrics"), "first line\nsecond line")
+
     def test_can_change(self):
         assert self.song.can_change("title")
         assert not self.song.can_change("foobar")

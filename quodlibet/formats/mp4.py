@@ -34,6 +34,7 @@ class MP4File(AudioFile):
         "\xa9cmt": "comment",
         "\xa9grp": "grouping",
         "\xa9gen": "genre",
+        "\xa9lyr": "lyrics",
         "tmpo": "bpm",
         "\xa9too": "encodedby",  # FIXME: \xa9enc should be encodedby
         "desc": "description",  # (usually used in podcasts)
@@ -127,6 +128,9 @@ class MP4File(AudioFile):
             values = self.list(key)
             if name == "tmpo":
                 values = [int(round(float(v))) for v in values]
+            elif name == "\xa9lyr":
+                # one multi-line value, not one value per line
+                values = [self[key]]
             elif name.startswith("----"):
                 values = [v.encode("utf-8") for v in values]
             audio[name] = values
