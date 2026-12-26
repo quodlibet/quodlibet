@@ -40,6 +40,12 @@ class Equalizer:
         """Override to apply equalizer values"""
 
 
+# Up to this position (in ms) "previous" goes to the previous song instead of
+# restarting the current one. Some headphones need a long press for "previous",
+# so this has to leave enough time to press it twice.
+PREVIOUS_SONG_LIMIT = 3000
+
+
 class BasePlayer(GObject.GObject, Equalizer):
     """Interfaces between a QL PlaylistModel and a GSt playbin.
 
@@ -292,7 +298,7 @@ class BasePlayer(GObject.GObject, Equalizer):
         If force is True always go back.
         """
 
-        if force or self.get_position() < 1500 or not self.seekable:
+        if force or self.get_position() < PREVIOUS_SONG_LIMIT or not self.seekable:
             self._source.previous()
             self._end(True)
         else:
