@@ -341,6 +341,23 @@ class TNullPlayer(TPlayer, TPlayerMixin):
         self.assertEqual(self.player.get_position(), 0)
         self.assertEqual(self.player.song, FILES[0])
 
+    def test_previous_skip_after_long_press(self):
+        self.player.next()
+        self.player.next()
+        self.assertEqual(self.player.song, FILES[1])
+        self.player.seek(2900)
+        self.player.previous()
+        self.assertEqual(self.player.song, FILES[0])
+
+    def test_previous_restarts_at_limit(self):
+        self.player.next()
+        self.player.next()
+        self.assertEqual(self.player.song, FILES[1])
+        self.player.seek(3000)
+        self.player.previous()
+        self.assertEqual(self.player.get_position(), 0)
+        self.assertEqual(self.player.song, FILES[1])
+
     def test_stop(self):
         self.player.next()
         self.player.seek(10000)
