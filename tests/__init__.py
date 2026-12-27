@@ -311,11 +311,7 @@ def unit(
 
 
 def run_gtk_loop():
-    """Exhausts the GTK main loop of any pending events.
-
-    Runs one blocking iteration first to ensure any thread-scheduled
-    idle callbacks have a chance to be queued, then drains all pending events.
-    """
+    """Exhausts the GTK main loop of any events"""
 
     # Import late as various version / init checks fail otherwise
     from gi.repository import GLib
@@ -325,9 +321,6 @@ def run_gtk_loop():
     while not context.acquire():
         time.sleep(0.001)
     try:
-        # One blocking iteration to pick up callbacks scheduled from threads
-        context.iteration(True)
-        # Drain any remaining pending events
         while context.pending():
             context.iteration(False)
     finally:
