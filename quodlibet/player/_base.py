@@ -40,8 +40,8 @@ class Equalizer:
         """Override to apply equalizer values"""
 
 
-# Up to this position, "previous" goes to the previous song instead of restarting the current.
-# Some headphones need a long press for "previous",
+# Up to this position, "previous" goes to the previous song instead of
+# restarting the current. Some headphones need a long press for "previous",
 # so this has to leave enough time to press it twice.
 PREVIOUS_SONG_LIMIT_MS = 3000
 
