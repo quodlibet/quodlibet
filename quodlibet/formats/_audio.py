@@ -33,7 +33,7 @@ from quodlibet.util.path import (
     normalize_path,
     escape_parts,
 )
-from quodlibet.util.string import decode, encode, isascii
+from quodlibet.util.string import decode, decode_text_file, encode, isascii
 from quodlibet.util.string.date import format_date
 from quodlibet.util.tags import TAG_ROLES, TAG_TO_SORT
 
@@ -509,7 +509,7 @@ class AudioFile(dict, ImageContainer, HasKey):
                 try:
                     with open(lyrics_path, "rb") as fileobj:
                         print_d(f"Reading lyrics from {lyrics_path!s}")
-                        text = fileobj.read().decode("utf-8", "replace")
+                        text = decode_text_file(fileobj.read())
                         # try to skip binary files
                         if "\0" in text:
                             return default
