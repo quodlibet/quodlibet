@@ -5,6 +5,9 @@ Check-list
  * [ ] Unit tests have been added where possible
  * [ ] I've added / updated documentation for any user-facing features.
  * [ ] Performance seems to be comparable or better than current `main`
+ * [ ] I've read [`AGENTS.md`](https://github.com/quodlibet/quodlibet/blob/main/AGENTS.md),
+   and have reviewed every line of this PR myself
+ * AI tools used (if any): <!-- e.g. none / Claude Code / Copilot / Codex -->
 
 
 What this change is adding / fixing
