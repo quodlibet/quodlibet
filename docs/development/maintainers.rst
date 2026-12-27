@@ -82,6 +82,10 @@ The tag push then runs the ``release`` workflow, which:
 * creates a **draft** `GitHub release <https://github.com/quodlibet/quodlibet/releases/>`_
   with all of them attached
 
+The same builds (without the release) run daily on ``main``,
+and on PRs that change the build scripts or dependencies.
+To build any other branch, start the ``release`` workflow by hand from the Actions tab.
+
 Then:
 
 * TODO: decide how to sign the artifacts.

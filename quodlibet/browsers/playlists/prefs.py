@@ -12,6 +12,7 @@ from quodlibet import _
 from quodlibet import qltk
 from quodlibet.browsers._base import EditDisplayPatternMixin, FakeDisplayItem
 from quodlibet.qltk import Button, Icons, set_margins
+from quodlibet.qltk.ccb import ConfigCheckButton
 from quodlibet.util.i18n import numeric_phrase
 
 _FOOTER = "<~tracks> (<~filesize> / <~length>)"
@@ -53,6 +54,16 @@ class Preferences(qltk.UniqueWindow, EditDisplayPatternMixin):
         self.set_transient_for(qltk.get_top_parent(browser))
 
         box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=6)
+        cb = ConfigCheckButton(
+            _("Sort playlists in _descending order"),
+            "browsers",
+            "playlists_sort_descending",
+            populate=True,
+            tooltip=_("Also applies to the playlists menu of songs"),
+        )
+        cb.connect("toggled", lambda _cb: browser.resort_all())
+        box.append(qltk.Frame(_("Options"), child=cb))
+
         edit_frame = self.edit_display_pane(browser, _("Playlist display"))
         box.append(edit_frame)
 

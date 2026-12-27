@@ -59,6 +59,28 @@ class TPlaylistMenu(TestCase):
         self.lib.librarian.destroy()
         quodlibet.config.quit()
 
+    def test_playlists_sort_order(self):
+        pl_lib = PlaylistLibrary(SongFileLibrary())
+        names = ["26-01 b", "25-12 a", "26-02 c"]
+        playlists = [pl_lib.create(name) for name in names]
+        try:
+            for descending in (False, True):
+                quodlibet.config.set(
+                    "browsers", "playlists_sort_descending", str(descending).lower()
+                )
+                actions = Gio.SimpleActionGroup()
+                menu = PlaylistMenu(self.SONGS, pl_lib, actions, "songs")
+                section = menu.submenu.get_item_link(1, Gio.MENU_LINK_SECTION)
+                labels = [
+                    section.get_item_attribute_value(i, "label").get_string()
+                    for i in range(section.get_n_items())
+                ]
+                shown = [label for label in labels if label in names]
+                assert shown == sorted(names, reverse=descending)
+        finally:
+            for pl in playlists:
+                pl.delete()
+
     def test__on_new_playlist_activate(self):
         actions = Gio.SimpleActionGroup()
         menu = StubbedPlaylistMenu(

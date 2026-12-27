@@ -1,6 +1,26 @@
 name: "release"
 on:
   push:
+    tags:
+      - "release-*"
+  pull_request:
+    branches:
+      - main
+    # Only what can break the source dist or installers
+    paths:
+      - ".github/workflows/release.yml"
+      - ".github/workflows/wininst.yml"
+      - "dev-utils/osx_bundle/**"
+      - "dev-utils/win_installer/**"
+      - "gdist/**"
+      - "MANIFEST.in"
+      - "poetry.lock"
+      - "pyproject.toml"
+      - "setup.py"
+  schedule:
+    # Daily on main at a quiet time, to catch dead download URLs and the like
+    - cron: "17 4 * * *"
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -123,7 +143,8 @@ jobs:
   create-release-artifacts-windows:
     uses: ./.github/workflows/wininst.yml
     with:
-      ref: ${{ github.ref_name }}
+      # A PR's ref name (e.g. 123/merge) can't be checked out
+      ref: ${{ github.event_name == 'pull_request' && github.sha || github.ref_name }}
 
   create-release:
     needs:

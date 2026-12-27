@@ -154,6 +154,17 @@ class TPlaylistLibrary(TestCase):
         assert set(removed) == set(all_contents), "Not everything removed from lib"
         assert not pl, f"PL should be empty, has: {list(pl)}"
 
+    def test_reload_renamed_with_trailing_slash(self):
+        songs = sorted(self.underlying)[:3]
+        pl = self.library.create("temporary")
+        pl.extend(songs)
+        pl.rename("My Mix/")
+
+        reloaded = PlaylistLibrary(self.underlying, self.library.pl_dir)
+        reloaded.destroy()
+        assert set(reloaded.keys()) == {PL_NAME, "My Mix/"}
+        assert list(reloaded["My Mix/"]) == songs
+
     def test_misc(self):
         # It shouldn't implement FileLibrary etc
         assert not getattr(self.library, "filename", None)

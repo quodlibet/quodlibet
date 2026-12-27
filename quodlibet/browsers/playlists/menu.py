@@ -8,6 +8,7 @@
 from gi.repository import Gtk, Gio, GLib
 
 from quodlibet import ngettext, _
+from quodlibet import config
 from quodlibet import qltk
 from quodlibet.browsers.playlists.util import GetPlaylistName
 from quodlibet.library.playlist import PlaylistLibrary
@@ -69,7 +70,9 @@ class PlaylistMenu:
         self._menu.append_section(None, new_section)
 
         playlists_section = Gio.Menu()
-        for i, playlist in enumerate(sorted(self.pl_lib or [])):
+        descending = config.getboolean("browsers", "playlists_sort_descending")
+        playlists = sorted(self.pl_lib or [], reverse=descending)
+        for i, playlist in enumerate(playlists):
             name = f"playlist-{i}"
             some, _all = playlist.has_songs(songs)
             action = Gio.SimpleAction.new_stateful(name, None, GLib.Variant("b", some))

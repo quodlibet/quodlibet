@@ -5,6 +5,7 @@
 
 import os
 import sys
+import time
 import unittest
 import tempfile
 import shutil
@@ -319,9 +320,15 @@ def run_gtk_loop():
     # Import late as various version / init checks fail otherwise
     from gi.repository import GLib
 
+    # If another thread briefly owns the context, no events seem to be pending
     context = GLib.MainContext.default()
-    # One blocking iteration to pick up callbacks scheduled from threads
-    context.iteration(True)
-    # Drain any remaining pending events
-    while context.pending():
-        context.iteration(False)
+    while not context.acquire():
+        time.sleep(0.001)
+    try:
+        # One blocking iteration to pick up callbacks scheduled from threads
+        context.iteration(True)
+        # Drain any remaining pending events
+        while context.pending():
+            context.iteration(False)
+    finally:
+        context.release()
