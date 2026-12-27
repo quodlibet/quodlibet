@@ -154,6 +154,25 @@ class TPlaylistLibrary(TestCase):
         assert set(removed) == set(all_contents), "Not everything removed from lib"
         assert not pl, f"PL should be empty, has: {list(pl)}"
 
+    def saved_songs(self, name: str) -> list[AudioFile]:
+        reloaded = PlaylistLibrary(self.underlying, self.library.pl_dir)
+        reloaded.destroy()
+        return list(reloaded[name])
+
+    def test_removed_songs_are_saved(self):
+        songs = sorted(self.underlying)[:3]
+        pl = self.library.create("temporary")
+        pl.extend(songs)
+        pl.remove_songs(songs[:1])
+        assert self.saved_songs("temporary") == songs[1:]
+
+    def test_removed_duplicates_are_saved(self):
+        songs = sorted(self.underlying)[:3]
+        pl = self.library.create("temporary")
+        pl.extend(songs + songs)
+        pl.remove_songs(songs, leave_dupes=True)
+        assert self.saved_songs("temporary") == songs
+
     def test_reload_renamed_with_trailing_slash(self):
         songs = sorted(self.underlying)[:3]
         pl = self.library.create("temporary")
