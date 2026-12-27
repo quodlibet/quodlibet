@@ -24,6 +24,9 @@ it to just songs matching those (e.g. those artists, or dates, genres etc).
 This will update the counts and choices on the next pane, and the filtered 
 results will be updated automatically in the song list.
 
+To select the playing song's entries in every pane,
+press :kbd:`Primary` + :kbd:`Shift` + :kbd:`J` (see :doc:`/guide/shortcuts`).
+
 
 Pane Configuration
 ------------------
