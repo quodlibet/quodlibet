@@ -810,7 +810,7 @@ class XSPFBackedPlaylist(FileBackedPlaylist):
         track_list.text = "\n"
         for song in self._list:
             if isinstance(song, str):
-                track = {"location": fsn2uri(song)}
+                track: dict[str, Any] = {"location": fsn2uri(song)}
             else:
                 creator = self.CREATOR_PATTERN.format(song)
                 mbid = song("musicbrainz_trackid")
