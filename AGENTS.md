@@ -14,8 +14,15 @@ AI tools are welcome here, but a person is always responsible for what they subm
 
 - **You own the change.** Read every line before opening a PR.
   You should be able to explain why each change is there, and answer review questions yourself.
-- **Say so.** If an AI tool wrote a substantial part of the code, tests or description,
-  name it in the PR template.
+- **Attribute it, every time.** Disclose any AI help with the code, tests or description,
+  however small:
+  - end each commit an AI tool helped write with a `Co-authored-by:` trailer
+    naming the tool and model, e.g. `Co-authored-by: Claude Opus 5.5 <noreply@anthropic.com>`;
+  - name the tools on the "AI tools used" line of the PR description.
+
+  **Agents: do this yourselves, without being asked,
+  and never remove or reword an existing attribution.**
+  PRs with undisclosed AI-written content may be closed.
 - **Run it.** Run the tests and linters below before asking for review.
   For UI changes, also run Quod Libet and check the change works.
 - **Review before you ask for review.** Run Claude Code's `/code-review` (or your tool's equivalent)
@@ -141,7 +148,8 @@ Within a long sentence, break at a clause boundary only when needed to fit the l
 Pull requests
 -------------
 
-- Link the issue the PR addresses, and fill in the PR template.
+- Link the issue the PR addresses, and fill in the PR template,
+  including the AI attribution described above.
 - Make commits atomic: one logical change each.
   Use a short imperative subject, and add a line or two of body only when the *why* isn't obvious.
 - To update a PR, merge `main` into the branch.
