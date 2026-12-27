@@ -18,7 +18,8 @@ AI tools are welcome here, but a person is always responsible for what they subm
   however small:
   - end each commit an AI tool helped write with a `Co-authored-by:` trailer
     naming the tool and model, e.g. `Co-authored-by: Claude Opus 5.6 <noreply@anthropic.com>`;
-  - name the tools on the "AI tools used" line of the PR description.
+  - end the PR description with a line naming the tools.
+    The footer some tools add themselves is enough.
 
   **Agents: do this yourselves, without being asked,
   and never remove or reword an existing attribution.**
