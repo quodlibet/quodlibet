@@ -209,6 +209,36 @@ class TSongList(TestCase):
         run_gtk_loop()
         assert self.songs_removed == [{song}], f"Signal not emitted: {self.__sigs}"
 
+    def test_remove_partially_selected_songs_no_duplicate_iters(self):
+        # regression test: selected rows that were also part of the
+        # whole-view scan were passed to remove_iters twice, which crashes
+        # GTK when the second removal dereferences the freed row
+        songs = []
+        for i in range(5):
+            song = AudioFile({"~filename": f"/dev/null/{i}", "title": str(i)})
+            song.sanitize()
+            songs.append(song)
+        self.lib.add(songs)
+        self.songlist.set_songs(songs)
+        self.songlist.get_selection().select_path(0)
+
+        original = self.songlist.remove_iters
+        checked = []
+
+        def check_and_remove(iters):
+            paths = [str(self.songlist.get_model().get_path(i)) for i in iters]
+            checked.append(paths)
+            original(iters)
+
+        self.songlist.remove_iters = check_and_remove
+        self.lib.remove(songs[:3])
+        run_gtk_loop()
+
+        assert checked, "remove_iters was never called"
+        for paths in checked:
+            assert len(paths) == len(set(paths)), f"duplicate iters: {paths}"
+        assert set(self.songlist.get_songs()) == set(songs[3:])
+
     def test_header_menu(self):
         song = AudioFile({"~filename": "/dev/null"})
         song.sanitize()
