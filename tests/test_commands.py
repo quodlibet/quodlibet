@@ -3,6 +3,8 @@
 # the Free Software Foundation; either version 2 of the License, or
 # (at your option) any later version.
 
+import pytest
+
 from quodlibet.fsn import fsnative
 
 from quodlibet.formats import AudioFile
@@ -14,7 +16,8 @@ from gi.repository import Gtk
 from quodlibet import config
 from quodlibet import app
 
-from quodlibet.commands import registry
+from quodlibet.browsers.paned.util import get_headers
+from quodlibet.commands import CommandError, registry
 
 
 class TCommandBase(TestCase):
@@ -97,6 +100,16 @@ class TCommands(TCommandBase):
 
     def test_set_browser(self):
         self._send("set-browser 1")
+
+    def test_set_panes(self):
+        app.window.select_browser("Paned", app.library, app.player)
+        self._send(r"set-panes genre\talbum")
+        assert get_headers() == ["genre", "album"]
+
+    def test_set_panes_fails_in_other_browsers(self):
+        app.window.select_browser("AlbumList", app.library, app.player)
+        with pytest.raises(CommandError):
+            registry.run(app, "set-panes", "genre")
 
     def test_enqueue_files(self):
         songs = [

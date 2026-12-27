@@ -17,7 +17,6 @@ from quodlibet.util.string import split_escape
 from quodlibet import browsers
 
 from quodlibet import util
-from quodlibet import _
 from quodlibet.util import print_d, print_e, copool
 
 from quodlibet.qltk.browser import LibraryBrowser
@@ -585,5 +584,7 @@ def _uri_received(app, uri):
 
 @registry.register("set-panes", args=1)
 def _set_panes(app, value):
-    if app.browser.name == _("Paned Browser"):
-        app.browser.set_panes_headers(value)
+    if "Paned" not in app.browser.keys:
+        raise CommandError("Panes can only be set in the Paned Browser")
+    # Real tabs are awkward to type in a shell
+    app.browser.set_panes_headers(arg2text(value).replace(r"\t", "\t"))
