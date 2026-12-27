@@ -64,6 +64,13 @@ class TSongWrapper(TestCase):
         self.wrap.pop("artist", None)
         assert self.wrap._needs_write
 
+    def test_pop_internal(self):
+        self.wrap["~#skipcount"] = 0
+        self.wrap.pop("~#skipcount")
+        assert "~#skipcount" not in self.wrap
+        assert self.wrap._was_updated()
+        assert not self.wrap._needs_write
+
     def test_getitem(self):
         self.assertEqual(self.wrap["title"], "woo")
 

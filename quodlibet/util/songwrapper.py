@@ -78,10 +78,10 @@ class SongWrapper:
     def __call__(self, *args):
         return self._song(*args)
 
-    def pop(self, *args):
+    def pop(self, key, *args):
         self._updated = True
-        self._needs_write = True
-        return self._song.pop(*args)
+        self._needs_write = self._needs_write or not key.startswith("~")
+        return self._song.pop(key, *args)
 
     def update(self, other):
         self._updated = True

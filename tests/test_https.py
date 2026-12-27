@@ -24,7 +24,7 @@ class Thttps(TestCase):
     using both openssl and whatever backend soup/gio uses.
     """
 
-    GOOD = ["https://sha256.badssl.com/"]
+    GOOD = ["https://github.com/"]
     BAD = [
         "https://expired.badssl.com/",
         "https://wrong.host.badssl.com/",

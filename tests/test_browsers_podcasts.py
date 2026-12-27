@@ -6,7 +6,8 @@ from _pytest.fixtures import fixture
 from gi.repository import Gtk
 
 import quodlibet.config
-from quodlibet.browsers.podcasts import Podcasts, AddFeedDialog, Feed
+from quodlibet.browsers.podcasts import Podcasts, AddFeedDialog, Feed, feed_request
+from quodlibet.const import USER_AGENT
 from quodlibet.library import SongLibrary
 from quodlibet.util.config import Config
 from quodlibet.fsn import fsn2uri
@@ -83,3 +84,10 @@ def test_menu_items_can_be_clicked(config: Config, podcasts: Podcasts):
     assert menu
     for item in menu.get_children():
         item.emit("activate")
+
+
+def test_feed_request_sends_user_agent():
+    # Some hosts 403 urllib's default User-Agent, so check we don't use it
+    for method in ["HEAD", "GET"]:
+        req = feed_request("https://example.com/feed.xml", method=method)
+        assert req.get_header("User-agent") == USER_AGENT

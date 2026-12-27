@@ -14,7 +14,7 @@ from collections.abc import Callable
 from gi.repository import Soup, Gio, GLib, GObject
 from gi.repository.GObject import ParamFlags, SignalFlags
 
-from quodlibet.const import VERSION, WEBSITE
+from quodlibet.const import USER_AGENT
 from quodlibet.util import print_d, print_w
 
 PARAM_READWRITECONSTRUCT = (
@@ -211,5 +211,6 @@ def download_json(
 
 
 session = Soup.Session()
-ua_string = f"Quodlibet/{VERSION} (+{WEBSITE})"
+# Kept as a module-level alias for backwards compatibility
+ua_string = USER_AGENT
 session.set_properties(user_agent=ua_string, timeout=15)
