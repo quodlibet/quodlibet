@@ -88,7 +88,7 @@ Code conventions
 
 - Make the smallest change that does the job, and match the surrounding code's style and idioms.
   Quod Libet has many rarely used UI paths, so rewriting working code costs more than it seems.
-- Format and lint with Ruff (line length 88); the config is in `pyproject.toml`.
+- Format and lint with Ruff; the config is in `pyproject.toml`.
 - Put imports at the top of the file.
   Only import inside a function to break a real circular import.
 - Add type annotations to new and changed code.

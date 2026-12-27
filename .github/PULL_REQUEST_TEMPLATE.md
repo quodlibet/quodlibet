@@ -7,7 +7,7 @@ Check-list
  * [ ] The change is minimal, atomic and as simple to follow as I can make it
    (e.g. checked with `/code-review` or equivalent)
 
-<!-- If applicable: delete any that aren't -->
+<!-- Delete any below that don't apply -->
  * [ ] Unit tests have been added
  * [ ] Documentation has been added / updated for user-facing changes
  * [ ] I've thought about performance, and it seems comparable to or better than `main`

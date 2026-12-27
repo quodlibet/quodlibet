@@ -130,7 +130,7 @@ changes included quickly.
 Using AI tools
 ^^^^^^^^^^^^^^
 
-AI coding tools are welcome,
+Using AI coding tools for QL is acceptable,
 but you are responsible for every line you submit.
 Please read the policy in
 `AGENTS.md <https://github.com/quodlibet/quodlibet/blob/main/AGENTS.md>`__
