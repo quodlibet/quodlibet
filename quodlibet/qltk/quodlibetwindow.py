@@ -451,6 +451,7 @@ MENU = """
       <menuitem action='Information' always-show-image='true'/>
       <separator/>
       <menuitem action='Jump' always-show-image='true'/>
+      <menuitem action='ShowInBrowser' always-show-image='true'/>
     </menu>
 
     <menu action='Control'>
@@ -606,12 +607,6 @@ class QuodLibetWindow(Window, PersistentWindowMixin, AppWindow):
         ui = self.__create_menu(player, library)
         accel_group = ui.get_accel_group()
         self.add_accel_group(accel_group)
-
-        def scroll_and_jump(*args):
-            self.__jump_to_current(True, None, True)
-
-        keyval, mod = Gtk.accelerator_parse("<Primary><shift>J")
-        accel_group.connect(keyval, mod, 0, scroll_and_jump)
 
         # custom accel map
         accel_fn = os.path.join(quodlibet.get_user_dir(), "accels")
@@ -928,6 +923,14 @@ class QuodLibetWindow(Window, PersistentWindowMixin, AppWindow):
             self.__jump_to_current(True, None, True)
             act.connect("activate", self.__jump_to_current)
             ag.add_action_with_accel(act, "<Primary>J")
+
+            act = Action(
+                name="ShowInBrowser",
+                label=_("_Show Playing Song in Browser"),
+                icon_name=Icons.GO_JUMP,
+            )
+            act.connect("activate", lambda _: self.__jump_to_current(True, None, True))
+            ag.add_action_with_accel(act, "<Primary><shift>J")
 
         def add_top_level_items(ag):
             ag.add_action(Action(name="File", label=_("_File")))
@@ -1251,6 +1254,7 @@ class QuodLibetWindow(Window, PersistentWindowMixin, AppWindow):
             "Song/Information",
             "Song/EditBookmarks",
             "Song/Jump",
+            "Song/ShowInBrowser",
         ]:
             self.ui.get_widget("/Menu/" + wid).set_sensitive(bool(song))
 
