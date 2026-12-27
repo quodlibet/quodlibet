@@ -758,7 +758,7 @@ class TXSPFBackedPlaylist(TFileBackedPlaylist):
         old_date = "2000-01-01T00:00:00"
         with open(pl.path, encoding="utf-8") as f:
             data = f.read().replace(self._date_in(pl.path), old_date)
-        with open(pl.path, "w", encoding="utf-8") as f:
+        with open(pl.path, "w", encoding="utf-8", newline="\n") as f:
             f.write(data)
 
         fn = os.path.basename(pl.path)
