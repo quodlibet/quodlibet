@@ -85,12 +85,20 @@ though, you have to add something to your search:
 These tag suffixes work for any numeric search.  The options are ``min``, 
 ``max``, ``sum``, and ``avg`` (the default).
 
-Album browsers search across all the songs in an album rather than
-searching each song individually. This means that different parts of
-a query can match different songs within the same album. As a result,
-songs that do not match the query themselves may still appear in the
-results. If you only want songs that individually match your query,
-use the Track List or Paned browser instead.
+Album browsers search each album as a whole, not its individual songs,
+so songs that don't match the query themselves can still appear in the results.
+For example:
+
+* ``performer = Bruno Mars`` finds any album where at least one song features Bruno Mars,
+  and shows all of that album's songs.
+* ``#(bitrate > 1000)`` finds albums whose *average* bitrate is over 1000 kbps,
+  so some of their songs can be below that.
+* ``&(composer = mozart, work = concerto)`` can match different parts of the query
+  in different songs of the same album.
+                                                                                            
+If you only want songs that individually match your query,
+use the :doc:`Track List <search>` or :doc:`Paned <paned>` browser instead.
+
 
 For string tags, the values which get searched are created by joining all 
 of the underlying songs' values together. The albums in an Album List also 
