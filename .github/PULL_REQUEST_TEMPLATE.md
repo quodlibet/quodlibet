@@ -7,6 +7,8 @@ Check-list
  * [ ] Performance seems to be comparable or better than current `main`
  * [ ] I've read [`AGENTS.md`](https://github.com/quodlibet/quodlibet/blob/main/AGENTS.md),
    and have reviewed every line of this PR myself
+ * [ ] The change is minimal, atomic and as simple to follow as I can make it
+   (e.g. checked with `/code-review` or equivalent)
  * AI tools used (if any): <!-- e.g. none / Claude Code / Copilot / Codex -->
 
 
