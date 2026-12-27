@@ -10,6 +10,7 @@ Check-list
 <!-- If applicable: delete any that aren't -->
  * [ ] Unit tests have been added
  * [ ] Documentation has been added / updated for user-facing changes
+ * [ ] I've thought about performance, and it seems comparable to or better than `main`
 
 
 What this change is adding / fixing
