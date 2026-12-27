@@ -6,8 +6,9 @@
 import shutil
 from os import urandom
 from pathlib import Path
+from time import monotonic
 
-from gi.repository import Gio
+from gi.repository import Gio, GLib
 
 from quodlibet.util.path import normalize_path
 
@@ -15,7 +16,7 @@ from quodlibet import config
 from quodlibet.ext.covers.artwork_url import ArtworkUrlCover
 from quodlibet.formats import AudioFile
 from quodlibet.plugins import Plugin
-from quodlibet.util.cover.http import escape_query_value
+from quodlibet.util.cover.http import ApiCoverSourcePlugin, escape_query_value
 from quodlibet.util.cover.manager import CoverManager
 from tests import TestCase, mkdtemp
 
@@ -261,3 +262,17 @@ class THttp(TestCase):
         assert escape_query_value("foo?") == "foo%3F"
         assert escape_query_value("foo&bar") == "foo%26bar"
         assert escape_query_value("¿fübàr?") == "¿fübàr%3F"
+
+    def test_failed_search_completes_without_results(self):
+        class UnreachableSource(ApiCoverSourcePlugin):
+            url = "http://127.0.0.1:1/"
+
+        results = []
+        source = UnreachableSource(bar_2_1)
+        source.connect("search-complete", lambda _, covers: results.append(covers))
+        source.search()
+
+        deadline = monotonic() + 5
+        while not results and monotonic() < deadline:
+            GLib.MainContext.default().iteration(False)
+        assert results == [[]]
