@@ -126,3 +126,13 @@ or at the very least make sure there is an accompanying issue for your PR.
 
 If you follow the :ref:`CodingGuidelines` it will be much easier to get your 
 changes included quickly.
+
+Using AI tools
+^^^^^^^^^^^^^^
+
+AI coding tools are welcome,
+but you are responsible for every line you submit.
+Please read the policy in
+`AGENTS.md <https://github.com/quodlibet/quodlibet/blob/main/AGENTS.md>`__
+before opening a pull request;
+coding agents read the same file for the project's conventions.
