@@ -11,6 +11,7 @@ include tests/data/*
 recursive-include tests *.py
 recursive-include quodlibet update.sh *.pyi
 include gdist/*.py
+include dev-utils/set-version.py
 include data/*.desktop.in
 include data/*.ini
 include data/*.service.in
