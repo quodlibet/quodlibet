@@ -314,8 +314,12 @@ class PlaylistResource:
 
 class TPlaylist(TestCase):
     TWO_SONGS = [
-        Fakesong({"~filename": "1", "~#length": 5, "discnumber": "1", "date": "2038"}),
-        Fakesong({"~filename": "2", "~#length": 7, "dummy": "d\ne", "discnumber": "2"}),
+        Fakesong(
+            {"~filename": "1.mp3", "~#length": 5, "discnumber": "1", "date": "2038"}
+        ),
+        Fakesong(
+            {"~filename": "2.mp3", "~#length": 7, "dummy": "d\ne", "discnumber": "2"}
+        ),
     ]
 
     class FakeLib:
