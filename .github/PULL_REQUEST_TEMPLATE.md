@@ -8,7 +8,7 @@ Check-list
    and have reviewed every line of this PR myself
  * [ ] The change is minimal, atomic and as simple to follow as I can make it
    (e.g. checked with `/code-review` or equivalent)
- * AI tools used: <!-- Required. "None", or each tool and model, e.g. "Claude Code (Opus 5.5)" -->
+ * AI tools used: <!-- Required. "None", or each tool and model, e.g. "Claude Code (Opus 5.6)" -->
 
 
 What this change is adding / fixing
