@@ -4,7 +4,6 @@ Check-list
  * [ ] There is a linked issue discussing the motivations for this feature or bugfix
  * [ ] Unit tests have been added where possible
  * [ ] I've added / updated documentation for any user-facing features.
- * [ ] Performance seems to be comparable or better than current `main`
  * [ ] I've read [`AGENTS.md`](https://github.com/quodlibet/quodlibet/blob/main/AGENTS.md),
    and have reviewed every line of this PR myself
  * [ ] The change is minimal, atomic and as simple to follow as I can make it
