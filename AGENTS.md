@@ -18,11 +18,15 @@ AI tools are welcome here, but a person is always responsible for what they subm
   name it in the PR template.
 - **Run it.** Run the tests and linters below before asking for review.
   For UI changes, also run Quod Libet and check the change works.
+- **Review before you ask for review.** Run Claude Code's `/code-review` (or your tool's equivalent)
+  over the diff, and check the PR is:
+  - **minimal**: nothing the change doesn't need.
+    No drive-by refactors, reformatting or "while I was here" changes:
+    they bury the real change and make review slower;
+  - **atomic**: one logical change per commit, and one issue per PR;
+  - **easy to follow**: a human reviewer should understand it in one read.
 - **No unattended agents.** Agents must not open issues, PRs or comments on their own,
   nor reply to reviewers on someone's behalf.
-- **Keep it small and on-topic.** One issue per PR.
-  No drive-by refactors, reformatting or "while I was here" changes:
-  they bury the real change and make review slower.
 - **Keep descriptions short.** Say what changed and why, in a few sentences.
   Skip summaries of the diff, test counts and marketing language.
 
