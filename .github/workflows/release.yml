@@ -18,8 +18,8 @@ on:
       - "pyproject.toml"
       - "setup.py"
   schedule:
-    # Weekly on main, to catch dead download URLs and the like
-    - cron: "17 4 * * 1"
+    # Daily on main at a quiet time, to catch dead download URLs and the like
+    - cron: "17 4 * * *"
   workflow_dispatch:
 
 permissions:
