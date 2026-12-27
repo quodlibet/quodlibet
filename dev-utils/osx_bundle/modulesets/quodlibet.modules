@@ -674,9 +674,9 @@
   <distutils id="python-certifi" python3="1">
     <branch repo="pypi.org"
           checkoutdir="python-certifi-${version}"
-            module="af/2d/7bf41579a8986e348fa033a31cdd0e4121114f6bce2457e8876010b092dd/certifi-${version}.tar.gz"
-            version="2026.2.25"
-            hash="sha256:e887ab5cee78ea814d3472169153c2d12cd43b14bd03329a39a9c6e2e80bfba7"/>
+            module="51/33/4cd27639502f010084bcef7a2036391dd637439901341ce1a530f36f6e51/certifi-${version}.tar.gz"
+            version="2026.11.20"
+            hash="sha256:af1cb240a8133f105aa52684a3a3258339d7f2fd0bd4e2812698ff5cf5588c4e"/>
   </distutils>
 
   <distutils id="python-sgmllib3k" python3="1">
