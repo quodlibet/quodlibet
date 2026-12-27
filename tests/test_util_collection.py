@@ -555,6 +555,23 @@ class TPlaylist(TestCase):
             assert not len(pl)
             self.assertEqual(self.FAKE_LIB.changed, self.TWO_SONGS)
 
+    def test_remove_generator_emits_changed(self):
+        with self.wrap("playlist") as pl:
+            pl.extend(self.TWO_SONGS)
+            self.FAKE_LIB.reset()
+            removed = pl.remove_songs((s for s in self.TWO_SONGS[:1]), leave_dupes=True)
+            assert removed
+            assert self.TWO_SONGS[0] not in pl
+            self.assertEqual(self.FAKE_LIB.changed, self.TWO_SONGS[:1])
+
+        with self.wrap("playlist") as pl:
+            pl.extend(self.TWO_SONGS)
+            self.FAKE_LIB.reset()
+            removed = pl.remove_songs(iter(self.TWO_SONGS), leave_dupes=False)
+            assert removed
+            assert not len(pl)
+            self.assertEqual(self.FAKE_LIB.changed, self.TWO_SONGS)
+
 
 class TFileBackedPlaylist(TPlaylist):
     Playlist = FileBackedPlaylist
