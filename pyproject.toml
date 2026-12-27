@@ -23,7 +23,7 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
-# Use with "poetry install -E plugins" or "uv sync --extra plugins"
+# Use with "poetry install -E plugins"
 plugins = [
   "musicbrainzngs>=0.0.0,<1.0.0",
   "dbus-python; platform_system == 'Linux'",
