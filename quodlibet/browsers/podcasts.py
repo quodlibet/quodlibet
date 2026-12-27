@@ -23,6 +23,7 @@ from quodlibet import print_d
 from quodlibet import qltk
 from quodlibet import util
 from quodlibet import app
+from quodlibet.const import USER_AGENT
 
 from quodlibet.browsers import Browser
 from quodlibet.formats import AudioFile
@@ -42,6 +43,16 @@ FEEDS = os.path.join(quodlibet.get_user_dir(), "feeds")
 
 # Migration path for pickle
 sys.modules["browsers.audiofeeds"] = sys.modules[__name__]
+
+
+def feed_request(uri, method="GET"):
+    """A request for a feed URL, identifying ourselves by User-Agent.
+
+    Some feed hosts (Cloudflare-protected ones in particular) reject
+    urllib's default ``Python-urllib/x.y`` agent outright, so we send
+    the same agent as the rest of Quod Libet.
+    """
+    return Request(uri, method=method, headers={"User-Agent": USER_AGENT})
 
 
 class InvalidFeedError(ValueError):
@@ -141,7 +152,7 @@ class Feed(list):
                     af.add("genre", value)
 
     def parse(self):
-        req = Request(self.uri, method="HEAD")
+        req = feed_request(self.uri, method="HEAD")
         try:
             with urlopen(req, timeout=5) as head:
                 # Some requests don't support status, e.g. file://
@@ -158,7 +169,7 @@ class Feed(list):
                     return False
             # Don't pass feedparser URLs
             # see https://github.com/kurtmckee/feedparser/pull/80#issuecomment-449543486
-            content = urlopen(self.uri, timeout=15).read()
+            content = urlopen(feed_request(self.uri), timeout=15).read()
         except OSError as e:
             print_w(f"Couldn't fetch content from {self.uri} ({e})")
             return False
