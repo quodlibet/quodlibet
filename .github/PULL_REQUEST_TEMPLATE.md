@@ -1,14 +1,15 @@
 Check-list
 ----------
-_Delete any of the first three that don't apply._
-
+<!-- Required for every PR -->
  * [ ] There is a linked issue discussing the motivations for this feature or bugfix
- * [ ] Unit tests have been added where possible
- * [ ] Documentation has been added / updated for user-facing changes
  * [ ] I've read [`AGENTS.md`](https://github.com/quodlibet/quodlibet/blob/main/AGENTS.md),
    and have reviewed every line of this PR myself
  * [ ] The change is minimal, atomic and as simple to follow as I can make it
    (e.g. checked with `/code-review` or equivalent)
+
+<!-- If applicable: delete any that aren't -->
+ * [ ] Unit tests have been added
+ * [ ] Documentation has been added / updated for user-facing changes
 
 
 What this change is adding / fixing
