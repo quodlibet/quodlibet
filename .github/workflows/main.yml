@@ -100,6 +100,8 @@ jobs:
           ./.ci/flatpak-test.sh
 
   macos:
+    # Runners are scarce, so PRs don't wait for one
+    if: github.event_name != 'pull_request'
     runs-on: macos-latest
     steps:
       - name: Checkout code
