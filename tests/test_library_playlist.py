@@ -155,6 +155,10 @@ class TPlaylistLibrary(TestCase):
         assert not pl, f"PL should be empty, has: {list(pl)}"
 
     def reload_from_disk(self, name: str) -> list[AudioFile]:
+        """Loads the named playlist afresh, as if Quod Libet had restarted.
+
+        :returns: the playlist's songs, in order
+        """
         reloaded = PlaylistLibrary(self.underlying, self.library.pl_dir)
         reloaded.destroy()
         return list(reloaded[name])
