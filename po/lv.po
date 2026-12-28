@@ -9,7 +9,8 @@ msgstr ""
 "POT-Creation-Date: 2021-04-25 11:38+0100\n"
 "PO-Revision-Date: 2010-03-30 10:12+0300\n"
 "Last-Translator: Einars Sprugis <einars8@gmail.com>\n"
-"Language-Team: Latvian <locale@laka.lv>\n"
+"Language-Team: Latvian <https://hosted.weblate.org/projects/quodlibet/"
+"quodlibet/lv/>\n"
 "Language: lv\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -4520,7 +4521,7 @@ msgid "_Remove all Images"
 msgstr "_Vērtējums"
 
 #: quodlibet/ext/songsmenu/embedded.py:115
-msgid "_Embed Current Image"
+msgid "_Embed Detected Cover Art"
 msgstr ""
 
 #: quodlibet/ext/songsmenu/embedded.py:119
