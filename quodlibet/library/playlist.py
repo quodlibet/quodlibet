@@ -136,8 +136,6 @@ class PlaylistLibrary(Library[str, Playlist]):
         )
         changed = {pl for pl in self if pl.remove_songs(songs)}
         if changed:
-            for pl in changed:
-                pl.write()
             self.changed(changed)
 
     def rename(self, playlist: Playlist, old_key: str):
