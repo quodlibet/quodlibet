@@ -42,7 +42,7 @@ class TQuodLibetWindow(TestCase):
         error = player.PlayerError("\xf6\xe4\xfc", "\xf6\xe4\xfc")
         PlaybackErrorDialog(None, error)
 
-    def test_show_playing_song_selects_it_in_every_pane(self):
+    def test_browse_to_playing_song_selects_it_in_every_pane(self):
         song = AudioFile({"~filename": "/1.mp3", "artist": "A", "album": "One"})
         other = AudioFile({"~filename": "/2.mp3", "artist": "B", "album": "Two"})
         config.set("browsers", "panes", "artist\talbum")
@@ -55,7 +55,7 @@ class TQuodLibetWindow(TestCase):
         app.player.go_to(song)
         run_gtk_loop()
 
-        window.ui.get_action("/Menu/Song/ShowInBrowser").activate()
+        window.ui.get_action("/Menu/Browse/BrowseToPlaying").activate()
         run_gtk_loop()
 
         panes = window.browser._panes

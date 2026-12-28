@@ -451,7 +451,6 @@ MENU = """
       <menuitem action='Information' always-show-image='true'/>
       <separator/>
       <menuitem action='Jump' always-show-image='true'/>
-      <menuitem action='ShowInBrowser' always-show-image='true'/>
     </menu>
 
     <menu action='Control'>
@@ -464,6 +463,7 @@ MENU = """
 
     <menu action='Browse'>
       %(filters_menu)s
+      <menuitem action='BrowseToPlaying' always-show-image='true'/>
       <separator/>
       <menu action='BrowseLibrary' always-show-image='true'>
         %(browsers)s
@@ -925,8 +925,8 @@ class QuodLibetWindow(Window, PersistentWindowMixin, AppWindow):
             ag.add_action_with_accel(act, "<Primary>J")
 
             act = Action(
-                name="ShowInBrowser",
-                label=_("_Show Playing Song in Browser"),
+                name="BrowseToPlaying",
+                label=_("Browse to Playing _Song"),
                 icon_name=Icons.GO_JUMP,
             )
             act.connect("activate", lambda _: self.__jump_to_current(True, None, True))
@@ -1254,7 +1254,7 @@ class QuodLibetWindow(Window, PersistentWindowMixin, AppWindow):
             "Song/Information",
             "Song/EditBookmarks",
             "Song/Jump",
-            "Song/ShowInBrowser",
+            "Browse/BrowseToPlaying",
         ]:
             self.ui.get_widget("/Menu/" + wid).set_sensitive(bool(song))
 

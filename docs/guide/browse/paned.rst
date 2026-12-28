@@ -25,7 +25,7 @@ This will update the counts and choices on the next pane, and the filtered
 results will be updated automatically in the song list.
 
 To find the playing song in the panes,
-use *Song → Show Playing Song in Browser*, or press :kbd:`Primary` + :kbd:`Shift` + :kbd:`J`.
+use *Browse → Browse to Playing Song*, or press :kbd:`Primary` + :kbd:`Shift` + :kbd:`J`.
 This selects one matching entry in each pane, even if the song has several (e.g. two genres).
 
 
