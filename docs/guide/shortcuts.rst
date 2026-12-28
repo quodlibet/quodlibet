@@ -25,7 +25,7 @@ Browsers
 
 * :kbd:`Primary` + :kbd:`J` - Jump to the playing song.
 * :kbd:`Primary` + :kbd:`Shift` + :kbd:`J` - Reset filters and jump to the playing song,
-  selecting its entries in the browser (e.g. its album, or its artist in the Paned Browser).
+  selecting a matching entry in the browser (e.g. its album, or its artist in the Paned Browser).
 
 
 Queue and Playlist Browser
