@@ -202,7 +202,7 @@ msgstr "_ வாடிக்கையாளர்"
 
 #: quodlibet/browsers/collection/prefs.py:88 quodlibet/browsers/iradio.py:377
 #: quodlibet/browsers/paned/prefs.py:121
-#: quodlibet/browsers/playlists/menu.py:86 quodlibet/browsers/podcasts.py:247
+#: quodlibet/browsers/playlists/menu.py:86 quodlibet/browsers/podcasts.py:258
 #: quodlibet/qltk/bookmarks.py:79 quodlibet/qltk/cbes.py:56
 #: quodlibet/qltk/edittags.py:335 quodlibet/qltk/quodlibetwindow.py:1362
 #: quodlibet/qltk/scanbox.py:67
@@ -567,9 +567,9 @@ msgstr "_ பேனட் உலாவி"
 msgid "Select _All"
 msgstr "_All ஐத் தேர்ந்தெடுக்கவும்"
 
-#: quodlibet/browsers/paned/models.py:79 quodlibet/browsers/podcasts.py:54
-#: quodlibet/browsers/podcasts.py:66 quodlibet/browsers/podcasts.py:68
-#: quodlibet/browsers/podcasts.py:181
+#: quodlibet/browsers/paned/models.py:79 quodlibet/browsers/podcasts.py:65
+#: quodlibet/browsers/podcasts.py:77 quodlibet/browsers/podcasts.py:79
+#: quodlibet/browsers/podcasts.py:192
 #: quodlibet/ext/songsmenu/fingerprint/search.py:46
 #: quodlibet/order/__init__.py:31 quodlibet/qltk/information.py:221
 #: quodlibet/qltk/information.py:227 quodlibet/qltk/information.py:248
@@ -651,7 +651,7 @@ msgstr ""
 "முடியும்."
 
 #: quodlibet/browsers/playlists/main.py:516
-#: quodlibet/browsers/playlists/util.py:42 quodlibet/browsers/podcasts.py:499
+#: quodlibet/browsers/playlists/util.py:42 quodlibet/browsers/podcasts.py:510
 #: quodlibet/qltk/delete.py:147 quodlibet/qltk/filesel.py:254
 #: quodlibet/qltk/lyrics.py:36 quodlibet/qltk/maskedbox.py:28
 #: quodlibet/qltk/songsmenu.py:464
@@ -754,52 +754,52 @@ msgstr ""
 "\n"
 " %(current)d/%(total)d பாடல்கள் சேர்க்கப்பட்டன."
 
-#: quodlibet/browsers/podcasts.py:245
+#: quodlibet/browsers/podcasts.py:256
 msgid "New Feed"
 msgstr "புதிய ஊட்டம்"
 
-#: quodlibet/browsers/podcasts.py:246
+#: quodlibet/browsers/podcasts.py:257
 msgid "Enter the podcast / audio feed location:"
 msgstr "போட்காச்ட் / ஆடியோ தீவனத்தை உள்ளிடவும்:"
 
-#: quodlibet/browsers/podcasts.py:318
+#: quodlibet/browsers/podcasts.py:329
 msgid "Podcasts"
 msgstr "பாட்காச்ட்கள்"
 
-#: quodlibet/browsers/podcasts.py:319
+#: quodlibet/browsers/podcasts.py:330
 msgid "_Podcasts"
 msgstr "_Podcasts"
 
-#: quodlibet/browsers/podcasts.py:421
+#: quodlibet/browsers/podcasts.py:432
 msgid "_Add Feed…"
 msgstr "_ADD FEED…"
 
-#: quodlibet/browsers/podcasts.py:489 quodlibet/qltk/filesel.py:257
+#: quodlibet/browsers/podcasts.py:500 quodlibet/qltk/filesel.py:257
 #: quodlibet/qltk/pluginwin.py:425
 msgid "_Refresh"
 msgstr "புதுப்பி"
 
-#: quodlibet/browsers/podcasts.py:491
+#: quodlibet/browsers/podcasts.py:502
 msgid "Search source for new episodes"
 msgstr "புதிய அத்தியாயங்களுக்கான தேடல் மூல"
 
-#: quodlibet/browsers/podcasts.py:494
+#: quodlibet/browsers/podcasts.py:505
 msgid "_Rebuild"
 msgstr "மீண்டும் கட்டு"
 
-#: quodlibet/browsers/podcasts.py:496
+#: quodlibet/browsers/podcasts.py:507
 msgid "Remove all existing episodes then reload from source"
 msgstr "தற்போதுள்ள அனைத்து அத்தியாயங்களையும் அகற்றி, பின்னர் மூலத்திலிருந்து மீண்டும் ஏற்றவும்"
 
-#: quodlibet/browsers/podcasts.py:501
+#: quodlibet/browsers/podcasts.py:512
 msgid "Remove this podcast and its episodes"
 msgstr "இந்த போட்காச்ட் மற்றும் அதன் அத்தியாயங்களை அகற்றவும்"
 
-#: quodlibet/browsers/podcasts.py:565
+#: quodlibet/browsers/podcasts.py:576
 msgid "Unable to add feed"
 msgstr "ஊட்டத்தைச் சேர்க்க முடியவில்லை"
 
-#: quodlibet/browsers/podcasts.py:567
+#: quodlibet/browsers/podcasts.py:578
 #, python-format
 msgid ""
 "%s could not be added. The server may be down, or the location may not be a "
@@ -808,7 +808,7 @@ msgstr ""
 "%s சேர்க்க முடியவில்லை. சேவையகம் கீழே இருக்கலாம், அல்லது இருப்பிடம் போட்காச்ட் / ஆடியோ "
 "ஊட்டமாக இருக்காது."
 
-#: quodlibet/browsers/podcasts.py:589
+#: quodlibet/browsers/podcasts.py:600
 msgid ""
 "The current audio backend does not support URLs, Podcast browser disabled."
 msgstr "தற்போதைய ஆடியோ பின்தளத்தில் முகவரி கள், போட்காச்ட் உலாவி முடக்கப்படவில்லை."
