@@ -6,6 +6,7 @@
 # the Free Software Foundation; either version 2 of the License, or
 # (at your option) any later version.
 
+from collections import Counter
 import os
 
 from gi.repository import Gtk, GLib, Pango, Gdk
@@ -37,6 +38,7 @@ from quodlibet.qltk.x import ScrolledWindow, Align, MenuItem, SymbolicIconImage
 from quodlibet.util import connect_obj, InstanceTracker
 from quodlibet.util.collection import Playlist
 from quodlibet.util.dprint import print_d, print_w
+from quodlibet.util.library import background_filter
 from quodlibet.util.urllib import urlopen
 from .util import (
     parse_m3u,
@@ -373,7 +375,8 @@ class PlaylistsBrowser(Browser, DisplayPatternMixin, InstanceTracker):
             if not removals:
                 print_w("No songs selected to remove")
                 return
-            if self._query is None or not self.get_filter_text():
+            query, bg = self._active_filters()
+            if query is None and bg is None:
                 # Calling playlist.remove_songs(songs) won't remove the
                 # right ones if there are duplicates
                 remove_from_model(removals.keys(), smodel)
@@ -702,12 +705,61 @@ class PlaylistsBrowser(Browser, DisplayPatternMixin, InstanceTracker):
     def scroll(self, song):
         self._view.iter_select_by_func(lambda r: song in r[0])
 
+    def _active_filters(self):
+        query = self._query if self.get_filter_text() else None
+        if query is not None and not query.is_parsable:
+            query = None
+        return query, background_filter()
+
+    @staticmethod
+    def _merge_reordered_filtered(existing, songs, query, bg):
+        visible_indices = [
+            i
+            for i, s in enumerate(existing)
+            if isinstance(s, AudioFile)
+            and (query is None or query.search(s))
+            and (bg is None or bg(s))
+        ]
+        if not visible_indices:
+            return existing + list(songs)
+
+        remaining = Counter(existing[i] for i in visible_indices)
+        slot_pos = 0
+        replacements = {}
+        before_slot = {}
+        trailing = []
+
+        for song in songs:
+            if remaining[song] > 0 and slot_pos < len(visible_indices):
+                remaining[song] -= 1
+                replacements[visible_indices[slot_pos]] = song
+                slot_pos += 1
+            elif slot_pos < len(visible_indices):
+                before_slot.setdefault(visible_indices[slot_pos], []).append(song)
+            else:
+                trailing.append(song)
+
+        merged = []
+        for i, orig in enumerate(existing):
+            if i in before_slot:
+                merged.extend(before_slot[i])
+            merged.append(replacements.get(i, orig))
+        if trailing:
+            merged.extend(trailing)
+        return merged
+
     def reordered(self, songs):
         model, iter = self.__selected_playlists()
         playlist = None
         if iter:
             playlist = model[iter][0]
-            playlist[:] = songs
+            query, bg = self._active_filters()
+            if query is None and bg is None:
+                playlist[:] = songs
+            else:
+                playlist[:] = self._merge_reordered_filtered(
+                    list(playlist), songs, query, bg
+                )
         elif songs:
             playlist = self.pl_lib.create_from_songs(songs)
             GLib.idle_add(self._select_playlist, playlist)

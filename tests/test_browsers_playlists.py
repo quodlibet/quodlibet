@@ -331,6 +331,54 @@ class TPlaylistsBrowser(TestCase):
         assert len(self.bar.pl_lib) == 3
         assert list(self.bar._get_playlist_songs()) == [SONGS[0]]
 
+    def test_reorder_while_filtered_preserves_hidden_songs(self):
+        self.bar._select_playlist(self.big)
+        self.bar.filter_text("|(artist = piman, artist = boris)")
+        run_gtk_loop()
+
+        visible = [s for s in SONGS if s("artist") in ("piman", "boris")]
+        assert len(visible) == 2
+        self.bar.reordered(list(reversed(visible)))
+        run_gtk_loop()
+
+        assert len(self.big) == len(SONGS)
+        for song in SONGS:
+            assert song in self.big
+        assert [s for s in self.big if s in visible] == list(reversed(visible))
+
+    def test_drop_into_filtered_playlist_preserves_hidden_songs(self):
+        self.bar._select_playlist(self.big)
+        self.bar.filter_text("artist = piman")
+        run_gtk_loop()
+
+        visible = [s for s in SONGS if s("artist") == "piman"]
+        assert len(visible) == 1
+        self.bar.reordered(visible + [self.ANOTHER_SONG])
+        run_gtk_loop()
+
+        assert len(self.big) == len(SONGS) + 1
+        for song in SONGS:
+            assert song in self.big
+        assert self.ANOTHER_SONG in self.big
+
+    def test_songs_deletion_with_background_filter_preserves_hidden_songs(self):
+        b = self.bar
+        self._fake_browser_pack(b)
+        b._select_playlist(self.big)
+        quodlibet.config.set("browsers", "background", "artist = piman")
+        visible = [s for s in self.big if s("artist") == "piman"]
+        assert len(visible) == 1
+        app.window.songlist.set_songs(visible)
+        app.window.songlist.select_by_func(lambda x: True, scroll=False, one=True)
+        original_length = len(self.big)
+
+        ret = b.key_pressed(self.a_delete_event())
+        assert ret
+        self.assertEqual(len(self.big), original_length - 1)
+        for song in SONGS:
+            if song not in visible:
+                assert song in self.big
+
     def test_playlist_drag_data_extend_accept(self):
         b = self.bar
         song1 = AudioFile()
