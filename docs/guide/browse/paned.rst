@@ -24,6 +24,10 @@ it to just songs matching those (e.g. those artists, or dates, genres etc).
 This will update the counts and choices on the next pane, and the filtered 
 results will be updated automatically in the song list.
 
+To find the playing song in the panes,
+use *Browse → Browse to Playing Song*, or press :kbd:`Primary` + :kbd:`Shift` + :kbd:`J`.
+This selects one matching entry in each pane, even if the song has several (e.g. two genres).
+
 
 Pane Configuration
 ------------------
