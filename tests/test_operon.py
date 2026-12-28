@@ -6,6 +6,7 @@
 # (at your option) any later version.
 
 import os
+import shutil
 import sys
 
 from quodlibet.util import is_osx, is_windows
@@ -297,6 +298,23 @@ class TOperonSet(TOperonBase):
         self.check_true(["set", "--dry-run", "foo=bar", self.f], False, False)
         self.s.reload()
         self.assertNotIn("foo", self.s)
+
+    def test_pair_existing_file_with_equals(self):
+        # A file whose name contains "=" must not be read as a pair:
+        # the pair before it applies to it like to any other file.
+        eq = os.path.join(
+            os.path.dirname(self.f), "Love=Hate" + os.path.splitext(self.f)[1]
+        )
+        shutil.copyfile(self.f, eq)
+        try:
+            self.check_true(["set", "artist=X", eq, self.f], False, False)
+            s = MusicFile(eq)
+            self.assertEqual(s["artist"], "X")
+            self.assertNotIn("love", s)
+            self.s.reload()
+            self.assertEqual(self.s["artist"], "X")
+        finally:
+            os.unlink(eq)
 
 
 class TOperonCopy(TOperonBase):

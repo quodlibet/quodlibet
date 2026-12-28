@@ -319,9 +319,11 @@ def _split_set_pairs(args):
     """Split leading <tag>=<value> arguments off the file paths.
 
     Returns a list of (tag, value) pairs and the remaining paths, or
-    None if the first argument doesn't use the pair form. A tag name
-    never contains "=" or a path separator, so the two forms can be
-    told apart by the first argument alone.
+    None if the first argument doesn't use the pair form. An argument
+    that is an existing file is never treated as a pair, so a file
+    name containing "=" (for example "Love=Hate.ogg") always ends the
+    pair list and stays a path. A tag name never contains "=" or a
+    path separator, so with that rule the two forms are unambiguous.
     """
 
     if not args or "=" not in fsn2text(args[0]):
@@ -330,11 +332,16 @@ def _split_set_pairs(args):
     pairs = []
     rest = list(args)
     while rest:
+        if os.path.isfile(rest[0]):
+            break
         tag, sep, value = fsn2text(rest[0]).partition("=")
         if not sep or not tag or "/" in tag or "." in tag:
             break
         pairs.append((tag, value))
         rest.pop(0)
+
+    if not pairs:
+        return None
 
     return pairs, rest
 
