@@ -374,10 +374,45 @@ class TPlaylistsBrowser(TestCase):
 
         ret = b.key_pressed(self.a_delete_event())
         assert ret
-        self.assertEqual(len(self.big), original_length - 1)
+        assert len(self.big) == original_length - 1
         for song in SONGS:
             if song not in visible:
                 assert song in self.big
+
+    def test_reorder_before_cleared_search_is_applied_preserves_hidden_songs(self):
+        self.bar._select_playlist(self.big)
+        one, two, three, four, five = SONGS
+        self.bar.reordered([three, one])
+        assert list(self.big) == [three, two, one, four, five]
+
+    def test_reorder_preserves_songs_on_unmounted_drives(self):
+        unmounted = dummy_path("/unmounted/song.ogg")
+        self.bar._select_playlist(self.big)
+        self.big.append(unmounted)
+        self.bar.reordered(SONGS[::-1])
+        assert list(self.big) == [*SONGS[::-1], unmounted]
+
+    def _delete_from_big(self, shown, index):
+        """Deletes the song at `index` of a song list showing only `shown`"""
+        self._fake_browser_pack(self.bar)
+        self.bar._select_playlist(self.big)
+        run_gtk_loop()
+        app.window.songlist.set_songs(shown)
+        app.window.songlist.get_selection().select_path((index,))
+        assert self.bar.key_pressed(self.a_delete_event())
+
+    def test_delete_preserves_songs_on_unmounted_drives(self):
+        unmounted = dummy_path("/unmounted/song.ogg")
+        self.big.append(unmounted)
+        self._delete_from_big(SONGS, 0)
+        assert list(self.big) == [*SONGS[1:], unmounted]
+
+    def test_delete_while_filtered_removes_the_selected_duplicate(self):
+        one = SONGS[0]
+        self.big.append(one)
+        self.bar._set_text("artist = piman")
+        self._delete_from_big([one, one], 1)
+        assert list(self.big) == SONGS
 
     def test_playlist_drag_data_extend_accept(self):
         b = self.bar

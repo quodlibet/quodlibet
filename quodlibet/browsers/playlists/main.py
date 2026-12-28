@@ -38,7 +38,6 @@ from quodlibet.qltk.x import ScrolledWindow, Align, MenuItem, SymbolicIconImage
 from quodlibet.util import connect_obj, InstanceTracker
 from quodlibet.util.collection import Playlist
 from quodlibet.util.dprint import print_d, print_w
-from quodlibet.util.library import background_filter
 from quodlibet.util.urllib import urlopen
 from .util import (
     parse_m3u,
@@ -375,21 +374,15 @@ class PlaylistsBrowser(Browser, DisplayPatternMixin, InstanceTracker):
             if not removals:
                 print_w("No songs selected to remove")
                 return
-            query, bg = self._active_filters()
-            if query is None and bg is None:
-                # Calling playlist.remove_songs(songs) won't remove the
-                # right ones if there are duplicates
-                remove_from_model(removals.keys(), smodel)
-                self.__rebuild_playlist_from_songs_model(playlist, smodel)
-                # Emit manually
-                self.songs_lib.emit("changed", removals.values())
-            else:
-                playlist.remove_songs(removals.values(), True)
-                remove_from_model(removals.keys(), smodel)
+            shown = [row[0] for row in smodel]
+            removed = {smodel.get_path(it).get_indices()[0] for it in removals}
+            kept = [None if i in removed else s for i, s in enumerate(shown)]
+            merged = self._replace_shown(playlist, shown, kept)
+            remove_from_model(removals.keys(), smodel)
+            self.pl_lib.recreate(playlist, merged)
+            # Emit manually
+            self.songs_lib.emit("changed", removals.values())
             print_d("Removed %d song(s) from %s" % (len(removals), playlist))
-
-    def __rebuild_playlist_from_songs_model(self, playlist, smodel):
-        self.pl_lib.recreate(playlist, [row[0] for row in smodel])
 
     def _selected_playlist(self) -> Playlist | None:
         """The currently selected playlist's, or None if none selected"""
@@ -705,61 +698,33 @@ class PlaylistsBrowser(Browser, DisplayPatternMixin, InstanceTracker):
     def scroll(self, song):
         self._view.iter_select_by_func(lambda r: song in r[0])
 
-    def _active_filters(self):
-        query = self._query if self.get_filter_text() else None
-        if query is not None and not query.is_parsable:
-            query = None
-        return query, background_filter()
-
     @staticmethod
-    def _merge_reordered_filtered(existing, songs, query, bg):
-        visible_indices = [
-            i
-            for i, s in enumerate(existing)
-            if isinstance(s, AudioFile)
-            and (query is None or query.search(s))
-            and (bg is None or bg(s))
-        ]
-        if not visible_indices:
-            return existing + list(songs)
+    def _replace_shown(playlist, shown, new):
+        """Replaces the `shown` songs of a playlist, keeping any others in place.
 
-        remaining = Counter(existing[i] for i in visible_indices)
-        slot_pos = 0
-        replacements = {}
-        before_slot = {}
-        trailing = []
-
-        for song in songs:
-            if remaining[song] > 0 and slot_pos < len(visible_indices):
-                remaining[song] -= 1
-                replacements[visible_indices[slot_pos]] = song
-                slot_pos += 1
-            elif slot_pos < len(visible_indices):
-                before_slot.setdefault(visible_indices[slot_pos], []).append(song)
-            else:
-                trailing.append(song)
-
+        :param new: the replacements, in order, with None for each removed song
+        :returns: the playlist's new contents
+        """
+        # Filters, or songs on unmounted drives, mean the song list can be partial
+        hidden = Counter(playlist) - Counter(shown)
+        replacements = iter(new)
         merged = []
-        for i, orig in enumerate(existing):
-            if i in before_slot:
-                merged.extend(before_slot[i])
-            merged.append(replacements.get(i, orig))
-        if trailing:
-            merged.extend(trailing)
-        return merged
+        for song in playlist:
+            if hidden[song]:
+                hidden[song] -= 1
+                merged.append(song)
+            else:
+                merged.append(next(replacements))
+        return [s for s in [*merged, *replacements] if s is not None]
 
     def reordered(self, songs):
         model, iter = self.__selected_playlists()
         playlist = None
         if iter:
             playlist = model[iter][0]
-            query, bg = self._active_filters()
-            if query is None and bg is None:
-                playlist[:] = songs
-            else:
-                playlist[:] = self._merge_reordered_filtered(
-                    list(playlist), songs, query, bg
-                )
+            merged = self._replace_shown(playlist, songs, songs)
+            self.pl_lib.recreate(playlist, merged)
+            self.songs_lib.emit("changed", songs)
         elif songs:
             playlist = self.pl_lib.create_from_songs(songs)
             GLib.idle_add(self._select_playlist, playlist)
