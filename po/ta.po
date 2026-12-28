@@ -56,8 +56,8 @@ msgid "Sort _by…"
 msgstr "வரிசைப்படுத்தவும் _ பை…"
 
 #: quodlibet/browsers/albums/main.py:263 quodlibet/browsers/paned/prefs.py:205
-#: quodlibet/browsers/playlists/main.py:711 quodlibet/qltk/exfalsowindow.py:113
-#: quodlibet/qltk/pluginwin.py:359 quodlibet/qltk/quodlibetwindow.py:967
+#: quodlibet/browsers/playlists/main.py:728 quodlibet/qltk/exfalsowindow.py:113
+#: quodlibet/qltk/pluginwin.py:359 quodlibet/qltk/quodlibetwindow.py:970
 msgid "_Preferences"
 msgstr "_ முனைகள்"
 
@@ -97,9 +97,9 @@ msgstr "பாடல்கள் ஆல்பத்தில் இல்லை"
 
 #: quodlibet/browsers/albums/prefs.py:48
 #: quodlibet/browsers/covergrid/prefs.py:50
-#: quodlibet/browsers/playlists/prefs.py:37
+#: quodlibet/browsers/playlists/prefs.py:38
 #: quodlibet/ext/songsmenu/brainz/widgets.py:105
-#: quodlibet/qltk/information.py:339 quodlibet/util/collection.py:261
+#: quodlibet/qltk/information.py:339 quodlibet/util/collection.py:262
 #, python-format
 msgid "%d track"
 msgid_plural "%d tracks"
@@ -109,7 +109,7 @@ msgstr[1] "%d தடங்கள்"
 #: quodlibet/browsers/albums/prefs.py:49
 #: quodlibet/browsers/covergrid/prefs.py:51
 #: quodlibet/ext/songsmenu/brainz/widgets.py:104
-#: quodlibet/qltk/information.py:338 quodlibet/util/collection.py:266
+#: quodlibet/qltk/information.py:338 quodlibet/util/collection.py:267
 #, python-format
 msgid "%d disc"
 msgid_plural "%d discs"
@@ -135,6 +135,7 @@ msgstr "இன்லைன் _ தேடலில் மக்களை உள�
 
 #: quodlibet/browsers/albums/prefs.py:79
 #: quodlibet/browsers/covergrid/prefs.py:117
+#: quodlibet/browsers/playlists/prefs.py:65
 #: quodlibet/ext/songsmenu/cover_download.py:337
 msgid "Options"
 msgstr "விருப்பங்கள்"
@@ -146,7 +147,7 @@ msgstr "ஆல்பம் காட்சி"
 
 #: quodlibet/browsers/albums/prefs.py:86
 #: quodlibet/browsers/covergrid/prefs.py:124
-#: quodlibet/browsers/playlists/prefs.py:60
+#: quodlibet/browsers/playlists/prefs.py:71
 #: quodlibet/ext/songsmenu/albumart.py:227
 #: quodlibet/ext/songsmenu/duplicates.py:347
 #: quodlibet/ext/songsmenu/filterall.py:48 quodlibet/qltk/bookmarks.py:120
@@ -164,7 +165,7 @@ msgstr "நூலக உலாவி"
 #: quodlibet/browsers/_base.py:269 quodlibet/ext/songsmenu/console.py:46
 #: quodlibet/ext/songsmenu/refresh.py:30 quodlibet/qltk/exfalsowindow.py:254
 #: quodlibet/qltk/information.py:520 quodlibet/qltk/maskedbox.py:66
-#: quodlibet/util/collection.py:556
+#: quodlibet/util/collection.py:560
 #, python-format
 msgid "%d song"
 msgid_plural "%d songs"
@@ -202,9 +203,9 @@ msgstr "_ வாடிக்கையாளர்"
 
 #: quodlibet/browsers/collection/prefs.py:88 quodlibet/browsers/iradio.py:377
 #: quodlibet/browsers/paned/prefs.py:121
-#: quodlibet/browsers/playlists/menu.py:86 quodlibet/browsers/podcasts.py:247
+#: quodlibet/browsers/playlists/menu.py:88 quodlibet/browsers/podcasts.py:258
 #: quodlibet/qltk/bookmarks.py:79 quodlibet/qltk/cbes.py:56
-#: quodlibet/qltk/edittags.py:335 quodlibet/qltk/quodlibetwindow.py:1362
+#: quodlibet/qltk/edittags.py:335 quodlibet/qltk/quodlibetwindow.py:1366
 #: quodlibet/qltk/scanbox.py:67
 msgid "_Add"
 msgstr "_ADD"
@@ -212,7 +213,7 @@ msgstr "_ADD"
 #. Remove button
 #: quodlibet/browsers/collection/prefs.py:92
 #: quodlibet/browsers/paned/prefs.py:125
-#: quodlibet/browsers/playlists/menu.py:87
+#: quodlibet/browsers/playlists/menu.py:89
 #: quodlibet/ext/playlist/remove_duplicates.py:67
 #: quodlibet/qltk/bookmarks.py:116 quodlibet/qltk/bookmarks.py:146
 #: quodlibet/qltk/cbes.py:84 quodlibet/qltk/cbes.py:91
@@ -249,7 +250,7 @@ msgstr "_Aplay"
 
 #: quodlibet/browsers/collection/prefs.py:197
 #: quodlibet/browsers/paned/prefs.py:254
-#: quodlibet/browsers/playlists/menu.py:85 quodlibet/errorreport/ui.py:105
+#: quodlibet/browsers/playlists/menu.py:87 quodlibet/errorreport/ui.py:105
 #: quodlibet/ext/events/synchronize_to_device.py:437
 #: quodlibet/ext/playlist/export_to_folder.py:40
 #: quodlibet/ext/playlist/export_to_sonos.py:95
@@ -270,7 +271,7 @@ msgstr "_Aplay"
 #: quodlibet/qltk/_editutils.py:40 quodlibet/qltk/getstring.py:33
 #: quodlibet/qltk/maskedbox.py:27 quodlibet/qltk/matchdialog.py:82
 #: quodlibet/qltk/msg.py:71 quodlibet/qltk/msg.py:113 quodlibet/qltk/msg.py:128
-#: quodlibet/qltk/quodlibetwindow.py:1500 quodlibet/qltk/ratingsmenu.py:39
+#: quodlibet/qltk/quodlibetwindow.py:1504 quodlibet/qltk/ratingsmenu.py:39
 #: quodlibet/qltk/scanbox.py:154 quodlibet/update.py:97
 msgid "_Cancel"
 msgstr "_CANCEL"
@@ -567,9 +568,9 @@ msgstr "_ பேனட் உலாவி"
 msgid "Select _All"
 msgstr "_All ஐத் தேர்ந்தெடுக்கவும்"
 
-#: quodlibet/browsers/paned/models.py:79 quodlibet/browsers/podcasts.py:54
-#: quodlibet/browsers/podcasts.py:66 quodlibet/browsers/podcasts.py:68
-#: quodlibet/browsers/podcasts.py:181
+#: quodlibet/browsers/paned/models.py:79 quodlibet/browsers/podcasts.py:65
+#: quodlibet/browsers/podcasts.py:77 quodlibet/browsers/podcasts.py:79
+#: quodlibet/browsers/podcasts.py:192
 #: quodlibet/ext/songsmenu/fingerprint/search.py:46
 #: quodlibet/order/__init__.py:31 quodlibet/qltk/information.py:221
 #: quodlibet/qltk/information.py:227 quodlibet/qltk/information.py:248
@@ -620,7 +621,7 @@ msgid "Equal pane width"
 msgstr "சமமான பலக அகலம்"
 
 #: quodlibet/browsers/playlists/main.py:53
-#: quodlibet/browsers/playlists/main.py:639 quodlibet/qltk/pluginwin.py:37
+#: quodlibet/browsers/playlists/main.py:656 quodlibet/qltk/pluginwin.py:37
 msgid "Playlists"
 msgstr "பிளேலிச்ட்கள்"
 
@@ -628,81 +629,89 @@ msgstr "பிளேலிச்ட்கள்"
 msgid "_Playlists"
 msgstr "பிளேலிஸ்ட்கள்"
 
-#: quodlibet/browsers/playlists/main.py:170
+#: quodlibet/browsers/playlists/main.py:187
 msgid "_Remove from Playlist"
 msgstr "_ பிளேலிச்ட்டில் இருந்து அகற்றவும்"
 
-#: quodlibet/browsers/playlists/main.py:212 quodlibet/qltk/data_editors.py:95
+#: quodlibet/browsers/playlists/main.py:229 quodlibet/qltk/data_editors.py:95
 msgid "_New"
 msgstr "_ நியூ"
 
-#: quodlibet/browsers/playlists/main.py:214
+#: quodlibet/browsers/playlists/main.py:231
 msgid "_Import…"
 msgstr "_ இறக்குமதி…"
 
-#: quodlibet/browsers/playlists/main.py:470
+#: quodlibet/browsers/playlists/main.py:487
 msgid "Unable to import playlist"
 msgstr "பிளேலிச்ட்டை இறக்குமதி செய்ய முடியவில்லை"
 
-#: quodlibet/browsers/playlists/main.py:472
+#: quodlibet/browsers/playlists/main.py:489
 msgid "Quod Libet can only import playlists in the M3U/M3U8 and PLS formats."
 msgstr ""
 "குவாட் லிபெட் பிளேலிச்ட்களை M3U/M3U8 மற்றும் PLS வடிவங்களில் மட்டுமே இறக்குமதி செய்ய "
 "முடியும்."
 
-#: quodlibet/browsers/playlists/main.py:516
-#: quodlibet/browsers/playlists/util.py:42 quodlibet/browsers/podcasts.py:499
+#: quodlibet/browsers/playlists/main.py:533
+#: quodlibet/browsers/playlists/util.py:42 quodlibet/browsers/podcasts.py:510
 #: quodlibet/qltk/delete.py:147 quodlibet/qltk/filesel.py:254
 #: quodlibet/qltk/lyrics.py:36 quodlibet/qltk/maskedbox.py:28
 #: quodlibet/qltk/songsmenu.py:464
 msgid "_Delete"
 msgstr "_Delete"
 
-#: quodlibet/browsers/playlists/main.py:523
+#: quodlibet/browsers/playlists/main.py:540
 msgid "_Rename"
 msgstr "_ரினேம்"
 
-#: quodlibet/browsers/playlists/main.py:624
+#: quodlibet/browsers/playlists/main.py:641
 msgid "Unable to rename playlist"
 msgstr "பிளேலிச்ட்டை மறுபெயரிட முடியவில்லை"
 
-#: quodlibet/browsers/playlists/main.py:640
+#: quodlibet/browsers/playlists/main.py:657
 msgid "Import Playlist"
 msgstr "பிளேலிச்ட்டை இறக்குமதி செய்யுங்கள்"
 
-#: quodlibet/browsers/playlists/main.py:640
+#: quodlibet/browsers/playlists/main.py:657
 msgid "_Import"
 msgstr "_ முக்கிய நற்பொருத்தம்"
 
-#: quodlibet/browsers/playlists/menu.py:22
+#: quodlibet/browsers/playlists/menu.py:23
 msgid "_New Playlist…"
 msgstr "_ நியூ பிளேலிச்ட்…"
 
-#: quodlibet/browsers/playlists/menu.py:75
+#: quodlibet/browsers/playlists/menu.py:77
 #, python-format
 msgid "What do you want to do with that %d song?"
 msgid_plural "What do you want to do with those %d songs?"
 msgstr[0] "அந்த %d பாடலுடன் நீங்கள் என்ன செய்ய விரும்புகிறீர்கள்?"
 msgstr[1] "அந்த %d பாடல்களுடன் நீங்கள் என்ன செய்ய விரும்புகிறீர்கள்?"
 
-#: quodlibet/browsers/playlists/menu.py:80
+#: quodlibet/browsers/playlists/menu.py:82
 #, python-format
 msgid "Confirm action for playlist \"%s\""
 msgstr "பிளேலிச்ட் \"%s\" க்கான நடவடிக்கையை உறுதிப்படுத்தவும்"
 
-#: quodlibet/browsers/playlists/prefs.py:18
+#: quodlibet/browsers/playlists/prefs.py:19
 msgid "empty"
 msgstr "காலி"
 
-#: quodlibet/browsers/playlists/prefs.py:41
+#: quodlibet/browsers/playlists/prefs.py:42
 msgid "Example Playlist"
 msgstr "எடுத்துக்காட்டு பிளேலிச்ட்"
 
-#: quodlibet/browsers/playlists/prefs.py:51
+#: quodlibet/browsers/playlists/prefs.py:52
 msgid "Playlist Browser Preferences"
 msgstr "பிளேலிச்ட் உலாவி விருப்பத்தேர்வுகள்"
 
-#: quodlibet/browsers/playlists/prefs.py:56
+#: quodlibet/browsers/playlists/prefs.py:58
+msgid "Sort playlists in _descending order"
+msgstr ""
+
+#: quodlibet/browsers/playlists/prefs.py:62
+msgid "Also applies to the playlists menu of songs"
+msgstr ""
+
+#: quodlibet/browsers/playlists/prefs.py:67
 msgid "Playlist display"
 msgstr "பிளேலிச்ட் காட்சி"
 
@@ -731,7 +740,7 @@ msgid "_Add Tracks"
 msgstr "_ADD தடங்கள்"
 
 #: quodlibet/browsers/playlists/util.py:75
-#: quodlibet/browsers/playlists/util.py:165 quodlibet/util/collection.py:613
+#: quodlibet/browsers/playlists/util.py:165 quodlibet/util/collection.py:617
 msgid "New Playlist"
 msgstr "புதிய பிளேலிச்ட்"
 
@@ -754,52 +763,52 @@ msgstr ""
 "\n"
 " %(current)d/%(total)d பாடல்கள் சேர்க்கப்பட்டன."
 
-#: quodlibet/browsers/podcasts.py:245
+#: quodlibet/browsers/podcasts.py:256
 msgid "New Feed"
 msgstr "புதிய ஊட்டம்"
 
-#: quodlibet/browsers/podcasts.py:246
+#: quodlibet/browsers/podcasts.py:257
 msgid "Enter the podcast / audio feed location:"
 msgstr "போட்காச்ட் / ஆடியோ தீவனத்தை உள்ளிடவும்:"
 
-#: quodlibet/browsers/podcasts.py:318
+#: quodlibet/browsers/podcasts.py:329
 msgid "Podcasts"
 msgstr "பாட்காச்ட்கள்"
 
-#: quodlibet/browsers/podcasts.py:319
+#: quodlibet/browsers/podcasts.py:330
 msgid "_Podcasts"
 msgstr "_Podcasts"
 
-#: quodlibet/browsers/podcasts.py:421
+#: quodlibet/browsers/podcasts.py:432
 msgid "_Add Feed…"
 msgstr "_ADD FEED…"
 
-#: quodlibet/browsers/podcasts.py:489 quodlibet/qltk/filesel.py:257
+#: quodlibet/browsers/podcasts.py:500 quodlibet/qltk/filesel.py:257
 #: quodlibet/qltk/pluginwin.py:425
 msgid "_Refresh"
 msgstr "புதுப்பி"
 
-#: quodlibet/browsers/podcasts.py:491
+#: quodlibet/browsers/podcasts.py:502
 msgid "Search source for new episodes"
 msgstr "புதிய அத்தியாயங்களுக்கான தேடல் மூல"
 
-#: quodlibet/browsers/podcasts.py:494
+#: quodlibet/browsers/podcasts.py:505
 msgid "_Rebuild"
 msgstr "மீண்டும் கட்டு"
 
-#: quodlibet/browsers/podcasts.py:496
+#: quodlibet/browsers/podcasts.py:507
 msgid "Remove all existing episodes then reload from source"
 msgstr "தற்போதுள்ள அனைத்து அத்தியாயங்களையும் அகற்றி, பின்னர் மூலத்திலிருந்து மீண்டும் ஏற்றவும்"
 
-#: quodlibet/browsers/podcasts.py:501
+#: quodlibet/browsers/podcasts.py:512
 msgid "Remove this podcast and its episodes"
 msgstr "இந்த போட்காச்ட் மற்றும் அதன் அத்தியாயங்களை அகற்றவும்"
 
-#: quodlibet/browsers/podcasts.py:565
+#: quodlibet/browsers/podcasts.py:576
 msgid "Unable to add feed"
 msgstr "ஊட்டத்தைச் சேர்க்க முடியவில்லை"
 
-#: quodlibet/browsers/podcasts.py:567
+#: quodlibet/browsers/podcasts.py:578
 #, python-format
 msgid ""
 "%s could not be added. The server may be down, or the location may not be a "
@@ -808,7 +817,7 @@ msgstr ""
 "%s சேர்க்க முடியவில்லை. சேவையகம் கீழே இருக்கலாம், அல்லது இருப்பிடம் போட்காச்ட் / ஆடியோ "
 "ஊட்டமாக இருக்காது."
 
-#: quodlibet/browsers/podcasts.py:589
+#: quodlibet/browsers/podcasts.py:600
 msgid ""
 "The current audio backend does not support URLs, Podcast browser disabled."
 msgstr "தற்போதைய ஆடியோ பின்தளத்தில் முகவரி கள், போட்காச்ட் உலாவி முடக்கப்படவில்லை."
@@ -890,251 +899,260 @@ msgstr "சவுண்ட்க்ளூட் அங்கீகார கு�
 msgid "Quod Libet is not running (add '--run' to start it)"
 msgstr "QUOD லிபெட் இயங்கவில்லை (அதைத் தொடங்க '-ரன்' சேர்)"
 
-#: quodlibet/cli.py:116
+#: quodlibet/cli.py:117
 msgid "a music library and player"
 msgstr "ஒரு இசை நூலகம் மற்றும் பிளேயர்"
 
-#: quodlibet/cli.py:116
+#: quodlibet/cli.py:117
 msgid "[option]"
 msgstr "[விருப்பம்]"
 
-#: quodlibet/cli.py:119
+#: quodlibet/cli.py:120
 msgid "Print the playing song and exit"
 msgstr "வாசிக்கும் பாடலை அச்சிட்டு வெளியேறவும்"
 
-#: quodlibet/cli.py:120
+#: quodlibet/cli.py:121
 msgid "Begin playing immediately"
 msgstr "உடனடியாக விளையாடத் தொடங்குங்கள்"
 
-#: quodlibet/cli.py:121
+#: quodlibet/cli.py:122
 msgid "Don't show any windows on start"
 msgstr "தொடக்கத்தில் எந்த சாளரங்களையும் காட்ட வேண்டாம்"
 
-#: quodlibet/cli.py:124
+#: quodlibet/cli.py:125
 msgid "Jump to next song"
 msgstr "அடுத்த பாடலுக்கு செல்லவும்"
 
-#: quodlibet/cli.py:125
+#: quodlibet/cli.py:126
 msgid "Jump to previous song or restart if near the beginning"
 msgstr "முந்தைய பாடலுக்குச் செல்லவும் அல்லது ஆரம்பத்தில் இருந்தால் மறுதொடக்கம் செய்யவும்"
 
-#: quodlibet/cli.py:126
+#: quodlibet/cli.py:127
 msgid "Jump to previous song"
 msgstr "முந்தைய பாடலுக்கு செல்லவும்"
 
-#: quodlibet/cli.py:127
+#: quodlibet/cli.py:128
 msgid "Start playback"
 msgstr "பிளேபேக்கைத் தொடங்குங்கள்"
 
-#: quodlibet/cli.py:128
+#: quodlibet/cli.py:129
 msgid "Pause playback"
 msgstr "இடைநிறுத்தப்பட்ட பின்னணி"
 
-#: quodlibet/cli.py:129
+#: quodlibet/cli.py:130
 msgid "Toggle play/pause mode"
 msgstr "ப்ளே/இடைநிறுத்த பயன்முறையை மாற்றவும்"
 
-#: quodlibet/cli.py:130
+#: quodlibet/cli.py:131
 msgid "Stop playback"
 msgstr "பிளேபேக்கை நிறுத்துங்கள்"
 
-#: quodlibet/cli.py:131
+#: quodlibet/cli.py:132
 msgid "Turn up volume"
 msgstr "தொகுதியை மாற்றவும்"
 
-#: quodlibet/cli.py:132
+#: quodlibet/cli.py:133
 msgid "Turn down volume"
 msgstr "தொகுதியை நிராகரிக்கவும்"
 
-#: quodlibet/cli.py:133
+#: quodlibet/cli.py:134
 msgid "Increase rating of playing song by one star"
 msgstr "ஒரு நட்சத்திரத்தால் பாடும் பாடலின் மதிப்பீட்டை அதிகரிக்கவும்"
 
-#: quodlibet/cli.py:134
+#: quodlibet/cli.py:135
 msgid "Decrease rating of playing song by one star"
 msgstr "ஒரு நட்சத்திரத்தால் பாடும் பாடலின் மதிப்பீட்டைக் குறைக்கவும்"
 
-#: quodlibet/cli.py:135
+#: quodlibet/cli.py:136
 msgid "Print player status"
 msgstr "பிளேயர் நிலையை அச்சிடுக"
 
-#: quodlibet/cli.py:136
+#: quodlibet/cli.py:137
 msgid "Hide main window"
 msgstr "முதன்மையான சாளரத்தை மறைக்கவும்"
 
-#: quodlibet/cli.py:137
+#: quodlibet/cli.py:138
 msgid "Show main window"
 msgstr "முதன்மையான சாளரத்தைக் காட்டு"
 
-#: quodlibet/cli.py:138
+#: quodlibet/cli.py:139
 msgid "Toggle main window visibility"
 msgstr "முதன்மையான சாளரத் தெரிவுநிலையை மாற்றவும்"
 
-#: quodlibet/cli.py:139
+#: quodlibet/cli.py:140
 msgid "Focus the running player"
 msgstr "இயங்கும் பிளேயரில் கவனம் செலுத்துங்கள்"
 
-#: quodlibet/cli.py:140
+#: quodlibet/cli.py:141
 msgid "Remove active browser filters"
 msgstr "செயலில் உலாவி வடிப்பான்களை அகற்றவும்"
 
-#: quodlibet/cli.py:141
+#: quodlibet/cli.py:142
 msgid "Refresh and rescan library"
 msgstr "புதுப்பித்து, ரெசான் நூலகம்"
 
-#: quodlibet/cli.py:142
+#: quodlibet/cli.py:143
 msgid "List available browsers"
 msgstr "கிடைக்கக்கூடிய உலாவிகள் பட்டியல்"
 
-#: quodlibet/cli.py:143
+#: quodlibet/cli.py:144
 msgid "Print the current playlist"
 msgstr "தற்போதைய பிளேலிச்ட்டை அச்சிடுங்கள்"
 
-#: quodlibet/cli.py:144
+#: quodlibet/cli.py:145
 msgid "Print the contents of the queue"
 msgstr "வரிசையின் உள்ளடக்கங்களை அச்சிடுக"
 
-#: quodlibet/cli.py:145
+#: quodlibet/cli.py:146
 msgid "Print the active text query"
 msgstr "செயலில் உள்ள உரை வினவலை அச்சிடுக"
 
-#: quodlibet/cli.py:146
+#: quodlibet/cli.py:147
 msgid "Start without plugins"
 msgstr "செருகுநிரல்கள் இல்லாமல் தொடங்கவும்"
 
-#: quodlibet/cli.py:147
+#: quodlibet/cli.py:148
 msgid "Start Quod Libet if it isn't running"
 msgstr "அது இயங்கவில்லை என்றால் அவதூறுகளைத் தொடங்குங்கள்"
 
-#: quodlibet/cli.py:148
+#: quodlibet/cli.py:149
 msgid "Exit Quod Libet"
 msgstr "நீங்கள் விரும்பியதை விட்டு வெளியேறவும்"
 
-#: quodlibet/cli.py:153
+#: quodlibet/cli.py:154
 msgid "Seek within the playing song"
 msgstr "வாசிக்கும் பாடலுக்குள் தேடுங்கள்"
 
-#: quodlibet/cli.py:153
+#: quodlibet/cli.py:154
 msgid "[+|-][HH:]MM:SS"
 msgstr "[+|-] [HH:] மிமீ: எச்.எச்"
 
-#: quodlibet/cli.py:154
+#: quodlibet/cli.py:155
 msgid "Set or toggle shuffle mode"
 msgstr "கலக்கு பயன்முறையை அமைக்கவும் அல்லது மாற்றவும்"
 
-#: quodlibet/cli.py:155
+#: quodlibet/cli.py:156
 msgid "Set shuffle mode type"
 msgstr "கலக்கு பயன்முறை வகையை அமைக்கவும்"
 
-#: quodlibet/cli.py:156
+#: quodlibet/cli.py:157
 msgid "Turn repeat off, on, or toggle it"
 msgstr "மறுநிகழ்வு அணைக்கவும், இயக்கவும் அல்லது மாற்றவும்"
 
-#: quodlibet/cli.py:157
+#: quodlibet/cli.py:158
 msgid "Set repeat mode type"
 msgstr "மீண்டும் பயன்முறை வகையை அமைக்கவும்"
 
-#: quodlibet/cli.py:158
+#: quodlibet/cli.py:159
 msgid "Set the volume"
 msgstr "தொகுதியை அமைக்கவும்"
 
-#: quodlibet/cli.py:159
+#: quodlibet/cli.py:160
 msgid "Search your audio library"
 msgstr "உங்கள் ஆடியோ நூலகத்தைத் தேடுங்கள்"
 
-#: quodlibet/cli.py:159 quodlibet/cli.py:171 quodlibet/cli.py:178
-#: quodlibet/cli.py:182
+#: quodlibet/cli.py:160 quodlibet/cli.py:172 quodlibet/cli.py:179
+#: quodlibet/cli.py:183
 msgid "query"
 msgstr "வினவல்"
 
-#: quodlibet/cli.py:160
+#: quodlibet/cli.py:161
 msgid "Play a file"
 msgstr "ஒரு கோப்பை இயக்கவும்"
 
-#: quodlibet/cli.py:160 quodlibet/cli.py:171 quodlibet/cli.py:182
+#: quodlibet/cli.py:161 quodlibet/cli.py:172 quodlibet/cli.py:183
 msgctxt "command"
 msgid "filename"
 msgstr "கோப்புப்பெயர்"
 
-#: quodlibet/cli.py:161
+#: quodlibet/cli.py:162
 msgid "Set rating of playing song"
 msgstr "பாடும் பாடலின் மதிப்பீட்டை அமைக்கவும்"
 
-#: quodlibet/cli.py:162
+#: quodlibet/cli.py:163
 msgid "Set the current browser"
 msgstr "தற்போதைய உலாவியை அமைக்கவும்"
 
-#: quodlibet/cli.py:163
+#: quodlibet/cli.py:164
 msgid "Stop after the playing song"
 msgstr "வாசிக்கும் பாடலுக்குப் பிறகு நிறுத்துங்கள்"
 
-#: quodlibet/cli.py:164
+#: quodlibet/cli.py:165
 msgid "Open a new browser"
 msgstr "புதிய உலாவியைத் திறக்கவும்"
 
-#: quodlibet/cli.py:165
+#: quodlibet/cli.py:166
 msgid "Show or hide the queue"
 msgstr "வரிசையைக் காட்டுங்கள் அல்லது மறைக்கவும்"
 
-#: quodlibet/cli.py:166
+#: quodlibet/cli.py:167
 msgid "Filter on a random value"
 msgstr "சீரற்ற மதிப்பில் வடிகட்டவும்"
 
-#: quodlibet/cli.py:166
+#: quodlibet/cli.py:167
 msgctxt "command"
 msgid "tag"
 msgstr "குறிச்சொல்"
 
-#: quodlibet/cli.py:167
+#: quodlibet/cli.py:168
 msgid "Filter on a tag value"
 msgstr "குறிச்சொல் மதிப்பில் வடிகட்டவும்"
 
-#: quodlibet/cli.py:167
+#: quodlibet/cli.py:168
 msgid "tag=value"
 msgstr "குறிச்சொல் = மதிப்பு"
 
-#: quodlibet/cli.py:170
+#: quodlibet/cli.py:171
 msgid "Enqueue a file or query"
 msgstr "ஒரு கோப்பு அல்லது வினவலை enqueue"
 
-#: quodlibet/cli.py:175
+#: quodlibet/cli.py:176
 msgid "Enqueue comma-separated files"
 msgstr "Enqueue கமாவால் பிரிக்கப்பட்ட கோப்புகள்"
 
-#: quodlibet/cli.py:176 quodlibet/util/tags.py:156
+#: quodlibet/cli.py:177 quodlibet/util/tags.py:158
 msgid "filename"
 msgstr "கோப்புப்பெயர்"
 
-#: quodlibet/cli.py:178
+#: quodlibet/cli.py:179
 msgid "Print filenames of results of query to stdout"
 msgstr "வினவலின் முடிவுகளின் கோப்பு பெயர்களை stdout க்கு அச்சிடுங்கள்"
 
-#: quodlibet/cli.py:181
+#: quodlibet/cli.py:182
 msgid "Unqueue a file or query"
 msgstr "ஒரு கோப்பு அல்லது வினவலை அவிழ்த்து விடுங்கள்"
 
-#: quodlibet/cli.py:184
+#: quodlibet/cli.py:185
 msgid "Add a file or directory to the library"
 msgstr "நூலகத்தில் ஒரு கோப்பு அல்லது கோப்பகத்தைச் சேர்க்கவும்"
 
-#: quodlibet/cli.py:184 quodlibet/util/tags.py:101
+#: quodlibet/cli.py:185 quodlibet/util/tags.py:101
 msgid "location"
 msgstr "இடம்"
 
-#: quodlibet/cli.py:185
+#: quodlibet/cli.py:186
 msgid "Set template for --print-* commands"
 msgstr "--Print-* கட்டளைகளுக்கான வார்ப்புருவை அமைக்கவும்"
 
-#: quodlibet/cli.py:185 quodlibet/ext/songsmenu/custom_commands.py:57
+#: quodlibet/cli.py:186 quodlibet/ext/songsmenu/custom_commands.py:57
 msgid "pattern"
 msgstr "முறை"
 
-#: quodlibet/cli.py:249
+#: quodlibet/cli.py:187
+#, fuzzy
+msgid "Set paned browser panes"
+msgstr "புதிய உலாவியைத் திறக்கவும்"
+
+#: quodlibet/cli.py:187
+msgid "set-panes"
+msgstr ""
+
+#: quodlibet/cli.py:251
 #, python-format
 msgid "Invalid argument for '%s'."
 msgstr "'%s' க்கு தவறான உரையாடல்."
 
-#: quodlibet/cli.py:250 quodlibet/util/__init__.py:194
+#: quodlibet/cli.py:252 quodlibet/util/__init__.py:194
 #, python-format
 msgid "Try %s --help."
 msgstr "%s -உதவி முயற்சிக்கவும்."
@@ -1203,7 +1221,7 @@ msgstr "அனுப்பப்பட வேண்டிய தரவு:"
 msgid "an audio tag editor"
 msgstr "மற்றும் ஆடியோ டேக் எடிட்டர்"
 
-#: quodlibet/exfalso.py:37 quodlibet/util/tags.py:157
+#: quodlibet/exfalso.py:37 quodlibet/util/tags.py:159
 msgid "directory"
 msgstr "அடைவு"
 
@@ -1367,7 +1385,7 @@ msgid "_Fill:"
 msgstr "_ ஃபில்:"
 
 #: quodlibet/ext/events/animosd/prefs.py:256
-#: quodlibet/ext/events/synchronizedlyrics.py:66
+#: quodlibet/ext/events/synchronizedlyrics.py:67
 msgid "Colors"
 msgstr "நிறங்கள்"
 
@@ -2946,30 +2964,30 @@ msgid_plural "skipped {count} files synchronized previously"
 msgstr[0] "{count} கோப்பு முன்பு ஒத்திசைக்கப்பட்டது"
 msgstr[1] "{count} கோப்புகள் முன்பு ஒத்திசைக்கப்பட்டன"
 
-#: quodlibet/ext/events/synchronizedlyrics.py:27
+#: quodlibet/ext/events/synchronizedlyrics.py:28
 msgid "Synchronized Lyrics"
 msgstr "ஒத்திசைக்கப்பட்ட பாடல்"
 
-#: quodlibet/ext/events/synchronizedlyrics.py:29
+#: quodlibet/ext/events/synchronizedlyrics.py:30
 #, fuzzy
 msgid "Shows synchronized lyrics from embedded lyrics, or a lyrics (lrc) file."
 msgstr ""
 "தடத்தின் (அல்லது ஒத்த) அதே பெயருடன் .lrc கோப்பிலிருந்து ஒத்திசைக்கப்பட்ட பாடல்களைக் "
 "காட்டுகிறது."
 
-#: quodlibet/ext/events/synchronizedlyrics.py:69
+#: quodlibet/ext/events/synchronizedlyrics.py:70
 msgid "Text:"
 msgstr "உரை:"
 
-#: quodlibet/ext/events/synchronizedlyrics.py:79
+#: quodlibet/ext/events/synchronizedlyrics.py:80
 msgid "Background:"
 msgstr "பின்னணி:"
 
-#: quodlibet/ext/events/synchronizedlyrics.py:90
+#: quodlibet/ext/events/synchronizedlyrics.py:91
 msgid "Font"
 msgstr "எழுத்துரு"
 
-#: quodlibet/ext/events/synchronizedlyrics.py:93
+#: quodlibet/ext/events/synchronizedlyrics.py:94
 msgid "Size (px):"
 msgstr "அளவு (பிஎக்ச்):"
 
@@ -3079,24 +3097,24 @@ msgid "_Show %(application-name)s"
 msgstr "%(application-name)s காட்டு"
 
 #: quodlibet/ext/events/trayicon/menu.py:59
-#: quodlibet/qltk/quodlibetwindow.py:209 quodlibet/qltk/quodlibetwindow.py:998
-#: quodlibet/qltk/quodlibetwindow.py:1211
+#: quodlibet/qltk/quodlibetwindow.py:209 quodlibet/qltk/quodlibetwindow.py:1001
+#: quodlibet/qltk/quodlibetwindow.py:1214
 msgid "_Play"
 msgstr "_ பிளே"
 
 #: quodlibet/ext/events/trayicon/menu.py:62
-#: quodlibet/qltk/quodlibetwindow.py:211 quodlibet/qltk/quodlibetwindow.py:1213
+#: quodlibet/qltk/quodlibetwindow.py:211 quodlibet/qltk/quodlibetwindow.py:1216
 #: quodlibet/qltk/wlw.py:50
 msgid "P_ause"
 msgstr "இடைநிறுத்து"
 
 #: quodlibet/ext/events/trayicon/menu.py:67
-#: quodlibet/qltk/quodlibetwindow.py:216 quodlibet/qltk/quodlibetwindow.py:992
+#: quodlibet/qltk/quodlibetwindow.py:216 quodlibet/qltk/quodlibetwindow.py:995
 msgid "Pre_vious"
 msgstr "Pre_uis"
 
 #: quodlibet/ext/events/trayicon/menu.py:70
-#: quodlibet/qltk/quodlibetwindow.py:220 quodlibet/qltk/quodlibetwindow.py:1003
+#: quodlibet/qltk/quodlibetwindow.py:220 quodlibet/qltk/quodlibetwindow.py:1006
 msgid "_Next"
 msgstr "அடுத்தது (_N)"
 
@@ -3113,18 +3131,18 @@ msgid "Stop _After This Song"
 msgstr "இந்த பாடலுக்குப் பிறகு நிறுத்துங்கள்"
 
 #: quodlibet/ext/events/trayicon/menu.py:93
-#: quodlibet/qltk/quodlibetwindow.py:961
+#: quodlibet/qltk/quodlibetwindow.py:964
 msgid "Open _Browser"
 msgstr "திறந்திருக்கும் _ ப்ரோச்சர்"
 
 #. Stock edit doesn't have ellipsis chars.
 #: quodlibet/ext/events/trayicon/menu.py:105 quodlibet/qltk/prefs.py:121
-#: quodlibet/qltk/quodlibetwindow.py:982 quodlibet/qltk/songsmenu.py:449
+#: quodlibet/qltk/quodlibetwindow.py:985 quodlibet/qltk/songsmenu.py:449
 msgid "_Edit…"
 msgstr "_EDIT…"
 
 #: quodlibet/ext/events/trayicon/menu.py:114
-#: quodlibet/qltk/quodlibetwindow.py:919 quodlibet/qltk/songsmenu.py:434
+#: quodlibet/qltk/quodlibetwindow.py:914 quodlibet/qltk/songsmenu.py:434
 msgid "_Information"
 msgstr "_ செய்தி"
 
@@ -3133,7 +3151,7 @@ msgid "Play_lists"
 msgstr "பிளே_பட்டியல்கள்"
 
 #: quodlibet/ext/events/trayicon/menu.py:133
-#: quodlibet/qltk/quodlibetwindow.py:977
+#: quodlibet/qltk/quodlibetwindow.py:980
 msgid "_Quit"
 msgstr "வெளியேறு"
 
@@ -4457,8 +4475,8 @@ msgid "_Remove all Images"
 msgstr "எல்லா படங்களையும் அகற்று"
 
 #: quodlibet/ext/songsmenu/embedded.py:115
-msgid "_Embed Current Image"
-msgstr "_ தற்போதைய படத்தை உருவாக்குதல்"
+msgid "_Embed Detected Cover Art"
+msgstr ""
 
 #: quodlibet/ext/songsmenu/embedded.py:119
 msgid "_Choose Image…"
@@ -5202,12 +5220,12 @@ msgid "List tags"
 msgstr "பட்டியல் குறிச்சொற்கள்"
 
 #: quodlibet/operon/commands.py:40 quodlibet/operon/commands.py:84
-#: quodlibet/operon/commands.py:521
+#: quodlibet/operon/commands.py:544
 msgid "Print terse output"
 msgstr "பயங்கரவாத வெளியீட்டை அச்சிடவும்"
 
 #: quodlibet/operon/commands.py:46 quodlibet/operon/commands.py:90
-#: quodlibet/operon/commands.py:527
+#: quodlibet/operon/commands.py:550
 #, python-format
 msgid "Columns to display and order in terse mode (%s)"
 msgstr "டெர்ச் பயன்முறையில் (%s) காண்பிக்க மற்றும் ஆர்டர் செய்ய நெடுவரிசைகள்"
@@ -5217,26 +5235,26 @@ msgid "Also list programmatic tags"
 msgstr "நிரல் குறிச்சொற்களையும் பட்டியலிடுங்கள்"
 
 #: quodlibet/operon/commands.py:55 quodlibet/operon/commands.py:141
-#: quodlibet/operon/commands.py:258 quodlibet/operon/commands.py:331
-#: quodlibet/operon/commands.py:386 quodlibet/operon/commands.py:390
-#: quodlibet/operon/commands.py:450 quodlibet/operon/commands.py:453
-#: quodlibet/operon/commands.py:494 quodlibet/operon/commands.py:532
-#: quodlibet/operon/commands.py:586 quodlibet/operon/commands.py:622
-#: quodlibet/operon/commands.py:670
+#: quodlibet/operon/commands.py:282 quodlibet/operon/commands.py:354
+#: quodlibet/operon/commands.py:409 quodlibet/operon/commands.py:413
+#: quodlibet/operon/commands.py:473 quodlibet/operon/commands.py:476
+#: quodlibet/operon/commands.py:517 quodlibet/operon/commands.py:555
+#: quodlibet/operon/commands.py:609 quodlibet/operon/commands.py:645
+#: quodlibet/operon/commands.py:693
 msgid "Not enough arguments"
 msgstr "போதுமான வாதங்கள் இல்லை"
 
 #: quodlibet/operon/commands.py:57 quodlibet/operon/commands.py:98
-#: quodlibet/operon/commands.py:143 quodlibet/operon/commands.py:534
+#: quodlibet/operon/commands.py:143 quodlibet/operon/commands.py:557
 msgid "Too many arguments"
 msgstr "பல வாதங்கள்"
 
 #: quodlibet/operon/commands.py:60 quodlibet/operon/commands.py:100
-#: quodlibet/operon/commands.py:539 quodlibet/qltk/data_editors.py:374
+#: quodlibet/operon/commands.py:562 quodlibet/qltk/data_editors.py:374
 msgid "Description"
 msgstr "விவரம்"
 
-#: quodlibet/operon/commands.py:60 quodlibet/operon/commands.py:539
+#: quodlibet/operon/commands.py:60 quodlibet/operon/commands.py:562
 #: quodlibet/qltk/edittags.py:516
 msgid "Value"
 msgstr "மதிப்பு"
@@ -5249,9 +5267,9 @@ msgstr "அனைத்து பொதுவான குறிச்சொற�
 msgid "Copy tags from one file to another"
 msgstr "குறிச்சொற்களை ஒரு கோப்பிலிருந்து மற்றொரு கோப்பிற்கு நகலெடுக்கவும்"
 
-#: quodlibet/operon/commands.py:131 quodlibet/operon/commands.py:177
-#: quodlibet/operon/commands.py:326 quodlibet/operon/commands.py:369
-#: quodlibet/operon/commands.py:437
+#: quodlibet/operon/commands.py:131 quodlibet/operon/commands.py:195
+#: quodlibet/operon/commands.py:349 quodlibet/operon/commands.py:392
+#: quodlibet/operon/commands.py:460
 msgid "Show changes, don't apply them"
 msgstr "மாற்றங்களைக் காட்டு, அவற்றைப் பயன்படுத்த வேண்டாம்"
 
@@ -5264,71 +5282,71 @@ msgstr "எழுத முடியாத குறிச்சொற்கள�
 msgid "Can't copy tag {tagname} to file: {filename}"
 msgstr "கோப்புக்கு குறிச்சொல்லை {tagname} நகலெடுக்க முடியாது: {filename}"
 
-#: quodlibet/operon/commands.py:172
+#: quodlibet/operon/commands.py:190
 msgid "Edit tags in a text editor"
 msgstr "குறிச்சொற்களை உரை திருத்தியில் திருத்து"
 
-#: quodlibet/operon/commands.py:287
-msgid "Editing aborted"
-msgstr "திருத்துதல் கைவிடப்பட்டது"
-
-#: quodlibet/operon/commands.py:291
+#: quodlibet/operon/commands.py:200
 #, python-format
 msgid "Starting text editor '%(editor-name)s' failed."
 msgstr "உரை எடிட்டர் '%(editor-name)s' தோல்வியுற்றது."
 
-#: quodlibet/operon/commands.py:297
+#: quodlibet/operon/commands.py:313
+msgid "Editing aborted"
+msgstr "திருத்துதல் கைவிடப்பட்டது"
+
+#: quodlibet/operon/commands.py:320
 msgid "No changes detected"
 msgstr "எந்த மாற்றங்களும் கண்டறியப்படவில்லை"
 
-#: quodlibet/operon/commands.py:321
+#: quodlibet/operon/commands.py:344
 msgid "Set a tag and remove existing values"
 msgstr "குறிச்சொல்லை அமைத்து, இருக்கும் மதிப்புகளை அகற்றவும்"
 
-#: quodlibet/operon/commands.py:348
+#: quodlibet/operon/commands.py:371
 #, python-format
 msgid "Can not set %(tag)r for %(format)s file %(file)r"
 msgstr "%(format)s கோப்பு %(file)r க்கு %(tag)r ஐ அமைக்க முடியாது"
 
-#: quodlibet/operon/commands.py:364
+#: quodlibet/operon/commands.py:387
 msgid "Remove tags"
 msgstr "குறிச்சொற்களை அகற்று"
 
-#: quodlibet/operon/commands.py:376 quodlibet/operon/commands.py:444
+#: quodlibet/operon/commands.py:399 quodlibet/operon/commands.py:467
 msgid "Value is a regular expression"
 msgstr "மதிப்பு ஒரு வழக்கமான வெளிப்பாடு"
 
-#: quodlibet/operon/commands.py:378
+#: quodlibet/operon/commands.py:401
 msgid "Remove all tags"
 msgstr "எல்லா குறிச்சொற்களையும் அகற்று"
 
-#: quodlibet/operon/commands.py:382
+#: quodlibet/operon/commands.py:405
 msgid "Can't combine '--all' with '--regexp'"
 msgstr "'-அல்' --regexp 'உடன் இணைக்க முடியாது"
 
-#: quodlibet/operon/commands.py:416
+#: quodlibet/operon/commands.py:439
 #, python-brace-format
 msgid "Can't remove {tagname} from {filename}"
 msgstr "{filename} இலிருந்து {tagname} ஐ அகற்ற முடியாது"
 
-#: quodlibet/operon/commands.py:432
+#: quodlibet/operon/commands.py:455
 msgid "Remove a tag value"
 msgstr "குறிச்சொல் மதிப்பை அகற்று"
 
-#: quodlibet/operon/commands.py:489
+#: quodlibet/operon/commands.py:512
 msgid "Add a tag value"
 msgstr "குறிச்சொல் மதிப்பைச் சேர்க்கவும்"
 
-#: quodlibet/operon/commands.py:505 quodlibet/operon/commands.py:763
+#: quodlibet/operon/commands.py:528 quodlibet/operon/commands.py:786
 #, python-format
 msgid "Can not set %r"
 msgstr "%r ஐ அமைக்க முடியாது"
 
-#: quodlibet/operon/commands.py:517
+#: quodlibet/operon/commands.py:540
 msgid "List file information"
 msgstr "கோப்பு தகவலை பட்டியலிடுங்கள்"
 
-#: quodlibet/operon/commands.py:579
+#: quodlibet/operon/commands.py:602
 msgid ""
 "Set the provided image as primary embedded image and remove all other "
 "embedded images"
@@ -5336,53 +5354,53 @@ msgstr ""
 "வழங்கப்பட்ட படத்தை முதன்மை உட்பொதிக்கப்பட்ட படமாக அமைத்து, மற்ற அனைத்து உட்பொதிக்கப்பட்ட "
 "படங்களையும் அகற்றவும்"
 
-#: quodlibet/operon/commands.py:593
+#: quodlibet/operon/commands.py:616
 #, python-format
 msgid "Failed to load image file: %r"
 msgstr "படக் கோப்பை ஏற்றுவதில் தோல்வி: %r"
 
-#: quodlibet/operon/commands.py:601 quodlibet/operon/commands.py:631
+#: quodlibet/operon/commands.py:624 quodlibet/operon/commands.py:654
 #, python-format
 msgid "Image editing not supported for %(file_name)s (%(file_format)s)"
 msgstr "பட திருத்துதல் %(file_name)s ( %(file_format)s) க்கு ஆதரிக்கப்படவில்லை"
 
-#: quodlibet/operon/commands.py:617
+#: quodlibet/operon/commands.py:640
 msgid "Remove all embedded images"
 msgstr "உட்பொதிக்கப்பட்ட அனைத்து படங்களையும் அகற்றவும்"
 
-#: quodlibet/operon/commands.py:647
+#: quodlibet/operon/commands.py:670
 #, python-format
 msgid "Extract embedded images to %(filepath)s"
 msgstr "உட்பொதிக்கப்பட்ட படங்களை %(filepath)s வரை பிரித்தெடுக்கவும்"
 
-#: quodlibet/operon/commands.py:663
+#: quodlibet/operon/commands.py:686
 msgid ""
 "Path to where the images will be saved to (defaults to the working directory)"
 msgstr "படங்கள் சேமிக்கப்படும் இடத்திற்கான பாதை (வேலை செய்யும் கோப்பகத்திற்கு இயல்புநிலை)"
 
-#: quodlibet/operon/commands.py:724
+#: quodlibet/operon/commands.py:747
 msgid "Rename files based on tags"
 msgstr "குறிச்சொற்களின் அடிப்படையில் கோப்புகளை மறுபெயரிடுங்கள்"
 
-#: quodlibet/operon/commands.py:740
+#: quodlibet/operon/commands.py:763
 msgid "Fill tags based on the file path"
 msgstr "கோப்பு பாதையின் அடிப்படையில் குறிச்சொற்களை நிரப்பவும்"
 
-#: quodlibet/operon/commands.py:791 quodlibet/qltk/information.py:271
+#: quodlibet/operon/commands.py:814 quodlibet/qltk/information.py:271
 #: quodlibet/qltk/properties.py:95 quodlibet/qltk/renamefiles.py:266
 #: quodlibet/qltk/tagsfrompath.py:236 quodlibet/qltk/tracknumbers.py:77
 msgid "File"
 msgstr "கோப்பு"
 
-#: quodlibet/operon/commands.py:799
+#: quodlibet/operon/commands.py:822
 msgid "Fill tracknumbers for all files"
 msgstr "எல்லா கோப்புகளுக்கும் தடங்கள் நிரப்பவும்"
 
-#: quodlibet/operon/commands.py:817
+#: quodlibet/operon/commands.py:840
 msgid "Print tags based on the given pattern"
 msgstr "கொடுக்கப்பட்ட வடிவத்தின் அடிப்படையில் குறிச்சொற்களை அச்சிடுக"
 
-#: quodlibet/operon/commands.py:859
+#: quodlibet/operon/commands.py:882
 msgid "Display help information"
 msgstr "உதவி தகவலைக் காண்பி"
 
@@ -5996,7 +6014,7 @@ msgstr "தற்போது தேர்ந்தெடுக்கப்ப�
 #. Can't add the new tag.
 #: quodlibet/qltk/edittags.py:821 quodlibet/qltk/edittags.py:1006
 #: quodlibet/qltk/tagsfrompath.py:218 quodlibet/util/__init__.py:534
-#: quodlibet/util/tags.py:243
+#: quodlibet/util/tags.py:245
 msgid "Invalid tag"
 msgid_plural "Invalid tags"
 msgstr[0] "தவறான குறிச்சொல்"
@@ -6075,15 +6093,15 @@ msgstr "செயல்தவிர்"
 msgid "_Redo"
 msgstr "_ ரெடோ"
 
-#: quodlibet/qltk/exfalsowindow.py:99 quodlibet/qltk/quodlibetwindow.py:1021
+#: quodlibet/qltk/exfalsowindow.py:99 quodlibet/qltk/quodlibetwindow.py:1024
 msgid "_About"
 msgstr "பற்றி"
 
-#: quodlibet/qltk/exfalsowindow.py:103 quodlibet/qltk/quodlibetwindow.py:1045
+#: quodlibet/qltk/exfalsowindow.py:103 quodlibet/qltk/quodlibetwindow.py:1048
 msgid "_Check for Updates…"
 msgstr "புதுப்பிப்புகளை சரிபார்க்கவும்…"
 
-#: quodlibet/qltk/exfalsowindow.py:109 quodlibet/qltk/quodlibetwindow.py:973
+#: quodlibet/qltk/exfalsowindow.py:109 quodlibet/qltk/quodlibetwindow.py:976
 #: quodlibet/qltk/songsmenu.py:312
 msgid "_Plugins"
 msgstr "_Plugins"
@@ -6185,7 +6203,7 @@ msgstr "கலைஞர்கள்"
 
 #. for backwards compat
 #: quodlibet/qltk/information.py:205 quodlibet/util/tags.py:105
-#: quodlibet/util/tags.py:126
+#: quodlibet/util/tags.py:128
 msgid "performers"
 msgstr "கலைஞர்கள்"
 
@@ -6201,23 +6219,23 @@ msgid_plural "%(n)d times"
 msgstr[0] "%(n)d நேரம்"
 msgstr[1] "%(n)d முறை"
 
-#: quodlibet/qltk/information.py:234 quodlibet/util/tags.py:148
+#: quodlibet/qltk/information.py:234 quodlibet/util/tags.py:150
 msgid "added"
 msgstr "சேர்க்கப்பட்டது"
 
-#: quodlibet/qltk/information.py:235 quodlibet/util/tags.py:149
+#: quodlibet/qltk/information.py:235 quodlibet/util/tags.py:151
 msgid "last played"
 msgstr "கடைசியாக விளையாடியது"
 
-#: quodlibet/qltk/information.py:236 quodlibet/util/tags.py:159
+#: quodlibet/qltk/information.py:236 quodlibet/util/tags.py:161
 msgid "plays"
 msgstr "நாடகங்கள்"
 
-#: quodlibet/qltk/information.py:237 quodlibet/util/tags.py:160
+#: quodlibet/qltk/information.py:237 quodlibet/util/tags.py:162
 msgid "skips"
 msgstr "ச்கிப்ச்"
 
-#: quodlibet/qltk/information.py:238 quodlibet/util/tags.py:165
+#: quodlibet/qltk/information.py:238 quodlibet/util/tags.py:167
 msgid "rating"
 msgstr "செயல்வரம்பு"
 
@@ -6225,7 +6243,7 @@ msgstr "செயல்வரம்பு"
 msgid "path"
 msgstr "பாதை"
 
-#: quodlibet/qltk/information.py:262 quodlibet/util/tags.py:163
+#: quodlibet/qltk/information.py:262 quodlibet/util/tags.py:165
 msgid "length"
 msgstr "நீளம்"
 
@@ -6233,23 +6251,23 @@ msgstr "நீளம்"
 msgid "format"
 msgstr "வடிவம்"
 
-#: quodlibet/qltk/information.py:264 quodlibet/util/tags.py:173
+#: quodlibet/qltk/information.py:264 quodlibet/util/tags.py:175
 msgid "codec"
 msgstr "புரிப்பு"
 
-#: quodlibet/qltk/information.py:265 quodlibet/util/tags.py:174
+#: quodlibet/qltk/information.py:265 quodlibet/util/tags.py:176
 msgid "encoding"
 msgstr "குறியாக்கம்"
 
-#: quodlibet/qltk/information.py:266 quodlibet/util/tags.py:170
+#: quodlibet/qltk/information.py:266 quodlibet/util/tags.py:172
 msgid "bitrate"
 msgstr "பிட்ரேட்"
 
-#: quodlibet/qltk/information.py:267 quodlibet/util/tags.py:171
+#: quodlibet/qltk/information.py:267 quodlibet/util/tags.py:173
 msgid "file size"
 msgstr "கோப்பு அளவு"
 
-#: quodlibet/qltk/information.py:268 quodlibet/util/tags.py:158
+#: quodlibet/qltk/information.py:268 quodlibet/util/tags.py:160
 msgid "modified"
 msgstr "மாற்றியமைக்கப்பட்ட"
 
@@ -6778,11 +6796,11 @@ msgstr "குறிச்சொல் திருத்துதல்"
 msgid "Updating for new ratings"
 msgstr "புதிய மதிப்பீடுகளுக்கு புதுப்பித்தல்"
 
-#: quodlibet/qltk/prefs.py:784 quodlibet/qltk/quodlibetwindow.py:1059
+#: quodlibet/qltk/prefs.py:784 quodlibet/qltk/quodlibetwindow.py:1062
 msgid "_Scan Library"
 msgstr "_ச்கான் நூலகம்"
 
-#: quodlibet/qltk/prefs.py:786 quodlibet/qltk/quodlibetwindow.py:1121
+#: quodlibet/qltk/prefs.py:786 quodlibet/qltk/quodlibetwindow.py:1124
 msgid "Check for changes in your library"
 msgstr "உங்கள் நூலகத்தில் மாற்றங்களைச் சரிபார்க்கவும்"
 
@@ -6822,7 +6840,7 @@ msgstr "ச்கேன் கோப்பகங்கள்"
 msgid "Advanced"
 msgstr "மேம்பட்ட"
 
-#: quodlibet/qltk/properties.py:170 quodlibet/util/collection.py:345
+#: quodlibet/qltk/properties.py:170 quodlibet/util/collection.py:346
 #, python-format
 msgid "%(title)s and %(count)d more"
 msgid_plural "%(title)s and %(count)d more"
@@ -6904,122 +6922,127 @@ msgstr "_ இப்போது இல்லை"
 msgid "_Set Up"
 msgstr "அமைக்கவும்"
 
-#: quodlibet/qltk/quodlibetwindow.py:896
+#: quodlibet/qltk/quodlibetwindow.py:891
 msgid "Unable to add songs"
 msgstr "பாடல்களைச் சேர்க்க முடியவில்லை"
 
-#: quodlibet/qltk/quodlibetwindow.py:897 quodlibet/qltk/quodlibetwindow.py:1376
+#: quodlibet/qltk/quodlibetwindow.py:892 quodlibet/qltk/quodlibetwindow.py:1380
 #, python-format
 msgid "%s uses an unsupported protocol."
 msgstr "%s ஆதரிக்கப்படாத நெறிமுறையைப் பயன்படுத்துகிறது."
 
-#: quodlibet/qltk/quodlibetwindow.py:926
+#: quodlibet/qltk/quodlibetwindow.py:921
 msgid "_Jump to Playing Song"
 msgstr "_ பாடலை வாசிப்பதற்கு சம்ப்"
 
-#: quodlibet/qltk/quodlibetwindow.py:933
+#: quodlibet/qltk/quodlibetwindow.py:929
+#, fuzzy
+msgid "Browse to Playing _Song"
+msgstr "_ பாடலை வாசிப்பதற்கு சம்ப்"
+
+#: quodlibet/qltk/quodlibetwindow.py:936
 msgid "_File"
 msgstr "கோப்பு (_F)"
 
-#: quodlibet/qltk/quodlibetwindow.py:934
+#: quodlibet/qltk/quodlibetwindow.py:937
 msgid "_Song"
 msgstr "_Song"
 
-#: quodlibet/qltk/quodlibetwindow.py:935
+#: quodlibet/qltk/quodlibetwindow.py:938
 msgid "_View"
 msgstr "காட்சி (_V)"
 
-#: quodlibet/qltk/quodlibetwindow.py:936
+#: quodlibet/qltk/quodlibetwindow.py:939
 msgid "_Browse"
 msgstr "_ ப்ரோவ்ச்"
 
-#: quodlibet/qltk/quodlibetwindow.py:937
+#: quodlibet/qltk/quodlibetwindow.py:940
 msgid "_Control"
 msgstr "_ கன்ட்ரோல்"
 
-#: quodlibet/qltk/quodlibetwindow.py:938
+#: quodlibet/qltk/quodlibetwindow.py:941
 msgid "_Help"
 msgstr "உதவி (_H)"
 
-#: quodlibet/qltk/quodlibetwindow.py:945
+#: quodlibet/qltk/quodlibetwindow.py:948
 msgid "_Add a Folder…"
 msgstr "ஒரு கோப்புறையைச் சேர்க்கவும்…"
 
-#: quodlibet/qltk/quodlibetwindow.py:950
+#: quodlibet/qltk/quodlibetwindow.py:953
 msgid "_Add a File…"
 msgstr "ஒரு கோப்பைச் சேர்க்கவும்…"
 
-#: quodlibet/qltk/quodlibetwindow.py:955
+#: quodlibet/qltk/quodlibetwindow.py:958
 msgid "_Add a Location…"
 msgstr "ஒரு இடத்தைச் சேர்க்கவும்…"
 
-#: quodlibet/qltk/quodlibetwindow.py:987
+#: quodlibet/qltk/quodlibetwindow.py:990
 msgid "Edit Bookmarks…"
 msgstr "புக்மார்க்குகளைத் திருத்து…"
 
-#: quodlibet/qltk/quodlibetwindow.py:1007
+#: quodlibet/qltk/quodlibetwindow.py:1010
 msgid "Stop"
 msgstr "நிறுத்து"
 
-#: quodlibet/qltk/quodlibetwindow.py:1011
+#: quodlibet/qltk/quodlibetwindow.py:1014
 msgid "Stop After This Song"
 msgstr "இந்த பாடலுக்குப் பிறகு நிறுத்துங்கள்"
 
-#: quodlibet/qltk/quodlibetwindow.py:1017
+#: quodlibet/qltk/quodlibetwindow.py:1020
 msgid "_Keyboard Shortcuts"
 msgstr "விசைப்பலகை குறுக்குவழிகள்"
 
-#: quodlibet/qltk/quodlibetwindow.py:1026
+#: quodlibet/qltk/quodlibetwindow.py:1029
 msgid "Online Help"
 msgstr "நிகழ்நிலை உதவி"
 
-#: quodlibet/qltk/quodlibetwindow.py:1035
+#: quodlibet/qltk/quodlibetwindow.py:1038
 msgid "Search Help"
 msgstr "உதவி தேடல்"
 
-#: quodlibet/qltk/quodlibetwindow.py:1360
+#: quodlibet/qltk/quodlibetwindow.py:1364
 msgid "Add a Location"
 msgstr "ஒரு இடத்தைச் சேர்க்கவும்"
 
-#: quodlibet/qltk/quodlibetwindow.py:1361
+#: quodlibet/qltk/quodlibetwindow.py:1365
 msgid "Enter the location of an audio file:"
 msgstr "ஆடியோ கோப்பின் இருப்பிடத்தை உள்ளிடவும்:"
 
-#: quodlibet/qltk/quodlibetwindow.py:1369
-#: quodlibet/qltk/quodlibetwindow.py:1375
+#: quodlibet/qltk/quodlibetwindow.py:1373
+#: quodlibet/qltk/quodlibetwindow.py:1379
 msgid "Unable to add location"
 msgstr "இருப்பிடத்தைச் சேர்க்க முடியவில்லை"
 
-#: quodlibet/qltk/quodlibetwindow.py:1370
+#: quodlibet/qltk/quodlibetwindow.py:1374
 #, python-format
 msgid "%s is not a valid location."
 msgstr "%s சரியான இடம் அல்ல."
 
-#: quodlibet/qltk/quodlibetwindow.py:1385
-#: quodlibet/qltk/quodlibetwindow.py:1394
+#: quodlibet/qltk/quodlibetwindow.py:1389
+#: quodlibet/qltk/quodlibetwindow.py:1398
 msgid "Add Music"
 msgstr "இசை சேர்க்கவும்"
 
-#: quodlibet/qltk/quodlibetwindow.py:1385 quodlibet/qltk/scanbox.py:139
+#: quodlibet/qltk/quodlibetwindow.py:1389 quodlibet/qltk/scanbox.py:139
 msgid "_Add Folders"
 msgstr "கோப்புறையைச் சேர்க்கவும்"
 
-#: quodlibet/qltk/quodlibetwindow.py:1393
+#: quodlibet/qltk/quodlibetwindow.py:1397
 msgid "Music Files"
 msgstr "இசை கோப்புகள்"
 
-#: quodlibet/qltk/quodlibetwindow.py:1394
+#: quodlibet/qltk/quodlibetwindow.py:1398
 msgid "_Add Files"
 msgstr "_ADD கோப்புகள்"
 
-#: quodlibet/qltk/quodlibetwindow.py:1488
+#: quodlibet/qltk/quodlibetwindow.py:1492
 #, python-format
 msgid "Are you sure you want to enqueue %d song?"
 msgid_plural "Are you sure you want to enqueue %d songs?"
 msgstr[0] "நீங்கள் நிச்சயமாக %d பாடலை உருவாக்க விரும்புகிறீர்களா?"
 msgstr[1] "நீங்கள் நிச்சயமாக %d பாடல்களை உருவாக்க விரும்புகிறீர்களா?"
 
-#: quodlibet/qltk/quodlibetwindow.py:1501
+#: quodlibet/qltk/quodlibetwindow.py:1505
 msgid "_Enqueue"
 msgstr "_Inqueue"
 
@@ -7366,39 +7389,39 @@ msgstr "எல்லா பேன்களிலும் உள்ள அனை
 msgid "_Filter on %s"
 msgstr "%s இல் _filter"
 
-#: quodlibet/qltk/songlist.py:1221
+#: quodlibet/qltk/songlist.py:1223
 msgid "All _Headers"
 msgstr "அனைத்து _ தலர்கள்"
 
-#: quodlibet/qltk/songlist.py:1222
+#: quodlibet/qltk/songlist.py:1224
 msgid "_Track Headers"
 msgstr "_ டிராக் தலைப்புகள்"
 
-#: quodlibet/qltk/songlist.py:1223
+#: quodlibet/qltk/songlist.py:1225
 msgid "_Album Headers"
 msgstr "_ ஆல்பம் தலைப்புகள்"
 
-#: quodlibet/qltk/songlist.py:1224
+#: quodlibet/qltk/songlist.py:1226
 msgid "_People Headers"
 msgstr "_ மக்கள் தலைப்புகள்"
 
-#: quodlibet/qltk/songlist.py:1225
+#: quodlibet/qltk/songlist.py:1227
 msgid "_Date Headers"
 msgstr "_ டேட் தலைப்புகள்"
 
-#: quodlibet/qltk/songlist.py:1226
+#: quodlibet/qltk/songlist.py:1228
 msgid "_File Headers"
 msgstr "_ பைல் தலைப்புகள்"
 
-#: quodlibet/qltk/songlist.py:1227
+#: quodlibet/qltk/songlist.py:1229
 msgid "_Production Headers"
 msgstr "_ விளைவாக்கம் தலைப்புகள்"
 
-#: quodlibet/qltk/songlist.py:1241
+#: quodlibet/qltk/songlist.py:1243
 msgid "_Customize Headers…"
 msgstr "_ கச்டோமைச் தலைப்புகள்…"
 
-#: quodlibet/qltk/songlist.py:1246
+#: quodlibet/qltk/songlist.py:1248
 msgid "_Expand Column"
 msgstr "_ எக்ச்பாண்ட் நெடுவரிசை"
 
@@ -7612,15 +7635,15 @@ msgstr ""
 "\n"
 "<a href='%(url)s'> வலைத்தளம் </a> ஐப் பார்வையிடவும்"
 
-#: quodlibet/util/collection.py:341
+#: quodlibet/util/collection.py:342
 msgid "Empty Playlist"
 msgstr "வெற்று பிளேலிச்ட்"
 
-#: quodlibet/util/collection.py:441
+#: quodlibet/util/collection.py:442
 msgid "Playlists must have a name"
 msgstr "பிளேலிச்ட்களுக்கு ஒரு பெயர் இருக்க வேண்டும்"
 
-#: quodlibet/util/collection.py:652
+#: quodlibet/util/collection.py:656
 #, python-format
 msgid "A playlist named %(name)s already exists at %(path)s"
 msgstr "%(name)sற பெயரில் ஒரு பிளேலிச்ட் ஏற்கனவே %(path)s உள்ளது"
@@ -7803,7 +7826,7 @@ msgstr ""
 "%s சேமிப்பு தோல்வியுற்றது. கோப்பு படிக்க மட்டும், சிதைந்ததாக இருக்கலாம் அல்லது அதைத் "
 "திருத்த உங்களுக்கு இசைவு இல்லை."
 
-#: quodlibet/util/string/__init__.py:33 quodlibet/util/string/__init__.py:44
+#: quodlibet/util/string/__init__.py:35 quodlibet/util/string/__init__.py:57
 msgid "[Invalid Encoding]"
 msgstr "[தவறான குறியாக்கம்]"
 
@@ -7945,52 +7968,57 @@ msgstr "பதிப்பு"
 msgid "website"
 msgstr "வலைத்தளம்"
 
-#: quodlibet/util/tags.py:110
+#. Translators: a musical work, e.g. a symphony or an opera
+#: quodlibet/util/tags.py:111
+msgid "work"
+msgstr ""
+
+#: quodlibet/util/tags.py:112
 msgid "album artist"
 msgstr "ஆல்பம் கலைஞர்"
 
-#: quodlibet/util/tags.py:111
+#: quodlibet/util/tags.py:113
 msgid "BPM"
 msgstr "பிபிஎம்"
 
 #. Translators: This used to be called "part".
-#: quodlibet/util/tags.py:114 quodlibet/util/tags.py:115
+#: quodlibet/util/tags.py:116 quodlibet/util/tags.py:117
 msgid "disc subtitle"
 msgstr "வட்டு வசன வரிகள்"
 
-#: quodlibet/util/tags.py:116 quodlibet/util/tags.py:150
+#: quodlibet/util/tags.py:118 quodlibet/util/tags.py:152
 msgid "disc"
 msgstr "வட்டு"
 
-#: quodlibet/util/tags.py:117 quodlibet/util/tags.py:152
+#: quodlibet/util/tags.py:119 quodlibet/util/tags.py:154
 msgid "track"
 msgstr "மின்தடம்"
 
-#: quodlibet/util/tags.py:118
+#: quodlibet/util/tags.py:120
 msgid "label ID"
 msgstr "சிட்டை ஐடி"
 
-#: quodlibet/util/tags.py:119
+#: quodlibet/util/tags.py:121
 msgid "original release date"
 msgstr "அசல் வெளியீட்டு தேதி"
 
-#: quodlibet/util/tags.py:120
+#: quodlibet/util/tags.py:122
 msgid "original album"
 msgstr "அசல் ஆல்பம்"
 
-#: quodlibet/util/tags.py:121
+#: quodlibet/util/tags.py:123
 msgid "original artist"
 msgstr "அசல் கலைஞர்"
 
-#: quodlibet/util/tags.py:122
+#: quodlibet/util/tags.py:124
 msgid "recording date"
 msgstr "பதிவு செய்யும் தேதி"
 
-#: quodlibet/util/tags.py:123
+#: quodlibet/util/tags.py:125
 msgid "release country"
 msgstr "வெளியீட்டு நாடு"
 
-#: quodlibet/util/tags.py:124
+#: quodlibet/util/tags.py:126
 msgid "initial key"
 msgstr "தொடக்க விசை"
 
@@ -7998,131 +8026,131 @@ msgstr "தொடக்க விசை"
 #. Note: picard has changed musicbrainz_trackid to mean release track.
 #. We can't do that because of existing libraries, so use a new
 #. musicbrainz_releastrackid instead.
-#: quodlibet/util/tags.py:131
+#: quodlibet/util/tags.py:133
 msgid "MusicBrainz recording ID"
 msgstr "மியூசிக் பிரேன்ச் ரெக்கார்டிங் ஐடி"
 
-#: quodlibet/util/tags.py:132
+#: quodlibet/util/tags.py:134
 msgid "MusicBrainz release track ID"
 msgstr "மியூசிக் பிரேன்ச் வெளியீட்டு டிராக் ஐடி"
 
-#: quodlibet/util/tags.py:133
+#: quodlibet/util/tags.py:135
 msgid "MusicBrainz release ID"
 msgstr "மியூசிக்ர்ரெய்ன்ச் வெளியீட்டு ஐடி"
 
-#: quodlibet/util/tags.py:134
+#: quodlibet/util/tags.py:136
 msgid "MusicBrainz artist ID"
 msgstr "மியூசிக் பிரேன்ச் கலைஞர் ஐடி"
 
-#: quodlibet/util/tags.py:135
+#: quodlibet/util/tags.py:137
 msgid "MusicBrainz release artist ID"
 msgstr "மியூசிக் பிரேன்ச் வெளியீட்டு கலைஞர் ஐடி"
 
-#: quodlibet/util/tags.py:136
+#: quodlibet/util/tags.py:138
 msgid "MusicBrainz TRM ID"
 msgstr "மியூசிக் பிரேன்ச் டிஎம் ஐடி"
 
-#: quodlibet/util/tags.py:137
+#: quodlibet/util/tags.py:139
 msgid "MusicIP PUID"
 msgstr "மியூசிக் மரங்கள்"
 
-#: quodlibet/util/tags.py:138
+#: quodlibet/util/tags.py:140
 msgid "MusicBrainz album status"
 msgstr "மியூசிக் ப்ரெய்ன்ச் ஆல்பம்"
 
-#: quodlibet/util/tags.py:139
+#: quodlibet/util/tags.py:141
 msgid "MusicBrainz album type"
 msgstr "மியூசிக் பிரேன்ச் ஆல்பம் வகை"
 
-#: quodlibet/util/tags.py:140
+#: quodlibet/util/tags.py:142
 msgid "MusicBrainz release group ID"
 msgstr "மியூசிக் பிரேன்ச் வெளியீட்டு குழு ஐடி"
 
 #. Translators: "gain" means a volume adjustment, not "to acquire".
-#: quodlibet/util/tags.py:142
+#: quodlibet/util/tags.py:144
 msgid "track gain"
 msgstr "தடமறிதல்"
 
-#: quodlibet/util/tags.py:143
+#: quodlibet/util/tags.py:145
 msgid "track peak"
 msgstr "ட்ராக் பீக்"
 
 #. Translators: "gain" means a volume adjustment, not "to acquire".
-#: quodlibet/util/tags.py:145
+#: quodlibet/util/tags.py:147
 msgid "album gain"
 msgstr "ஆல்பம் ஆதாயம்"
 
-#: quodlibet/util/tags.py:146
+#: quodlibet/util/tags.py:148
 msgid "album peak"
 msgstr "ஆல்பம் உச்சம்"
 
-#: quodlibet/util/tags.py:147
+#: quodlibet/util/tags.py:149
 msgid "reference loudness"
 msgstr "குறிப்பு ஒலி"
 
-#: quodlibet/util/tags.py:151
+#: quodlibet/util/tags.py:153
 msgid "discs"
 msgstr "வட்டுகள்"
 
-#: quodlibet/util/tags.py:153
+#: quodlibet/util/tags.py:155
 msgid "tracks"
 msgstr "தடங்கள்"
 
-#: quodlibet/util/tags.py:154
+#: quodlibet/util/tags.py:156
 msgid "last started"
 msgstr "கடைசியாக தொடங்கியது"
 
-#: quodlibet/util/tags.py:155
+#: quodlibet/util/tags.py:157
 msgid "full name"
 msgstr "முழு பெயர்"
 
-#: quodlibet/util/tags.py:162
+#: quodlibet/util/tags.py:164
 msgid "mount point"
 msgstr "மவுண்ட் புள்ளி"
 
-#: quodlibet/util/tags.py:164
+#: quodlibet/util/tags.py:166
 msgid "people"
 msgstr "மக்கள்"
 
-#: quodlibet/util/tags.py:166
+#: quodlibet/util/tags.py:168
 msgid "year"
 msgstr "ஆண்டு"
 
-#: quodlibet/util/tags.py:167
+#: quodlibet/util/tags.py:169
 msgid "original release year"
 msgstr "அசல் வெளியீட்டு ஆண்டு"
 
-#: quodlibet/util/tags.py:168
+#: quodlibet/util/tags.py:170
 msgid "bookmark"
 msgstr "புத்தககுறி"
 
-#: quodlibet/util/tags.py:169
+#: quodlibet/util/tags.py:171
 msgid "bitdepth"
 msgstr "பிட்டெப்ட்"
 
-#: quodlibet/util/tags.py:172
+#: quodlibet/util/tags.py:174
 msgid "file format"
 msgstr "கோப்பு வடிவம்"
 
-#: quodlibet/util/tags.py:175
+#: quodlibet/util/tags.py:177
 msgid "playlists"
 msgstr "பிளேலிச்ட்கள்"
 
-#: quodlibet/util/tags.py:176
+#: quodlibet/util/tags.py:178
 msgid "sample rate"
 msgstr "மாதிரி வீதம்"
 
-#: quodlibet/util/tags.py:177
+#: quodlibet/util/tags.py:179
 msgid "channel count"
 msgstr "சேனல் எண்ணிக்கை"
 
 #. Translators: e.g. "artist (sort)"
-#: quodlibet/util/tags.py:267
+#: quodlibet/util/tags.py:269
 msgid "sort"
 msgstr "வரிசைப்படுத்து"
 
 #. Translators: e.g. "performer (roles)"
-#: quodlibet/util/tags.py:275
+#: quodlibet/util/tags.py:277
 msgid "roles"
 msgstr "பாத்திரங்கள்"
 
@@ -8203,6 +8231,9 @@ msgstr "ஆல்பம் பட்டியல்"
 #, fuzzy
 msgid "Track list"
 msgstr "ட்ராக் பட்டியல்"
+
+#~ msgid "_Embed Current Image"
+#~ msgstr "_ தற்போதைய படத்தை உருவாக்குதல்"
 
 #~ msgid ""
 #~ "The album art image file(s) to use when available (supports wildcards). "

@@ -7,8 +7,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"PO-Revision-Date: 2026-09-14 09:51+0000\n"
-"Last-Translator: Marc Riera <marcriera@softcatala.org>\n"
+"PO-Revision-Date: 2026-12-18 21:51+0000\n"
+"Last-Translator: Marc Riera <marcriera@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Catalan <https://hosted.weblate.org/projects/quodlibet/"
 "quodlibet/ca/>\n"
 "Language: ca\n"
@@ -16,7 +16,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 2026.10.dev0\n"
+"X-Generator: Weblate 2027.1.0.dev0\n"
 
 #: quodlibet/browsers/albums/main.py:222
 msgid "_Title"
@@ -56,8 +56,8 @@ msgid "Sort _by…"
 msgstr "Or_dena per…"
 
 #: quodlibet/browsers/albums/main.py:263 quodlibet/browsers/paned/prefs.py:205
-#: quodlibet/browsers/playlists/main.py:711 quodlibet/qltk/exfalsowindow.py:113
-#: quodlibet/qltk/pluginwin.py:359 quodlibet/qltk/quodlibetwindow.py:967
+#: quodlibet/browsers/playlists/main.py:728 quodlibet/qltk/exfalsowindow.py:113
+#: quodlibet/qltk/pluginwin.py:359 quodlibet/qltk/quodlibetwindow.py:970
 msgid "_Preferences"
 msgstr "_Preferències"
 
@@ -97,9 +97,9 @@ msgstr "Cançons sense àlbum"
 
 #: quodlibet/browsers/albums/prefs.py:48
 #: quodlibet/browsers/covergrid/prefs.py:50
-#: quodlibet/browsers/playlists/prefs.py:37
+#: quodlibet/browsers/playlists/prefs.py:38
 #: quodlibet/ext/songsmenu/brainz/widgets.py:105
-#: quodlibet/qltk/information.py:339 quodlibet/util/collection.py:261
+#: quodlibet/qltk/information.py:339 quodlibet/util/collection.py:262
 #, python-format
 msgid "%d track"
 msgid_plural "%d tracks"
@@ -109,7 +109,7 @@ msgstr[1] "%d pistes"
 #: quodlibet/browsers/albums/prefs.py:49
 #: quodlibet/browsers/covergrid/prefs.py:51
 #: quodlibet/ext/songsmenu/brainz/widgets.py:104
-#: quodlibet/qltk/information.py:338 quodlibet/util/collection.py:266
+#: quodlibet/qltk/information.py:338 quodlibet/util/collection.py:267
 #, python-format
 msgid "%d disc"
 msgid_plural "%d discs"
@@ -135,6 +135,7 @@ msgstr "La _cerca en línia inclou persones"
 
 #: quodlibet/browsers/albums/prefs.py:79
 #: quodlibet/browsers/covergrid/prefs.py:117
+#: quodlibet/browsers/playlists/prefs.py:65
 #: quodlibet/ext/songsmenu/cover_download.py:337
 msgid "Options"
 msgstr "Opcions"
@@ -146,7 +147,7 @@ msgstr "Visualització de l'àlbum"
 
 #: quodlibet/browsers/albums/prefs.py:86
 #: quodlibet/browsers/covergrid/prefs.py:124
-#: quodlibet/browsers/playlists/prefs.py:60
+#: quodlibet/browsers/playlists/prefs.py:71
 #: quodlibet/ext/songsmenu/albumart.py:227
 #: quodlibet/ext/songsmenu/duplicates.py:347
 #: quodlibet/ext/songsmenu/filterall.py:48 quodlibet/qltk/bookmarks.py:120
@@ -164,7 +165,7 @@ msgstr "Navegador de la biblioteca"
 #: quodlibet/browsers/_base.py:269 quodlibet/ext/songsmenu/console.py:46
 #: quodlibet/ext/songsmenu/refresh.py:30 quodlibet/qltk/exfalsowindow.py:254
 #: quodlibet/qltk/information.py:520 quodlibet/qltk/maskedbox.py:66
-#: quodlibet/util/collection.py:556
+#: quodlibet/util/collection.py:560
 #, python-format
 msgid "%d song"
 msgid_plural "%d songs"
@@ -202,9 +203,9 @@ msgstr "_Personalitzat"
 
 #: quodlibet/browsers/collection/prefs.py:88 quodlibet/browsers/iradio.py:377
 #: quodlibet/browsers/paned/prefs.py:121
-#: quodlibet/browsers/playlists/menu.py:86 quodlibet/browsers/podcasts.py:247
+#: quodlibet/browsers/playlists/menu.py:88 quodlibet/browsers/podcasts.py:258
 #: quodlibet/qltk/bookmarks.py:79 quodlibet/qltk/cbes.py:56
-#: quodlibet/qltk/edittags.py:335 quodlibet/qltk/quodlibetwindow.py:1362
+#: quodlibet/qltk/edittags.py:335 quodlibet/qltk/quodlibetwindow.py:1366
 #: quodlibet/qltk/scanbox.py:67
 msgid "_Add"
 msgstr "_Afegeix"
@@ -212,7 +213,7 @@ msgstr "_Afegeix"
 #. Remove button
 #: quodlibet/browsers/collection/prefs.py:92
 #: quodlibet/browsers/paned/prefs.py:125
-#: quodlibet/browsers/playlists/menu.py:87
+#: quodlibet/browsers/playlists/menu.py:89
 #: quodlibet/ext/playlist/remove_duplicates.py:67
 #: quodlibet/qltk/bookmarks.py:116 quodlibet/qltk/bookmarks.py:146
 #: quodlibet/qltk/cbes.py:84 quodlibet/qltk/cbes.py:91
@@ -249,7 +250,7 @@ msgstr "_Aplica"
 
 #: quodlibet/browsers/collection/prefs.py:197
 #: quodlibet/browsers/paned/prefs.py:254
-#: quodlibet/browsers/playlists/menu.py:85 quodlibet/errorreport/ui.py:105
+#: quodlibet/browsers/playlists/menu.py:87 quodlibet/errorreport/ui.py:105
 #: quodlibet/ext/events/synchronize_to_device.py:437
 #: quodlibet/ext/playlist/export_to_folder.py:40
 #: quodlibet/ext/playlist/export_to_sonos.py:95
@@ -270,7 +271,7 @@ msgstr "_Aplica"
 #: quodlibet/qltk/_editutils.py:40 quodlibet/qltk/getstring.py:33
 #: quodlibet/qltk/maskedbox.py:27 quodlibet/qltk/matchdialog.py:82
 #: quodlibet/qltk/msg.py:71 quodlibet/qltk/msg.py:113 quodlibet/qltk/msg.py:128
-#: quodlibet/qltk/quodlibetwindow.py:1500 quodlibet/qltk/ratingsmenu.py:39
+#: quodlibet/qltk/quodlibetwindow.py:1504 quodlibet/qltk/ratingsmenu.py:39
 #: quodlibet/qltk/scanbox.py:154 quodlibet/update.py:97
 msgid "_Cancel"
 msgstr "_Cancel·la"
@@ -569,9 +570,9 @@ msgstr "Nave_gador dividit"
 msgid "Select _All"
 msgstr "Seleccion_a-ho tot"
 
-#: quodlibet/browsers/paned/models.py:79 quodlibet/browsers/podcasts.py:54
-#: quodlibet/browsers/podcasts.py:66 quodlibet/browsers/podcasts.py:68
-#: quodlibet/browsers/podcasts.py:181
+#: quodlibet/browsers/paned/models.py:79 quodlibet/browsers/podcasts.py:65
+#: quodlibet/browsers/podcasts.py:77 quodlibet/browsers/podcasts.py:79
+#: quodlibet/browsers/podcasts.py:192
 #: quodlibet/ext/songsmenu/fingerprint/search.py:46
 #: quodlibet/order/__init__.py:31 quodlibet/qltk/information.py:221
 #: quodlibet/qltk/information.py:227 quodlibet/qltk/information.py:248
@@ -622,7 +623,7 @@ msgid "Equal pane width"
 msgstr "Iguala l'amplada de les subfinestres"
 
 #: quodlibet/browsers/playlists/main.py:53
-#: quodlibet/browsers/playlists/main.py:639 quodlibet/qltk/pluginwin.py:37
+#: quodlibet/browsers/playlists/main.py:656 quodlibet/qltk/pluginwin.py:37
 msgid "Playlists"
 msgstr "Llistes de reproducció"
 
@@ -630,81 +631,89 @@ msgstr "Llistes de reproducció"
 msgid "_Playlists"
 msgstr "Llistes de re_producció"
 
-#: quodlibet/browsers/playlists/main.py:170
+#: quodlibet/browsers/playlists/main.py:187
 msgid "_Remove from Playlist"
 msgstr "Sup_rimeix de la llista de reproducció"
 
-#: quodlibet/browsers/playlists/main.py:212 quodlibet/qltk/data_editors.py:95
+#: quodlibet/browsers/playlists/main.py:229 quodlibet/qltk/data_editors.py:95
 msgid "_New"
 msgstr "_Crea"
 
-#: quodlibet/browsers/playlists/main.py:214
+#: quodlibet/browsers/playlists/main.py:231
 msgid "_Import…"
 msgstr "_Importa…"
 
-#: quodlibet/browsers/playlists/main.py:470
+#: quodlibet/browsers/playlists/main.py:487
 msgid "Unable to import playlist"
 msgstr "No es pot importar la llista de reproducció"
 
-#: quodlibet/browsers/playlists/main.py:472
+#: quodlibet/browsers/playlists/main.py:489
 msgid "Quod Libet can only import playlists in the M3U/M3U8 and PLS formats."
 msgstr ""
 "El Quod Libet només pot importar llistes de reproducció en els formats M3U/"
 "M3U8 i PLS."
 
-#: quodlibet/browsers/playlists/main.py:516
-#: quodlibet/browsers/playlists/util.py:42 quodlibet/browsers/podcasts.py:499
+#: quodlibet/browsers/playlists/main.py:533
+#: quodlibet/browsers/playlists/util.py:42 quodlibet/browsers/podcasts.py:510
 #: quodlibet/qltk/delete.py:147 quodlibet/qltk/filesel.py:254
 #: quodlibet/qltk/lyrics.py:36 quodlibet/qltk/maskedbox.py:28
 #: quodlibet/qltk/songsmenu.py:464
 msgid "_Delete"
 msgstr "_Suprimeix"
 
-#: quodlibet/browsers/playlists/main.py:523
+#: quodlibet/browsers/playlists/main.py:540
 msgid "_Rename"
 msgstr "Can_via el nom"
 
-#: quodlibet/browsers/playlists/main.py:624
+#: quodlibet/browsers/playlists/main.py:641
 msgid "Unable to rename playlist"
 msgstr "No es pot canviar el nom de la llista de reproducció"
 
-#: quodlibet/browsers/playlists/main.py:640
+#: quodlibet/browsers/playlists/main.py:657
 msgid "Import Playlist"
 msgstr "Importació d'una llista de reproducció"
 
-#: quodlibet/browsers/playlists/main.py:640
+#: quodlibet/browsers/playlists/main.py:657
 msgid "_Import"
 msgstr "_Importa"
 
-#: quodlibet/browsers/playlists/menu.py:22
+#: quodlibet/browsers/playlists/menu.py:23
 msgid "_New Playlist…"
 msgstr "_Crea una llista de reproducció…"
 
-#: quodlibet/browsers/playlists/menu.py:75
+#: quodlibet/browsers/playlists/menu.py:77
 #, python-format
 msgid "What do you want to do with that %d song?"
 msgid_plural "What do you want to do with those %d songs?"
 msgstr[0] "Què voleu fer amb %d cançó?"
 msgstr[1] "Què voleu fer amb aquestes %d cançons?"
 
-#: quodlibet/browsers/playlists/menu.py:80
+#: quodlibet/browsers/playlists/menu.py:82
 #, python-format
 msgid "Confirm action for playlist \"%s\""
 msgstr "Confirmeu l'acció per a la llista de reproducció «%s»"
 
-#: quodlibet/browsers/playlists/prefs.py:18
+#: quodlibet/browsers/playlists/prefs.py:19
 msgid "empty"
 msgstr "buida"
 
-#: quodlibet/browsers/playlists/prefs.py:41
+#: quodlibet/browsers/playlists/prefs.py:42
 msgid "Example Playlist"
 msgstr "Exemple de llista de reproducció"
 
-#: quodlibet/browsers/playlists/prefs.py:51
+#: quodlibet/browsers/playlists/prefs.py:52
 msgid "Playlist Browser Preferences"
 msgstr "Preferències del navegador de llistes de reproducció"
 
-#: quodlibet/browsers/playlists/prefs.py:56
+#: quodlibet/browsers/playlists/prefs.py:58
+msgid "Sort playlists in _descending order"
+msgstr ""
+
+#: quodlibet/browsers/playlists/prefs.py:62
+msgid "Also applies to the playlists menu of songs"
+msgstr ""
+
+#: quodlibet/browsers/playlists/prefs.py:67
 msgid "Playlist display"
 msgstr "Visualització de la llista de reproducció"
 
@@ -733,7 +742,7 @@ msgid "_Add Tracks"
 msgstr "_Afegeix pistes"
 
 #: quodlibet/browsers/playlists/util.py:75
-#: quodlibet/browsers/playlists/util.py:165 quodlibet/util/collection.py:613
+#: quodlibet/browsers/playlists/util.py:165 quodlibet/util/collection.py:617
 msgid "New Playlist"
 msgstr "Llista de reproducció nova"
 
@@ -756,53 +765,53 @@ msgstr ""
 "\n"
 "S'han afegit %(current)d/%(total)d cançons."
 
-#: quodlibet/browsers/podcasts.py:245
+#: quodlibet/browsers/podcasts.py:256
 msgid "New Feed"
 msgstr "Canal nou"
 
-#: quodlibet/browsers/podcasts.py:246
+#: quodlibet/browsers/podcasts.py:257
 msgid "Enter the podcast / audio feed location:"
 msgstr "Introduïu la ubicació del pòdcast o del canal d'àudio:"
 
-#: quodlibet/browsers/podcasts.py:318
+#: quodlibet/browsers/podcasts.py:329
 msgid "Podcasts"
 msgstr "Pòdcasts"
 
-#: quodlibet/browsers/podcasts.py:319
+#: quodlibet/browsers/podcasts.py:330
 msgid "_Podcasts"
 msgstr "_Pòdcasts"
 
-#: quodlibet/browsers/podcasts.py:421
+#: quodlibet/browsers/podcasts.py:432
 msgid "_Add Feed…"
 msgstr "_Afegeix un canal…"
 
-#: quodlibet/browsers/podcasts.py:489 quodlibet/qltk/filesel.py:257
+#: quodlibet/browsers/podcasts.py:500 quodlibet/qltk/filesel.py:257
 #: quodlibet/qltk/pluginwin.py:425
 msgid "_Refresh"
 msgstr "_Actualitza"
 
-#: quodlibet/browsers/podcasts.py:491
+#: quodlibet/browsers/podcasts.py:502
 msgid "Search source for new episodes"
 msgstr "Cerca nous episodis a la font"
 
-#: quodlibet/browsers/podcasts.py:494
+#: quodlibet/browsers/podcasts.py:505
 msgid "_Rebuild"
 msgstr "_Reconstrueix"
 
-#: quodlibet/browsers/podcasts.py:496
+#: quodlibet/browsers/podcasts.py:507
 msgid "Remove all existing episodes then reload from source"
 msgstr ""
 "Suprimeix tots els episodis existents i torna a carregar des de la font"
 
-#: quodlibet/browsers/podcasts.py:501
+#: quodlibet/browsers/podcasts.py:512
 msgid "Remove this podcast and its episodes"
 msgstr "Suprimeix aquest pòdcast i els episodis"
 
-#: quodlibet/browsers/podcasts.py:565
+#: quodlibet/browsers/podcasts.py:576
 msgid "Unable to add feed"
 msgstr "No es pot afegir el canal"
 
-#: quodlibet/browsers/podcasts.py:567
+#: quodlibet/browsers/podcasts.py:578
 #, python-format
 msgid ""
 "%s could not be added. The server may be down, or the location may not be a "
@@ -811,7 +820,7 @@ msgstr ""
 "No s'ha pogut afegir %s. És possible que el servidor estigui caigut, o que "
 "la ubicació no sigui un pòdcast o canal d'àudio."
 
-#: quodlibet/browsers/podcasts.py:589
+#: quodlibet/browsers/podcasts.py:600
 msgid ""
 "The current audio backend does not support URLs, Podcast browser disabled."
 msgstr ""
@@ -895,253 +904,262 @@ msgstr "Introduïu el codi d'autenticació de Soundcloud:"
 msgid "Quod Libet is not running (add '--run' to start it)"
 msgstr "El Quod Libet no s'està executant (afegiu «--run» per a iniciar-lo)"
 
-#: quodlibet/cli.py:116
+#: quodlibet/cli.py:117
 msgid "a music library and player"
 msgstr "una biblioteca de música i reproductor"
 
-#: quodlibet/cli.py:116
+#: quodlibet/cli.py:117
 msgid "[option]"
 msgstr "[opció]"
 
-#: quodlibet/cli.py:119
+#: quodlibet/cli.py:120
 msgid "Print the playing song and exit"
 msgstr "Mostra la cançó en reproducció i surt"
 
-#: quodlibet/cli.py:120
+#: quodlibet/cli.py:121
 msgid "Begin playing immediately"
 msgstr "Comença a reproduir immediatament"
 
-#: quodlibet/cli.py:121
+#: quodlibet/cli.py:122
 msgid "Don't show any windows on start"
 msgstr "No mostris cap finestra en iniciar"
 
-#: quodlibet/cli.py:124
+#: quodlibet/cli.py:125
 msgid "Jump to next song"
 msgstr "Salta a la cançó següent"
 
-#: quodlibet/cli.py:125
+#: quodlibet/cli.py:126
 msgid "Jump to previous song or restart if near the beginning"
 msgstr "Salta a la cançó anterior o reinicia si és a prop de l'inici"
 
-#: quodlibet/cli.py:126
+#: quodlibet/cli.py:127
 msgid "Jump to previous song"
 msgstr "Salta a la cançó anterior"
 
-#: quodlibet/cli.py:127
+#: quodlibet/cli.py:128
 msgid "Start playback"
 msgstr "Inicia la reproducció"
 
-#: quodlibet/cli.py:128
+#: quodlibet/cli.py:129
 msgid "Pause playback"
 msgstr "Posa en pausa la reproducció"
 
-#: quodlibet/cli.py:129
+#: quodlibet/cli.py:130
 msgid "Toggle play/pause mode"
 msgstr "Activa o desactiva el mode de reproducció/pausa"
 
-#: quodlibet/cli.py:130
+#: quodlibet/cli.py:131
 msgid "Stop playback"
 msgstr "Atura la reproducció"
 
-#: quodlibet/cli.py:131
+#: quodlibet/cli.py:132
 msgid "Turn up volume"
 msgstr "Apuja el volum"
 
-#: quodlibet/cli.py:132
+#: quodlibet/cli.py:133
 msgid "Turn down volume"
 msgstr "Abaixa el volum"
 
-#: quodlibet/cli.py:133
+#: quodlibet/cli.py:134
 msgid "Increase rating of playing song by one star"
 msgstr "Augmenta una estrella la valoració de la cançó en reproducció."
 
-#: quodlibet/cli.py:134
+#: quodlibet/cli.py:135
 msgid "Decrease rating of playing song by one star"
 msgstr "Disminueix una estrella la valoració de la cançó en reproducció."
 
-#: quodlibet/cli.py:135
+#: quodlibet/cli.py:136
 msgid "Print player status"
 msgstr "Mostra l'estat del reproductor"
 
-#: quodlibet/cli.py:136
+#: quodlibet/cli.py:137
 msgid "Hide main window"
 msgstr "Amaga la finestra principal"
 
-#: quodlibet/cli.py:137
+#: quodlibet/cli.py:138
 msgid "Show main window"
 msgstr "Mostra la finestra principal"
 
-#: quodlibet/cli.py:138
+#: quodlibet/cli.py:139
 msgid "Toggle main window visibility"
 msgstr "Canvia la visibilitat de la finestra principal"
 
-#: quodlibet/cli.py:139
+#: quodlibet/cli.py:140
 msgid "Focus the running player"
 msgstr "Posa el focus en el reproductor en execució"
 
-#: quodlibet/cli.py:140
+#: quodlibet/cli.py:141
 msgid "Remove active browser filters"
 msgstr "Suprimeix els filtres actius del navegador"
 
-#: quodlibet/cli.py:141
+#: quodlibet/cli.py:142
 msgid "Refresh and rescan library"
 msgstr "Actualitza i torna a analitzar la biblioteca"
 
-#: quodlibet/cli.py:142
+#: quodlibet/cli.py:143
 msgid "List available browsers"
 msgstr "Enumera els navegadors disponibles"
 
-#: quodlibet/cli.py:143
+#: quodlibet/cli.py:144
 msgid "Print the current playlist"
 msgstr "Mostra la llista de reproducció actual"
 
-#: quodlibet/cli.py:144
+#: quodlibet/cli.py:145
 msgid "Print the contents of the queue"
 msgstr "Mostra el contingut de la cua"
 
-#: quodlibet/cli.py:145
+#: quodlibet/cli.py:146
 msgid "Print the active text query"
 msgstr "Mostra la consulta de text activa"
 
-#: quodlibet/cli.py:146
+#: quodlibet/cli.py:147
 msgid "Start without plugins"
 msgstr "Inicia sense connectors"
 
-#: quodlibet/cli.py:147
+#: quodlibet/cli.py:148
 msgid "Start Quod Libet if it isn't running"
 msgstr "Inicia el Quod Libet si no s'està executant"
 
-#: quodlibet/cli.py:148
+#: quodlibet/cli.py:149
 msgid "Exit Quod Libet"
 msgstr "Surt del Quod Libet"
 
-#: quodlibet/cli.py:153
+#: quodlibet/cli.py:154
 msgid "Seek within the playing song"
 msgstr "Cerca a la cançó en reproducció"
 
-#: quodlibet/cli.py:153
+#: quodlibet/cli.py:154
 msgid "[+|-][HH:]MM:SS"
 msgstr "[+|-][HH:]MM:SS"
 
-#: quodlibet/cli.py:154
+#: quodlibet/cli.py:155
 msgid "Set or toggle shuffle mode"
 msgstr "Defineix o canvia el mode aleatori"
 
-#: quodlibet/cli.py:155
+#: quodlibet/cli.py:156
 msgid "Set shuffle mode type"
 msgstr "Defineix el tipus de mode aleatori"
 
-#: quodlibet/cli.py:156
+#: quodlibet/cli.py:157
 msgid "Turn repeat off, on, or toggle it"
 msgstr "Desactiva, activa o canvia la repetició"
 
-#: quodlibet/cli.py:157
+#: quodlibet/cli.py:158
 msgid "Set repeat mode type"
 msgstr "Defineix el tipus de mode de repetició"
 
-#: quodlibet/cli.py:158
+#: quodlibet/cli.py:159
 msgid "Set the volume"
 msgstr "Ajusta el volum"
 
-#: quodlibet/cli.py:159
+#: quodlibet/cli.py:160
 msgid "Search your audio library"
 msgstr "Cerca a la biblioteca d'àudio"
 
-#: quodlibet/cli.py:159 quodlibet/cli.py:171 quodlibet/cli.py:178
-#: quodlibet/cli.py:182
+#: quodlibet/cli.py:160 quodlibet/cli.py:172 quodlibet/cli.py:179
+#: quodlibet/cli.py:183
 msgid "query"
 msgstr "consulta"
 
-#: quodlibet/cli.py:160
+#: quodlibet/cli.py:161
 msgid "Play a file"
 msgstr "Reprodueix un fitxer"
 
-#: quodlibet/cli.py:160 quodlibet/cli.py:171 quodlibet/cli.py:182
+#: quodlibet/cli.py:161 quodlibet/cli.py:172 quodlibet/cli.py:183
 msgctxt "command"
 msgid "filename"
 msgstr "nom del fitxer"
 
-#: quodlibet/cli.py:161
+#: quodlibet/cli.py:162
 msgid "Set rating of playing song"
 msgstr "Defineix la valoració de la cançó en reproducció"
 
-#: quodlibet/cli.py:162
+#: quodlibet/cli.py:163
 msgid "Set the current browser"
 msgstr "Defineix el navegador actual"
 
-#: quodlibet/cli.py:163
+#: quodlibet/cli.py:164
 msgid "Stop after the playing song"
 msgstr "Atura la reproducció després de la cançó actual"
 
-#: quodlibet/cli.py:164
+#: quodlibet/cli.py:165
 msgid "Open a new browser"
 msgstr "Obre un navegador nou"
 
-#: quodlibet/cli.py:165
+#: quodlibet/cli.py:166
 msgid "Show or hide the queue"
 msgstr "Mostra o amaga la cua"
 
-#: quodlibet/cli.py:166
+#: quodlibet/cli.py:167
 msgid "Filter on a random value"
 msgstr "Filtra per un valor aleatori"
 
-#: quodlibet/cli.py:166
+#: quodlibet/cli.py:167
 msgctxt "command"
 msgid "tag"
 msgstr "etiqueta"
 
-#: quodlibet/cli.py:167
+#: quodlibet/cli.py:168
 msgid "Filter on a tag value"
 msgstr "Filtra per un valor d'etiqueta"
 
-#: quodlibet/cli.py:167
+#: quodlibet/cli.py:168
 msgid "tag=value"
 msgstr "etiqueta=valor"
 
-#: quodlibet/cli.py:170
+#: quodlibet/cli.py:171
 msgid "Enqueue a file or query"
 msgstr "Afegeix un fitxer o consulta a la cua"
 
-#: quodlibet/cli.py:175
+#: quodlibet/cli.py:176
 msgid "Enqueue comma-separated files"
 msgstr "Afegeix fitxers separats per comes a la cua"
 
-#: quodlibet/cli.py:176 quodlibet/util/tags.py:156
+#: quodlibet/cli.py:177 quodlibet/util/tags.py:158
 msgid "filename"
 msgstr "nom del fitxer"
 
-#: quodlibet/cli.py:178
+#: quodlibet/cli.py:179
 msgid "Print filenames of results of query to stdout"
 msgstr ""
 "Envia els noms dels fitxers dels resultats de la consulta a la sortida "
 "estàndard"
 
-#: quodlibet/cli.py:181
+#: quodlibet/cli.py:182
 msgid "Unqueue a file or query"
 msgstr "Suprimeix un fitxer o consulta de la cua"
 
-#: quodlibet/cli.py:184
+#: quodlibet/cli.py:185
 msgid "Add a file or directory to the library"
 msgstr "Afegeix un fitxer o carpeta a la biblioteca"
 
-#: quodlibet/cli.py:184 quodlibet/util/tags.py:101
+#: quodlibet/cli.py:185 quodlibet/util/tags.py:101
 msgid "location"
 msgstr "ubicació"
 
-#: quodlibet/cli.py:185
+#: quodlibet/cli.py:186
 msgid "Set template for --print-* commands"
 msgstr "Defineix la plantilla per a les ordres --print-*"
 
-#: quodlibet/cli.py:185 quodlibet/ext/songsmenu/custom_commands.py:57
+#: quodlibet/cli.py:186 quodlibet/ext/songsmenu/custom_commands.py:57
 msgid "pattern"
 msgstr "patró"
 
-#: quodlibet/cli.py:249
+#: quodlibet/cli.py:187
+#, fuzzy
+msgid "Set paned browser panes"
+msgstr "Obre un navegador nou"
+
+#: quodlibet/cli.py:187
+msgid "set-panes"
+msgstr ""
+
+#: quodlibet/cli.py:251
 #, python-format
 msgid "Invalid argument for '%s'."
 msgstr "L'argument per a «%s» no és vàlid."
 
-#: quodlibet/cli.py:250 quodlibet/util/__init__.py:194
+#: quodlibet/cli.py:252 quodlibet/util/__init__.py:194
 #, python-format
 msgid "Try %s --help."
 msgstr "Proveu %s --help."
@@ -1211,7 +1229,7 @@ msgstr "Dades que s'enviaran:"
 msgid "an audio tag editor"
 msgstr "un editor d'etiquetes d'àudio"
 
-#: quodlibet/exfalso.py:37 quodlibet/util/tags.py:157
+#: quodlibet/exfalso.py:37 quodlibet/util/tags.py:159
 msgid "directory"
 msgstr "carpeta"
 
@@ -1377,7 +1395,7 @@ msgid "_Fill:"
 msgstr "_Emplenament:"
 
 #: quodlibet/ext/events/animosd/prefs.py:256
-#: quodlibet/ext/events/synchronizedlyrics.py:66
+#: quodlibet/ext/events/synchronizedlyrics.py:67
 msgid "Colors"
 msgstr "Colors"
 
@@ -2982,29 +3000,29 @@ msgid_plural "skipped {count} files synchronized previously"
 msgstr[0] "S'ha omès {count} fitxer sincronitzat anteriorment"
 msgstr[1] "S'han omès {count} fitxers sincronitzats anteriorment"
 
-#: quodlibet/ext/events/synchronizedlyrics.py:27
+#: quodlibet/ext/events/synchronizedlyrics.py:28
 msgid "Synchronized Lyrics"
 msgstr "Lletres sincronitzades"
 
-#: quodlibet/ext/events/synchronizedlyrics.py:29
+#: quodlibet/ext/events/synchronizedlyrics.py:30
 msgid "Shows synchronized lyrics from embedded lyrics, or a lyrics (lrc) file."
 msgstr ""
 "Mostra la lletra sincronitzada de la lletra incrustada o d'un fitxer de "
 "lletra (lrc)."
 
-#: quodlibet/ext/events/synchronizedlyrics.py:69
+#: quodlibet/ext/events/synchronizedlyrics.py:70
 msgid "Text:"
 msgstr "Text:"
 
-#: quodlibet/ext/events/synchronizedlyrics.py:79
+#: quodlibet/ext/events/synchronizedlyrics.py:80
 msgid "Background:"
 msgstr "Fons:"
 
-#: quodlibet/ext/events/synchronizedlyrics.py:90
+#: quodlibet/ext/events/synchronizedlyrics.py:91
 msgid "Font"
 msgstr "Lletra"
 
-#: quodlibet/ext/events/synchronizedlyrics.py:93
+#: quodlibet/ext/events/synchronizedlyrics.py:94
 msgid "Size (px):"
 msgstr "Mida (px):"
 
@@ -3116,24 +3134,24 @@ msgid "_Show %(application-name)s"
 msgstr "Mo_stra el %(application-name)s"
 
 #: quodlibet/ext/events/trayicon/menu.py:59
-#: quodlibet/qltk/quodlibetwindow.py:209 quodlibet/qltk/quodlibetwindow.py:998
-#: quodlibet/qltk/quodlibetwindow.py:1211
+#: quodlibet/qltk/quodlibetwindow.py:209 quodlibet/qltk/quodlibetwindow.py:1001
+#: quodlibet/qltk/quodlibetwindow.py:1214
 msgid "_Play"
 msgstr "Re_produeix"
 
 #: quodlibet/ext/events/trayicon/menu.py:62
-#: quodlibet/qltk/quodlibetwindow.py:211 quodlibet/qltk/quodlibetwindow.py:1213
+#: quodlibet/qltk/quodlibetwindow.py:211 quodlibet/qltk/quodlibetwindow.py:1216
 #: quodlibet/qltk/wlw.py:50
 msgid "P_ause"
 msgstr "Posa en p_ausa"
 
 #: quodlibet/ext/events/trayicon/menu.py:67
-#: quodlibet/qltk/quodlibetwindow.py:216 quodlibet/qltk/quodlibetwindow.py:992
+#: quodlibet/qltk/quodlibetwindow.py:216 quodlibet/qltk/quodlibetwindow.py:995
 msgid "Pre_vious"
 msgstr "Ant_erior"
 
 #: quodlibet/ext/events/trayicon/menu.py:70
-#: quodlibet/qltk/quodlibetwindow.py:220 quodlibet/qltk/quodlibetwindow.py:1003
+#: quodlibet/qltk/quodlibetwindow.py:220 quodlibet/qltk/quodlibetwindow.py:1006
 msgid "_Next"
 msgstr "Següe_nt"
 
@@ -3150,18 +3168,18 @@ msgid "Stop _After This Song"
 msgstr "_Atura després d'aquesta cançó"
 
 #: quodlibet/ext/events/trayicon/menu.py:93
-#: quodlibet/qltk/quodlibetwindow.py:961
+#: quodlibet/qltk/quodlibetwindow.py:964
 msgid "Open _Browser"
 msgstr "O_bre el navegador"
 
 #. Stock edit doesn't have ellipsis chars.
 #: quodlibet/ext/events/trayicon/menu.py:105 quodlibet/qltk/prefs.py:121
-#: quodlibet/qltk/quodlibetwindow.py:982 quodlibet/qltk/songsmenu.py:449
+#: quodlibet/qltk/quodlibetwindow.py:985 quodlibet/qltk/songsmenu.py:449
 msgid "_Edit…"
 msgstr "_Edita…"
 
 #: quodlibet/ext/events/trayicon/menu.py:114
-#: quodlibet/qltk/quodlibetwindow.py:919 quodlibet/qltk/songsmenu.py:434
+#: quodlibet/qltk/quodlibetwindow.py:914 quodlibet/qltk/songsmenu.py:434
 msgid "_Information"
 msgstr "_Informació"
 
@@ -3170,7 +3188,7 @@ msgid "Play_lists"
 msgstr "_Llistes de reproducció"
 
 #: quodlibet/ext/events/trayicon/menu.py:133
-#: quodlibet/qltk/quodlibetwindow.py:977
+#: quodlibet/qltk/quodlibetwindow.py:980
 msgid "_Quit"
 msgstr "_Surt"
 
@@ -4507,8 +4525,8 @@ msgid "_Remove all Images"
 msgstr "Sup_rimeix totes les imatges"
 
 #: quodlibet/ext/songsmenu/embedded.py:115
-msgid "_Embed Current Image"
-msgstr "_Incrusta la imatge actual"
+msgid "_Embed Detected Cover Art"
+msgstr "_Incrusta la imatge de la caràtula detectada"
 
 #: quodlibet/ext/songsmenu/embedded.py:119
 msgid "_Choose Image…"
@@ -5257,12 +5275,12 @@ msgid "List tags"
 msgstr "Enumera les etiquetes"
 
 #: quodlibet/operon/commands.py:40 quodlibet/operon/commands.py:84
-#: quodlibet/operon/commands.py:521
+#: quodlibet/operon/commands.py:544
 msgid "Print terse output"
 msgstr "Mostra una sortida sense pèrdues"
 
 #: quodlibet/operon/commands.py:46 quodlibet/operon/commands.py:90
-#: quodlibet/operon/commands.py:527
+#: quodlibet/operon/commands.py:550
 #, python-format
 msgid "Columns to display and order in terse mode (%s)"
 msgstr "Columnes que es mostraran i ordre en el mode sense pèrdues (%s)"
@@ -5272,26 +5290,26 @@ msgid "Also list programmatic tags"
 msgstr "Enumera també les etiquetes programàtiques"
 
 #: quodlibet/operon/commands.py:55 quodlibet/operon/commands.py:141
-#: quodlibet/operon/commands.py:258 quodlibet/operon/commands.py:331
-#: quodlibet/operon/commands.py:386 quodlibet/operon/commands.py:390
-#: quodlibet/operon/commands.py:450 quodlibet/operon/commands.py:453
-#: quodlibet/operon/commands.py:494 quodlibet/operon/commands.py:532
-#: quodlibet/operon/commands.py:586 quodlibet/operon/commands.py:622
-#: quodlibet/operon/commands.py:670
+#: quodlibet/operon/commands.py:282 quodlibet/operon/commands.py:354
+#: quodlibet/operon/commands.py:409 quodlibet/operon/commands.py:413
+#: quodlibet/operon/commands.py:473 quodlibet/operon/commands.py:476
+#: quodlibet/operon/commands.py:517 quodlibet/operon/commands.py:555
+#: quodlibet/operon/commands.py:609 quodlibet/operon/commands.py:645
+#: quodlibet/operon/commands.py:693
 msgid "Not enough arguments"
 msgstr "No s'han proporcionat prou arguments"
 
 #: quodlibet/operon/commands.py:57 quodlibet/operon/commands.py:98
-#: quodlibet/operon/commands.py:143 quodlibet/operon/commands.py:534
+#: quodlibet/operon/commands.py:143 quodlibet/operon/commands.py:557
 msgid "Too many arguments"
 msgstr "S'han proporcionat massa arguments"
 
 #: quodlibet/operon/commands.py:60 quodlibet/operon/commands.py:100
-#: quodlibet/operon/commands.py:539 quodlibet/qltk/data_editors.py:374
+#: quodlibet/operon/commands.py:562 quodlibet/qltk/data_editors.py:374
 msgid "Description"
 msgstr "Descripció"
 
-#: quodlibet/operon/commands.py:60 quodlibet/operon/commands.py:539
+#: quodlibet/operon/commands.py:60 quodlibet/operon/commands.py:562
 #: quodlibet/qltk/edittags.py:516
 msgid "Value"
 msgstr "Valor"
@@ -5304,9 +5322,9 @@ msgstr "Enumera totes les etiquetes comunes"
 msgid "Copy tags from one file to another"
 msgstr "Copia les etiquetes d'un fitxer a un altre"
 
-#: quodlibet/operon/commands.py:131 quodlibet/operon/commands.py:177
-#: quodlibet/operon/commands.py:326 quodlibet/operon/commands.py:369
-#: quodlibet/operon/commands.py:437
+#: quodlibet/operon/commands.py:131 quodlibet/operon/commands.py:195
+#: quodlibet/operon/commands.py:349 quodlibet/operon/commands.py:392
+#: quodlibet/operon/commands.py:460
 msgid "Show changes, don't apply them"
 msgstr "Mostra els canvis, però no els apliquis"
 
@@ -5319,71 +5337,71 @@ msgstr "Omet les etiquetes que no es poden escriure"
 msgid "Can't copy tag {tagname} to file: {filename}"
 msgstr "No es pot copiar l'etiqueta {tagname} al fitxer: {filename}"
 
-#: quodlibet/operon/commands.py:172
+#: quodlibet/operon/commands.py:190
 msgid "Edit tags in a text editor"
 msgstr "Edita les etiquetes en un editor de text"
 
-#: quodlibet/operon/commands.py:287
-msgid "Editing aborted"
-msgstr "S'ha anul·lat l'edició"
-
-#: quodlibet/operon/commands.py:291
+#: quodlibet/operon/commands.py:200
 #, python-format
 msgid "Starting text editor '%(editor-name)s' failed."
 msgstr "S'ha produït un error en iniciar l'editor de text «%(editor-name)s»."
 
-#: quodlibet/operon/commands.py:297
+#: quodlibet/operon/commands.py:313
+msgid "Editing aborted"
+msgstr "S'ha anul·lat l'edició"
+
+#: quodlibet/operon/commands.py:320
 msgid "No changes detected"
 msgstr "No s'ha detectat cap canvi"
 
-#: quodlibet/operon/commands.py:321
+#: quodlibet/operon/commands.py:344
 msgid "Set a tag and remove existing values"
 msgstr "Defineix una etiqueta i suprimeix els valors existents"
 
-#: quodlibet/operon/commands.py:348
+#: quodlibet/operon/commands.py:371
 #, python-format
 msgid "Can not set %(tag)r for %(format)s file %(file)r"
 msgstr "No es pot definir %(tag)r per al fitxer %(format)s %(file)r"
 
-#: quodlibet/operon/commands.py:364
+#: quodlibet/operon/commands.py:387
 msgid "Remove tags"
 msgstr "Suprimeix les etiquetes"
 
-#: quodlibet/operon/commands.py:376 quodlibet/operon/commands.py:444
+#: quodlibet/operon/commands.py:399 quodlibet/operon/commands.py:467
 msgid "Value is a regular expression"
 msgstr "El valor és una expressió regular"
 
-#: quodlibet/operon/commands.py:378
+#: quodlibet/operon/commands.py:401
 msgid "Remove all tags"
 msgstr "Suprimeix totes les etiquetes"
 
-#: quodlibet/operon/commands.py:382
+#: quodlibet/operon/commands.py:405
 msgid "Can't combine '--all' with '--regexp'"
 msgstr "No es pot combinar «--all» amb «--regexp»"
 
-#: quodlibet/operon/commands.py:416
+#: quodlibet/operon/commands.py:439
 #, python-brace-format
 msgid "Can't remove {tagname} from {filename}"
 msgstr "No es pot suprimir {tagname} de {filename}"
 
-#: quodlibet/operon/commands.py:432
+#: quodlibet/operon/commands.py:455
 msgid "Remove a tag value"
 msgstr "Suprimeix un valor d'etiqueta"
 
-#: quodlibet/operon/commands.py:489
+#: quodlibet/operon/commands.py:512
 msgid "Add a tag value"
 msgstr "Afegeix un valor d'etiqueta"
 
-#: quodlibet/operon/commands.py:505 quodlibet/operon/commands.py:763
+#: quodlibet/operon/commands.py:528 quodlibet/operon/commands.py:786
 #, python-format
 msgid "Can not set %r"
 msgstr "No es pot definir %r"
 
-#: quodlibet/operon/commands.py:517
+#: quodlibet/operon/commands.py:540
 msgid "List file information"
 msgstr "Mostra la informació del fitxer"
 
-#: quodlibet/operon/commands.py:579
+#: quodlibet/operon/commands.py:602
 msgid ""
 "Set the provided image as primary embedded image and remove all other "
 "embedded images"
@@ -5391,54 +5409,54 @@ msgstr ""
 "Defineix la imatge proporcionada com a imatge incrustada principal i "
 "suprimeix la resta d'imatges incrustades"
 
-#: quodlibet/operon/commands.py:593
+#: quodlibet/operon/commands.py:616
 #, python-format
 msgid "Failed to load image file: %r"
 msgstr "No s'ha pogut carregar el fitxer d'imatge: %r"
 
-#: quodlibet/operon/commands.py:601 quodlibet/operon/commands.py:631
+#: quodlibet/operon/commands.py:624 quodlibet/operon/commands.py:654
 #, python-format
 msgid "Image editing not supported for %(file_name)s (%(file_format)s)"
 msgstr ""
 "L'edició d'imatges no és compatible amb %(file_name)s (%(file_format)s)"
 
-#: quodlibet/operon/commands.py:617
+#: quodlibet/operon/commands.py:640
 msgid "Remove all embedded images"
 msgstr "Suprimeix totes les imatges incrustades"
 
-#: quodlibet/operon/commands.py:647
+#: quodlibet/operon/commands.py:670
 #, python-format
 msgid "Extract embedded images to %(filepath)s"
 msgstr "Extreu les imatges incrustades a %(filepath)s"
 
-#: quodlibet/operon/commands.py:663
+#: quodlibet/operon/commands.py:686
 msgid ""
 "Path to where the images will be saved to (defaults to the working directory)"
 msgstr "Camí on es desaran les imatges (per defecte, la carpeta de treball)"
 
-#: quodlibet/operon/commands.py:724
+#: quodlibet/operon/commands.py:747
 msgid "Rename files based on tags"
 msgstr "Canvia el nom dels fitxers a partir de les etiquetes"
 
-#: quodlibet/operon/commands.py:740
+#: quodlibet/operon/commands.py:763
 msgid "Fill tags based on the file path"
 msgstr "Emplena les etiquetes a partir de la ruta del fitxer"
 
-#: quodlibet/operon/commands.py:791 quodlibet/qltk/information.py:271
+#: quodlibet/operon/commands.py:814 quodlibet/qltk/information.py:271
 #: quodlibet/qltk/properties.py:95 quodlibet/qltk/renamefiles.py:266
 #: quodlibet/qltk/tagsfrompath.py:236 quodlibet/qltk/tracknumbers.py:77
 msgid "File"
 msgstr "Fitxer"
 
-#: quodlibet/operon/commands.py:799
+#: quodlibet/operon/commands.py:822
 msgid "Fill tracknumbers for all files"
 msgstr "Emplena els números de pista per a tots els fitxers"
 
-#: quodlibet/operon/commands.py:817
+#: quodlibet/operon/commands.py:840
 msgid "Print tags based on the given pattern"
 msgstr "Mostra les etiquetes en funció del patró proporcionat"
 
-#: quodlibet/operon/commands.py:859
+#: quodlibet/operon/commands.py:882
 msgid "Display help information"
 msgstr "Mostra la informació d'ajuda"
 
@@ -6059,7 +6077,7 @@ msgstr ""
 #. Can't add the new tag.
 #: quodlibet/qltk/edittags.py:821 quodlibet/qltk/edittags.py:1006
 #: quodlibet/qltk/tagsfrompath.py:218 quodlibet/util/__init__.py:534
-#: quodlibet/util/tags.py:243
+#: quodlibet/util/tags.py:245
 msgid "Invalid tag"
 msgid_plural "Invalid tags"
 msgstr[0] "L'etiqueta no és vàlida"
@@ -6139,15 +6157,15 @@ msgstr "_Desfés"
 msgid "_Redo"
 msgstr "_Refés"
 
-#: quodlibet/qltk/exfalsowindow.py:99 quodlibet/qltk/quodlibetwindow.py:1021
+#: quodlibet/qltk/exfalsowindow.py:99 quodlibet/qltk/quodlibetwindow.py:1024
 msgid "_About"
 msgstr "_Quant a"
 
-#: quodlibet/qltk/exfalsowindow.py:103 quodlibet/qltk/quodlibetwindow.py:1045
+#: quodlibet/qltk/exfalsowindow.py:103 quodlibet/qltk/quodlibetwindow.py:1048
 msgid "_Check for Updates…"
 msgstr "_Comprova si hi ha actualitzacions…"
 
-#: quodlibet/qltk/exfalsowindow.py:109 quodlibet/qltk/quodlibetwindow.py:973
+#: quodlibet/qltk/exfalsowindow.py:109 quodlibet/qltk/quodlibetwindow.py:976
 #: quodlibet/qltk/songsmenu.py:312
 msgid "_Plugins"
 msgstr "Co_nnectors"
@@ -6249,7 +6267,7 @@ msgstr "artistes"
 
 #. for backwards compat
 #: quodlibet/qltk/information.py:205 quodlibet/util/tags.py:105
-#: quodlibet/util/tags.py:126
+#: quodlibet/util/tags.py:128
 msgid "performers"
 msgstr "intèrprets"
 
@@ -6265,23 +6283,23 @@ msgid_plural "%(n)d times"
 msgstr[0] "%(n)d vegada"
 msgstr[1] "%(n)d vegades"
 
-#: quodlibet/qltk/information.py:234 quodlibet/util/tags.py:148
+#: quodlibet/qltk/information.py:234 quodlibet/util/tags.py:150
 msgid "added"
 msgstr "data d'addició"
 
-#: quodlibet/qltk/information.py:235 quodlibet/util/tags.py:149
+#: quodlibet/qltk/information.py:235 quodlibet/util/tags.py:151
 msgid "last played"
 msgstr "darrera reproducció"
 
-#: quodlibet/qltk/information.py:236 quodlibet/util/tags.py:159
+#: quodlibet/qltk/information.py:236 quodlibet/util/tags.py:161
 msgid "plays"
 msgstr "reproduccions"
 
-#: quodlibet/qltk/information.py:237 quodlibet/util/tags.py:160
+#: quodlibet/qltk/information.py:237 quodlibet/util/tags.py:162
 msgid "skips"
 msgstr "salts"
 
-#: quodlibet/qltk/information.py:238 quodlibet/util/tags.py:165
+#: quodlibet/qltk/information.py:238 quodlibet/util/tags.py:167
 msgid "rating"
 msgstr "valoració"
 
@@ -6289,7 +6307,7 @@ msgstr "valoració"
 msgid "path"
 msgstr "camí"
 
-#: quodlibet/qltk/information.py:262 quodlibet/util/tags.py:163
+#: quodlibet/qltk/information.py:262 quodlibet/util/tags.py:165
 msgid "length"
 msgstr "durada"
 
@@ -6297,23 +6315,23 @@ msgstr "durada"
 msgid "format"
 msgstr "format"
 
-#: quodlibet/qltk/information.py:264 quodlibet/util/tags.py:173
+#: quodlibet/qltk/information.py:264 quodlibet/util/tags.py:175
 msgid "codec"
 msgstr "còdec"
 
-#: quodlibet/qltk/information.py:265 quodlibet/util/tags.py:174
+#: quodlibet/qltk/information.py:265 quodlibet/util/tags.py:176
 msgid "encoding"
 msgstr "codificació"
 
-#: quodlibet/qltk/information.py:266 quodlibet/util/tags.py:170
+#: quodlibet/qltk/information.py:266 quodlibet/util/tags.py:172
 msgid "bitrate"
 msgstr "taxa de bits"
 
-#: quodlibet/qltk/information.py:267 quodlibet/util/tags.py:171
+#: quodlibet/qltk/information.py:267 quodlibet/util/tags.py:173
 msgid "file size"
 msgstr "mida del fitxer"
 
-#: quodlibet/qltk/information.py:268 quodlibet/util/tags.py:158
+#: quodlibet/qltk/information.py:268 quodlibet/util/tags.py:160
 msgid "modified"
 msgstr "data de modificació"
 
@@ -6852,11 +6870,11 @@ msgstr "Edició d'etiquetes"
 msgid "Updating for new ratings"
 msgstr "Actualització per a noves valoracions"
 
-#: quodlibet/qltk/prefs.py:784 quodlibet/qltk/quodlibetwindow.py:1059
+#: quodlibet/qltk/prefs.py:784 quodlibet/qltk/quodlibetwindow.py:1062
 msgid "_Scan Library"
 msgstr "Analit_za la biblioteca"
 
-#: quodlibet/qltk/prefs.py:786 quodlibet/qltk/quodlibetwindow.py:1121
+#: quodlibet/qltk/prefs.py:786 quodlibet/qltk/quodlibetwindow.py:1124
 msgid "Check for changes in your library"
 msgstr "Comprova si hi ha canvis a la biblioteca"
 
@@ -6897,7 +6915,7 @@ msgstr "Carpetes que s'analitzaran"
 msgid "Advanced"
 msgstr "Avançat"
 
-#: quodlibet/qltk/properties.py:170 quodlibet/util/collection.py:345
+#: quodlibet/qltk/properties.py:170 quodlibet/util/collection.py:346
 #, python-format
 msgid "%(title)s and %(count)d more"
 msgid_plural "%(title)s and %(count)d more"
@@ -6979,122 +6997,127 @@ msgstr "Ara _no"
 msgid "_Set Up"
 msgstr "_Configura-la"
 
-#: quodlibet/qltk/quodlibetwindow.py:896
+#: quodlibet/qltk/quodlibetwindow.py:891
 msgid "Unable to add songs"
 msgstr "No es poden afegir les cançons"
 
-#: quodlibet/qltk/quodlibetwindow.py:897 quodlibet/qltk/quodlibetwindow.py:1376
+#: quodlibet/qltk/quodlibetwindow.py:892 quodlibet/qltk/quodlibetwindow.py:1380
 #, python-format
 msgid "%s uses an unsupported protocol."
 msgstr "%s utilitza un protocol no compatible."
 
-#: quodlibet/qltk/quodlibetwindow.py:926
+#: quodlibet/qltk/quodlibetwindow.py:921
 msgid "_Jump to Playing Song"
 msgstr "_Salta a la cançó en reproducció"
 
-#: quodlibet/qltk/quodlibetwindow.py:933
+#: quodlibet/qltk/quodlibetwindow.py:929
+#, fuzzy
+msgid "Browse to Playing _Song"
+msgstr "_Salta a la cançó en reproducció"
+
+#: quodlibet/qltk/quodlibetwindow.py:936
 msgid "_File"
 msgstr "_Fitxer"
 
-#: quodlibet/qltk/quodlibetwindow.py:934
+#: quodlibet/qltk/quodlibetwindow.py:937
 msgid "_Song"
 msgstr "_Cançó"
 
-#: quodlibet/qltk/quodlibetwindow.py:935
+#: quodlibet/qltk/quodlibetwindow.py:938
 msgid "_View"
 msgstr "_Visualització"
 
-#: quodlibet/qltk/quodlibetwindow.py:936
+#: quodlibet/qltk/quodlibetwindow.py:939
 msgid "_Browse"
 msgstr "_Navega"
 
-#: quodlibet/qltk/quodlibetwindow.py:937
+#: quodlibet/qltk/quodlibetwindow.py:940
 msgid "_Control"
 msgstr "Con_trol"
 
-#: quodlibet/qltk/quodlibetwindow.py:938
+#: quodlibet/qltk/quodlibetwindow.py:941
 msgid "_Help"
 msgstr "_Ajuda"
 
-#: quodlibet/qltk/quodlibetwindow.py:945
+#: quodlibet/qltk/quodlibetwindow.py:948
 msgid "_Add a Folder…"
 msgstr "_Afegeix una carpeta…"
 
-#: quodlibet/qltk/quodlibetwindow.py:950
+#: quodlibet/qltk/quodlibetwindow.py:953
 msgid "_Add a File…"
 msgstr "_Afegeix un fitxer…"
 
-#: quodlibet/qltk/quodlibetwindow.py:955
+#: quodlibet/qltk/quodlibetwindow.py:958
 msgid "_Add a Location…"
 msgstr "_Afegeix una ubicació…"
 
-#: quodlibet/qltk/quodlibetwindow.py:987
+#: quodlibet/qltk/quodlibetwindow.py:990
 msgid "Edit Bookmarks…"
 msgstr "Edita els marcadors…"
 
-#: quodlibet/qltk/quodlibetwindow.py:1007
+#: quodlibet/qltk/quodlibetwindow.py:1010
 msgid "Stop"
 msgstr "Atura"
 
-#: quodlibet/qltk/quodlibetwindow.py:1011
+#: quodlibet/qltk/quodlibetwindow.py:1014
 msgid "Stop After This Song"
 msgstr "Atura després d'aquesta cançó"
 
-#: quodlibet/qltk/quodlibetwindow.py:1017
+#: quodlibet/qltk/quodlibetwindow.py:1020
 msgid "_Keyboard Shortcuts"
 msgstr "_Dreceres del teclat"
 
-#: quodlibet/qltk/quodlibetwindow.py:1026
+#: quodlibet/qltk/quodlibetwindow.py:1029
 msgid "Online Help"
 msgstr "Ajuda en línia"
 
-#: quodlibet/qltk/quodlibetwindow.py:1035
+#: quodlibet/qltk/quodlibetwindow.py:1038
 msgid "Search Help"
 msgstr "Ajuda de la cerca"
 
-#: quodlibet/qltk/quodlibetwindow.py:1360
+#: quodlibet/qltk/quodlibetwindow.py:1364
 msgid "Add a Location"
 msgstr "Addició d'una ubicació"
 
-#: quodlibet/qltk/quodlibetwindow.py:1361
+#: quodlibet/qltk/quodlibetwindow.py:1365
 msgid "Enter the location of an audio file:"
 msgstr "Introduïu la ubicació d'un fitxer d'àudio:"
 
-#: quodlibet/qltk/quodlibetwindow.py:1369
-#: quodlibet/qltk/quodlibetwindow.py:1375
+#: quodlibet/qltk/quodlibetwindow.py:1373
+#: quodlibet/qltk/quodlibetwindow.py:1379
 msgid "Unable to add location"
 msgstr "No es pot afegir la ubicació"
 
-#: quodlibet/qltk/quodlibetwindow.py:1370
+#: quodlibet/qltk/quodlibetwindow.py:1374
 #, python-format
 msgid "%s is not a valid location."
 msgstr "%s no és una ubicació vàlida."
 
-#: quodlibet/qltk/quodlibetwindow.py:1385
-#: quodlibet/qltk/quodlibetwindow.py:1394
+#: quodlibet/qltk/quodlibetwindow.py:1389
+#: quodlibet/qltk/quodlibetwindow.py:1398
 msgid "Add Music"
 msgstr "Addició de música"
 
-#: quodlibet/qltk/quodlibetwindow.py:1385 quodlibet/qltk/scanbox.py:139
+#: quodlibet/qltk/quodlibetwindow.py:1389 quodlibet/qltk/scanbox.py:139
 msgid "_Add Folders"
 msgstr "_Afegeix les carpetes"
 
-#: quodlibet/qltk/quodlibetwindow.py:1393
+#: quodlibet/qltk/quodlibetwindow.py:1397
 msgid "Music Files"
 msgstr "Fitxers de música"
 
-#: quodlibet/qltk/quodlibetwindow.py:1394
+#: quodlibet/qltk/quodlibetwindow.py:1398
 msgid "_Add Files"
 msgstr "_Afegeix els fitxers"
 
-#: quodlibet/qltk/quodlibetwindow.py:1488
+#: quodlibet/qltk/quodlibetwindow.py:1492
 #, python-format
 msgid "Are you sure you want to enqueue %d song?"
 msgid_plural "Are you sure you want to enqueue %d songs?"
 msgstr[0] "Segur que voleu afegir %d cançó a la cua?"
 msgstr[1] "Segur que voleu afegir %d cançons a la cua?"
 
-#: quodlibet/qltk/quodlibetwindow.py:1501
+#: quodlibet/qltk/quodlibetwindow.py:1505
 msgid "_Enqueue"
 msgstr "A_fegeix a la cua"
 
@@ -7445,39 +7468,39 @@ msgstr "Selecciona totes les cançons de totes les subfinestres"
 msgid "_Filter on %s"
 msgstr "_Filtra per %s"
 
-#: quodlibet/qltk/songlist.py:1221
+#: quodlibet/qltk/songlist.py:1223
 msgid "All _Headers"
 msgstr "Totes les capça_leres"
 
-#: quodlibet/qltk/songlist.py:1222
+#: quodlibet/qltk/songlist.py:1224
 msgid "_Track Headers"
 msgstr "Capçaleres de pis_ta"
 
-#: quodlibet/qltk/songlist.py:1223
+#: quodlibet/qltk/songlist.py:1225
 msgid "_Album Headers"
 msgstr "C_apçaleres d'àlbum"
 
-#: quodlibet/qltk/songlist.py:1224
+#: quodlibet/qltk/songlist.py:1226
 msgid "_People Headers"
 msgstr "Capçaleres de _persones"
 
-#: quodlibet/qltk/songlist.py:1225
+#: quodlibet/qltk/songlist.py:1227
 msgid "_Date Headers"
 msgstr "Capçaleres de _data"
 
-#: quodlibet/qltk/songlist.py:1226
+#: quodlibet/qltk/songlist.py:1228
 msgid "_File Headers"
 msgstr "_Capçaleres de fitxer"
 
-#: quodlibet/qltk/songlist.py:1227
+#: quodlibet/qltk/songlist.py:1229
 msgid "_Production Headers"
 msgstr "Capçaleres de _producció"
 
-#: quodlibet/qltk/songlist.py:1241
+#: quodlibet/qltk/songlist.py:1243
 msgid "_Customize Headers…"
 msgstr "Personalitza les _capçaleres…"
 
-#: quodlibet/qltk/songlist.py:1246
+#: quodlibet/qltk/songlist.py:1248
 msgid "_Expand Column"
 msgstr "_Expandeix la columna"
 
@@ -7692,15 +7715,15 @@ msgstr ""
 "\n"
 "Visiteu el <a href='%(url)s'>lloc web</a>"
 
-#: quodlibet/util/collection.py:341
+#: quodlibet/util/collection.py:342
 msgid "Empty Playlist"
 msgstr "Llista de reproducció buida"
 
-#: quodlibet/util/collection.py:441
+#: quodlibet/util/collection.py:442
 msgid "Playlists must have a name"
 msgstr "Les llistes de reproducció han de tenir un nom"
 
-#: quodlibet/util/collection.py:652
+#: quodlibet/util/collection.py:656
 #, python-format
 msgid "A playlist named %(name)s already exists at %(path)s"
 msgstr "Ja existeix una llista de reproducció amb el nom %(name)s a %(path)s"
@@ -7882,7 +7905,7 @@ msgstr ""
 "S'ha produït un error en desar %s. És possible que el fitxer sigui només de "
 "lectura, que estigui malmès o que no tingueu permís per a editar-lo."
 
-#: quodlibet/util/string/__init__.py:33 quodlibet/util/string/__init__.py:44
+#: quodlibet/util/string/__init__.py:35 quodlibet/util/string/__init__.py:57
 msgid "[Invalid Encoding]"
 msgstr "[Codificació no vàlida]"
 
@@ -8024,52 +8047,57 @@ msgstr "versió"
 msgid "website"
 msgstr "lloc web"
 
-#: quodlibet/util/tags.py:110
+#. Translators: a musical work, e.g. a symphony or an opera
+#: quodlibet/util/tags.py:111
+msgid "work"
+msgstr ""
+
+#: quodlibet/util/tags.py:112
 msgid "album artist"
 msgstr "artista de l'àlbum"
 
-#: quodlibet/util/tags.py:111
+#: quodlibet/util/tags.py:113
 msgid "BPM"
 msgstr "PPM"
 
 #. Translators: This used to be called "part".
-#: quodlibet/util/tags.py:114 quodlibet/util/tags.py:115
+#: quodlibet/util/tags.py:116 quodlibet/util/tags.py:117
 msgid "disc subtitle"
 msgstr "subtítol del disc"
 
-#: quodlibet/util/tags.py:116 quodlibet/util/tags.py:150
+#: quodlibet/util/tags.py:118 quodlibet/util/tags.py:152
 msgid "disc"
 msgstr "disc"
 
-#: quodlibet/util/tags.py:117 quodlibet/util/tags.py:152
+#: quodlibet/util/tags.py:119 quodlibet/util/tags.py:154
 msgid "track"
 msgstr "pista"
 
-#: quodlibet/util/tags.py:118
+#: quodlibet/util/tags.py:120
 msgid "label ID"
 msgstr "ID de l'etiqueta"
 
-#: quodlibet/util/tags.py:119
+#: quodlibet/util/tags.py:121
 msgid "original release date"
 msgstr "data de llançament original"
 
-#: quodlibet/util/tags.py:120
+#: quodlibet/util/tags.py:122
 msgid "original album"
 msgstr "àlbum original"
 
-#: quodlibet/util/tags.py:121
+#: quodlibet/util/tags.py:123
 msgid "original artist"
 msgstr "artista original"
 
-#: quodlibet/util/tags.py:122
+#: quodlibet/util/tags.py:124
 msgid "recording date"
 msgstr "data d'enregistrament"
 
-#: quodlibet/util/tags.py:123
+#: quodlibet/util/tags.py:125
 msgid "release country"
 msgstr "país de llançament"
 
-#: quodlibet/util/tags.py:124
+#: quodlibet/util/tags.py:126
 msgid "initial key"
 msgstr "clau inicial"
 
@@ -8077,131 +8105,131 @@ msgstr "clau inicial"
 #. Note: picard has changed musicbrainz_trackid to mean release track.
 #. We can't do that because of existing libraries, so use a new
 #. musicbrainz_releastrackid instead.
-#: quodlibet/util/tags.py:131
+#: quodlibet/util/tags.py:133
 msgid "MusicBrainz recording ID"
 msgstr "ID d'enregistrament de MusicBrainz"
 
-#: quodlibet/util/tags.py:132
+#: quodlibet/util/tags.py:134
 msgid "MusicBrainz release track ID"
 msgstr "ID de pista del llançament de MusicBrainz"
 
-#: quodlibet/util/tags.py:133
+#: quodlibet/util/tags.py:135
 msgid "MusicBrainz release ID"
 msgstr "ID de llançament de MusicBrainz"
 
-#: quodlibet/util/tags.py:134
+#: quodlibet/util/tags.py:136
 msgid "MusicBrainz artist ID"
 msgstr "ID d'artista de MusicBrainz"
 
-#: quodlibet/util/tags.py:135
+#: quodlibet/util/tags.py:137
 msgid "MusicBrainz release artist ID"
 msgstr "ID d'artista del llançament de MusicBrainz"
 
-#: quodlibet/util/tags.py:136
+#: quodlibet/util/tags.py:138
 msgid "MusicBrainz TRM ID"
 msgstr "ID de TRM de MusicBrainz"
 
-#: quodlibet/util/tags.py:137
+#: quodlibet/util/tags.py:139
 msgid "MusicIP PUID"
 msgstr "PUID de MusicIP"
 
-#: quodlibet/util/tags.py:138
+#: quodlibet/util/tags.py:140
 msgid "MusicBrainz album status"
 msgstr "Estat de l'àlbum de MusicBrainz"
 
-#: quodlibet/util/tags.py:139
+#: quodlibet/util/tags.py:141
 msgid "MusicBrainz album type"
 msgstr "Tipus d'àlbum de MusicBrainz"
 
-#: quodlibet/util/tags.py:140
+#: quodlibet/util/tags.py:142
 msgid "MusicBrainz release group ID"
 msgstr "Identificador de grup de llançaments de MusicBrainz"
 
 #. Translators: "gain" means a volume adjustment, not "to acquire".
-#: quodlibet/util/tags.py:142
+#: quodlibet/util/tags.py:144
 msgid "track gain"
 msgstr "guany de la pista"
 
-#: quodlibet/util/tags.py:143
+#: quodlibet/util/tags.py:145
 msgid "track peak"
 msgstr "pic de la pista"
 
 #. Translators: "gain" means a volume adjustment, not "to acquire".
-#: quodlibet/util/tags.py:145
+#: quodlibet/util/tags.py:147
 msgid "album gain"
 msgstr "guany de l'àlbum"
 
-#: quodlibet/util/tags.py:146
+#: quodlibet/util/tags.py:148
 msgid "album peak"
 msgstr "pic de l'àlbum"
 
-#: quodlibet/util/tags.py:147
+#: quodlibet/util/tags.py:149
 msgid "reference loudness"
 msgstr "nivell de volum de referència"
 
-#: quodlibet/util/tags.py:151
+#: quodlibet/util/tags.py:153
 msgid "discs"
 msgstr "discs"
 
-#: quodlibet/util/tags.py:153
+#: quodlibet/util/tags.py:155
 msgid "tracks"
 msgstr "pistes"
 
-#: quodlibet/util/tags.py:154
+#: quodlibet/util/tags.py:156
 msgid "last started"
 msgstr "darrer inici"
 
-#: quodlibet/util/tags.py:155
+#: quodlibet/util/tags.py:157
 msgid "full name"
 msgstr "nom complet"
 
-#: quodlibet/util/tags.py:162
+#: quodlibet/util/tags.py:164
 msgid "mount point"
 msgstr "punt de muntatge"
 
-#: quodlibet/util/tags.py:164
+#: quodlibet/util/tags.py:166
 msgid "people"
 msgstr "persones"
 
-#: quodlibet/util/tags.py:166
+#: quodlibet/util/tags.py:168
 msgid "year"
 msgstr "any"
 
-#: quodlibet/util/tags.py:167
+#: quodlibet/util/tags.py:169
 msgid "original release year"
 msgstr "any de llançament original"
 
-#: quodlibet/util/tags.py:168
+#: quodlibet/util/tags.py:170
 msgid "bookmark"
 msgstr "marcador"
 
-#: quodlibet/util/tags.py:169
+#: quodlibet/util/tags.py:171
 msgid "bitdepth"
 msgstr "profunditat de bits"
 
-#: quodlibet/util/tags.py:172
+#: quodlibet/util/tags.py:174
 msgid "file format"
 msgstr "format del fitxer"
 
-#: quodlibet/util/tags.py:175
+#: quodlibet/util/tags.py:177
 msgid "playlists"
 msgstr "llistes de reproducció"
 
-#: quodlibet/util/tags.py:176
+#: quodlibet/util/tags.py:178
 msgid "sample rate"
 msgstr "freqüència de mostreig"
 
-#: quodlibet/util/tags.py:177
+#: quodlibet/util/tags.py:179
 msgid "channel count"
 msgstr "nombre de canals"
 
 #. Translators: e.g. "artist (sort)"
-#: quodlibet/util/tags.py:267
+#: quodlibet/util/tags.py:269
 msgid "sort"
 msgstr "ordenació"
 
 #. Translators: e.g. "performer (roles)"
-#: quodlibet/util/tags.py:275
+#: quodlibet/util/tags.py:277
 msgid "roles"
 msgstr "rols"
 
@@ -8281,6 +8309,9 @@ msgstr "Visualització de llista d'àlbums"
 #: data/io.github.quodlibet.QuodLibet.appdata.xml.in:39
 msgid "Track list"
 msgstr "Llista de pistes"
+
+#~ msgid "_Embed Current Image"
+#~ msgstr "_Incrusta la imatge actual"
 
 #~ msgid ""
 #~ "The album art image file(s) to use when available (supports wildcards). "
