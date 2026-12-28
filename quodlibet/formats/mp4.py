@@ -78,9 +78,13 @@ class MP4File(AudioFile):
     }
     __rtupletranslate = {v: k for k, v in __tupletranslate.items()}
 
+    _lyrics_removed = False
+    """Whether lyrics were removed since the last read or write"""
+
     def __init__(self, filename):
         with translate_errors():
             audio = MP4(filename)
+        self._lyrics_removed = False
         self["~codec"] = audio.info.codec_description
         self["~#length"] = audio.info.length
         self["~#bitrate"] = int(audio.info.bitrate / 1000)
@@ -110,9 +114,19 @@ class MP4File(AudioFile):
                 self.has_images = True
         self.sanitize(filename)
 
+    def __delitem__(self, key):
+        super().__delitem__(key)
+        if key == "lyrics":
+            self._lyrics_removed = True
+
     def write(self):
         with translate_errors():
             audio = MP4(self["~filename"])
+
+        # Songs scanned before lyrics were supported don't know about the ones in
+        # their file, so keep those unless they were removed on purpose.
+        if "lyrics" not in self and not self._lyrics_removed and "\xa9lyr" in audio:
+            self["lyrics"] = "\n".join(audio["\xa9lyr"])
 
         for key in list(self.__translate.keys()) + list(self.__tupletranslate.keys()):
             try:
@@ -142,6 +156,7 @@ class MP4File(AudioFile):
             audio["disk"] = [(disc, discs)]
         with translate_errors():
             audio.save()
+        self._lyrics_removed = False
         self.sanitize()
 
     def can_multiple_values(self, key=None):
