@@ -8,8 +8,8 @@ msgstr ""
 "Project-Id-Version: Quod Libet 0.23\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2021-04-25 11:38+0100\n"
-"PO-Revision-Date: 2026-09-15 11:51+0000\n"
-"Last-Translator: Takashi Ueda <samus39@gmail.com>\n"
+"PO-Revision-Date: 2026-12-03 20:50+0000\n"
+"Last-Translator: Takashi Ueda <samus39@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Japanese <https://hosted.weblate.org/projects/quodlibet/"
 "quodlibet/ja/>\n"
 "Language: ja\n"
@@ -17,7 +17,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
-"X-Generator: Weblate 2026.10.dev0\n"
+"X-Generator: Weblate 2026.12.1.dev0\n"
 
 #: quodlibet/browsers/albums/main.py:222
 msgid "_Title"
@@ -4422,7 +4422,7 @@ msgstr "全ての画像を削除する(_R)"
 
 #: quodlibet/ext/songsmenu/embedded.py:115
 msgid "_Embed Detected Cover Art"
-msgstr ""
+msgstr "検出されたカバーアートを埋め込む(_E)"
 
 #: quodlibet/ext/songsmenu/embedded.py:119
 msgid "_Choose Image…"
