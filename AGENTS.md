@@ -126,6 +126,7 @@ Tests
 
 - Add tests for new features and bug fixes.
   A bug fix should include a test that fails without it.
+- Write new tests as plain functions with pytest fixtures (e.g. `tmp_path`), not test classes.
 - Use bare `assert` in new tests, never `self.assertEqual` and friends,
   even inside existing `TestCase` classes.
 - Keep tests concise, and test one behaviour per test.
@@ -134,6 +135,7 @@ Tests
 - Set any config a test depends on in the test, and assert on concrete expected values.
 - Reuse existing fixtures and helpers in `tests/helper.py` before writing new ones;
   don't over-mock.
+- Don't sleep for a fixed time: use `wait_until()` from `tests/helper.py`.
 - Don't loosen existing assertions or tolerances to make a test pass
   without explaining why in the PR.
 
