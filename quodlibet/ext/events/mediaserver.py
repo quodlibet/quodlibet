@@ -87,6 +87,10 @@ class MediaServer(EventPlugin):
     def disabled(self):
         for obj in self.objects:
             obj.remove_from_connection()
+
+        for obj in self.objects:
+            obj.destroy()
+
         del self.objects
 
         import gc
