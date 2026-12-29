@@ -6,6 +6,7 @@
 # (at your option) any later version.
 
 import os
+import shutil
 import sys
 
 from quodlibet.util import is_osx, is_windows
@@ -278,6 +279,47 @@ class TOperonSet(TOperonBase):
         self.check_true(["set", "artist", "foobar", self.f], False, False)
         self.s.reload()
         self.assertEqual(self.s["artist"], "foobar")
+
+    def test_pairs(self):
+        self.check_false(["set", "foo=bar"], False, True)
+        self.check_true(["set", "foo=bar", "album=quux", self.f], False, False)
+        self.s.reload()
+        assert self.s["foo"] == "bar"
+        assert self.s["album"] == "quux"
+
+    def test_pair_multiple_values(self):
+        old = self.s.list("artist")
+        self.check_true(["set", "artist=one", "artist=two", self.f], False, False)
+        self.s.reload()
+        assert sorted(self.s.list("artist")) == ["one", "two"]
+        assert sorted(self.s.list("artist")) != sorted(old)
+
+    def test_pair_tag_with_dot(self):
+        self.check_true(["set", "my.tag=bar", self.f], False, False)
+        self.s.reload()
+        assert self.s["my.tag"] == "bar"
+
+    def test_pair_dry_run(self):
+        self.check_true(["set", "--dry-run", "foo=bar", self.f], False, False)
+        self.s.reload()
+        assert "foo" not in self.s
+
+    def test_pair_existing_file_with_equals(self):
+        # A file whose name contains "=" must not be read as a pair:
+        # the pair before it applies to it like to any other file.
+        eq = os.path.join(
+            os.path.dirname(self.f), "Love=Hate" + os.path.splitext(self.f)[1]
+        )
+        shutil.copyfile(self.f, eq)
+        try:
+            self.check_true(["set", "artist=X", eq, self.f], False, False)
+            s = MusicFile(eq)
+            assert s["artist"] == "X"
+            assert "love" not in s
+            self.s.reload()
+            assert self.s["artist"] == "X"
+        finally:
+            os.unlink(eq)
 
 
 class TOperonCopy(TOperonBase):
