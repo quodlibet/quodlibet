@@ -193,6 +193,9 @@ class PlaylistsBrowser(Browser, DisplayPatternMixin, InstanceTracker):
             if bg:
                 songs = list(filter(bg, songs))
         shown = songlist.get_songs()
+        # Keep songs that no longer match, as removing the current one breaks playback
+        wanted = {*songs, *shown}
+        songs = [s for s in self._get_playlist_songs() if s in wanted]
         sorted_by_column = songlist.is_sorted()
         if sorted_by_column:
             up_to_date = Counter(map(id, shown)) == Counter(map(id, songs))

@@ -502,6 +502,18 @@ class TPlaylistsBrowser(TestCase):
         self.big.extend([self.ANOTHER_SONG])
         assert songlist.get_selected_songs() == [selected]
 
+    def test_sync_keeps_songs_that_stop_matching_the_search(self):
+        song = AudioFile({"~filename": dummy_path("/rated"), "~#rating": 0.8})
+        self.lib.add([song])
+        self.small[:] = [song]
+        self.bar._select_playlist(self.small)
+        self.bar._set_text("#(rating > 0.5)")
+        songlist = self._in_window(self.bar)
+
+        song["~#rating"] = 0.2
+        self.lib.changed([song])
+        assert songlist.get_songs() == [song]
+
     def test_no_sync_if_up_to_date(self):
         """Song (metadata) changes shouldn't reset the song list (see #4179)"""
         self.bar._select_playlist(self.big)
