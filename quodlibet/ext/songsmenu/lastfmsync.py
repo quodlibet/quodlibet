@@ -239,15 +239,15 @@ class LastFMSync(SongsMenuPlugin):
 
     CACHE_PATH = os.path.join(quodlibet.get_user_dir(), "lastfmsync.db")
 
-    def runner(self, cache):
+    def runner(self, cache: LastFMSyncCache) -> None:
         changed = True
         try:
             changed = cache.update_charts(self.progress)
         except Exception as e:
             print_w(f"Couldn't update cache ({e})")
         if changed:
-            self.cache_shelf[cache.username] = cache
-        self.cache_shelf.close()
+            with shelve.open(self.CACHE_PATH) as shelf:
+                shelf[cache.username] = cache
 
     def progress(self, msg, frac):
         if self.running:
@@ -257,17 +257,18 @@ class LastFMSync(SongsMenuPlugin):
 
     def plugin_songs(self, songs):
         try:
-            self.cache_shelf = shelve.open(self.CACHE_PATH)
+            shelf = shelve.open(self.CACHE_PATH)
         except Exception:
             # some Python 2 DB types can't be opened in Python 3
-            self.cache_shelf = shelve.open(self.CACHE_PATH, "n")
+            shelf = shelve.open(self.CACHE_PATH, "n")
 
         user = config_get("username", "")
-        try:
-            cache = self.cache_shelf.setdefault(user, LastFMSyncCache(user))
-        except Exception:
-            # unpickle can fail in many ways. this is just cache, so ignore
-            cache = self.cache_shelf[user] = LastFMSyncCache(user)
+        with shelf:
+            try:
+                cache = shelf.setdefault(user, LastFMSyncCache(user))
+            except Exception:
+                # unpickle can fail in many ways. this is just cache, so ignore
+                cache = shelf[user] = LastFMSyncCache(user)
 
         self.dialog = LastFMSyncWindow(self.plugin_window)
         self.running = True
