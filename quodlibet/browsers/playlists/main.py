@@ -6,6 +6,7 @@
 # the Free Software Foundation; either version 2 of the License, or
 # (at your option) any later version.
 
+from collections import Counter
 import os
 
 from gi.repository import Gtk, GLib, Pango, Gdk
@@ -373,20 +374,15 @@ class PlaylistsBrowser(Browser, DisplayPatternMixin, InstanceTracker):
             if not removals:
                 print_w("No songs selected to remove")
                 return
-            if self._query is None or not self.get_filter_text():
-                # Calling playlist.remove_songs(songs) won't remove the
-                # right ones if there are duplicates
-                remove_from_model(removals.keys(), smodel)
-                self.__rebuild_playlist_from_songs_model(playlist, smodel)
-                # Emit manually
-                self.songs_lib.emit("changed", removals.values())
-            else:
-                playlist.remove_songs(removals.values(), True)
-                remove_from_model(removals.keys(), smodel)
+            shown = [row[0] for row in smodel]
+            removed = {smodel.get_path(it).get_indices()[0] for it in removals}
+            kept = [None if i in removed else s for i, s in enumerate(shown)]
+            merged = self._replace_shown(playlist, shown, kept)
+            remove_from_model(removals.keys(), smodel)
+            self.pl_lib.recreate(playlist, merged)
+            # Emit manually
+            self.songs_lib.emit("changed", removals.values())
             print_d("Removed %d song(s) from %s" % (len(removals), playlist))
-
-    def __rebuild_playlist_from_songs_model(self, playlist, smodel):
-        self.pl_lib.recreate(playlist, [row[0] for row in smodel])
 
     def _selected_playlist(self) -> Playlist | None:
         """The currently selected playlist's, or None if none selected"""
@@ -702,12 +698,33 @@ class PlaylistsBrowser(Browser, DisplayPatternMixin, InstanceTracker):
     def scroll(self, song):
         self._view.iter_select_by_func(lambda r: song in r[0])
 
+    @staticmethod
+    def _replace_shown(playlist, shown, new):
+        """Replaces the `shown` songs of a playlist, keeping any others in place.
+
+        :param new: the replacements, in order, with None for each removed song
+        :returns: the playlist's new contents
+        """
+        # Filters, or songs on unmounted drives, mean the song list can be partial
+        hidden = Counter(playlist) - Counter(shown)
+        replacements = iter(new)
+        merged = []
+        for song in playlist:
+            if hidden[song]:
+                hidden[song] -= 1
+                merged.append(song)
+            else:
+                merged.append(next(replacements))
+        return [s for s in [*merged, *replacements] if s is not None]
+
     def reordered(self, songs):
         model, iter = self.__selected_playlists()
         playlist = None
         if iter:
             playlist = model[iter][0]
-            playlist[:] = songs
+            merged = self._replace_shown(playlist, songs, songs)
+            self.pl_lib.recreate(playlist, merged)
+            self.songs_lib.emit("changed", songs)
         elif songs:
             playlist = self.pl_lib.create_from_songs(songs)
             GLib.idle_add(self._select_playlist, playlist)
