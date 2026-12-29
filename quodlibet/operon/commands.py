@@ -326,16 +326,13 @@ def _split_set_pairs(args):
     path separator, so with that rule the two forms are unambiguous.
     """
 
-    if not args or "=" not in fsn2text(args[0]):
-        return None
-
     pairs = []
     rest = list(args)
     while rest:
         if os.path.isfile(rest[0]):
             break
         tag, sep, value = fsn2text(rest[0]).partition("=")
-        if not sep or not tag or "/" in tag or "." in tag:
+        if not sep or not tag or "/" in tag:
             break
         pairs.append((tag, value))
         rest.pop(0)
@@ -352,7 +349,7 @@ class SetCommand(Command):
     DESCRIPTION = _("Set a tag and remove existing values")
     USAGE = (
         "[--dry-run] <tag> <value> <file> [<files>] | "
-        "<tag>=<value> [<tag>=<value>] <file> [<files>]"
+        "[--dry-run] <tag>=<value> [<tag>=<value>] <file> [<files>]"
     )
 
     def _add_options(self, p):
@@ -364,7 +361,7 @@ class SetCommand(Command):
         split = _split_set_pairs(args)
         if split is not None:
             pairs, paths = split
-            if not pairs or not paths:
+            if not paths:
                 raise CommandError(_("Not enough arguments"))
         else:
             if len(args) < 3:
