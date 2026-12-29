@@ -176,7 +176,7 @@ and they come back once the files are in the library again at the same path.
 This can happen before a re-scan of the library (on start-up or otherwise) if:
 
 * The songs, or their directory, have been moved or renamed outside Quod Libet.
-  Turning on *Watch directories for changes* in the library preferences
+  On Linux, turning on *Watch directories for changes* in the library preferences
   lets Quod Libet follow moves within your library while it's running.
 * A removable device or network share isn't available.
 
