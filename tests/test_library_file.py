@@ -249,6 +249,32 @@ class TWatchedFileLibrary(TLibrary):
             msg = "Inconsistent events: should be (added and removed) or nothing at all"
             assert not (bool(self.added) ^ bool(self.removed)), msg
 
+    def test_watched_moving_song_to_another_dir(self):
+        """See #4890"""
+        old_dir, new_dir = self.temp_path / "a", self.temp_path / "b"
+        old_dir.mkdir()
+        new_dir.mkdir()
+        sleep(0.2)
+        run_gtk_loop()
+        path = old_dir / "song.flac"
+        shutil.copy(Path(get_data_path("silence-44-s.flac")), path)
+        sleep(0.2)
+        run_gtk_loop()
+        song = self.library[str(path)]
+
+        self.added.clear()
+
+        # The events come in a different order on the way back
+        for new_path in (new_dir / path.name, path):
+            Path(song("~filename")).rename(new_path)
+            sleep(0.2)
+            run_gtk_loop()
+            assert list(self.library) == [song]
+            assert self.library[str(new_path)] is song
+            assert song("~filename") == str(new_path)
+        assert not self.added
+        assert not self.removed
+
     def test_watched_moving_dir(self):
         temp_dir = self.temp_path / "old"
         temp_dir.mkdir(exist_ok=False)
