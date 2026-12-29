@@ -6,6 +6,7 @@
 import os
 import shutil
 from pathlib import Path
+from unittest.mock import patch
 
 import pytest
 from gi.repository import Gdk, Gtk
@@ -392,6 +393,24 @@ class TPlaylistsBrowser(TestCase):
         self.big.append(unmounted)
         self.bar.reordered(SONGS[::-1])
         assert list(self.big) == [*SONGS[::-1], unmounted]
+
+    def _drag_in_sorted_list(self, browser):
+        browser._select_playlist(self.big)
+        songlist = self._in_window(browser)
+        songlist.set_column_headers(["artist"])
+        songlist.toggle_column_sort(songlist.get_columns()[0])
+        assert songlist.is_sorted()
+        browser.reordered(SONGS[::-1])
+
+    def test_drag_in_sorted_list_saves_order_if_confirmed(self):
+        self._drag_in_sorted_list(self.bar)
+        assert list(self.big) == SONGS[::-1]
+
+    def test_drag_in_sorted_list_restores_order_if_declined(self):
+        with patch.object(self.bar_decline, "activate") as refresh:
+            self._drag_in_sorted_list(self.bar_decline)
+        assert list(self.big) == SONGS
+        refresh.assert_called_once()
 
     def _delete_from_big(self, shown, index):
         """Deletes the song at `index` of a song list showing only `shown`"""

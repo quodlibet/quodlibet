@@ -46,6 +46,7 @@ from .util import (
     _name_for,
     confirm_remove_playlist_dialog_invoke,
     confirm_dnd_playlist_dialog_invoke,
+    confirm_save_sorted_playlist_dialog_invoke,
 )
 
 DND_QL, DND_URI_LIST, DND_MOZ_URL = range(3)
@@ -773,6 +774,16 @@ class PlaylistsBrowser(Browser, DisplayPatternMixin, InstanceTracker):
         playlist = None
         if iter:
             playlist = model[iter][0]
+            songlist = getattr(qltk.get_top_parent(self), "songlist", None)
+            if (
+                songlist is not None
+                and songlist.is_sorted()
+                and not confirm_save_sorted_playlist_dialog_invoke(
+                    self, playlist, self.Confirmer
+                )
+            ):
+                self.activate()
+                return
             merged = self._reorder_shown(playlist, songs)
             self.pl_lib.recreate(playlist, merged)
             self.songs_lib.emit("changed", songs)
