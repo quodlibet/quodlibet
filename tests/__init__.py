@@ -213,7 +213,8 @@ def init_test_environ():
         else:
             # GTK4 defaults to Wayland, but Xvfb only provides X11
             os.environ["GDK_BACKEND"] = "x11"
-            _VDISPLAY = pyvirtualdisplay.Display()
+            # Xvfb exits with its last client: GTK fails if it's stopped before that
+            _VDISPLAY = pyvirtualdisplay.Display(extra_args=["-terminate"])
             _VDISPLAY.start()
 
     _BUS_INFO = None
@@ -242,7 +243,7 @@ def init_test_environ():
 def exit_test_environ():
     """Call after init_test_environ() and all tests are finished"""
 
-    global _TEMP_DIR, _BUS_INFO, _VDISPLAY
+    global _TEMP_DIR, _BUS_INFO
 
     try:
         shutil.rmtree(_TEMP_DIR)
@@ -250,10 +251,6 @@ def exit_test_environ():
         pass
 
     dbus_kill_user(_BUS_INFO)
-
-    if _VDISPLAY is not None:
-        _VDISPLAY.stop()
-        _VDISPLAY = None
 
 
 # we have to do this on import so the tests work with other test runners
