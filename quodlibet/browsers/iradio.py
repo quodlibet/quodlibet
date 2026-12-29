@@ -198,10 +198,13 @@ def parse_pls(file) -> Collection[IRFile]:
     return files
 
 
-def parse_m3u(fileobj) -> Collection[IRFile]:
+def parse_m3u(fileobj, uri: str | None = None) -> Collection[IRFile]:
     files = []
     pending_title = None
     lines = fileobj.read().decode("utf-8", "replace").splitlines()
+    # An HLS playlist lists the parts of one stream, so it is the station itself
+    if uri and any(line.startswith("#EXT-X-") for line in lines):
+        return [IRFile(uri)]
     for line in lines:
         line = line.strip()
         if line.startswith("#EXTINF:"):
@@ -249,7 +252,7 @@ def _get_stations_from(
                 if ext == ".pls":
                     irfs = parse_pls(sock)
                 elif ext in (".m3u", ".m3u8"):
-                    irfs = parse_m3u(sock)
+                    irfs = parse_m3u(sock, uri)
                 GLib.idle_add(task.pulse)
             except OSError as e:
                 print_e(f"Couldn't download from {uri} ({e})")
