@@ -155,80 +155,6 @@ class TPlaylistLibrary(TestCase):
         assert set(removed) == set(all_contents), "Not everything removed from lib"
         assert not pl.songs, f"PL should have no songs, has: {list(pl)}"
 
-    def _add_real_songs(self) -> list[AudioFile]:
-        temp = Path(mkdtemp())
-        self.addCleanup(shutil.rmtree, temp)
-        songs = []
-        for i in range(3):
-            path = temp / f"{i}.flac"
-            shutil.copy(get_data_path("silence-44-s.flac"), path)
-            songs.append(self.underlying.add_filename(str(path)))
-        return songs
-
-    def test_song_removed_from_library_leaves_playlist(self):
-        songs = self._add_real_songs()
-        pl = self.library.create_from_songs(songs)
-        self.underlying.remove(songs[1:2])
-        assert list(pl) == [songs[0], songs[2]]
-
-    def test_missing_song_keeps_place_and_returns(self):
-        songs = self._add_real_songs()
-        pl = self.library.create_from_songs(songs, title="temporary")
-        path = Path(songs[1]("~filename"))
-        hidden = path.rename(path.with_suffix(".hidden"))
-        list(self.underlying.rebuild([]))
-        assert pl.songs == [songs[0], songs[2]]
-        saved = list(self.reload_from_disk()["temporary"])
-        assert saved == [songs[0], str(path), songs[2]]
-
-        hidden.rename(path)
-        returned = self.underlying.add_filename(str(path))
-        assert list(pl) == [songs[0], returned, songs[2]]
-        assert list(self.reload_from_disk()["temporary"]) == list(pl)
-
-    def test_missing_song_keeps_details(self):
-        songs = self._add_real_songs()
-        songs[1].update(title="Gone", artist="Away", musicbrainz_trackid="some-id")
-        pl = self.library.create_from_songs(songs, title="temporary")
-
-        def saved_details() -> dict[str, str | None]:
-            root = ElementTree().parse(pl.path)
-            track = root.findall(".//track", namespaces={"": XSPF_NS})[1]
-            return {el.tag.rpartition("}")[2]: el.text for el in track}
-
-        original = saved_details()
-        assert original["title"] == "Gone"
-        assert original["identifier"].endswith("some-id")
-
-        Path(songs[1]("~filename")).unlink()
-        list(self.underlying.rebuild([]))
-        assert saved_details() == original
-
-        reloaded = self.reload_from_disk()["temporary"]
-        reloaded.append(songs[0])
-        reloaded.write()
-        assert saved_details() == original
-
-    def test_song_moved_to_missing_path_returns(self):
-        songs = self._add_real_songs()
-        pl = self.library.create_from_songs(songs)
-        path = Path(songs[1]("~filename"))
-        elsewhere = path.rename(path.with_name("elsewhere.flac"))
-        list(self.underlying.rebuild([]))
-        song = self.underlying.add_filename(str(elsewhere))
-
-        elsewhere.rename(path)
-        self.underlying.move_song(song, str(path))
-        self.underlying.changed([song])
-        assert list(pl) == [songs[0], song, songs[2]]
-
-    def test_user_can_remove_missing_song(self):
-        songs = self._add_real_songs()
-        pl = self.library.create_from_songs(songs)
-        Path(songs[1]("~filename")).unlink()
-        pl.remove_songs(songs[1:2])
-        assert list(pl) == [songs[0], songs[2]]
-
     def reload_from_disk(self) -> PlaylistLibrary:
         """Loads all playlists afresh, as if Quod Libet had restarted.
 
@@ -265,6 +191,89 @@ class TPlaylistLibrary(TestCase):
     def test_misc(self):
         # It shouldn't implement FileLibrary etc
         assert not getattr(self.library, "filename", None)
+
+
+class TPlaylistMissingSongs(TestCase):
+    """A playlist of three songs, where the middle one's file goes missing"""
+
+    def setUp(self):
+        self.dir = Path(mkdtemp())
+        self.addCleanup(shutil.rmtree, self.dir)
+        self.library = SongFileLibrary()
+        songs = [self._add_song(name) for name in ("first", "middle", "last")]
+        self.middle = songs[1]
+        self.path = Path(self.middle.key)
+
+        pl_dir = self.dir / "playlists"
+        pl_dir.mkdir()
+        self.playlists = PlaylistLibrary(self.library, str(pl_dir))
+        self.pl = self.playlists.create_from_songs(songs, title="test")
+
+    def test_missing_song_keeps_its_place(self):
+        self._lose_file()
+        assert self._contents(self.pl) == ["first", "(middle)", "last"]
+        assert self._contents(self._reloaded()) == ["first", "(middle)", "last"]
+
+    def test_returning_song_gets_its_place_back(self):
+        self._lose_file()
+        returned = self._add_song("middle")
+        assert self._contents(self.pl) == ["first", "middle", "last"]
+        assert self.pl[1] is returned, "Playlist has an outdated copy of the song"
+
+    def test_song_moved_to_missing_path_gets_its_place(self):
+        self._lose_file()
+        other = self._add_song("other")
+        self.library.rename(other, str(self.path))
+        assert self._contents(self.pl) == ["first", "middle", "last"]
+
+    def test_missing_song_keeps_its_details(self):
+        original = self._saved_details()
+        assert original["title"] == "middle"
+        self._lose_file()
+        assert self._saved_details() == original, "Lost when the file went missing"
+
+        reloaded = self._reloaded()
+        reloaded.append(reloaded[0])
+        reloaded.write()
+        assert self._saved_details() == original, "Lost when saving after a restart"
+
+    def test_user_can_remove_missing_song(self):
+        self.path.unlink()
+        self.pl.remove_songs([self.middle])
+        assert self._contents(self.pl) == ["first", "last"]
+
+    def test_song_removed_from_library_leaves_playlist(self):
+        self.library.remove([self.middle])
+        assert self._contents(self.pl) == ["first", "last"]
+
+    def _add_song(self, name: str) -> AudioFile:
+        path = self.dir / f"{name}.flac"
+        shutil.copy(get_data_path("silence-44-s.flac"), path)
+        song = self.library.add_filename(str(path), add=False)
+        song["title"] = name
+        self.library.add([song])
+        return song
+
+    def _lose_file(self) -> None:
+        self.path.unlink()
+        list(self.library.rebuild([]))
+
+    def _contents(self, playlist: Playlist) -> list[str]:
+        """The names in a playlist, with missing songs in brackets"""
+        return [
+            f"({Path(s).stem})" if isinstance(s, str) else Path(s.key).stem
+            for s in playlist
+        ]
+
+    def _reloaded(self) -> Playlist:
+        """The saved playlist, as if Quod Libet had restarted"""
+        return PlaylistLibrary(self.library, self.playlists.pl_dir)["test"]
+
+    def _saved_details(self) -> dict[str, str | None]:
+        """The middle song's details in the XSPF file"""
+        root = ElementTree().parse(self.pl.path)
+        track = root.findall(".//track", namespaces={"": XSPF_NS})[1]
+        return {el.tag.rpartition("}")[2]: el.text for el in track}
 
 
 class TPlaylistLibrarySignals(TestCase):
