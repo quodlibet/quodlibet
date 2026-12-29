@@ -30,8 +30,13 @@ class BigCenteredImage(qltk.Window):
     """Load an image and display it, scaling it down to the parent window size."""
 
     def __init__(self, title, fileobj, parent, scale=0.5):
-        super().__init__(type=Gtk.WindowType.POPUP)
-        self.set_type_hint(Gdk.WindowTypeHint.TOOLTIP)
+        if qltk.is_wayland():
+            # Popups can end up off-screen here, blocking the (modal) parent
+            super().__init__(type=Gtk.WindowType.TOPLEVEL)
+            self.set_decorated(False)
+        else:
+            super().__init__(type=Gtk.WindowType.POPUP)
+            self.set_type_hint(Gdk.WindowTypeHint.TOOLTIP)
 
         assert parent
         parent = qltk.get_top_parent(parent)

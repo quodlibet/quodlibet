@@ -4,11 +4,12 @@
 # (at your option) any later version.
 
 import os
+from unittest.mock import patch
 
 from gi.repository import Gtk, GdkPixbuf, Gdk
 
 from tests import TestCase, mkstemp, init_fake_app, destroy_fake_app
-from quodlibet import config
+from quodlibet import config, qltk
 from quodlibet.formats import AudioFile
 from quodlibet.qltk.cover import (
     CoverImage,
@@ -43,6 +44,12 @@ class TCoverImage(TestCase):
     def test_big_window(self):
         parent = Gtk.Window()
         w = BigCenteredImage("foobar", open(self.fn, "rb"), parent)
+        w.destroy()
+
+    def test_big_window_is_not_a_popup_on_wayland(self):
+        with patch.object(qltk, "is_wayland", return_value=True):
+            w = BigCenteredImage("foobar", open(self.fn, "rb"), Gtk.Window())
+        assert w.get_window_type() == Gtk.WindowType.TOPLEVEL
         w.destroy()
 
     def test_resize(self):
