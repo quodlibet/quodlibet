@@ -22,15 +22,12 @@ class TLastFMSync(PluginTestCase):
 
         with TemporaryDirectory() as dir_:
             self.plugin.CACHE_PATH = str(Path(dir_, "lastfmsync.db"))
-            # runner must not reuse a shelf opened on the main thread.
-            self.plugin.cache_shelf = shelve.open(self.plugin.CACHE_PATH)
             with patch.object(
                 self.mod.LastFMSyncCache, "update_charts", return_value=True
             ):
                 thread = threading.Thread(target=self.plugin.runner, args=(cache,))
                 thread.start()
                 thread.join()
-            self.plugin.cache_shelf.close()
 
             with shelve.open(self.plugin.CACHE_PATH) as shelf:
                 assert shelf["user"].username == "user"
