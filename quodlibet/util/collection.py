@@ -11,6 +11,8 @@ from __future__ import annotations
 
 import os
 import random
+import re
+import shutil
 from io import BytesIO
 from typing import Any
 from urllib.parse import quote
@@ -45,6 +47,9 @@ from xml.etree import ElementTree as ET
 from xml.etree.ElementTree import ElementTree, Element
 
 XSPF_NS = "http://xspf.org/ns/0/"
+
+# Characters that XML can't contain, even if escaped
+_NON_XML = re.compile("[^\t\n\r\x20-\ud7ff\ue000-\ufffd\U00010000-\U0010ffff]")
 
 PEOPLE = list(_PEOPLE)
 # Collections value albumartist more than song artist (Issue 1034)
@@ -583,10 +588,15 @@ class FileBackedPlaylist(Playlist):
         self._last_fn = os.path.join(dir_, filename)
         try:
             self._populate_from_file()
-        except OSError:
+        except FileNotFoundError:
             if self.name:
                 print_d(f"Playlist '{self.name}' not found, creating new.")
                 self.write()
+        except OSError:
+            # Don't leave an empty playlist around that could replace the file
+            if self.pl_lib is not None:
+                self.pl_lib.remove([self])
+            raise
 
     @classmethod
     def name_for(cls, filename: fsnative) -> str:
@@ -701,30 +711,49 @@ class XSPFBackedPlaylist(FileBackedPlaylist):
     def from_playlist(cls, old_pl: FileBackedPlaylist, songs_lib, pl_lib):
         """Migrate from an existing file-based playlist"""
 
-        def backup_for(path: str) -> str:
-            base = os.path.join(dirname(path), ".backup")
-            if not exists(base):
-                print_d(f"Creating playlist backup directory {base}")
-                os.mkdir(base)
-            return os.path.join(base, basename(path))
-
         name = old_pl.name
         new = XSPFBackedPlaylist.new(
             old_pl.dir, name, songs_lib=songs_lib, pl_lib=pl_lib
         )
         new.extend(old_pl)
         new.write()
-        os.rename(old_pl.path, backup_for(old_pl.path))
+        os.rename(old_pl.path, cls._backup_for(old_pl.path))
         old_pl.delete()
         return new
+
+    @staticmethod
+    def _backup_for(path: str) -> str:
+        base = os.path.join(dirname(path), ".backup")
+        if not exists(base):
+            print_d(f"Creating playlist backup directory {base}")
+            os.mkdir(base)
+        return os.path.join(base, basename(path))
+
+    def _parse(self) -> Element:
+        """Returns the root, backing up the file and trying to repair it if damaged"""
+        try:
+            return ET.parse(self.path).getroot()
+        except ET.ParseError as e:
+            backup = self._backup_for(self.path)
+            print_w(f"{self.path!r} is damaged ({e}), copying it to {backup!r}")
+            shutil.copy(self.path, backup)
+
+        def unescape(match: re.Match) -> str:
+            number = match[1]
+            char = chr(int(number[1:], 16) if number[0] == "x" else int(number))
+            return "\ufffd" if _NON_XML.match(char) else match[0]
+
+        with open(self.path, encoding="utf-8", errors="replace") as f:
+            text = _NON_XML.sub("\ufffd", f.read())
+        text = re.sub(r"&#(x[0-9a-fA-F]+|[0-9]+);", unescape, text)
+        return ET.fromstring(text.encode("utf-8"))
 
     def _populate_from_file(self):
         library = self.songs_lib
         try:
-            tree = ET.parse(self.path)
+            root = self._parse()
             # TODO: validate some top-level tag data
 
-            root = tree.getroot()
             if root.tag == "playlist":
                 ns_mapping = None
                 print_w(f"Using legacy namespace for import of {self.path}")
@@ -746,7 +775,7 @@ class XSPFBackedPlaylist(FileBackedPlaylist):
                 )
             self._date = root.findtext("date", namespaces=ns_mapping)
 
-            for node in tree.iterfind(".//track", namespaces=ns_mapping):
+            for node in root.iterfind(".//track", namespaces=ns_mapping):
                 location = node.findtext("location", namespaces=ns_mapping).strip()
                 path = location.replace("\n", "").replace("\r", "")
                 try:
@@ -854,7 +883,7 @@ class XSPFBackedPlaylist(FileBackedPlaylist):
     @classmethod
     def _text_element(cls, name: str, value: Any) -> Element:
         el = Element(name)
-        el.text = str(value)
+        el.text = _NON_XML.sub("\ufffd", str(value))
         return el
 
     @classmethod
