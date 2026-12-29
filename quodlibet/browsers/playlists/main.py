@@ -421,12 +421,11 @@ class PlaylistsBrowser(Browser, DisplayPatternMixin, InstanceTracker):
             if not removals:
                 print_w("No songs selected to remove")
                 return
-            shown = [row[0] for row in smodel]
-            removed = {smodel.get_path(it).get_indices()[0] for it in removals}
-            kept = [None if i in removed else s for i, s in enumerate(shown)]
-            merged = self._replace_shown(playlist, shown, kept)
+            shown = self._number_copies(row[0] for row in smodel)
+            removed = {shown[smodel.get_path(it).get_indices()[0]] for it in removals}
+            kept = [c[0] for c in self._number_copies(playlist) if c not in removed]
             remove_from_model(removals.keys(), smodel)
-            self.pl_lib.recreate(playlist, merged)
+            self.pl_lib.recreate(playlist, kept)
             # Emit manually
             self.songs_lib.emit("changed", removals.values())
             print_d("Removed %d song(s) from %s" % (len(removals), playlist))
@@ -742,30 +741,39 @@ class PlaylistsBrowser(Browser, DisplayPatternMixin, InstanceTracker):
         self._view.iter_select_by_func(lambda r: song in r[0])
 
     @staticmethod
-    def _replace_shown(playlist, shown, new):
-        """Replaces the `shown` songs of a playlist, keeping any others in place.
+    def _number_copies(songs):
+        """Pairs each song with how many copies of it came before"""
+        seen = Counter()
+        numbered = []
+        for song in songs:
+            numbered.append((song, seen[song]))
+            seen[song] += 1
+        return numbered
 
-        :param new: the replacements, in order, with None for each removed song
-        :returns: the playlist's new contents
+    @staticmethod
+    def _reorder_shown(playlist, shown):
+        """Puts the `shown` songs of a playlist in that order, adding any new ones.
+
+        :returns: the playlist's new contents, with any other songs left in place
         """
         # Filters, or songs on unmounted drives, mean the song list can be partial
         hidden = Counter(playlist) - Counter(shown)
-        replacements = iter(new)
+        remaining = iter(shown)
         merged = []
         for song in playlist:
             if hidden[song]:
                 hidden[song] -= 1
                 merged.append(song)
             else:
-                merged.append(next(replacements))
-        return [s for s in [*merged, *replacements] if s is not None]
+                merged.append(next(remaining))
+        return [*merged, *remaining]
 
     def reordered(self, songs):
         model, iter = self.__selected_playlists()
         playlist = None
         if iter:
             playlist = model[iter][0]
-            merged = self._replace_shown(playlist, songs, songs)
+            merged = self._reorder_shown(playlist, songs)
             self.pl_lib.recreate(playlist, merged)
             self.songs_lib.emit("changed", songs)
         elif songs:
