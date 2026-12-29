@@ -1,0 +1,117 @@
+# SPDX-License-Identifier: GPL-2.0-or-later
+"""Tests a playlist of three songs, where the middle one's file goes missing"""
+
+import shutil
+from collections.abc import Generator
+from pathlib import Path
+from xml.etree.ElementTree import ElementTree
+
+import pytest
+
+from quodlibet import config
+from quodlibet.formats import AudioFile
+from quodlibet.library import SongFileLibrary
+from quodlibet.library.playlist import PlaylistLibrary
+from quodlibet.util.collection import XSPF_NS, Playlist, XSPFBackedPlaylist
+from tests import get_data_path
+
+
+@pytest.fixture
+def library() -> Generator[SongFileLibrary, None, None]:
+    config.init()
+    library = SongFileLibrary()
+    yield library
+    library.destroy()
+    config.quit()
+
+
+@pytest.fixture
+def playlist(library, tmp_path) -> XSPFBackedPlaylist:
+    songs = [
+        add_song(library, tmp_path / f"{name}.flac")
+        for name in ("first", "middle", "last")
+    ]
+    pl_dir = tmp_path / "playlists"
+    pl_dir.mkdir()
+    return PlaylistLibrary(library, str(pl_dir)).create_from_songs(songs, title="test")
+
+
+@pytest.fixture
+def middle(playlist) -> Path:
+    return Path(playlist[1].key)
+
+
+def test_missing_song_keeps_its_place(library, playlist, middle):
+    lose_file(library, middle)
+    assert names(playlist) == ["first", "(middle)", "last"]
+    assert names(reload(playlist)) == ["first", "(middle)", "last"]
+
+
+def test_returning_song_gets_its_place_back(library, playlist, middle):
+    lose_file(library, middle)
+    returned = add_song(library, middle)
+    assert names(playlist) == ["first", "middle", "last"]
+    assert playlist[1] is returned, "Playlist has an outdated copy of the song"
+
+
+def test_song_moved_to_missing_path_gets_its_place(library, playlist, middle):
+    lose_file(library, middle)
+    other = add_song(library, middle.with_name("other.flac"))
+    library.rename(other, str(middle))
+    assert names(playlist) == ["first", "middle", "last"]
+
+
+def test_missing_song_keeps_its_details(library, playlist, middle):
+    original = saved_details(playlist)
+    assert original["title"] == "middle"
+    lose_file(library, middle)
+    assert saved_details(playlist) == original, "Lost when the file went missing"
+
+    reloaded = reload(playlist)
+    reloaded.append(reloaded[0])
+    reloaded.write()
+    assert saved_details(playlist) == original, "Lost when saving after a restart"
+
+
+def test_user_can_remove_missing_song(playlist, middle):
+    middle.unlink()
+    playlist.remove_songs([playlist[1]])
+    assert names(playlist) == ["first", "last"]
+
+
+def test_song_removed_from_library_leaves_playlist(library, playlist):
+    library.remove([playlist[1]])
+    assert names(playlist) == ["first", "last"]
+
+
+def add_song(library: SongFileLibrary, path: Path) -> AudioFile:
+    shutil.copy(get_data_path("silence-44-s.flac"), path)
+    song = library.add_filename(str(path), add=False)
+    song["title"] = path.stem
+    library.add([song])
+    return song
+
+
+def lose_file(library: SongFileLibrary, path: Path) -> None:
+    path.unlink()
+    list(library.rebuild([]))
+
+
+def names(playlist: Playlist) -> list[str]:
+    """The names in a playlist, with missing songs in brackets"""
+    return [
+        f"({Path(song).stem})" if isinstance(song, str) else Path(song.key).stem
+        for song in playlist
+    ]
+
+
+def reload(playlist: XSPFBackedPlaylist) -> XSPFBackedPlaylist:
+    """The saved playlist, as if Quod Libet had restarted"""
+    return PlaylistLibrary(playlist.songs_lib, playlist.dir)[playlist.name]
+
+
+def saved_details(playlist: XSPFBackedPlaylist) -> dict[str, str | None]:
+    """The middle song's details in the XSPF file"""
+    root = ElementTree().parse(playlist.path)
+    track = root.findall(".//track", namespaces={"": XSPF_NS})[1]
+    return {el.tag.rpartition("}")[2]: el.text for el in track}
