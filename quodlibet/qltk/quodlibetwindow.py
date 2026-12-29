@@ -840,18 +840,9 @@ class QuodLibetWindow(Window, PersistentWindowMixin, AppWindow):
         add("<Primary>q", "win.Quit")
         add("<Primary>i", "win.Information")
         add("<Primary>j", "win.Jump")
+        add("<Primary><Shift>j", "win.BrowseToPlaying")
         add("F5", "win.RefreshLibrary")
         add("<Primary>p", "win.Preferences")
-
-        # Custom: Ctrl+Shift+J scrolls and jumps
-        scroll_trigger = Gtk.ShortcutTrigger.parse_string("<Primary><Shift>j")
-
-        def scroll_jump(widget, args):
-            self.__jump_to_current(True, None, True)
-            return True
-
-        callback = Gtk.CallbackAction.new(scroll_jump)
-        controller.add_shortcut(Gtk.Shortcut.new(scroll_trigger, callback))
 
         self.add_controller(controller)
 
@@ -892,6 +883,7 @@ class QuodLibetWindow(Window, PersistentWindowMixin, AppWindow):
         simple("EditTags", self.__current_song_prop)
         simple("Information", self.__current_song_info)
         simple("Jump", self.__jump_to_current)
+        simple("BrowseToPlaying", lambda *a: self.__jump_to_current(True, None, True))
         # Original code calls __jump_to_current once at action setup time
         self.__jump_to_current(True, None, True)
 
@@ -1012,6 +1004,7 @@ class QuodLibetWindow(Window, PersistentWindowMixin, AppWindow):
         # Filters submenu is owned by FilterMenu; it will append itself.
         self._filter_menu = FilterMenu(library, player, ag)
         browse_menu.append_submenu(_("_Filters"), self._filter_menu.menu_model)
+        browse_menu.append(_("Browse to Playing _Song"), "win.BrowseToPlaying")
 
         # "Open Browser" submenu - opens each browser kind in a new window
         open_browser = Gio.Menu()
@@ -1176,6 +1169,7 @@ class QuodLibetWindow(Window, PersistentWindowMixin, AppWindow):
             "Information",
             "EditBookmarks",
             "Jump",
+            "BrowseToPlaying",
         ):
             self._actions[name].set_enabled(bool(song))
 

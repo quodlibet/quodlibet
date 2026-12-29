@@ -485,6 +485,8 @@ class Playlist(Collection, abc.Iterable, HasKey):
 
         if changed:
             self.finalize()
+            # The library only writes playlists that still contain the songs
+            self.write()
             # Short-circuit logic will avoid the calculation
             if not leave_dupes or songs_gone():
                 self._emit_changed(songs, "remove_songs")

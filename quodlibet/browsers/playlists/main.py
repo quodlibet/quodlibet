@@ -6,6 +6,7 @@
 # the Free Software Foundation; either version 2 of the License, or
 # (at your option) any later version.
 
+from collections import Counter
 import os
 
 from gi.repository import Gdk, Gio, Gtk, GLib, Pango
@@ -38,6 +39,7 @@ from quodlibet.qltk.x import ScrolledWindow, Align, MenuItem, SymbolicIconImage
 from quodlibet.util import connect_obj, InstanceTracker
 from quodlibet.util.collection import Playlist
 from quodlibet.util.dprint import print_d, print_w
+from quodlibet.util.library import background_filter
 from .util import (
     parse_m3u,
     parse_pls,
@@ -151,8 +153,6 @@ class PlaylistsBrowser(Browser, DisplayPatternMixin, InstanceTracker):
                     # Changes affect aggregate caches etc
                     print_d(f"Refreshing view in {self} for {playlist}")
                     self._lists.row_changed(row.path, row.iter)
-                    # TODO: fix #4072, but not with playlist.activate()
-                    # see #4179 for reasoning
                 break
 
     def __removed(self, lib, playlists):
@@ -171,6 +171,54 @@ class PlaylistsBrowser(Browser, DisplayPatternMixin, InstanceTracker):
     def __changed(self, lib, playlists):
         for playlist in playlists:
             self.changed(playlist)
+        selected = self._selected_playlist()
+        if selected is not None and any(pl is selected for pl in playlists):
+            self._sync_song_list()
+
+    def _sync_song_list(self):
+        """Updates the song list if it no longer shows the selected playlist,
+        e.g. after it was changed from another window or a menu (#4072).
+
+        Unlike `activate()`, this does nothing if the songs shown are already
+        right (e.g. in the window that made the change, or when only song
+        metadata changed), and keeps the selection and scroll position (#4179).
+        """
+        songlist = getattr(qltk.get_top_parent(self), "songlist", None)
+        if songlist is None:
+            return
+        songs = self._filtered_playlist_songs()
+        if self.background:
+            bg = background_filter()
+            if bg:
+                songs = list(filter(bg, songs))
+        shown = songlist.get_songs()
+        # Keep songs that no longer match, as removing the current one breaks playback
+        wanted = {*songs, *shown}
+        songs = [s for s in self._get_playlist_songs() if s in wanted]
+        sorted_by_column = songlist.is_sorted()
+        if sorted_by_column:
+            up_to_date = Counter(map(id, shown)) == Counter(map(id, songs))
+        else:
+            up_to_date = len(shown) == len(songs) and all(
+                a is b for a, b in zip(shown, songs, strict=True)
+            )
+        if up_to_date:
+            return
+
+        print_d(f"Updating song list in {self} for {self._selected_playlist()}")
+        selected = set(songlist.get_selected_songs())
+        visible = songlist.get_visible_range()
+        first_visible = songlist.get_model()[visible[0]][0] if visible else None
+
+        songlist.set_songs(songs, sorted=not sorted_by_column, scroll=False)
+
+        if selected:
+            songlist.select_by_func(lambda row: row[0] in selected, scroll=False)
+        if first_visible is not None:
+            for row in songlist.get_model():
+                if row[0] is first_visible:
+                    songlist.scroll_to_cell(row.path, use_align=True, row_align=0)
+                    break
 
     def cell_data(self, col, cell, model, iter, data):
         playlist = model[iter][0]
@@ -368,20 +416,14 @@ class PlaylistsBrowser(Browser, DisplayPatternMixin, InstanceTracker):
             if not removals:
                 print_w("No songs selected to remove")
                 return
-            if self._query is None or not self.get_filter_text():
-                # Calling playlist.remove_songs(songs) won't remove the
-                # right ones if there are duplicates
-                remove_from_model(removals.keys(), smodel)
-                self.__rebuild_playlist_from_songs_model(playlist, smodel)
-                # Emit manually
-                self.songs_lib.emit("changed", removals.values())
-            else:
-                playlist.remove_songs(removals.values(), True)
-                remove_from_model(removals.keys(), smodel)
+            shown = self._number_copies(row[0] for row in smodel)
+            removed = {shown[smodel.get_path(it).get_indices()[0]] for it in removals}
+            kept = [c[0] for c in self._number_copies(playlist) if c not in removed]
+            remove_from_model(removals.keys(), smodel)
+            self.pl_lib.recreate(playlist, kept)
+            # Emit manually
+            self.songs_lib.emit("changed", removals.values())
             print_d("Removed %d song(s) from %s" % (len(removals), playlist))
-
-    def __rebuild_playlist_from_songs_model(self, playlist, smodel):
-        self.pl_lib.recreate(playlist, [row[0] for row in smodel])
 
     def _selected_playlist(self) -> Playlist | None:
         """The currently selected playlist's, or None if none selected"""
@@ -434,10 +476,8 @@ class PlaylistsBrowser(Browser, DisplayPatternMixin, InstanceTracker):
             return True
 
         playlist = view.get_model()[path][0]
-        was_modified = self._add_drag_data_tracks_to_playlist(playlist, songs)
-        if playlist is self._selected_playlist() and was_modified:
-            songlist = qltk.get_top_parent(self).songlist
-            self.activate(resort=not songlist.is_sorted())
+        # Any change to the selected playlist syncs the song list
+        self._add_drag_data_tracks_to_playlist(playlist, songs)
         return True
 
     def _drag_prepare(self, source, x, y):
@@ -510,11 +550,15 @@ class PlaylistsBrowser(Browser, DisplayPatternMixin, InstanceTracker):
         self._sb_box.set_text(text)
 
     def activate(self, widget=None, resort=True):
+        GLib.idle_add(self.songs_selected, self._filtered_playlist_songs(), resort)
+
+    def _filtered_playlist_songs(self):
+        """The selected playlist's songs, filtered by the search bar query"""
         songs = self._get_playlist_songs()
         query = self._sb_box.get_query(SongList.star)
         if query and query.is_parsable:
             songs = query.filter(songs)
-        GLib.idle_add(self.songs_selected, songs, resort)
+        return songs
 
     def refresh_all(self):
         print_d("Refreshing all items...")
@@ -650,12 +694,42 @@ class PlaylistsBrowser(Browser, DisplayPatternMixin, InstanceTracker):
     def scroll(self, song):
         self._view.iter_select_by_func(lambda r: song in r[0])
 
+    @staticmethod
+    def _number_copies(songs):
+        """Pairs each song with how many copies of it came before"""
+        seen = Counter()
+        numbered = []
+        for song in songs:
+            numbered.append((song, seen[song]))
+            seen[song] += 1
+        return numbered
+
+    @staticmethod
+    def _reorder_shown(playlist, shown):
+        """Puts the `shown` songs of a playlist in that order, adding any new ones.
+
+        :returns: the playlist's new contents, with any other songs left in place
+        """
+        # Filters, or songs on unmounted drives, mean the song list can be partial
+        hidden = Counter(playlist) - Counter(shown)
+        remaining = iter(shown)
+        merged = []
+        for song in playlist:
+            if hidden[song]:
+                hidden[song] -= 1
+                merged.append(song)
+            else:
+                merged.append(next(remaining))
+        return [*merged, *remaining]
+
     def reordered(self, songs):
         model, iter = self.__selected_playlists()
         playlist = None
         if iter:
             playlist = model[iter][0]
-            playlist[:] = songs
+            merged = self._reorder_shown(playlist, songs)
+            self.pl_lib.recreate(playlist, merged)
+            self.songs_lib.emit("changed", songs)
         elif songs:
             playlist = self.pl_lib.create_from_songs(songs)
             GLib.idle_add(self._select_playlist, playlist)

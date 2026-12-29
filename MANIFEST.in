@@ -1,6 +1,8 @@
 include COPYING
 include NEWS.rst
 include README.rst
+include AGENTS.md
+include CLAUDE.md
 include po/*.po
 include po/*.pot
 include po/POTFILES.in

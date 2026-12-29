@@ -22,6 +22,7 @@ from quodlibet.library.playlist import _DEFAULT_PLAYLIST_DIR, PlaylistLibrary
 from quodlibet.formats import AudioFile
 from quodlibet.library import SongFileLibrary
 from quodlibet.library.librarians import SongLibrarian
+from quodlibet.qltk.songlist import SongList
 from quodlibet.util.collection import FileBackedPlaylist, XSPFBackedPlaylist
 from quodlibet.util.path import mkdir
 from quodlibet.fsn import fsn2uri, fsn2bytes
@@ -322,6 +323,94 @@ class TPlaylistsBrowser(TestCase):
         assert len(self.bar.pl_lib) == 3
         assert list(self.bar._get_playlist_songs()) == [SONGS[0]]
 
+    def test_reorder_while_filtered_preserves_hidden_songs(self):
+        self.bar._select_playlist(self.big)
+        self.bar.filter_text("|(artist = piman, artist = boris)")
+        run_gtk_loop()
+
+        visible = [s for s in SONGS if s("artist") in ("piman", "boris")]
+        assert len(visible) == 2
+        self.bar.reordered(list(reversed(visible)))
+        run_gtk_loop()
+
+        assert len(self.big) == len(SONGS)
+        for song in SONGS:
+            assert song in self.big
+        assert [s for s in self.big if s in visible] == list(reversed(visible))
+
+    def test_drop_into_filtered_playlist_preserves_hidden_songs(self):
+        self.bar._select_playlist(self.big)
+        self.bar.filter_text("artist = piman")
+        run_gtk_loop()
+
+        visible = [s for s in SONGS if s("artist") == "piman"]
+        assert len(visible) == 1
+        self.bar.reordered(visible + [self.ANOTHER_SONG])
+        run_gtk_loop()
+
+        assert len(self.big) == len(SONGS) + 1
+        for song in SONGS:
+            assert song in self.big
+        assert self.ANOTHER_SONG in self.big
+
+    def test_songs_deletion_with_background_filter_preserves_hidden_songs(self):
+        b = self.bar
+        self._fake_browser_pack(b)
+        b._select_playlist(self.big)
+        quodlibet.config.set("browsers", "background", "artist = piman")
+        self.addCleanup(quodlibet.config.set, "browsers", "background", "")
+        visible = [s for s in self.big if s("artist") == "piman"]
+        assert len(visible) == 1
+        app.window.songlist.set_songs(visible)
+        app.window.songlist.select_by_func(lambda x: True, scroll=False, one=True)
+        original_length = len(self.big)
+
+        ret = b.key_pressed(*self.a_delete_keypress())
+        assert ret
+        assert len(self.big) == original_length - 1
+        for song in SONGS:
+            if song not in visible:
+                assert song in self.big
+
+    def test_reorder_before_cleared_search_is_applied_preserves_hidden_songs(self):
+        self.bar._select_playlist(self.big)
+        one, two, three, four, five = SONGS
+        self.bar.reordered([three, one])
+        assert list(self.big) == [three, two, one, four, five]
+
+    def test_reorder_preserves_songs_on_unmounted_drives(self):
+        unmounted = dummy_path("/unmounted/song.ogg")
+        self.bar._select_playlist(self.big)
+        self.big.append(unmounted)
+        self.bar.reordered(SONGS[::-1])
+        assert list(self.big) == [*SONGS[::-1], unmounted]
+
+    def _delete_from_big(self, shown, index):
+        """Deletes the song at `index` of a song list showing only `shown`"""
+        self._fake_browser_pack(self.bar)
+        self.bar._select_playlist(self.big)
+        run_gtk_loop()
+        app.window.songlist.set_songs(shown)
+        app.window.songlist.get_selection().select_path((index,))
+        assert self.bar.key_pressed(*self.a_delete_keypress())
+
+    def test_delete_preserves_songs_on_unmounted_drives(self):
+        unmounted = dummy_path("/unmounted/song.ogg")
+        self.big.append(unmounted)
+        self._delete_from_big(SONGS, 0)
+        assert list(self.big) == [*SONGS[1:], unmounted]
+
+    def test_delete_from_sorted_song_list_keeps_playlist_order(self):
+        self._delete_from_big(SONGS[::-1], 0)
+        assert list(self.big) == SONGS[:-1]
+
+    def test_delete_while_filtered_removes_the_selected_duplicate(self):
+        one = SONGS[0]
+        self.big.append(one)
+        self.bar._set_text("artist = piman")
+        self._delete_from_big([one, one], 1)
+        assert list(self.big) == SONGS
+
     def test_playlist_drag_data_extend_accept(self):
         b = self.bar
         song1 = AudioFile()
@@ -370,6 +459,67 @@ class TPlaylistsBrowser(TestCase):
         ret = b.key_pressed(keyval, state)
         assert ret, "Didn't simulate a delete keypress"
         self.assertEqual(len(first_pl), original_length - 1)
+
+    def _in_window(self, browser):
+        """Packs `browser` in a window with its own song list,
+        showing the selected playlist"""
+        window = Gtk.Window()
+        window.songlist = SongList(self.lib)
+        box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL)
+        box.append(browser)
+        box.append(window.songlist)
+        window.set_child(box)
+        window.songlist.set_songs(browser._filtered_playlist_songs(), sorted=True)
+        self.addCleanup(window.destroy)
+        return window.songlist
+
+    def test_change_syncs_other_windows(self):
+        """See #4072"""
+        other = PlaylistsBrowser(self.lib, self.MockConfirmerAccepting)
+        self.addCleanup(other.destroy)
+        other._select_playlist(self.big)
+        self.bar._select_playlist(self.big)
+        songlists = [self._in_window(self.bar), self._in_window(other)]
+
+        # e.g. from the songs context menu
+        self.big.extend([self.ANOTHER_SONG])
+        for songlist in songlists:
+            assert songlist.get_songs() == self.big.songs
+
+        self.big[:] = list(reversed(self.big.songs))
+        for songlist in songlists:
+            assert songlist.get_songs() == self.big.songs
+
+    def test_sync_keeps_selection(self):
+        self.bar._select_playlist(self.big)
+        songlist = self._in_window(self.bar)
+        selected = self.big.songs[1]
+        songlist.select_by_func(lambda row: row[0] is selected, scroll=False)
+
+        self.big.extend([self.ANOTHER_SONG])
+        assert songlist.get_selected_songs() == [selected]
+
+    def test_sync_keeps_songs_that_stop_matching_the_search(self):
+        song = AudioFile({"~filename": dummy_path("/rated"), "~#rating": 0.8})
+        self.lib.add([song])
+        self.small[:] = [song]
+        self.bar._select_playlist(self.small)
+        self.bar._set_text("#(rating > 0.5)")
+        songlist = self._in_window(self.bar)
+
+        song["~#rating"] = 0.2
+        self.lib.changed([song])
+        assert songlist.get_songs() == [song]
+
+    def test_no_sync_if_up_to_date(self):
+        """Song (metadata) changes shouldn't reset the song list (see #4179)"""
+        self.bar._select_playlist(self.big)
+        songlist = self._in_window(self.bar)
+        calls = []
+        songlist.set_songs = lambda *args, **kwargs: calls.append(args)
+
+        self.lib.changed([self.big.songs[0]])
+        assert not calls, "Song list was reset with no change to its songs"
 
     def test_sort_descending(self):
         browsers = [self.bar, self.bar_decline]

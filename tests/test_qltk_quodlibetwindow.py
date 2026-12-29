@@ -4,11 +4,13 @@
 # it under the terms of the GNU General Public License as published by
 # the Free Software Foundation; either version 2 of the License, or
 # (at your option) any later version.
+from quodlibet.formats import AudioFile
 from quodlibet.library import SongFileLibrary, SongLibrarian
 from quodlibet.qltk.notif import TaskController
-from tests import TestCase, init_fake_app
+from tests import TestCase, init_fake_app, run_gtk_loop
 
 from quodlibet.qltk.quodlibetwindow import QuodLibetWindow, PlaybackErrorDialog
+from quodlibet import app
 from quodlibet import player
 from quodlibet import config
 
@@ -39,3 +41,24 @@ class TQuodLibetWindow(TestCase):
     def test_playback_error_dialog(self):
         error = player.PlayerError("\xf6\xe4\xfc", "\xf6\xe4\xfc")
         PlaybackErrorDialog(None, error)
+
+    def test_browse_to_playing_song_selects_it_in_every_pane(self):
+        song = AudioFile({"~filename": "/1.mp3", "artist": "A", "album": "One"})
+        other = AudioFile({"~filename": "/2.mp3", "artist": "B", "album": "Two"})
+        config.set("browsers", "panes", "artist\talbum")
+        window = QuodLibetWindow(app.library, app.player, headless=True)
+        window.select_browser("Paned", app.library, app.player)
+        run_gtk_loop()
+        app.library.add([song, other])
+        window.browser.activate()
+        run_gtk_loop()
+        app.player.go_to(song)
+        run_gtk_loop()
+
+        window.activate_action("win.BrowseToPlaying")
+        run_gtk_loop()
+
+        panes = window.browser._panes
+        assert [pane.get_selected() for pane in panes] == [{"A"}, {"One"}]
+        assert window.songlist.get_selected_songs() == [song]
+        window.destroy()

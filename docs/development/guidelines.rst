@@ -34,10 +34,11 @@ We try to keep Quod Libet's code in pretty good shape; when submitting a
 patch, it's much easier to get it included quickly if you run through this
 checklist of common-sense code quality items. Make sure your patch:
 
-* Passes existing tests. You can test this by executing ``./setup.py test``
+* Passes existing tests (see :ref:`Testing`).
 * Is commented.
-* Adds your name to the copyright header of every file you touch.
-  This helps you get credit and helps us keep track of authorship.
+* Follows the conventions in
+  `AGENTS.md <https://github.com/quodlibet/quodlibet/blob/main/AGENTS.md>`__,
+  which apply to people as much as to AI tools.
 
 
 General Guidelines
@@ -53,7 +54,7 @@ Unit Tests
 ----------
 
 Quod Libet comes with a lot of tests, which helps us control regression.
-To run them, run ``./setup.py test``. Your
+To run them, run ``poetry run pytest tests/``. Your
 patch can't break any unit tests, and if you change tests in a non-obvious 
 way (e.g. a patch that removes an entry point and also removes a test for 
 it is obvious) you should explain why.
