@@ -284,20 +284,25 @@ class TOperonSet(TOperonBase):
         self.check_false(["set", "foo=bar"], False, True)
         self.check_true(["set", "foo=bar", "album=quux", self.f], False, False)
         self.s.reload()
-        self.assertEqual(self.s["foo"], "bar")
-        self.assertEqual(self.s["album"], "quux")
+        assert self.s["foo"] == "bar"
+        assert self.s["album"] == "quux"
 
     def test_pair_multiple_values(self):
         old = self.s.list("artist")
         self.check_true(["set", "artist=one", "artist=two", self.f], False, False)
         self.s.reload()
-        self.assertEqual(sorted(self.s.list("artist")), ["one", "two"])
-        self.assertNotEqual(sorted(self.s.list("artist")), sorted(old))
+        assert sorted(self.s.list("artist")) == ["one", "two"]
+        assert sorted(self.s.list("artist")) != sorted(old)
+
+    def test_pair_tag_with_dot(self):
+        self.check_true(["set", "my.tag=bar", self.f], False, False)
+        self.s.reload()
+        assert self.s["my.tag"] == "bar"
 
     def test_pair_dry_run(self):
         self.check_true(["set", "--dry-run", "foo=bar", self.f], False, False)
         self.s.reload()
-        self.assertNotIn("foo", self.s)
+        assert "foo" not in self.s
 
     def test_pair_existing_file_with_equals(self):
         # A file whose name contains "=" must not be read as a pair:
@@ -309,10 +314,10 @@ class TOperonSet(TOperonBase):
         try:
             self.check_true(["set", "artist=X", eq, self.f], False, False)
             s = MusicFile(eq)
-            self.assertEqual(s["artist"], "X")
-            self.assertNotIn("love", s)
+            assert s["artist"] == "X"
+            assert "love" not in s
             self.s.reload()
-            self.assertEqual(self.s["artist"], "X")
+            assert self.s["artist"] == "X"
         finally:
             os.unlink(eq)
 
