@@ -16,7 +16,7 @@ from quodlibet.browsers._base import DisplayPatternMixin
 from . import TestCase, destroy_fake_app, init_fake_app, run_gtk_loop
 from .helper import realized, visible
 
-from quodlibet import config
+from quodlibet import app, config
 
 from quodlibet.browsers.albums import AlbumList
 from quodlibet.browsers.albums.models import AlbumItem
@@ -32,6 +32,7 @@ from quodlibet.browsers.albums.main import (
 from quodlibet.formats import AudioFile
 from quodlibet.library import SongLibrary, SongLibrarian
 from quodlibet.util.collection import Album
+from quodlibet.util.cover import CoverManager
 
 
 SONGS = [
@@ -149,6 +150,7 @@ class TAlbumSort(TestCase):
 class TAlbumBrowser(TestCase):
     def setUp(self):
         config.init()
+        app.cover_manager = CoverManager()
 
         library = SongLibrary()
         library.librarian = SongLibrarian()
@@ -263,4 +265,5 @@ class TAlbumBrowser(TestCase):
         self.bar.disconnect(self._id2)
         self.bar.destroy()
         del self.bar
+        app.cover_manager = None
         config.quit()
