@@ -366,6 +366,7 @@ class TPlaylistsBrowser(TestCase):
         self._fake_browser_pack(b)
         b._select_playlist(self.big)
         quodlibet.config.set("browsers", "background", "artist = piman")
+        self.addCleanup(quodlibet.config.set, "browsers", "background", "")
         visible = [s for s in self.big if s("artist") == "piman"]
         assert len(visible) == 1
         app.window.songlist.set_songs(visible)
@@ -406,6 +407,10 @@ class TPlaylistsBrowser(TestCase):
         self.big.append(unmounted)
         self._delete_from_big(SONGS, 0)
         assert list(self.big) == [*SONGS[1:], unmounted]
+
+    def test_delete_from_sorted_song_list_keeps_playlist_order(self):
+        self._delete_from_big(SONGS[::-1], 0)
+        assert list(self.big) == SONGS[:-1]
 
     def test_delete_while_filtered_removes_the_selected_duplicate(self):
         one = SONGS[0]
