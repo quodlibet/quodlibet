@@ -26,9 +26,10 @@ class TMmKeys(TestCase):
         handler.quit()
 
     def test_keybinder_is_inactive_on_wayland(self):
-        keybinder = pytest.importorskip(
-            "quodlibet.mmkeys.keybinder", exc_type=MMKeysImportError
-        )
+        try:
+            from quodlibet.mmkeys import keybinder
+        except MMKeysImportError:
+            pytest.skip("Keybinder not available")
         with patch.object(keybinder, "is_wayland", return_value=True):
             assert not keybinder.KeybinderBackend.is_active()
 
