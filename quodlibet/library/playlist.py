@@ -40,6 +40,7 @@ class PlaylistLibrary(Library[str, Playlist]):
         self._library = library
         self._read_playlists(library)
 
+        self._asig = library.connect("added", self.__songs_added)
         self._rsig = library.connect("removed", self.__songs_removed)
         self._csig = library.connect("changed", self.__songs_changed)
 
@@ -122,19 +123,25 @@ class PlaylistLibrary(Library[str, Playlist]):
         )
 
     def destroy(self):
-        for sig in [self._rsig, self._csig]:
+        for sig in [self._asig, self._rsig, self._csig]:
             self._library.disconnect(sig)
 
     def playlists_featuring(self, song: AudioFile) -> Generator[Playlist, None, None]:
         """Returns a generator yielding playlists in which this song appears"""
         return (pl for pl in self if song in pl._list)
 
+    def __songs_added(self, library, songs):
+        """Restores songs that were missing, now they're back"""
+        filenames = {song("~filename") for song in songs}
+        for pl in self:
+            pl.add_songs(filenames, library)
+
     def __songs_removed(self, library, songs):
         print_d(
             f"Removing {len(songs)} song(s) "
             f"across {len(self)} playlist(s) in {self}"
         )
-        changed = {pl for pl in self if pl.remove_songs(songs)}
+        changed = {pl for pl in self if pl.remove_songs(songs, keep_missing=True)}
         if changed:
             self.changed(changed)
 
@@ -150,6 +157,10 @@ class PlaylistLibrary(Library[str, Playlist]):
     def __songs_changed(self, library, songs) -> None:
         # Q: what if the changes are entirely due to changes *from* this library?
         # A: seems safest to still emit 'changed' as collections can cache metadata etc
+
+        # Songs can also be moved to where a missing one was
+        current = [s for s in songs if isinstance(s, AudioFile) and s in library]
+        self.__songs_added(library, current)
         changed = set()
         for playlist in self:
             for song in songs:

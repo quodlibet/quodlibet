@@ -11,7 +11,7 @@ from quodlibet.formats import AudioFile
 from quodlibet.library import SongFileLibrary
 from quodlibet.util import connect_obj
 from quodlibet.util.collection import Playlist, FileBackedPlaylist
-from tests import TestCase, _TEMP_DIR
+from tests import TestCase, _TEMP_DIR, get_data_path, mkdtemp
 from tests.test_library_libraries import FakeSong
 from quodlibet.library.playlist import _DEFAULT_PLAYLIST_DIR, PlaylistLibrary
 
@@ -152,7 +152,58 @@ class TPlaylistLibrary(TestCase):
         assert all(song in self.underlying for song in pl), "Not all songs are in lib"
         removed = self.underlying.remove(all_contents)
         assert set(removed) == set(all_contents), "Not everything removed from lib"
-        assert not pl, f"PL should be empty, has: {list(pl)}"
+        assert not pl.songs, f"PL should have no songs, has: {list(pl)}"
+
+    def _add_real_songs(self) -> list[AudioFile]:
+        temp = Path(mkdtemp())
+        self.addCleanup(shutil.rmtree, temp)
+        songs = []
+        for i in range(3):
+            path = temp / f"{i}.flac"
+            shutil.copy(get_data_path("silence-44-s.flac"), path)
+            songs.append(self.underlying.add_filename(str(path)))
+        return songs
+
+    def test_song_removed_from_library_leaves_playlist(self):
+        songs = self._add_real_songs()
+        pl = self.library.create_from_songs(songs)
+        self.underlying.remove(songs[1:2])
+        assert list(pl) == [songs[0], songs[2]]
+
+    def test_missing_song_keeps_place_and_returns(self):
+        songs = self._add_real_songs()
+        pl = self.library.create_from_songs(songs, title="temporary")
+        path = Path(songs[1]("~filename"))
+        hidden = path.rename(path.with_suffix(".hidden"))
+        list(self.underlying.rebuild([]))
+        assert pl.songs == [songs[0], songs[2]]
+        saved = list(self.reload_from_disk()["temporary"])
+        assert saved == [songs[0], str(path), songs[2]]
+
+        hidden.rename(path)
+        returned = self.underlying.add_filename(str(path))
+        assert list(pl) == [songs[0], returned, songs[2]]
+        assert list(self.reload_from_disk()["temporary"]) == list(pl)
+
+    def test_song_moved_to_missing_path_returns(self):
+        songs = self._add_real_songs()
+        pl = self.library.create_from_songs(songs)
+        path = Path(songs[1]("~filename"))
+        elsewhere = path.rename(path.with_name("elsewhere.flac"))
+        list(self.underlying.rebuild([]))
+        song = self.underlying.add_filename(str(elsewhere))
+
+        elsewhere.rename(path)
+        self.underlying.move_song(song, str(path))
+        self.underlying.changed([song])
+        assert list(pl) == [songs[0], song, songs[2]]
+
+    def test_user_can_remove_missing_song(self):
+        songs = self._add_real_songs()
+        pl = self.library.create_from_songs(songs)
+        Path(songs[1]("~filename")).unlink()
+        pl.remove_songs(songs[1:2])
+        assert list(pl) == [songs[0], songs[2]]
 
     def reload_from_disk(self) -> PlaylistLibrary:
         """Loads all playlists afresh, as if Quod Libet had restarted.

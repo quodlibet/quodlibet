@@ -445,9 +445,9 @@ class Playlist(Collection, abc.Iterable, HasKey):
     def add_songs(self, filenames, library):
         # TODO: use Set here to avoid duplicate signals
         changed = []
-        for i in range(len(self)):
-            if isinstance(self[i], str) and self._list[i] in filenames:
-                song = library[self._list[i]]
+        for i, item in enumerate(self._list):
+            if isinstance(item, str) and item in filenames:
+                song = library[item]
                 self._list[i] = song
                 changed.append(song)
         if changed:
@@ -455,17 +455,24 @@ class Playlist(Collection, abc.Iterable, HasKey):
         return bool(changed)
 
     def remove_songs(
-        self, songs: abc.Iterable[AudioFile], leave_dupes: bool = False
+        self,
+        songs: abc.Iterable[AudioFile],
+        leave_dupes: bool = False,
+        *,
+        keep_missing: bool = False,
     ) -> bool:
         """Removes `songs` from this playlist if they are there,
-        removing only the first reference if `leave_dupes` is True
+        removing only the first reference if `leave_dupes` is True.
+        If `keep_missing` is True, songs whose files are gone leave their path behind,
+        so that `add_songs` can restore them.
         :returns True if anything was removed
         """
         songs = list(songs)
         changed = False
         for song in songs:
             # TODO: document the "library.masked" business
-            if self.songs_lib is not None and self.songs_lib.masked(song):
+            masked = self.songs_lib is not None and self.songs_lib.masked(song)
+            if masked or (keep_missing and song in self._list and not song.exists()):
                 while True:
                     try:
                         self._list[self.index(song)] = song("~filename")
