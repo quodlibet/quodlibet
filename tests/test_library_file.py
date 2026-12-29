@@ -199,6 +199,7 @@ class TWatchedFileLibrary(TLibrary):
     def test_watched_adding_removing(self):
         with temp_filename(dir=self.temp_path, suffix=".mp3", as_path=True) as path:
             shutil.copy(Path(get_data_path("silence-44-s.mp3")), path)
+            # TODO: use _wait_until() instead of sleeping in this test
             sleep(0.5)
             run_gtk_loop()
             assert path.exists()
@@ -231,6 +232,7 @@ class TWatchedFileLibrary(TLibrary):
     def test_watched_moving_song(self):
         with temp_filename(dir=self.temp_path, suffix=".flac", as_path=True) as path:
             shutil.copy(Path(get_data_path("silence-44-s.flac")), path)
+            # TODO: use _wait_until() instead of sleeping in this test
             sleep(0.2)
             assert path.exists()
             run_gtk_loop()
@@ -293,6 +295,7 @@ class TWatchedFileLibrary(TLibrary):
     def test_watched_moving_dir(self):
         temp_dir = self.temp_path / "old"
         temp_dir.mkdir(exist_ok=False)
+        # TODO: use _wait_until() instead of sleeping in this test
         sleep(0.2)
         run_gtk_loop()
         assert temp_dir in self.library._monitors
