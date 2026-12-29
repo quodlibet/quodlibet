@@ -111,8 +111,6 @@ def _run_chooser(parent, chooser):
         List[fsnative]
     """
 
-    # GTK4: set_current_folder takes Gio.File instead of string
-    chooser.set_current_folder(Gio.File.new_for_path(get_current_dir()))
     chooser.set_transient_for(get_top_parent(parent))
 
     if _response is not None:
@@ -123,6 +121,8 @@ def _run_chooser(parent, chooser):
         while context.pending():
             context.iteration(False)
     else:
+        # GTK loads this in the background, and crashes if destroyed meanwhile
+        chooser.set_current_folder(Gio.File.new_for_path(get_current_dir()))
         response = chooser.run()
 
     if response == Gtk.ResponseType.ACCEPT:
