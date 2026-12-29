@@ -5,12 +5,13 @@
 import os
 import shutil
 from pathlib import Path
+from xml.etree.ElementTree import ElementTree
 
 from quodlibet import app
 from quodlibet.formats import AudioFile
 from quodlibet.library import SongFileLibrary
 from quodlibet.util import connect_obj
-from quodlibet.util.collection import Playlist, FileBackedPlaylist
+from quodlibet.util.collection import XSPF_NS, Playlist, FileBackedPlaylist
 from tests import TestCase, _TEMP_DIR, get_data_path, mkdtemp
 from tests.test_library_libraries import FakeSong
 from quodlibet.library.playlist import _DEFAULT_PLAYLIST_DIR, PlaylistLibrary
@@ -184,6 +185,29 @@ class TPlaylistLibrary(TestCase):
         returned = self.underlying.add_filename(str(path))
         assert list(pl) == [songs[0], returned, songs[2]]
         assert list(self.reload_from_disk()["temporary"]) == list(pl)
+
+    def test_missing_song_keeps_details(self):
+        songs = self._add_real_songs()
+        songs[1].update(title="Gone", artist="Away", musicbrainz_trackid="some-id")
+        pl = self.library.create_from_songs(songs, title="temporary")
+
+        def saved_details() -> dict[str, str | None]:
+            root = ElementTree().parse(pl.path)
+            track = root.findall(".//track", namespaces={"": XSPF_NS})[1]
+            return {el.tag.rpartition("}")[2]: el.text for el in track}
+
+        original = saved_details()
+        assert original["title"] == "Gone"
+        assert original["identifier"].endswith("some-id")
+
+        Path(songs[1]("~filename")).unlink()
+        list(self.underlying.rebuild([]))
+        assert saved_details() == original
+
+        reloaded = self.reload_from_disk()["temporary"]
+        reloaded.append(songs[0])
+        reloaded.write()
+        assert saved_details() == original
 
     def test_song_moved_to_missing_path_returns(self):
         songs = self._add_real_songs()
