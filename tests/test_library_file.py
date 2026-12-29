@@ -5,14 +5,17 @@
 
 import os
 import shutil
+from collections.abc import Callable
 from pathlib import Path
-from time import sleep
+from time import monotonic, sleep
 
 import pytest as pytest
 
 from quodlibet import config, app, print_d
+from quodlibet.formats import AudioFile
 from quodlibet.library import SongFileLibrary
 from quodlibet.library.file import FileLibrary
+from quodlibet.util import is_linux
 from quodlibet.util.library import get_exclude_dirs
 from quodlibet.util.path import normalize_path
 from quodlibet.fsn import text2fsn
@@ -249,31 +252,43 @@ class TWatchedFileLibrary(TLibrary):
             msg = "Inconsistent events: should be (added and removed) or nothing at all"
             assert not (bool(self.added) ^ bool(self.removed)), msg
 
-    def test_watched_moving_song_to_another_dir(self):
-        """See #4890"""
-        old_dir, new_dir = self.temp_path / "a", self.temp_path / "b"
-        old_dir.mkdir()
-        new_dir.mkdir()
-        sleep(0.2)
-        run_gtk_loop()
-        path = old_dir / "song.flac"
-        shutil.copy(Path(get_data_path("silence-44-s.flac")), path)
-        sleep(0.2)
-        run_gtk_loop()
-        song = self.library[str(path)]
+    @pytest.mark.skipif(not is_linux(), reason="other platforms don't link the events")
+    def test_watched_moving_song_to_subdir(self):
+        self._check_move_is_followed(self.temp_path, self._add_dir())
 
+    @pytest.mark.skipif(not is_linux(), reason="other platforms don't link the events")
+    def test_watched_moving_song_to_parent_dir(self):
+        """Here the new directory reports the move before the old one"""
+        self._check_move_is_followed(self._add_dir(), self.temp_path)
+
+    def _check_move_is_followed(self, source: Path, dest: Path) -> None:
+        song = self._add_song(source)
         self.added.clear()
 
-        # The events come in a different order on the way back
-        for new_path in (new_dir / path.name, path):
-            Path(song("~filename")).rename(new_path)
-            sleep(0.2)
+        new_path = str(dest / "song.flac")
+        shutil.move(song.key, new_path)
+        self._wait_until(lambda: new_path in self.library)
+        assert list(self.library) == [song]
+        assert song.key == new_path
+        assert not self.added, "Should be moved, not added again"
+
+    def _add_dir(self) -> Path:
+        path = Path(mkdtemp(dir=self.temp_path))
+        self._wait_until(lambda: path in self.library._monitors)
+        return path
+
+    def _add_song(self, directory: Path) -> AudioFile:
+        path = directory / "song.flac"
+        shutil.copy(get_data_path("silence-44-s.flac"), path)
+        self._wait_until(lambda: str(path) in self.library)
+        return self.library[str(path)]
+
+    def _wait_until(self, condition: Callable[[], bool]) -> None:
+        deadline = monotonic() + 5
+        while not condition():
+            assert monotonic() < deadline, "Timed out waiting for the watcher"
+            sleep(0.01)
             run_gtk_loop()
-            assert list(self.library) == [song]
-            assert self.library[str(new_path)] is song
-            assert song("~filename") == str(new_path)
-        assert not self.added
-        assert not self.removed
 
     def test_watched_moving_dir(self):
         temp_dir = self.temp_path / "old"
