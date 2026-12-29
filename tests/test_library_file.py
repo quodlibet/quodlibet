@@ -5,14 +5,13 @@
 
 import os
 import shutil
-from collections.abc import Callable
+from collections.abc import Generator
 from pathlib import Path
-from time import monotonic, sleep
+from time import sleep
 
 import pytest as pytest
 
 from quodlibet import config, app, print_d
-from quodlibet.formats import AudioFile
 from quodlibet.library import SongFileLibrary
 from quodlibet.library.file import FileLibrary
 from quodlibet.util import is_linux
@@ -27,7 +26,7 @@ from tests import (
     init_fake_app,
     destroy_fake_app,
 )
-from tests.helper import temp_filename
+from tests.helper import temp_filename, wait_until
 from tests.test_library_libraries import TLibrary, FakeSongFile, FakeAudioFile
 
 
@@ -199,7 +198,7 @@ class TWatchedFileLibrary(TLibrary):
     def test_watched_adding_removing(self):
         with temp_filename(dir=self.temp_path, suffix=".mp3", as_path=True) as path:
             shutil.copy(Path(get_data_path("silence-44-s.mp3")), path)
-            # TODO: use _wait_until() instead of sleeping in this test
+            # TODO: use wait_until() instead of sleeping in this test
             sleep(0.5)
             run_gtk_loop()
             assert path.exists()
@@ -232,7 +231,7 @@ class TWatchedFileLibrary(TLibrary):
     def test_watched_moving_song(self):
         with temp_filename(dir=self.temp_path, suffix=".flac", as_path=True) as path:
             shutil.copy(Path(get_data_path("silence-44-s.flac")), path)
-            # TODO: use _wait_until() instead of sleeping in this test
+            # TODO: use wait_until() instead of sleeping in this test
             sleep(0.2)
             assert path.exists()
             run_gtk_loop()
@@ -254,48 +253,10 @@ class TWatchedFileLibrary(TLibrary):
             msg = "Inconsistent events: should be (added and removed) or nothing at all"
             assert not (bool(self.added) ^ bool(self.removed)), msg
 
-    @pytest.mark.skipif(not is_linux(), reason="other platforms don't link the events")
-    def test_watched_moving_song_to_subdir(self):
-        self._check_move_is_followed(self.temp_path, self._add_dir())
-
-    @pytest.mark.skipif(not is_linux(), reason="other platforms don't link the events")
-    def test_watched_moving_song_to_parent_dir(self):
-        """Here the new directory reports the move before the old one"""
-        self._check_move_is_followed(self._add_dir(), self.temp_path)
-
-    def _check_move_is_followed(self, source: Path, dest: Path) -> None:
-        song = self._add_song(source)
-        self.added.clear()
-
-        new_path = str(dest / "song.flac")
-        shutil.move(song.key, new_path)
-        self._wait_until(lambda: new_path in self.library)
-        assert list(self.library) == [song]
-        assert song.key == new_path
-        assert not self.added, "Should be moved, not added again"
-
-    def _add_dir(self) -> Path:
-        path = Path(mkdtemp(dir=self.temp_path))
-        self._wait_until(lambda: path in self.library._monitors)
-        return path
-
-    def _add_song(self, directory: Path) -> AudioFile:
-        path = directory / "song.flac"
-        shutil.copy(get_data_path("silence-44-s.flac"), path)
-        self._wait_until(lambda: str(path) in self.library)
-        return self.library[str(path)]
-
-    def _wait_until(self, condition: Callable[[], bool]) -> None:
-        deadline = monotonic() + 5
-        while not condition():
-            assert monotonic() < deadline, "Timed out waiting for the watcher"
-            sleep(0.01)
-            run_gtk_loop()
-
     def test_watched_moving_dir(self):
         temp_dir = self.temp_path / "old"
         temp_dir.mkdir(exist_ok=False)
-        # TODO: use _wait_until() instead of sleeping in this test
+        # TODO: use wait_until() instead of sleeping in this test
         sleep(0.2)
         run_gtk_loop()
         assert temp_dir in self.library._monitors
@@ -325,3 +286,36 @@ class TWatchedFileLibrary(TLibrary):
     @property
     def fns(self) -> str:
         return ", ".join(s("~filename") for s in self.library)
+
+
+@pytest.fixture
+def library() -> Generator[SongFileLibrary, None, None]:
+    config.init()
+    library = SongFileLibrary()
+    yield library
+    library.destroy()
+    config.quit()
+
+
+# The first directory to be watched is the first to report the move
+@pytest.mark.parametrize(
+    ("source", "dest"), [("", "sub"), ("sub", "")], ids=["to-subdir", "to-parent"]
+)
+@pytest.mark.skipif(not is_linux(), reason="other platforms don't link the events")
+def test_watched_song_moved_between_dirs(library, tmp_path, source, dest):
+    """See #4890"""
+    (tmp_path / "sub").mkdir()
+    path = tmp_path / source / "song.flac"
+    new_path = tmp_path / dest / "song.flac"
+    shutil.copy(get_data_path("silence-44-s.flac"), path)
+    song = library.add_filename(str(path))
+    library.start_watching([str(tmp_path)])
+    wait_until(lambda: len(library._monitors) == 2, "both directories are watched")
+    added = []
+    library.connect("added", lambda _, songs: added.extend(songs))
+
+    path.rename(new_path)
+    wait_until(lambda: str(new_path) in library, "the move is noticed")
+    assert [s.key for s in library] == [str(new_path)]
+    assert library[str(new_path)] is song, "Replaced by another copy of the song"
+    assert not added, "Should be moved, not added again"
