@@ -11,8 +11,8 @@ msgstr ""
 "POT-Creation-Date: 2021-04-25 11:38+0100\n"
 "PO-Revision-Date: 2012-12-07 17:22+0300\n"
 "Last-Translator: Naglis Jonaitis <njonaitis@gmail.com>\n"
-"Language-Team: Lithuanian (http://www.transifex.net/projects/p/quodlibet/"
-"team/lt/)\n"
+"Language-Team: Lithuanian <https://hosted.weblate.org/projects/quodlibet/"
+"quodlibet/lt/>\n"
 "Language: lt\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -20,79 +20,68 @@ msgstr ""
 "Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && "
 "(n%100<10 || n%100>=20) ? 1 : 2)\n"
 
-#: quodlibet/browsers/albums/main.py:226
-#: quodlibet/browsers/covergrid/main.py:57
+#: quodlibet/browsers/albums/main.py:222
 msgid "_Title"
 msgstr "Pa_vadinimas"
 
-#: quodlibet/browsers/albums/main.py:227
-#: quodlibet/browsers/covergrid/main.py:58
+#: quodlibet/browsers/albums/main.py:223
 #, fuzzy
 msgid "_People"
 msgstr "atlikėjai"
 
-#: quodlibet/browsers/albums/main.py:228
-#: quodlibet/browsers/covergrid/main.py:59 quodlibet/qltk/prefs.py:58
+#: quodlibet/browsers/albums/main.py:224 quodlibet/qltk/prefs.py:58
 msgid "_Date"
 msgstr "_Data"
 
-#: quodlibet/browsers/albums/main.py:229
-#: quodlibet/browsers/covergrid/main.py:60
+#: quodlibet/browsers/albums/main.py:225
 #, fuzzy
 msgid "_Date Added"
 msgstr "Dat_os antraštės"
 
-#: quodlibet/browsers/albums/main.py:230
-#: quodlibet/browsers/covergrid/main.py:61
+#: quodlibet/browsers/albums/main.py:226
 #, fuzzy
 msgid "_Original Date"
 msgstr "originalus atlikėjas"
 
-#: quodlibet/browsers/albums/main.py:231
-#: quodlibet/browsers/covergrid/main.py:62 quodlibet/qltk/prefs.py:57
+#: quodlibet/browsers/albums/main.py:227 quodlibet/qltk/prefs.py:57
 msgid "_Genre"
 msgstr "_Žanras"
 
-#: quodlibet/browsers/albums/main.py:232
-#: quodlibet/browsers/covergrid/main.py:63 quodlibet/qltk/prefs.py:61
+#: quodlibet/browsers/albums/main.py:228 quodlibet/qltk/prefs.py:61
 #: quodlibet/qltk/ratingsmenu.py:44
 msgid "_Rating"
 msgstr "Į_vertis"
 
-#: quodlibet/browsers/albums/main.py:233
-#: quodlibet/browsers/covergrid/main.py:64
+#: quodlibet/browsers/albums/main.py:229
 #, fuzzy
 msgid "Play_count"
 msgstr "Redaguoti rodomą informaciją"
 
-#: quodlibet/browsers/albums/main.py:238
-#: quodlibet/browsers/covergrid/main.py:69
+#: quodlibet/browsers/albums/main.py:243
 #, fuzzy
 msgid "Sort _by…"
 msgstr "Rikiuoti _pagal..."
 
-#: quodlibet/browsers/albums/main.py:258
-#: quodlibet/browsers/covergrid/main.py:89
-#: quodlibet/browsers/paned/prefs.py:205
-#: quodlibet/browsers/playlists/main.py:711 quodlibet/qltk/exfalsowindow.py:113
-#: quodlibet/qltk/pluginwin.py:359 quodlibet/qltk/quodlibetwindow.py:967
+#: quodlibet/browsers/albums/main.py:263 quodlibet/browsers/paned/prefs.py:205
+#: quodlibet/browsers/playlists/main.py:728 quodlibet/qltk/exfalsowindow.py:113
+#: quodlibet/qltk/pluginwin.py:359 quodlibet/qltk/quodlibetwindow.py:970
 msgid "_Preferences"
 msgstr "_Nuostatos"
 
-#: quodlibet/browsers/albums/main.py:430
+#: quodlibet/browsers/albums/main.py:406
 msgid "Album List"
 msgstr "Albumų sąrašas"
 
-#: quodlibet/browsers/albums/main.py:431
+#: quodlibet/browsers/albums/main.py:407
 msgid "_Album List"
 msgstr "_Albumų sąrašas"
 
-#: quodlibet/browsers/albums/main.py:546
+#: quodlibet/browsers/albums/main.py:522
 #: quodlibet/browsers/covergrid/models.py:77
 msgid "All Albums"
 msgstr "Visi albumai"
 
-#: quodlibet/browsers/albums/main.py:547
+#: quodlibet/browsers/albums/main.py:523
 #: quodlibet/browsers/covergrid/models.py:78
 #, python-format
 msgid "%d album"
@@ -101,8 +90,8 @@ msgstr[0] "%d albumas"
 msgstr[1] "%d albumai"
 msgstr[2] "%d albumų"
 
-#: quodlibet/browsers/albums/main.py:732
-#: quodlibet/browsers/covergrid/main.py:395
+#: quodlibet/browsers/albums/main.py:708
+#: quodlibet/browsers/covergrid/main.py:348
 msgid "Reload album _cover"
 msgid_plural "Reload album _covers"
 msgstr[0] "Atnaujinti albumo _viršelį"
@@ -117,9 +106,9 @@ msgstr "Dainos nėra albume"
 
 #: quodlibet/browsers/albums/prefs.py:48
 #: quodlibet/browsers/covergrid/prefs.py:50
-#: quodlibet/browsers/playlists/prefs.py:37
+#: quodlibet/browsers/playlists/prefs.py:38
 #: quodlibet/ext/songsmenu/brainz/widgets.py:105
-#: quodlibet/qltk/information.py:339 quodlibet/util/collection.py:261
+#: quodlibet/qltk/information.py:339 quodlibet/util/collection.py:262
 #, python-format
 msgid "%d track"
 msgid_plural "%d tracks"
@@ -130,7 +119,7 @@ msgstr[2] "%d takelių"
 #: quodlibet/browsers/albums/prefs.py:49
 #: quodlibet/browsers/covergrid/prefs.py:51
 #: quodlibet/ext/songsmenu/brainz/widgets.py:104
-#: quodlibet/qltk/information.py:338 quodlibet/util/collection.py:266
+#: quodlibet/qltk/information.py:338 quodlibet/util/collection.py:267
 #, python-format
 msgid "%d disc"
 msgid_plural "%d discs"
@@ -158,6 +147,7 @@ msgstr "Į paiešką įtraukti atlikėju_s"
 
 #: quodlibet/browsers/albums/prefs.py:79
 #: quodlibet/browsers/covergrid/prefs.py:117
+#: quodlibet/browsers/playlists/prefs.py:65
 #: quodlibet/ext/songsmenu/cover_download.py:337
 #, fuzzy
 msgid "Options"
@@ -170,7 +160,7 @@ msgstr "Albumo vaizdas"
 
 #: quodlibet/browsers/albums/prefs.py:86
 #: quodlibet/browsers/covergrid/prefs.py:124
-#: quodlibet/browsers/playlists/prefs.py:60
+#: quodlibet/browsers/playlists/prefs.py:71
 #: quodlibet/ext/songsmenu/albumart.py:227
 #: quodlibet/ext/songsmenu/duplicates.py:347
 #: quodlibet/ext/songsmenu/filterall.py:48 quodlibet/qltk/bookmarks.py:120
@@ -188,7 +178,7 @@ msgstr "Bibliotekos naršyklė"
 #: quodlibet/browsers/_base.py:269 quodlibet/ext/songsmenu/console.py:46
 #: quodlibet/ext/songsmenu/refresh.py:30 quodlibet/qltk/exfalsowindow.py:254
 #: quodlibet/qltk/information.py:520 quodlibet/qltk/maskedbox.py:66
-#: quodlibet/util/collection.py:556
+#: quodlibet/util/collection.py:560
 #, python-format
 msgid "%d song"
 msgid_plural "%d songs"
@@ -202,11 +192,11 @@ msgstr[2] "%d dainų"
 msgid "Invalid pattern"
 msgstr "Netaisyklingas šablonas"
 
-#: quodlibet/browsers/collection/main.py:84
+#: quodlibet/browsers/collection/main.py:101
 msgid "Album Collection"
 msgstr "Albumų kolekcija"
 
-#: quodlibet/browsers/collection/main.py:85
+#: quodlibet/browsers/collection/main.py:102
 msgid "Album _Collection"
 msgstr "Albumų _kolekcija"
 
@@ -227,9 +217,9 @@ msgstr "_Individualus"
 
 #: quodlibet/browsers/collection/prefs.py:88 quodlibet/browsers/iradio.py:377
 #: quodlibet/browsers/paned/prefs.py:121
-#: quodlibet/browsers/playlists/menu.py:86 quodlibet/browsers/podcasts.py:247
+#: quodlibet/browsers/playlists/menu.py:88 quodlibet/browsers/podcasts.py:258
 #: quodlibet/qltk/bookmarks.py:79 quodlibet/qltk/cbes.py:56
-#: quodlibet/qltk/edittags.py:335 quodlibet/qltk/quodlibetwindow.py:1362
+#: quodlibet/qltk/edittags.py:335 quodlibet/qltk/quodlibetwindow.py:1366
 #: quodlibet/qltk/scanbox.py:67
 msgid "_Add"
 msgstr ""
@@ -237,7 +227,7 @@ msgstr ""
 #. Remove button
 #: quodlibet/browsers/collection/prefs.py:92
 #: quodlibet/browsers/paned/prefs.py:125
-#: quodlibet/browsers/playlists/menu.py:87
+#: quodlibet/browsers/playlists/menu.py:89
 #: quodlibet/ext/playlist/remove_duplicates.py:67
 #: quodlibet/qltk/bookmarks.py:116 quodlibet/qltk/bookmarks.py:146
 #: quodlibet/qltk/cbes.py:84 quodlibet/qltk/cbes.py:91
@@ -275,7 +265,7 @@ msgstr ""
 
 #: quodlibet/browsers/collection/prefs.py:197
 #: quodlibet/browsers/paned/prefs.py:254
-#: quodlibet/browsers/playlists/menu.py:85 quodlibet/errorreport/ui.py:105
+#: quodlibet/browsers/playlists/menu.py:87 quodlibet/errorreport/ui.py:105
 #: quodlibet/ext/events/synchronize_to_device.py:437
 #: quodlibet/ext/playlist/export_to_folder.py:40
 #: quodlibet/ext/playlist/export_to_sonos.py:95
@@ -296,17 +286,17 @@ msgstr ""
 #: quodlibet/qltk/_editutils.py:40 quodlibet/qltk/getstring.py:33
 #: quodlibet/qltk/maskedbox.py:27 quodlibet/qltk/matchdialog.py:82
 #: quodlibet/qltk/msg.py:71 quodlibet/qltk/msg.py:113 quodlibet/qltk/msg.py:128
-#: quodlibet/qltk/quodlibetwindow.py:1500 quodlibet/qltk/ratingsmenu.py:39
+#: quodlibet/qltk/quodlibetwindow.py:1504 quodlibet/qltk/ratingsmenu.py:39
 #: quodlibet/qltk/scanbox.py:154 quodlibet/update.py:97
 msgid "_Cancel"
 msgstr ""
 
-#: quodlibet/browsers/covergrid/main.py:172
+#: quodlibet/browsers/covergrid/main.py:125
 #, fuzzy
 msgid "Cover Grid"
 msgstr "Visas dydis:"
 
-#: quodlibet/browsers/covergrid/main.py:173
+#: quodlibet/browsers/covergrid/main.py:126
 #, fuzzy
 msgid "_Cover Grid"
 msgstr "Visas dydis:"
@@ -604,9 +594,9 @@ msgstr "_Langų naršyklė"
 msgid "Select _All"
 msgstr "P_asirinkti viską"
 
-#: quodlibet/browsers/paned/models.py:79 quodlibet/browsers/podcasts.py:54
-#: quodlibet/browsers/podcasts.py:66 quodlibet/browsers/podcasts.py:68
-#: quodlibet/browsers/podcasts.py:181
+#: quodlibet/browsers/paned/models.py:79 quodlibet/browsers/podcasts.py:65
+#: quodlibet/browsers/podcasts.py:77 quodlibet/browsers/podcasts.py:79
+#: quodlibet/browsers/podcasts.py:192
 #: quodlibet/ext/songsmenu/fingerprint/search.py:46
 #: quodlibet/order/__init__.py:31 quodlibet/qltk/information.py:221
 #: quodlibet/qltk/information.py:227 quodlibet/qltk/information.py:248
@@ -656,7 +646,7 @@ msgid "Equal pane width"
 msgstr ""
 
 #: quodlibet/browsers/playlists/main.py:53
-#: quodlibet/browsers/playlists/main.py:639 quodlibet/qltk/pluginwin.py:37
+#: quodlibet/browsers/playlists/main.py:656 quodlibet/qltk/pluginwin.py:37
 msgid "Playlists"
 msgstr "Grojaraščiai"
 
@@ -664,30 +654,30 @@ msgstr "Grojaraščiai"
 msgid "_Playlists"
 msgstr "_Grojaraščiai"
 
-#: quodlibet/browsers/playlists/main.py:170
+#: quodlibet/browsers/playlists/main.py:187
 msgid "_Remove from Playlist"
 msgstr "_Pašalinti iš grojaraščio"
 
-#: quodlibet/browsers/playlists/main.py:212 quodlibet/qltk/data_editors.py:95
+#: quodlibet/browsers/playlists/main.py:229 quodlibet/qltk/data_editors.py:95
 msgid "_New"
 msgstr ""
 
-#: quodlibet/browsers/playlists/main.py:214
+#: quodlibet/browsers/playlists/main.py:231
 #, fuzzy
 msgid "_Import…"
 msgstr "_Importuoti"
 
-#: quodlibet/browsers/playlists/main.py:470
+#: quodlibet/browsers/playlists/main.py:487
 msgid "Unable to import playlist"
 msgstr "Negalima importuoti grojaraščio"
 
-#: quodlibet/browsers/playlists/main.py:472
+#: quodlibet/browsers/playlists/main.py:489
 #, fuzzy
 msgid "Quod Libet can only import playlists in the M3U/M3U8 and PLS formats."
 msgstr "Quod Libet gali importuoti tik M3U ir PLS formato grojaraščius."
 
-#: quodlibet/browsers/playlists/main.py:516
-#: quodlibet/browsers/playlists/util.py:42 quodlibet/browsers/podcasts.py:499
+#: quodlibet/browsers/playlists/main.py:533
+#: quodlibet/browsers/playlists/util.py:42 quodlibet/browsers/podcasts.py:510
 #: quodlibet/qltk/delete.py:147 quodlibet/qltk/filesel.py:254
 #: quodlibet/qltk/lyrics.py:36 quodlibet/qltk/maskedbox.py:28
 #: quodlibet/qltk/songsmenu.py:464
@@ -695,28 +685,28 @@ msgstr "Quod Libet gali importuoti tik M3U ir PLS formato grojaraščius."
 msgid "_Delete"
 msgstr "Ištrinti failus"
 
-#: quodlibet/browsers/playlists/main.py:523
+#: quodlibet/browsers/playlists/main.py:540
 msgid "_Rename"
 msgstr "Per_vadinti"
 
-#: quodlibet/browsers/playlists/main.py:624
+#: quodlibet/browsers/playlists/main.py:641
 msgid "Unable to rename playlist"
 msgstr "Negalima pervadinti grojaraščio"
 
-#: quodlibet/browsers/playlists/main.py:640
+#: quodlibet/browsers/playlists/main.py:657
 msgid "Import Playlist"
 msgstr "Importuoti grojaraštį"
 
-#: quodlibet/browsers/playlists/main.py:640
+#: quodlibet/browsers/playlists/main.py:657
 msgid "_Import"
 msgstr "_Importuoti"
 
-#: quodlibet/browsers/playlists/menu.py:22
+#: quodlibet/browsers/playlists/menu.py:23
 #, fuzzy
 msgid "_New Playlist…"
 msgstr "_Naujas grojaraštis"
 
-#: quodlibet/browsers/playlists/menu.py:75
+#: quodlibet/browsers/playlists/menu.py:77
 #, fuzzy, python-format
 msgid "What do you want to do with that %d song?"
 msgid_plural "What do you want to do with those %d songs?"
@@ -724,26 +714,34 @@ msgstr[0] "Ar tikrai norite pakeisti visų %d dainų įvertį?"
 msgstr[1] "Ar tikrai norite pakeisti visų %d dainų įvertį?"
 msgstr[2] "Ar tikrai norite pakeisti visų %d dainų įvertį?"
 
-#: quodlibet/browsers/playlists/menu.py:80
+#: quodlibet/browsers/playlists/menu.py:82
 #, python-format
 msgid "Confirm action for playlist \"%s\""
 msgstr ""
 
-#: quodlibet/browsers/playlists/prefs.py:18
+#: quodlibet/browsers/playlists/prefs.py:19
 msgid "empty"
 msgstr ""
 
-#: quodlibet/browsers/playlists/prefs.py:41
+#: quodlibet/browsers/playlists/prefs.py:42
 #, fuzzy
 msgid "Example Playlist"
 msgstr "Naujas grojaraštis"
 
-#: quodlibet/browsers/playlists/prefs.py:51
+#: quodlibet/browsers/playlists/prefs.py:52
 #, fuzzy
 msgid "Playlist Browser Preferences"
 msgstr "Langų naršyklės nuostatos"
 
-#: quodlibet/browsers/playlists/prefs.py:56
+#: quodlibet/browsers/playlists/prefs.py:58
+msgid "Sort playlists in _descending order"
+msgstr ""
+
+#: quodlibet/browsers/playlists/prefs.py:62
+msgid "Also applies to the playlists menu of songs"
+msgstr ""
+
+#: quodlibet/browsers/playlists/prefs.py:67
 #, fuzzy
 msgid "Playlist display"
 msgstr "Grojaraščiai"
@@ -774,7 +772,7 @@ msgid "_Add Tracks"
 msgstr "Takelis"
 
 #: quodlibet/browsers/playlists/util.py:75
-#: quodlibet/browsers/playlists/util.py:165 quodlibet/util/collection.py:613
+#: quodlibet/browsers/playlists/util.py:165 quodlibet/util/collection.py:617
 msgid "New Playlist"
 msgstr "Naujas grojaraštis"
 
@@ -797,56 +795,56 @@ msgstr ""
 "\n"
 "%(current)d/%(total)d dainų pridėta."
 
-#: quodlibet/browsers/podcasts.py:245
+#: quodlibet/browsers/podcasts.py:256
 msgid "New Feed"
 msgstr "Naujas kanalas"
 
-#: quodlibet/browsers/podcasts.py:246
+#: quodlibet/browsers/podcasts.py:257
 #, fuzzy
 msgid "Enter the podcast / audio feed location:"
 msgstr "Įveskite garso kanalo vietą:"
 
-#: quodlibet/browsers/podcasts.py:318
+#: quodlibet/browsers/podcasts.py:329
 msgid "Podcasts"
 msgstr ""
 
-#: quodlibet/browsers/podcasts.py:319
+#: quodlibet/browsers/podcasts.py:330
 msgid "_Podcasts"
 msgstr ""
 
-#: quodlibet/browsers/podcasts.py:421
+#: quodlibet/browsers/podcasts.py:432
 #, fuzzy
 msgid "_Add Feed…"
 msgstr "_Pridėti failą..."
 
-#: quodlibet/browsers/podcasts.py:489 quodlibet/qltk/filesel.py:257
+#: quodlibet/browsers/podcasts.py:500 quodlibet/qltk/filesel.py:257
 #: quodlibet/qltk/pluginwin.py:425
 #, fuzzy
 msgid "_Refresh"
 msgstr "Atnaujinti biblioteką"
 
-#: quodlibet/browsers/podcasts.py:491
+#: quodlibet/browsers/podcasts.py:502
 #, fuzzy
 msgid "Search source for new episodes"
 msgstr "Stebėti šį aplanką dėl naujų dainų"
 
-#: quodlibet/browsers/podcasts.py:494
+#: quodlibet/browsers/podcasts.py:505
 msgid "_Rebuild"
 msgstr ""
 
-#: quodlibet/browsers/podcasts.py:496
+#: quodlibet/browsers/podcasts.py:507
 msgid "Remove all existing episodes then reload from source"
 msgstr ""
 
-#: quodlibet/browsers/podcasts.py:501
+#: quodlibet/browsers/podcasts.py:512
 msgid "Remove this podcast and its episodes"
 msgstr ""
 
-#: quodlibet/browsers/podcasts.py:565
+#: quodlibet/browsers/podcasts.py:576
 msgid "Unable to add feed"
 msgstr "Negalima pridėti kanalo"
 
-#: quodlibet/browsers/podcasts.py:567
+#: quodlibet/browsers/podcasts.py:578
 #, fuzzy, python-format
 msgid ""
 "%s could not be added. The server may be down, or the location may not be a "
@@ -855,7 +853,7 @@ msgstr ""
 "<b>%s</b> negali būti pridėta. Serveris gali neveikti arba nurodyta vieta "
 "nėra garso kanalas."
 
-#: quodlibet/browsers/podcasts.py:589
+#: quodlibet/browsers/podcasts.py:600
 #, fuzzy
 msgid ""
 "The current audio backend does not support URLs, Podcast browser disabled."
@@ -947,264 +945,273 @@ msgstr ""
 msgid "Quod Libet is not running (add '--run' to start it)"
 msgstr "Quod Libet nėra paleistas."
 
-#: quodlibet/cli.py:116
+#: quodlibet/cli.py:117
 msgid "a music library and player"
 msgstr "muzikos biblioteka ir grotuvas"
 
-#: quodlibet/cli.py:116
+#: quodlibet/cli.py:117
 msgid "[option]"
 msgstr "[pasirinktis]"
 
-#: quodlibet/cli.py:119
+#: quodlibet/cli.py:120
 msgid "Print the playing song and exit"
 msgstr "Parašyti dabar grojamos dainos pavadinimą ir išeiti"
 
-#: quodlibet/cli.py:120
+#: quodlibet/cli.py:121
 msgid "Begin playing immediately"
 msgstr "Iškart pradėti groti"
 
-#: quodlibet/cli.py:121
+#: quodlibet/cli.py:122
 msgid "Don't show any windows on start"
 msgstr ""
 
-#: quodlibet/cli.py:124
+#: quodlibet/cli.py:125
 msgid "Jump to next song"
 msgstr "Peršokti į kitą dainą"
 
-#: quodlibet/cli.py:125
+#: quodlibet/cli.py:126
 msgid "Jump to previous song or restart if near the beginning"
 msgstr ""
 "Peršokti į praėjusią dainą arba groti esamą dainą iš naujo, jei netoli "
 "pradžios"
 
-#: quodlibet/cli.py:126
+#: quodlibet/cli.py:127
 msgid "Jump to previous song"
 msgstr "Peršokti į praėjusią dainą"
 
-#: quodlibet/cli.py:127
+#: quodlibet/cli.py:128
 msgid "Start playback"
 msgstr "Pradėti grojimą"
 
-#: quodlibet/cli.py:128
+#: quodlibet/cli.py:129
 msgid "Pause playback"
 msgstr "Pristabdyti grojimą"
 
-#: quodlibet/cli.py:129
+#: quodlibet/cli.py:130
 msgid "Toggle play/pause mode"
 msgstr "Perjungti grojimo/pauzės režimą"
 
-#: quodlibet/cli.py:130
+#: quodlibet/cli.py:131
 msgid "Stop playback"
 msgstr "Sustabdyti grojimą"
 
-#: quodlibet/cli.py:131
+#: quodlibet/cli.py:132
 msgid "Turn up volume"
 msgstr "Pagarsinti"
 
-#: quodlibet/cli.py:132
+#: quodlibet/cli.py:133
 msgid "Turn down volume"
 msgstr "Pritildyti"
 
-#: quodlibet/cli.py:133
+#: quodlibet/cli.py:134
 msgid "Increase rating of playing song by one star"
 msgstr ""
 
-#: quodlibet/cli.py:134
+#: quodlibet/cli.py:135
 msgid "Decrease rating of playing song by one star"
 msgstr ""
 
-#: quodlibet/cli.py:135
+#: quodlibet/cli.py:136
 msgid "Print player status"
 msgstr "Parašyti apie grotuvo būseną"
 
-#: quodlibet/cli.py:136
+#: quodlibet/cli.py:137
 msgid "Hide main window"
 msgstr "Slėpti pagrindinį langą"
 
-#: quodlibet/cli.py:137
+#: quodlibet/cli.py:138
 msgid "Show main window"
 msgstr "Rodyti pagrindinį langą"
 
-#: quodlibet/cli.py:138
+#: quodlibet/cli.py:139
 msgid "Toggle main window visibility"
 msgstr "Perjungti pagrindinio lango matomumą"
 
-#: quodlibet/cli.py:139
+#: quodlibet/cli.py:140
 msgid "Focus the running player"
 msgstr "Fokusuoti grojantį grotuvą"
 
-#: quodlibet/cli.py:140
+#: quodlibet/cli.py:141
 msgid "Remove active browser filters"
 msgstr "Naikinti aktyvius naršyklių filtrus"
 
-#: quodlibet/cli.py:141
+#: quodlibet/cli.py:142
 msgid "Refresh and rescan library"
 msgstr "Atnaujinti biblioteką"
 
-#: quodlibet/cli.py:142
+#: quodlibet/cli.py:143
 #, fuzzy
 msgid "List available browsers"
 msgstr "Išjungti naršyklę"
 
-#: quodlibet/cli.py:143
+#: quodlibet/cli.py:144
 msgid "Print the current playlist"
 msgstr "Parašyti dabartinį grojaraštį"
 
-#: quodlibet/cli.py:144
+#: quodlibet/cli.py:145
 msgid "Print the contents of the queue"
 msgstr "Parašyti eilės turinį"
 
-#: quodlibet/cli.py:145
+#: quodlibet/cli.py:146
 #, fuzzy
 msgid "Print the active text query"
 msgstr "Parašyti eilės turinį"
 
-#: quodlibet/cli.py:146
+#: quodlibet/cli.py:147
 msgid "Start without plugins"
 msgstr "Paleisti be įskiepių"
 
-#: quodlibet/cli.py:147
+#: quodlibet/cli.py:148
 #, fuzzy
 msgid "Start Quod Libet if it isn't running"
 msgstr "Quod Libet nėra paleistas."
 
-#: quodlibet/cli.py:148
+#: quodlibet/cli.py:149
 msgid "Exit Quod Libet"
 msgstr "Išjungti Quod Libet"
 
-#: quodlibet/cli.py:153
+#: quodlibet/cli.py:154
 msgid "Seek within the playing song"
 msgstr "Peršokti grojamoje dainoje"
 
-#: quodlibet/cli.py:153
+#: quodlibet/cli.py:154
 msgid "[+|-][HH:]MM:SS"
 msgstr "[+|-][HH:]MM:SS"
 
-#: quodlibet/cli.py:154
+#: quodlibet/cli.py:155
 #, fuzzy
 msgid "Set or toggle shuffle mode"
 msgstr "Perjungti grojimo/pauzės režimą"
 
-#: quodlibet/cli.py:155
+#: quodlibet/cli.py:156
 #, fuzzy
 msgid "Set shuffle mode type"
 msgstr "Perjungti grojimo/pauzės režimą"
 
-#: quodlibet/cli.py:156
+#: quodlibet/cli.py:157
 msgid "Turn repeat off, on, or toggle it"
 msgstr "Išjungti/įjungti kartojimo veikseną"
 
-#: quodlibet/cli.py:157
+#: quodlibet/cli.py:158
 #, fuzzy
 msgid "Set repeat mode type"
 msgstr "Perjungti grojimo/pauzės režimą"
 
-#: quodlibet/cli.py:158
+#: quodlibet/cli.py:159
 msgid "Set the volume"
 msgstr "Nustatyti garsumą"
 
-#: quodlibet/cli.py:159
+#: quodlibet/cli.py:160
 msgid "Search your audio library"
 msgstr "Ieškoti jūsų garsų bibliotekoje"
 
-#: quodlibet/cli.py:159 quodlibet/cli.py:171 quodlibet/cli.py:178
-#: quodlibet/cli.py:182
+#: quodlibet/cli.py:160 quodlibet/cli.py:172 quodlibet/cli.py:179
+#: quodlibet/cli.py:183
 msgid "query"
 msgstr "užklausa"
 
-#: quodlibet/cli.py:160
+#: quodlibet/cli.py:161
 msgid "Play a file"
 msgstr "Groti failą"
 
-#: quodlibet/cli.py:160 quodlibet/cli.py:171 quodlibet/cli.py:182
+#: quodlibet/cli.py:161 quodlibet/cli.py:172 quodlibet/cli.py:183
 #, fuzzy
 msgctxt "command"
 msgid "filename"
 msgstr "failo vardas"
 
-#: quodlibet/cli.py:161
+#: quodlibet/cli.py:162
 #, fuzzy
 msgid "Set rating of playing song"
 msgstr "Peršokti grojamoje dainoje"
 
-#: quodlibet/cli.py:162
+#: quodlibet/cli.py:163
 msgid "Set the current browser"
 msgstr "Nustatyti dabartinę naršyklę"
 
-#: quodlibet/cli.py:163
+#: quodlibet/cli.py:164
 #, fuzzy
 msgid "Stop after the playing song"
 msgstr "Įvertinti grojamą dainą"
 
-#: quodlibet/cli.py:164
+#: quodlibet/cli.py:165
 msgid "Open a new browser"
 msgstr "Atverti naują naršyklę"
 
-#: quodlibet/cli.py:165
+#: quodlibet/cli.py:166
 msgid "Show or hide the queue"
 msgstr "Rodyti ar slepti eilę"
 
-#: quodlibet/cli.py:166
+#: quodlibet/cli.py:167
 msgid "Filter on a random value"
 msgstr "Filtruoti pagal atsitiktinę reikšmę"
 
-#: quodlibet/cli.py:166
+#: quodlibet/cli.py:167
 #, fuzzy
 msgctxt "command"
 msgid "tag"
 msgstr "Žymė"
 
-#: quodlibet/cli.py:167
+#: quodlibet/cli.py:168
 msgid "Filter on a tag value"
 msgstr "Filtruoti pagal žymės reikšmę"
 
-#: quodlibet/cli.py:167
+#: quodlibet/cli.py:168
 msgid "tag=value"
 msgstr "žymė=reikšmė"
 
-#: quodlibet/cli.py:170
+#: quodlibet/cli.py:171
 msgid "Enqueue a file or query"
 msgstr "Pridėti į eilę failą ar užklausą"
 
-#: quodlibet/cli.py:175
+#: quodlibet/cli.py:176
 msgid "Enqueue comma-separated files"
 msgstr "Pridėti į eilę kableliu atskirtus failus"
 
-#: quodlibet/cli.py:176 quodlibet/util/tags.py:156
+#: quodlibet/cli.py:177 quodlibet/util/tags.py:158
 msgid "filename"
 msgstr "failo vardas"
 
-#: quodlibet/cli.py:178
+#: quodlibet/cli.py:179
 msgid "Print filenames of results of query to stdout"
 msgstr "Spausdinti užklausų rezultatų failų vardus į standartinę išvestį"
 
-#: quodlibet/cli.py:181
+#: quodlibet/cli.py:182
 msgid "Unqueue a file or query"
 msgstr "Pašalinti iš eilės failą ar užklausą"
 
-#: quodlibet/cli.py:184
+#: quodlibet/cli.py:185
 msgid "Add a file or directory to the library"
 msgstr ""
 
-#: quodlibet/cli.py:184 quodlibet/util/tags.py:101
+#: quodlibet/cli.py:185 quodlibet/util/tags.py:101
 msgid "location"
 msgstr "vieta"
 
-#: quodlibet/cli.py:185
+#: quodlibet/cli.py:186
 msgid "Set template for --print-* commands"
 msgstr ""
 
-#: quodlibet/cli.py:185 quodlibet/ext/songsmenu/custom_commands.py:57
+#: quodlibet/cli.py:186 quodlibet/ext/songsmenu/custom_commands.py:57
 #, fuzzy
 msgid "pattern"
 msgstr "Netaisyklingas šablonas"
 
-#: quodlibet/cli.py:249
+#: quodlibet/cli.py:187
+#, fuzzy
+msgid "Set paned browser panes"
+msgstr "Atverti naują naršyklę"
+
+#: quodlibet/cli.py:187
+msgid "set-panes"
+msgstr ""
+
+#: quodlibet/cli.py:251
 #, python-format
 msgid "Invalid argument for '%s'."
 msgstr "Netaisyklingas „%s“ argumentas."
 
-#: quodlibet/cli.py:250 quodlibet/util/__init__.py:194
+#: quodlibet/cli.py:252 quodlibet/util/__init__.py:194
 #, python-format
 msgid "Try %s --help."
 msgstr "Pamėginkite „%s“ --help."
@@ -1269,7 +1276,7 @@ msgstr ""
 msgid "an audio tag editor"
 msgstr "audio žymių redaktorius"
 
-#: quodlibet/exfalso.py:37 quodlibet/util/tags.py:157
+#: quodlibet/exfalso.py:37 quodlibet/util/tags.py:159
 msgid "directory"
 msgstr "aplankas"
 
@@ -1440,7 +1447,7 @@ msgid "_Fill:"
 msgstr ""
 
 #: quodlibet/ext/events/animosd/prefs.py:256
-#: quodlibet/ext/events/synchronizedlyrics.py:66
+#: quodlibet/ext/events/synchronizedlyrics.py:67
 msgid "Colors"
 msgstr ""
 
@@ -3003,28 +3010,28 @@ msgstr[0] ""
 msgstr[1] ""
 msgstr[2] ""
 
-#: quodlibet/ext/events/synchronizedlyrics.py:27
+#: quodlibet/ext/events/synchronizedlyrics.py:28
 #, fuzzy
 msgid "Synchronized Lyrics"
 msgstr "Dainos žodžiai"
 
-#: quodlibet/ext/events/synchronizedlyrics.py:29
+#: quodlibet/ext/events/synchronizedlyrics.py:30
 msgid "Shows synchronized lyrics from embedded lyrics, or a lyrics (lrc) file."
 msgstr ""
 
-#: quodlibet/ext/events/synchronizedlyrics.py:69
+#: quodlibet/ext/events/synchronizedlyrics.py:70
 msgid "Text:"
 msgstr ""
 
-#: quodlibet/ext/events/synchronizedlyrics.py:79
+#: quodlibet/ext/events/synchronizedlyrics.py:80
 msgid "Background:"
 msgstr ""
 
-#: quodlibet/ext/events/synchronizedlyrics.py:90
+#: quodlibet/ext/events/synchronizedlyrics.py:91
 msgid "Font"
 msgstr ""
 
-#: quodlibet/ext/events/synchronizedlyrics.py:93
+#: quodlibet/ext/events/synchronizedlyrics.py:94
 msgid "Size (px):"
 msgstr ""
 
@@ -3132,27 +3139,27 @@ msgid "_Show %(application-name)s"
 msgstr ""
 
 #: quodlibet/ext/events/trayicon/menu.py:59
-#: quodlibet/qltk/quodlibetwindow.py:209 quodlibet/qltk/quodlibetwindow.py:998
-#: quodlibet/qltk/quodlibetwindow.py:1211
+#: quodlibet/qltk/quodlibetwindow.py:209 quodlibet/qltk/quodlibetwindow.py:1001
+#: quodlibet/qltk/quodlibetwindow.py:1214
 #, fuzzy
 msgid "_Play"
 msgstr "_Grojaraščiai"
 
 #: quodlibet/ext/events/trayicon/menu.py:62
-#: quodlibet/qltk/quodlibetwindow.py:211 quodlibet/qltk/quodlibetwindow.py:1213
+#: quodlibet/qltk/quodlibetwindow.py:211 quodlibet/qltk/quodlibetwindow.py:1216
 #: quodlibet/qltk/wlw.py:50
 #, fuzzy
 msgid "P_ause"
 msgstr "Groti/Pristabdyti"
 
 #: quodlibet/ext/events/trayicon/menu.py:67
-#: quodlibet/qltk/quodlibetwindow.py:216 quodlibet/qltk/quodlibetwindow.py:992
+#: quodlibet/qltk/quodlibetwindow.py:216 quodlibet/qltk/quodlibetwindow.py:995
 #, fuzzy
 msgid "Pre_vious"
 msgstr "Ankstesnė"
 
 #: quodlibet/ext/events/trayicon/menu.py:70
-#: quodlibet/qltk/quodlibetwindow.py:220 quodlibet/qltk/quodlibetwindow.py:1003
+#: quodlibet/qltk/quodlibetwindow.py:220 quodlibet/qltk/quodlibetwindow.py:1006
 #, fuzzy
 msgid "_Next"
 msgstr "Kita"
@@ -3171,20 +3178,20 @@ msgid "Stop _After This Song"
 msgstr "Po šios dainos sustabdyti"
 
 #: quodlibet/ext/events/trayicon/menu.py:93
-#: quodlibet/qltk/quodlibetwindow.py:961
+#: quodlibet/qltk/quodlibetwindow.py:964
 #, fuzzy
 msgid "Open _Browser"
 msgstr "Atverti naują naršyklę"
 
 #. Stock edit doesn't have ellipsis chars.
 #: quodlibet/ext/events/trayicon/menu.py:105 quodlibet/qltk/prefs.py:121
-#: quodlibet/qltk/quodlibetwindow.py:982 quodlibet/qltk/songsmenu.py:449
+#: quodlibet/qltk/quodlibetwindow.py:985 quodlibet/qltk/songsmenu.py:449
 #, fuzzy
 msgid "_Edit…"
 msgstr "_Redaguoti vaizdą..."
 
 #: quodlibet/ext/events/trayicon/menu.py:114
-#: quodlibet/qltk/quodlibetwindow.py:919 quodlibet/qltk/songsmenu.py:434
+#: quodlibet/qltk/quodlibetwindow.py:914 quodlibet/qltk/songsmenu.py:434
 #, fuzzy
 msgid "_Information"
 msgstr "Informacija"
@@ -3195,7 +3202,7 @@ msgid "Play_lists"
 msgstr "Grojaraščiai"
 
 #: quodlibet/ext/events/trayicon/menu.py:133
-#: quodlibet/qltk/quodlibetwindow.py:977
+#: quodlibet/qltk/quodlibetwindow.py:980
 msgid "_Quit"
 msgstr ""
 
@@ -4527,9 +4534,8 @@ msgid "_Remove all Images"
 msgstr "Pašalinti pasikartojančias dainas"
 
 #: quodlibet/ext/songsmenu/embedded.py:115
-#, fuzzy
-msgid "_Embed Current Image"
-msgstr "Pašalinti pasikartojančias dainas"
+msgid "_Embed Detected Cover Art"
+msgstr ""
 
 #: quodlibet/ext/songsmenu/embedded.py:119
 msgid "_Choose Image…"
@@ -5272,12 +5278,12 @@ msgid "List tags"
 msgstr ""
 
 #: quodlibet/operon/commands.py:40 quodlibet/operon/commands.py:84
-#: quodlibet/operon/commands.py:521
+#: quodlibet/operon/commands.py:544
 msgid "Print terse output"
 msgstr ""
 
 #: quodlibet/operon/commands.py:46 quodlibet/operon/commands.py:90
-#: quodlibet/operon/commands.py:527
+#: quodlibet/operon/commands.py:550
 #, python-format
 msgid "Columns to display and order in terse mode (%s)"
 msgstr ""
@@ -5288,28 +5294,28 @@ msgid "Also list programmatic tags"
 msgstr "Rodyti su_generuotas programines žymes"
 
 #: quodlibet/operon/commands.py:55 quodlibet/operon/commands.py:141
-#: quodlibet/operon/commands.py:258 quodlibet/operon/commands.py:331
-#: quodlibet/operon/commands.py:386 quodlibet/operon/commands.py:390
-#: quodlibet/operon/commands.py:450 quodlibet/operon/commands.py:453
-#: quodlibet/operon/commands.py:494 quodlibet/operon/commands.py:532
-#: quodlibet/operon/commands.py:586 quodlibet/operon/commands.py:622
-#: quodlibet/operon/commands.py:670
+#: quodlibet/operon/commands.py:282 quodlibet/operon/commands.py:354
+#: quodlibet/operon/commands.py:409 quodlibet/operon/commands.py:413
+#: quodlibet/operon/commands.py:473 quodlibet/operon/commands.py:476
+#: quodlibet/operon/commands.py:517 quodlibet/operon/commands.py:555
+#: quodlibet/operon/commands.py:609 quodlibet/operon/commands.py:645
+#: quodlibet/operon/commands.py:693
 msgid "Not enough arguments"
 msgstr ""
 
 #: quodlibet/operon/commands.py:57 quodlibet/operon/commands.py:98
-#: quodlibet/operon/commands.py:143 quodlibet/operon/commands.py:534
+#: quodlibet/operon/commands.py:143 quodlibet/operon/commands.py:557
 #, fuzzy
 msgid "Too many arguments"
 msgstr "Per daug klaidų"
 
 #: quodlibet/operon/commands.py:60 quodlibet/operon/commands.py:100
-#: quodlibet/operon/commands.py:539 quodlibet/qltk/data_editors.py:374
+#: quodlibet/operon/commands.py:562 quodlibet/qltk/data_editors.py:374
 #, fuzzy
 msgid "Description"
 msgstr "aprašymas"
 
-#: quodlibet/operon/commands.py:60 quodlibet/operon/commands.py:539
+#: quodlibet/operon/commands.py:60 quodlibet/operon/commands.py:562
 #: quodlibet/qltk/edittags.py:516
 msgid "Value"
 msgstr "Reikšmė"
@@ -5322,9 +5328,9 @@ msgstr ""
 msgid "Copy tags from one file to another"
 msgstr ""
 
-#: quodlibet/operon/commands.py:131 quodlibet/operon/commands.py:177
-#: quodlibet/operon/commands.py:326 quodlibet/operon/commands.py:369
-#: quodlibet/operon/commands.py:437
+#: quodlibet/operon/commands.py:131 quodlibet/operon/commands.py:195
+#: quodlibet/operon/commands.py:349 quodlibet/operon/commands.py:392
+#: quodlibet/operon/commands.py:460
 msgid "Show changes, don't apply them"
 msgstr ""
 
@@ -5337,131 +5343,131 @@ msgstr ""
 msgid "Can't copy tag {tagname} to file: {filename}"
 msgstr ""
 
-#: quodlibet/operon/commands.py:172
+#: quodlibet/operon/commands.py:190
 #, fuzzy
 msgid "Edit tags in a text editor"
 msgstr "Garso žymių redaktorius"
 
-#: quodlibet/operon/commands.py:287
-msgid "Editing aborted"
-msgstr ""
-
-#: quodlibet/operon/commands.py:291
+#: quodlibet/operon/commands.py:200
 #, python-format
 msgid "Starting text editor '%(editor-name)s' failed."
 msgstr ""
 
-#: quodlibet/operon/commands.py:297
+#: quodlibet/operon/commands.py:313
+msgid "Editing aborted"
+msgstr ""
+
+#: quodlibet/operon/commands.py:320
 #, fuzzy
 msgid "No changes detected"
 msgstr "Nepasirinkta jokių dainų."
 
-#: quodlibet/operon/commands.py:321
+#: quodlibet/operon/commands.py:344
 msgid "Set a tag and remove existing values"
 msgstr ""
 
-#: quodlibet/operon/commands.py:348
+#: quodlibet/operon/commands.py:371
 #, python-format
 msgid "Can not set %(tag)r for %(format)s file %(file)r"
 msgstr ""
 
-#: quodlibet/operon/commands.py:364
+#: quodlibet/operon/commands.py:387
 #, fuzzy
 msgid "Remove tags"
 msgstr "Pašalinti pasikartojančias dainas"
 
-#: quodlibet/operon/commands.py:376 quodlibet/operon/commands.py:444
+#: quodlibet/operon/commands.py:399 quodlibet/operon/commands.py:467
 msgid "Value is a regular expression"
 msgstr ""
 
-#: quodlibet/operon/commands.py:378
+#: quodlibet/operon/commands.py:401
 #, fuzzy
 msgid "Remove all tags"
 msgstr "Pašalinti pasikartojančias dainas"
 
-#: quodlibet/operon/commands.py:382
+#: quodlibet/operon/commands.py:405
 msgid "Can't combine '--all' with '--regexp'"
 msgstr ""
 
-#: quodlibet/operon/commands.py:416
+#: quodlibet/operon/commands.py:439
 #, python-brace-format
 msgid "Can't remove {tagname} from {filename}"
 msgstr ""
 
-#: quodlibet/operon/commands.py:432
+#: quodlibet/operon/commands.py:455
 #, fuzzy
 msgid "Remove a tag value"
 msgstr "Filtruoti pagal žymės reikšmę"
 
-#: quodlibet/operon/commands.py:489
+#: quodlibet/operon/commands.py:512
 #, fuzzy
 msgid "Add a tag value"
 msgstr "Filtruoti pagal žymės reikšmę"
 
-#: quodlibet/operon/commands.py:505 quodlibet/operon/commands.py:763
+#: quodlibet/operon/commands.py:528 quodlibet/operon/commands.py:786
 #, python-format
 msgid "Can not set %r"
 msgstr ""
 
-#: quodlibet/operon/commands.py:517
+#: quodlibet/operon/commands.py:540
 #, fuzzy
 msgid "List file information"
 msgstr "Nėra laiko informacijos"
 
-#: quodlibet/operon/commands.py:579
+#: quodlibet/operon/commands.py:602
 msgid ""
 "Set the provided image as primary embedded image and remove all other "
 "embedded images"
 msgstr ""
 
-#: quodlibet/operon/commands.py:593
+#: quodlibet/operon/commands.py:616
 #, fuzzy, python-format
 msgid "Failed to load image file: %r"
 msgstr "Negalima pervadinti failo"
 
-#: quodlibet/operon/commands.py:601 quodlibet/operon/commands.py:631
+#: quodlibet/operon/commands.py:624 quodlibet/operon/commands.py:654
 #, python-format
 msgid "Image editing not supported for %(file_name)s (%(file_format)s)"
 msgstr ""
 
-#: quodlibet/operon/commands.py:617
+#: quodlibet/operon/commands.py:640
 #, fuzzy
 msgid "Remove all embedded images"
 msgstr "Pašalinti pasikartojančias dainas"
 
-#: quodlibet/operon/commands.py:647
+#: quodlibet/operon/commands.py:670
 #, python-format
 msgid "Extract embedded images to %(filepath)s"
 msgstr ""
 
-#: quodlibet/operon/commands.py:663
+#: quodlibet/operon/commands.py:686
 msgid ""
 "Path to where the images will be saved to (defaults to the working directory)"
 msgstr ""
 
-#: quodlibet/operon/commands.py:724
+#: quodlibet/operon/commands.py:747
 msgid "Rename files based on tags"
 msgstr ""
 
-#: quodlibet/operon/commands.py:740
+#: quodlibet/operon/commands.py:763
 msgid "Fill tags based on the file path"
 msgstr ""
 
-#: quodlibet/operon/commands.py:791 quodlibet/qltk/information.py:271
+#: quodlibet/operon/commands.py:814 quodlibet/qltk/information.py:271
 #: quodlibet/qltk/properties.py:95 quodlibet/qltk/renamefiles.py:266
 #: quodlibet/qltk/tagsfrompath.py:236 quodlibet/qltk/tracknumbers.py:77
 msgid "File"
 msgstr "Failas"
 
-#: quodlibet/operon/commands.py:799
+#: quodlibet/operon/commands.py:822
 msgid "Fill tracknumbers for all files"
 msgstr ""
 
-#: quodlibet/operon/commands.py:817
+#: quodlibet/operon/commands.py:840
 msgid "Print tags based on the given pattern"
 msgstr ""
 
-#: quodlibet/operon/commands.py:859
+#: quodlibet/operon/commands.py:882
 #, fuzzy
 msgid "Display help information"
 msgstr "Rodyti bendrą vartojimo informaciją"
@@ -6101,7 +6107,7 @@ msgstr ""
 #. Can't add the new tag.
 #: quodlibet/qltk/edittags.py:821 quodlibet/qltk/edittags.py:1006
 #: quodlibet/qltk/tagsfrompath.py:218 quodlibet/util/__init__.py:534
-#: quodlibet/util/tags.py:243
+#: quodlibet/util/tags.py:245
 #, fuzzy
 msgid "Invalid tag"
 msgid_plural "Invalid tags"
@@ -6189,15 +6195,15 @@ msgstr ""
 msgid "_Redo"
 msgstr ""
 
-#: quodlibet/qltk/exfalsowindow.py:99 quodlibet/qltk/quodlibetwindow.py:1021
+#: quodlibet/qltk/exfalsowindow.py:99 quodlibet/qltk/quodlibetwindow.py:1024
 msgid "_About"
 msgstr ""
 
-#: quodlibet/qltk/exfalsowindow.py:103 quodlibet/qltk/quodlibetwindow.py:1045
+#: quodlibet/qltk/exfalsowindow.py:103 quodlibet/qltk/quodlibetwindow.py:1048
 msgid "_Check for Updates…"
 msgstr ""
 
-#: quodlibet/qltk/exfalsowindow.py:109 quodlibet/qltk/quodlibetwindow.py:973
+#: quodlibet/qltk/exfalsowindow.py:109 quodlibet/qltk/quodlibetwindow.py:976
 #: quodlibet/qltk/songsmenu.py:312
 msgid "_Plugins"
 msgstr "_Priedai"
@@ -6303,7 +6309,7 @@ msgstr "atlikėjai"
 
 #. for backwards compat
 #: quodlibet/qltk/information.py:205 quodlibet/util/tags.py:105
-#: quodlibet/util/tags.py:126
+#: quodlibet/util/tags.py:128
 msgid "performers"
 msgstr "muzikantai"
 
@@ -6320,23 +6326,23 @@ msgstr[0] "%(n)d  kartą"
 msgstr[1] "%(n)d kartus"
 msgstr[2] "%(n)d kartų"
 
-#: quodlibet/qltk/information.py:234 quodlibet/util/tags.py:148
+#: quodlibet/qltk/information.py:234 quodlibet/util/tags.py:150
 msgid "added"
 msgstr "pridėta"
 
-#: quodlibet/qltk/information.py:235 quodlibet/util/tags.py:149
+#: quodlibet/qltk/information.py:235 quodlibet/util/tags.py:151
 msgid "last played"
 msgstr "paskutinį kartą grota"
 
-#: quodlibet/qltk/information.py:236 quodlibet/util/tags.py:159
+#: quodlibet/qltk/information.py:236 quodlibet/util/tags.py:161
 msgid "plays"
 msgstr "grota"
 
-#: quodlibet/qltk/information.py:237 quodlibet/util/tags.py:160
+#: quodlibet/qltk/information.py:237 quodlibet/util/tags.py:162
 msgid "skips"
 msgstr "praleista"
 
-#: quodlibet/qltk/information.py:238 quodlibet/util/tags.py:165
+#: quodlibet/qltk/information.py:238 quodlibet/util/tags.py:167
 msgid "rating"
 msgstr "įvertis"
 
@@ -6344,7 +6350,7 @@ msgstr "įvertis"
 msgid "path"
 msgstr ""
 
-#: quodlibet/qltk/information.py:262 quodlibet/util/tags.py:163
+#: quodlibet/qltk/information.py:262 quodlibet/util/tags.py:165
 msgid "length"
 msgstr "trukmė"
 
@@ -6353,24 +6359,24 @@ msgstr "trukmė"
 msgid "format"
 msgstr "Informacija"
 
-#: quodlibet/qltk/information.py:264 quodlibet/util/tags.py:173
+#: quodlibet/qltk/information.py:264 quodlibet/util/tags.py:175
 msgid "codec"
 msgstr ""
 
-#: quodlibet/qltk/information.py:265 quodlibet/util/tags.py:174
+#: quodlibet/qltk/information.py:265 quodlibet/util/tags.py:176
 #, fuzzy
 msgid "encoding"
 msgstr "Didėjančia tvarka"
 
-#: quodlibet/qltk/information.py:266 quodlibet/util/tags.py:170
+#: quodlibet/qltk/information.py:266 quodlibet/util/tags.py:172
 msgid "bitrate"
 msgstr "bitų dažnis"
 
-#: quodlibet/qltk/information.py:267 quodlibet/util/tags.py:171
+#: quodlibet/qltk/information.py:267 quodlibet/util/tags.py:173
 msgid "file size"
 msgstr "failo dydis"
 
-#: quodlibet/qltk/information.py:268 quodlibet/util/tags.py:158
+#: quodlibet/qltk/information.py:268 quodlibet/util/tags.py:160
 msgid "modified"
 msgstr "paskutinį kartą pakeista"
 
@@ -6917,12 +6923,12 @@ msgstr "Žymių redagavimas"
 msgid "Updating for new ratings"
 msgstr "_Atnaujinti stotis"
 
-#: quodlibet/qltk/prefs.py:784 quodlibet/qltk/quodlibetwindow.py:1059
+#: quodlibet/qltk/prefs.py:784 quodlibet/qltk/quodlibetwindow.py:1062
 #, fuzzy
 msgid "_Scan Library"
 msgstr "Pa_ieška bibliotekoje"
 
-#: quodlibet/qltk/prefs.py:786 quodlibet/qltk/quodlibetwindow.py:1121
+#: quodlibet/qltk/prefs.py:786 quodlibet/qltk/quodlibetwindow.py:1124
 msgid "Check for changes in your library"
 msgstr "Ieškoti pasikeitimų bibliotekoje"
 
@@ -6963,7 +6969,7 @@ msgstr "Peržvelgiami aplankai"
 msgid "Advanced"
 msgstr ""
 
-#: quodlibet/qltk/properties.py:170 quodlibet/util/collection.py:345
+#: quodlibet/qltk/properties.py:170 quodlibet/util/collection.py:346
 #, python-format
 msgid "%(title)s and %(count)d more"
 msgid_plural "%(title)s and %(count)d more"
@@ -7054,126 +7060,131 @@ msgstr ""
 msgid "_Set Up"
 msgstr ""
 
-#: quodlibet/qltk/quodlibetwindow.py:896
+#: quodlibet/qltk/quodlibetwindow.py:891
 msgid "Unable to add songs"
 msgstr "Negalima pridėti dainų"
 
-#: quodlibet/qltk/quodlibetwindow.py:897 quodlibet/qltk/quodlibetwindow.py:1376
+#: quodlibet/qltk/quodlibetwindow.py:892 quodlibet/qltk/quodlibetwindow.py:1380
 #, fuzzy, python-format
 msgid "%s uses an unsupported protocol."
 msgstr "<b>%s</b> naudoja nepalaikomą protokolą."
 
-#: quodlibet/qltk/quodlibetwindow.py:926
+#: quodlibet/qltk/quodlibetwindow.py:921
 msgid "_Jump to Playing Song"
 msgstr "_Peršokti ties grojama daina"
 
-#: quodlibet/qltk/quodlibetwindow.py:933
+#: quodlibet/qltk/quodlibetwindow.py:929
+#, fuzzy
+msgid "Browse to Playing _Song"
+msgstr "_Peršokti ties grojama daina"
+
+#: quodlibet/qltk/quodlibetwindow.py:936
 #, fuzzy
 msgid "_File"
 msgstr "Failas"
 
-#: quodlibet/qltk/quodlibetwindow.py:934
+#: quodlibet/qltk/quodlibetwindow.py:937
 #, fuzzy
 msgid "_Song"
 msgstr "Dainos"
 
-#: quodlibet/qltk/quodlibetwindow.py:935
+#: quodlibet/qltk/quodlibetwindow.py:938
 msgid "_View"
 msgstr "_Rodymas"
 
-#: quodlibet/qltk/quodlibetwindow.py:936
+#: quodlibet/qltk/quodlibetwindow.py:939
 #, fuzzy
 msgid "_Browse"
 msgstr "Naršyklės"
 
-#: quodlibet/qltk/quodlibetwindow.py:937
+#: quodlibet/qltk/quodlibetwindow.py:940
 msgid "_Control"
 msgstr "_Valdymas"
 
-#: quodlibet/qltk/quodlibetwindow.py:938
+#: quodlibet/qltk/quodlibetwindow.py:941
 msgid "_Help"
 msgstr "_Pagalba"
 
-#: quodlibet/qltk/quodlibetwindow.py:945
+#: quodlibet/qltk/quodlibetwindow.py:948
 #, fuzzy
 msgid "_Add a Folder…"
 msgstr "_Pridėti aplanką..."
 
-#: quodlibet/qltk/quodlibetwindow.py:950
+#: quodlibet/qltk/quodlibetwindow.py:953
 #, fuzzy
 msgid "_Add a File…"
 msgstr "_Pridėti failą..."
 
-#: quodlibet/qltk/quodlibetwindow.py:955
+#: quodlibet/qltk/quodlibetwindow.py:958
 #, fuzzy
 msgid "_Add a Location…"
 msgstr "Pridėti vietą"
 
-#: quodlibet/qltk/quodlibetwindow.py:987
+#: quodlibet/qltk/quodlibetwindow.py:990
 #, fuzzy
 msgid "Edit Bookmarks…"
 msgstr "Redaguoti _žymes..."
 
-#: quodlibet/qltk/quodlibetwindow.py:1007
+#: quodlibet/qltk/quodlibetwindow.py:1010
 msgid "Stop"
 msgstr ""
 
-#: quodlibet/qltk/quodlibetwindow.py:1011
+#: quodlibet/qltk/quodlibetwindow.py:1014
 #, fuzzy
 msgid "Stop After This Song"
 msgstr "Po šios dainos sustabdyti"
 
-#: quodlibet/qltk/quodlibetwindow.py:1017
+#: quodlibet/qltk/quodlibetwindow.py:1020
 msgid "_Keyboard Shortcuts"
 msgstr ""
 
-#: quodlibet/qltk/quodlibetwindow.py:1026
+#: quodlibet/qltk/quodlibetwindow.py:1029
 msgid "Online Help"
 msgstr "Pagalba Internete"
 
-#: quodlibet/qltk/quodlibetwindow.py:1035
+#: quodlibet/qltk/quodlibetwindow.py:1038
 msgid "Search Help"
 msgstr "Paieškos bibliotekoje pagalba"
 
-#: quodlibet/qltk/quodlibetwindow.py:1360
+#: quodlibet/qltk/quodlibetwindow.py:1364
 msgid "Add a Location"
 msgstr "Pridėti vietą"
 
-#: quodlibet/qltk/quodlibetwindow.py:1361
+#: quodlibet/qltk/quodlibetwindow.py:1365
 msgid "Enter the location of an audio file:"
 msgstr "Įveskite garso failo vietą:"
 
-#: quodlibet/qltk/quodlibetwindow.py:1369
-#: quodlibet/qltk/quodlibetwindow.py:1375
+#: quodlibet/qltk/quodlibetwindow.py:1373
+#: quodlibet/qltk/quodlibetwindow.py:1379
 msgid "Unable to add location"
 msgstr "Negalima pridėti vietos"
 
-#: quodlibet/qltk/quodlibetwindow.py:1370
+#: quodlibet/qltk/quodlibetwindow.py:1374
 #, fuzzy, python-format
 msgid "%s is not a valid location."
 msgstr "<b>%s</b> nėra tinkama vieta."
 
-#: quodlibet/qltk/quodlibetwindow.py:1385
-#: quodlibet/qltk/quodlibetwindow.py:1394
+#: quodlibet/qltk/quodlibetwindow.py:1389
+#: quodlibet/qltk/quodlibetwindow.py:1398
 msgid "Add Music"
 msgstr "Pridėti muziką"
 
-#: quodlibet/qltk/quodlibetwindow.py:1385 quodlibet/qltk/scanbox.py:139
+#: quodlibet/qltk/quodlibetwindow.py:1389 quodlibet/qltk/scanbox.py:139
 #, fuzzy
 msgid "_Add Folders"
 msgstr "_Pridėti aplanką..."
 
-#: quodlibet/qltk/quodlibetwindow.py:1393
+#: quodlibet/qltk/quodlibetwindow.py:1397
 #, fuzzy
 msgid "Music Files"
 msgstr "Muzikos grotuvas"
 
-#: quodlibet/qltk/quodlibetwindow.py:1394
+#: quodlibet/qltk/quodlibetwindow.py:1398
 #, fuzzy
 msgid "_Add Files"
 msgstr "_Pridėti failą..."
 
-#: quodlibet/qltk/quodlibetwindow.py:1488
+#: quodlibet/qltk/quodlibetwindow.py:1492
 #, fuzzy, python-format
 msgid "Are you sure you want to enqueue %d song?"
 msgid_plural "Are you sure you want to enqueue %d songs?"
@@ -7181,7 +7192,7 @@ msgstr[0] "Ar tikrai norite pašalinti %d pasikartojančią dainą?"
 msgstr[1] "Ar tikrai norite pašalinti %d pasikartojančią dainą?"
 msgstr[2] "Ar tikrai norite pašalinti %d pasikartojančią dainą?"
 
-#: quodlibet/qltk/quodlibetwindow.py:1501
+#: quodlibet/qltk/quodlibetwindow.py:1505
 #, fuzzy
 msgid "_Enqueue"
 msgstr "_Eilė"
@@ -7537,40 +7548,40 @@ msgstr ""
 msgid "_Filter on %s"
 msgstr "_Filtras laukui „%s“"
 
-#: quodlibet/qltk/songlist.py:1221
+#: quodlibet/qltk/songlist.py:1223
 msgid "All _Headers"
 msgstr "_Visos antraštės"
 
-#: quodlibet/qltk/songlist.py:1222
+#: quodlibet/qltk/songlist.py:1224
 msgid "_Track Headers"
 msgstr "_Takelio antraštės"
 
-#: quodlibet/qltk/songlist.py:1223
+#: quodlibet/qltk/songlist.py:1225
 msgid "_Album Headers"
 msgstr "_Albumo antraštės"
 
-#: quodlibet/qltk/songlist.py:1224
+#: quodlibet/qltk/songlist.py:1226
 msgid "_People Headers"
 msgstr "A_tlikėjų antraštės"
 
-#: quodlibet/qltk/songlist.py:1225
+#: quodlibet/qltk/songlist.py:1227
 msgid "_Date Headers"
 msgstr "Dat_os antraštės"
 
-#: quodlibet/qltk/songlist.py:1226
+#: quodlibet/qltk/songlist.py:1228
 msgid "_File Headers"
 msgstr "_Failo antraštės"
 
-#: quodlibet/qltk/songlist.py:1227
+#: quodlibet/qltk/songlist.py:1229
 msgid "_Production Headers"
 msgstr "_Produkcijos antraštės"
 
-#: quodlibet/qltk/songlist.py:1241
+#: quodlibet/qltk/songlist.py:1243
 #, fuzzy
 msgid "_Customize Headers…"
 msgstr "_Individualizuoti antraštes..."
 
-#: quodlibet/qltk/songlist.py:1246
+#: quodlibet/qltk/songlist.py:1248
 msgid "_Expand Column"
 msgstr ""
 
@@ -7793,16 +7804,16 @@ msgid ""
 "Visit the <a href='%(url)s'>website</a>"
 msgstr ""
 
-#: quodlibet/util/collection.py:341
+#: quodlibet/util/collection.py:342
 #, fuzzy
 msgid "Empty Playlist"
 msgstr "Importuoti grojaraštį"
 
-#: quodlibet/util/collection.py:441
+#: quodlibet/util/collection.py:442
 msgid "Playlists must have a name"
 msgstr ""
 
-#: quodlibet/util/collection.py:652
+#: quodlibet/util/collection.py:656
 #, fuzzy, python-format
 msgid "A playlist named %(name)s already exists at %(path)s"
 msgstr "Grojaraštis vardu %s jau egzistuoja."
@@ -7995,7 +8006,7 @@ msgstr ""
 "Nepavyko išsaugoti <b>%s</b>. Failas gali būti apsaugotas nuo rašymo, "
 "sugadintas arba neturite teisių jo redaguoti."
 
-#: quodlibet/util/string/__init__.py:33 quodlibet/util/string/__init__.py:44
+#: quodlibet/util/string/__init__.py:35 quodlibet/util/string/__init__.py:57
 msgid "[Invalid Encoding]"
 msgstr "[Netaisyklinga koduotė]"
 
@@ -8146,52 +8157,57 @@ msgstr "versija"
 msgid "website"
 msgstr "tinklalapis"
 
-#: quodlibet/util/tags.py:110
+#. Translators: a musical work, e.g. a symphony or an opera
+#: quodlibet/util/tags.py:111
+msgid "work"
+msgstr ""
+
+#: quodlibet/util/tags.py:112
 msgid "album artist"
 msgstr "albumo atlikėjas"
 
-#: quodlibet/util/tags.py:111
+#: quodlibet/util/tags.py:113
 msgid "BPM"
 msgstr "BPM"
 
 #. Translators: This used to be called "part".
-#: quodlibet/util/tags.py:114 quodlibet/util/tags.py:115
+#: quodlibet/util/tags.py:116 quodlibet/util/tags.py:117
 msgid "disc subtitle"
 msgstr "disko dalis"
 
-#: quodlibet/util/tags.py:116 quodlibet/util/tags.py:150
+#: quodlibet/util/tags.py:118 quodlibet/util/tags.py:152
 msgid "disc"
 msgstr "diskas"
 
-#: quodlibet/util/tags.py:117 quodlibet/util/tags.py:152
+#: quodlibet/util/tags.py:119 quodlibet/util/tags.py:154
 msgid "track"
 msgstr "takelio nr."
 
-#: quodlibet/util/tags.py:118
+#: quodlibet/util/tags.py:120
 msgid "label ID"
 msgstr "leidinio ID"
 
-#: quodlibet/util/tags.py:119
+#: quodlibet/util/tags.py:121
 msgid "original release date"
 msgstr "originalo išleidimo data"
 
-#: quodlibet/util/tags.py:120
+#: quodlibet/util/tags.py:122
 msgid "original album"
 msgstr "originalus albumas"
 
-#: quodlibet/util/tags.py:121
+#: quodlibet/util/tags.py:123
 msgid "original artist"
 msgstr "originalus atlikėjas"
 
-#: quodlibet/util/tags.py:122
+#: quodlibet/util/tags.py:124
 msgid "recording date"
 msgstr "įrašymo data"
 
-#: quodlibet/util/tags.py:123
+#: quodlibet/util/tags.py:125
 msgid "release country"
 msgstr "išleidimo šalis"
 
-#: quodlibet/util/tags.py:124
+#: quodlibet/util/tags.py:126
 msgid "initial key"
 msgstr ""
 
@@ -8199,137 +8215,137 @@ msgstr ""
 #. Note: picard has changed musicbrainz_trackid to mean release track.
 #. We can't do that because of existing libraries, so use a new
 #. musicbrainz_releastrackid instead.
-#: quodlibet/util/tags.py:131
+#: quodlibet/util/tags.py:133
 #, fuzzy
 msgid "MusicBrainz recording ID"
 msgstr "„MusicBrainz“ takelio ID"
 
-#: quodlibet/util/tags.py:132
+#: quodlibet/util/tags.py:134
 #, fuzzy
 msgid "MusicBrainz release track ID"
 msgstr "„MusicBrainz“ leidimo ID"
 
-#: quodlibet/util/tags.py:133
+#: quodlibet/util/tags.py:135
 msgid "MusicBrainz release ID"
 msgstr "„MusicBrainz“ leidimo ID"
 
-#: quodlibet/util/tags.py:134
+#: quodlibet/util/tags.py:136
 #, fuzzy
 msgid "MusicBrainz artist ID"
 msgstr "„MusicBrainz“ atlikėjo ID"
 
-#: quodlibet/util/tags.py:135
+#: quodlibet/util/tags.py:137
 #, fuzzy
 msgid "MusicBrainz release artist ID"
 msgstr "„MusicBrainz“ leidimo ID"
 
-#: quodlibet/util/tags.py:136
+#: quodlibet/util/tags.py:138
 msgid "MusicBrainz TRM ID"
 msgstr "„MusicBrainz“ TRM ID"
 
-#: quodlibet/util/tags.py:137
+#: quodlibet/util/tags.py:139
 msgid "MusicIP PUID"
 msgstr "„MusicIP“ PUID"
 
-#: quodlibet/util/tags.py:138
+#: quodlibet/util/tags.py:140
 msgid "MusicBrainz album status"
 msgstr "„MusicBrainz“ albumo statusas"
 
-#: quodlibet/util/tags.py:139
+#: quodlibet/util/tags.py:141
 msgid "MusicBrainz album type"
 msgstr "„MusicBrainz“ albumo tipas"
 
-#: quodlibet/util/tags.py:140
+#: quodlibet/util/tags.py:142
 #, fuzzy
 msgid "MusicBrainz release group ID"
 msgstr "„MusicBrainz“ leidimo ID"
 
 #. Translators: "gain" means a volume adjustment, not "to acquire".
-#: quodlibet/util/tags.py:142
+#: quodlibet/util/tags.py:144
 msgid "track gain"
 msgstr "takelio garso lygis"
 
-#: quodlibet/util/tags.py:143
+#: quodlibet/util/tags.py:145
 msgid "track peak"
 msgstr "takelio maks. garsumo lygis"
 
 #. Translators: "gain" means a volume adjustment, not "to acquire".
-#: quodlibet/util/tags.py:145
+#: quodlibet/util/tags.py:147
 msgid "album gain"
 msgstr "albumo garso lygis"
 
-#: quodlibet/util/tags.py:146
+#: quodlibet/util/tags.py:148
 msgid "album peak"
 msgstr "albumo maks. garsumo lygis"
 
-#: quodlibet/util/tags.py:147
+#: quodlibet/util/tags.py:149
 msgid "reference loudness"
 msgstr "garsumo etalonas"
 
-#: quodlibet/util/tags.py:151
+#: quodlibet/util/tags.py:153
 msgid "discs"
 msgstr "diskai"
 
-#: quodlibet/util/tags.py:153
+#: quodlibet/util/tags.py:155
 msgid "tracks"
 msgstr "takeliai"
 
-#: quodlibet/util/tags.py:154
+#: quodlibet/util/tags.py:156
 msgid "last started"
 msgstr "paskutinį kartą grota"
 
-#: quodlibet/util/tags.py:155
+#: quodlibet/util/tags.py:157
 msgid "full name"
 msgstr "pilnas vardas"
 
-#: quodlibet/util/tags.py:162
+#: quodlibet/util/tags.py:164
 msgid "mount point"
 msgstr "prijungimo taškas"
 
-#: quodlibet/util/tags.py:164
+#: quodlibet/util/tags.py:166
 msgid "people"
 msgstr "atlikėjai"
 
-#: quodlibet/util/tags.py:166
+#: quodlibet/util/tags.py:168
 msgid "year"
 msgstr "metai"
 
-#: quodlibet/util/tags.py:167
+#: quodlibet/util/tags.py:169
 msgid "original release year"
 msgstr "originalo išleidimo metai"
 
-#: quodlibet/util/tags.py:168
+#: quodlibet/util/tags.py:170
 msgid "bookmark"
 msgstr "žymė"
 
-#: quodlibet/util/tags.py:169
+#: quodlibet/util/tags.py:171
 msgid "bitdepth"
 msgstr ""
 
-#: quodlibet/util/tags.py:172
+#: quodlibet/util/tags.py:174
 msgid "file format"
 msgstr "failo formatas"
 
-#: quodlibet/util/tags.py:175
+#: quodlibet/util/tags.py:177
 #, fuzzy
 msgid "playlists"
 msgstr "Grojaraščiai"
 
-#: quodlibet/util/tags.py:176
+#: quodlibet/util/tags.py:178
 msgid "sample rate"
 msgstr ""
 
-#: quodlibet/util/tags.py:177
+#: quodlibet/util/tags.py:179
 msgid "channel count"
 msgstr ""
 
 #. Translators: e.g. "artist (sort)"
-#: quodlibet/util/tags.py:267
+#: quodlibet/util/tags.py:269
 msgid "sort"
 msgstr ""
 
 #. Translators: e.g. "performer (roles)"
-#: quodlibet/util/tags.py:275
+#: quodlibet/util/tags.py:277
 msgid "roles"
 msgstr ""
 
@@ -8403,6 +8419,10 @@ msgstr "Albumų sąrašas"
 #, fuzzy
 msgid "Track list"
 msgstr "Takelių sąrašas"
+
+#, fuzzy
+#~ msgid "_Embed Current Image"
+#~ msgstr "Pašalinti pasikartojančias dainas"
 
 #~ msgid "Edit _Tags"
 #~ msgstr "_Redaguoti žymes"

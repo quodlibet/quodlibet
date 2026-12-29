@@ -5,6 +5,7 @@
 
 import os
 import sys
+import time
 import unittest
 import tempfile
 import shutil
@@ -306,7 +307,14 @@ def run_gtk_loop():
     """Exhausts the GTK main loop of any events"""
 
     # Import late as various version / init checks fail otherwise
-    from gi.repository import Gtk
+    from gi.repository import GLib, Gtk
 
-    while Gtk.events_pending():
-        Gtk.main_iteration()
+    # If another thread briefly owns the context, no events seem to be pending
+    context = GLib.MainContext.default()
+    while not context.acquire():
+        time.sleep(0.001)
+    try:
+        while Gtk.events_pending():
+            Gtk.main_iteration()
+    finally:
+        context.release()

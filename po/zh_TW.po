@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: Quod Libet 0.24\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2021-04-25 11:38+0100\n"
-"PO-Revision-Date: 2026-09-15 11:51+0000\n"
+"PO-Revision-Date: 2026-12-01 15:51+0000\n"
 "Last-Translator: 麋麓 BigELK176 <BigELK176@gmail.com>\n"
 "Language-Team: Chinese (Traditional Han script) <https://hosted.weblate.org/"
 "projects/quodlibet/quodlibet/zh_Hant/>\n"
@@ -17,84 +17,73 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
-"X-Generator: Weblate 2026.10.dev0\n"
+"X-Generator: Weblate 2026.12.dev0\n"
 
-#: quodlibet/browsers/albums/main.py:226
-#: quodlibet/browsers/covergrid/main.py:57
+#: quodlibet/browsers/albums/main.py:222
 msgid "_Title"
 msgstr "標題(_T)"
 
-#: quodlibet/browsers/albums/main.py:227
-#: quodlibet/browsers/covergrid/main.py:58
+#: quodlibet/browsers/albums/main.py:223
 msgid "_People"
 msgstr "人員(_P)"
 
-#: quodlibet/browsers/albums/main.py:228
-#: quodlibet/browsers/covergrid/main.py:59 quodlibet/qltk/prefs.py:58
+#: quodlibet/browsers/albums/main.py:224 quodlibet/qltk/prefs.py:58
 msgid "_Date"
 msgstr "日期(_D)"
 
-#: quodlibet/browsers/albums/main.py:229
-#: quodlibet/browsers/covergrid/main.py:60
+#: quodlibet/browsers/albums/main.py:225
 msgid "_Date Added"
 msgstr "日期已經加入(_D)"
 
-#: quodlibet/browsers/albums/main.py:230
-#: quodlibet/browsers/covergrid/main.py:61
+#: quodlibet/browsers/albums/main.py:226
 msgid "_Original Date"
 msgstr "原版日期(_O)"
 
-#: quodlibet/browsers/albums/main.py:231
-#: quodlibet/browsers/covergrid/main.py:62 quodlibet/qltk/prefs.py:57
+#: quodlibet/browsers/albums/main.py:227 quodlibet/qltk/prefs.py:57
 msgid "_Genre"
 msgstr "曲風(_G)"
 
-#: quodlibet/browsers/albums/main.py:232
-#: quodlibet/browsers/covergrid/main.py:63 quodlibet/qltk/prefs.py:61
+#: quodlibet/browsers/albums/main.py:228 quodlibet/qltk/prefs.py:61
 #: quodlibet/qltk/ratingsmenu.py:44
 msgid "_Rating"
 msgstr "評分(_R)"
 
-#: quodlibet/browsers/albums/main.py:233
-#: quodlibet/browsers/covergrid/main.py:64
+#: quodlibet/browsers/albums/main.py:229
 msgid "Play_count"
 msgstr "播放計數(_C)"
 
-#: quodlibet/browsers/albums/main.py:238
-#: quodlibet/browsers/covergrid/main.py:69
+#: quodlibet/browsers/albums/main.py:243
 msgid "Sort _by…"
 msgstr "排序依照(_B)…"
 
-#: quodlibet/browsers/albums/main.py:258
-#: quodlibet/browsers/covergrid/main.py:89
-#: quodlibet/browsers/paned/prefs.py:205
-#: quodlibet/browsers/playlists/main.py:711 quodlibet/qltk/exfalsowindow.py:113
-#: quodlibet/qltk/pluginwin.py:359 quodlibet/qltk/quodlibetwindow.py:967
+#: quodlibet/browsers/albums/main.py:263 quodlibet/browsers/paned/prefs.py:205
+#: quodlibet/browsers/playlists/main.py:728 quodlibet/qltk/exfalsowindow.py:113
+#: quodlibet/qltk/pluginwin.py:359 quodlibet/qltk/quodlibetwindow.py:970
 msgid "_Preferences"
 msgstr "偏好設定(_P)"
 
-#: quodlibet/browsers/albums/main.py:430
+#: quodlibet/browsers/albums/main.py:406
 msgid "Album List"
 msgstr "專輯清單"
 
-#: quodlibet/browsers/albums/main.py:431
+#: quodlibet/browsers/albums/main.py:407
 msgid "_Album List"
 msgstr "專輯清單(_A)"
 
-#: quodlibet/browsers/albums/main.py:546
+#: quodlibet/browsers/albums/main.py:522
 #: quodlibet/browsers/covergrid/models.py:77
 msgid "All Albums"
 msgstr "全部專輯"
 
-#: quodlibet/browsers/albums/main.py:547
+#: quodlibet/browsers/albums/main.py:523
 #: quodlibet/browsers/covergrid/models.py:78
 #, python-format
 msgid "%d album"
 msgid_plural "%d albums"
 msgstr[0] "%d 專輯"
 
-#: quodlibet/browsers/albums/main.py:732
-#: quodlibet/browsers/covergrid/main.py:395
+#: quodlibet/browsers/albums/main.py:708
+#: quodlibet/browsers/covergrid/main.py:348
 msgid "Reload album _cover"
 msgid_plural "Reload album _covers"
 msgstr[0] "載入專輯封面(_C)"
@@ -107,9 +96,9 @@ msgstr "專輯中沒有曲目"
 
 #: quodlibet/browsers/albums/prefs.py:48
 #: quodlibet/browsers/covergrid/prefs.py:50
-#: quodlibet/browsers/playlists/prefs.py:37
+#: quodlibet/browsers/playlists/prefs.py:38
 #: quodlibet/ext/songsmenu/brainz/widgets.py:105
-#: quodlibet/qltk/information.py:339 quodlibet/util/collection.py:261
+#: quodlibet/qltk/information.py:339 quodlibet/util/collection.py:262
 #, python-format
 msgid "%d track"
 msgid_plural "%d tracks"
@@ -118,7 +107,7 @@ msgstr[0] "%d 曲目"
 #: quodlibet/browsers/albums/prefs.py:49
 #: quodlibet/browsers/covergrid/prefs.py:51
 #: quodlibet/ext/songsmenu/brainz/widgets.py:104
-#: quodlibet/qltk/information.py:338 quodlibet/util/collection.py:266
+#: quodlibet/qltk/information.py:338 quodlibet/util/collection.py:267
 #, python-format
 msgid "%d disc"
 msgid_plural "%d discs"
@@ -143,6 +132,7 @@ msgstr "文內搜尋包括人員(_S)"
 
 #: quodlibet/browsers/albums/prefs.py:79
 #: quodlibet/browsers/covergrid/prefs.py:117
+#: quodlibet/browsers/playlists/prefs.py:65
 #: quodlibet/ext/songsmenu/cover_download.py:337
 msgid "Options"
 msgstr "選項"
@@ -154,7 +144,7 @@ msgstr "專輯顯示"
 
 #: quodlibet/browsers/albums/prefs.py:86
 #: quodlibet/browsers/covergrid/prefs.py:124
-#: quodlibet/browsers/playlists/prefs.py:60
+#: quodlibet/browsers/playlists/prefs.py:71
 #: quodlibet/ext/songsmenu/albumart.py:227
 #: quodlibet/ext/songsmenu/duplicates.py:347
 #: quodlibet/ext/songsmenu/filterall.py:48 quodlibet/qltk/bookmarks.py:120
@@ -172,7 +162,7 @@ msgstr "音樂庫瀏覽"
 #: quodlibet/browsers/_base.py:269 quodlibet/ext/songsmenu/console.py:46
 #: quodlibet/ext/songsmenu/refresh.py:30 quodlibet/qltk/exfalsowindow.py:254
 #: quodlibet/qltk/information.py:520 quodlibet/qltk/maskedbox.py:66
-#: quodlibet/util/collection.py:556
+#: quodlibet/util/collection.py:560
 #, python-format
 msgid "%d song"
 msgid_plural "%d songs"
@@ -184,11 +174,11 @@ msgstr[0] "%d 曲目"
 msgid "Invalid pattern"
 msgstr "無效的型式"
 
-#: quodlibet/browsers/collection/main.py:84
+#: quodlibet/browsers/collection/main.py:101
 msgid "Album Collection"
 msgstr "專輯收藏"
 
-#: quodlibet/browsers/collection/main.py:85
+#: quodlibet/browsers/collection/main.py:102
 msgid "Album _Collection"
 msgstr "專輯收藏(_C)"
 
@@ -209,9 +199,9 @@ msgstr "自訂(_C)"
 
 #: quodlibet/browsers/collection/prefs.py:88 quodlibet/browsers/iradio.py:377
 #: quodlibet/browsers/paned/prefs.py:121
-#: quodlibet/browsers/playlists/menu.py:86 quodlibet/browsers/podcasts.py:247
+#: quodlibet/browsers/playlists/menu.py:88 quodlibet/browsers/podcasts.py:258
 #: quodlibet/qltk/bookmarks.py:79 quodlibet/qltk/cbes.py:56
-#: quodlibet/qltk/edittags.py:335 quodlibet/qltk/quodlibetwindow.py:1362
+#: quodlibet/qltk/edittags.py:335 quodlibet/qltk/quodlibetwindow.py:1366
 #: quodlibet/qltk/scanbox.py:67
 msgid "_Add"
 msgstr "添加(_A)"
@@ -219,7 +209,7 @@ msgstr "添加(_A)"
 #. Remove button
 #: quodlibet/browsers/collection/prefs.py:92
 #: quodlibet/browsers/paned/prefs.py:125
-#: quodlibet/browsers/playlists/menu.py:87
+#: quodlibet/browsers/playlists/menu.py:89
 #: quodlibet/ext/playlist/remove_duplicates.py:67
 #: quodlibet/qltk/bookmarks.py:116 quodlibet/qltk/bookmarks.py:146
 #: quodlibet/qltk/cbes.py:84 quodlibet/qltk/cbes.py:91
@@ -256,7 +246,7 @@ msgstr "套用(_A)"
 
 #: quodlibet/browsers/collection/prefs.py:197
 #: quodlibet/browsers/paned/prefs.py:254
-#: quodlibet/browsers/playlists/menu.py:85 quodlibet/errorreport/ui.py:105
+#: quodlibet/browsers/playlists/menu.py:87 quodlibet/errorreport/ui.py:105
 #: quodlibet/ext/events/synchronize_to_device.py:437
 #: quodlibet/ext/playlist/export_to_folder.py:40
 #: quodlibet/ext/playlist/export_to_sonos.py:95
@@ -277,16 +267,16 @@ msgstr "套用(_A)"
 #: quodlibet/qltk/_editutils.py:40 quodlibet/qltk/getstring.py:33
 #: quodlibet/qltk/maskedbox.py:27 quodlibet/qltk/matchdialog.py:82
 #: quodlibet/qltk/msg.py:71 quodlibet/qltk/msg.py:113 quodlibet/qltk/msg.py:128
-#: quodlibet/qltk/quodlibetwindow.py:1500 quodlibet/qltk/ratingsmenu.py:39
+#: quodlibet/qltk/quodlibetwindow.py:1504 quodlibet/qltk/ratingsmenu.py:39
 #: quodlibet/qltk/scanbox.py:154 quodlibet/update.py:97
 msgid "_Cancel"
 msgstr "取消(_C)"
 
-#: quodlibet/browsers/covergrid/main.py:172
+#: quodlibet/browsers/covergrid/main.py:125
 msgid "Cover Grid"
 msgstr "封面列示"
 
-#: quodlibet/browsers/covergrid/main.py:173
+#: quodlibet/browsers/covergrid/main.py:126
 msgid "_Cover Grid"
 msgstr "封面格線(_C)"
 
@@ -571,9 +561,9 @@ msgstr "面板瀏覽(_P)"
 msgid "Select _All"
 msgstr "選擇全部(_A)"
 
-#: quodlibet/browsers/paned/models.py:79 quodlibet/browsers/podcasts.py:54
-#: quodlibet/browsers/podcasts.py:66 quodlibet/browsers/podcasts.py:68
-#: quodlibet/browsers/podcasts.py:181
+#: quodlibet/browsers/paned/models.py:79 quodlibet/browsers/podcasts.py:65
+#: quodlibet/browsers/podcasts.py:77 quodlibet/browsers/podcasts.py:79
+#: quodlibet/browsers/podcasts.py:192
 #: quodlibet/ext/songsmenu/fingerprint/search.py:46
 #: quodlibet/order/__init__.py:31 quodlibet/qltk/information.py:221
 #: quodlibet/qltk/information.py:227 quodlibet/qltk/information.py:248
@@ -624,7 +614,7 @@ msgid "Equal pane width"
 msgstr "面板均等寬度"
 
 #: quodlibet/browsers/playlists/main.py:53
-#: quodlibet/browsers/playlists/main.py:639 quodlibet/qltk/pluginwin.py:37
+#: quodlibet/browsers/playlists/main.py:656 quodlibet/qltk/pluginwin.py:37
 msgid "Playlists"
 msgstr "播放清單"
 
@@ -632,78 +622,86 @@ msgstr "播放清單"
 msgid "_Playlists"
 msgstr "播放清單(_P)"
 
-#: quodlibet/browsers/playlists/main.py:170
+#: quodlibet/browsers/playlists/main.py:187
 msgid "_Remove from Playlist"
 msgstr "從播放清單中移除(_R)"
 
-#: quodlibet/browsers/playlists/main.py:212 quodlibet/qltk/data_editors.py:95
+#: quodlibet/browsers/playlists/main.py:229 quodlibet/qltk/data_editors.py:95
 msgid "_New"
 msgstr "新建(_N)"
 
-#: quodlibet/browsers/playlists/main.py:214
+#: quodlibet/browsers/playlists/main.py:231
 msgid "_Import…"
 msgstr "匯入(_I)…"
 
-#: quodlibet/browsers/playlists/main.py:470
+#: quodlibet/browsers/playlists/main.py:487
 msgid "Unable to import playlist"
 msgstr "無法匯入播放清單"
 
-#: quodlibet/browsers/playlists/main.py:472
+#: quodlibet/browsers/playlists/main.py:489
 msgid "Quod Libet can only import playlists in the M3U/M3U8 and PLS formats."
 msgstr "Quod Libet 僅能匯入 M3U/M3U8 及 PLS 格式的播放清單。"
 
-#: quodlibet/browsers/playlists/main.py:516
-#: quodlibet/browsers/playlists/util.py:42 quodlibet/browsers/podcasts.py:499
+#: quodlibet/browsers/playlists/main.py:533
+#: quodlibet/browsers/playlists/util.py:42 quodlibet/browsers/podcasts.py:510
 #: quodlibet/qltk/delete.py:147 quodlibet/qltk/filesel.py:254
 #: quodlibet/qltk/lyrics.py:36 quodlibet/qltk/maskedbox.py:28
 #: quodlibet/qltk/songsmenu.py:464
 msgid "_Delete"
 msgstr "刪除(_D)"
 
-#: quodlibet/browsers/playlists/main.py:523
+#: quodlibet/browsers/playlists/main.py:540
 msgid "_Rename"
 msgstr "重新命名(_R)"
 
-#: quodlibet/browsers/playlists/main.py:624
+#: quodlibet/browsers/playlists/main.py:641
 msgid "Unable to rename playlist"
 msgstr "無法重新命名播放清單"
 
-#: quodlibet/browsers/playlists/main.py:640
+#: quodlibet/browsers/playlists/main.py:657
 msgid "Import Playlist"
 msgstr "匯入播放清單"
 
-#: quodlibet/browsers/playlists/main.py:640
+#: quodlibet/browsers/playlists/main.py:657
 msgid "_Import"
 msgstr "匯入(_I)"
 
-#: quodlibet/browsers/playlists/menu.py:22
+#: quodlibet/browsers/playlists/menu.py:23
 msgid "_New Playlist…"
 msgstr "新建播放清單(_N)…"
 
-#: quodlibet/browsers/playlists/menu.py:75
+#: quodlibet/browsers/playlists/menu.py:77
 #, python-format
 msgid "What do you want to do with that %d song?"
 msgid_plural "What do you want to do with those %d songs?"
 msgstr[0] "對這些 %d 曲目想要如何操作？"
 
-#: quodlibet/browsers/playlists/menu.py:80
+#: quodlibet/browsers/playlists/menu.py:82
 #, python-format
 msgid "Confirm action for playlist \"%s\""
 msgstr "確認動作用於播放清單 \"%s\""
 
-#: quodlibet/browsers/playlists/prefs.py:18
+#: quodlibet/browsers/playlists/prefs.py:19
 msgid "empty"
 msgstr "空白"
 
-#: quodlibet/browsers/playlists/prefs.py:41
+#: quodlibet/browsers/playlists/prefs.py:42
 msgid "Example Playlist"
 msgstr "樣本播放清單"
 
-#: quodlibet/browsers/playlists/prefs.py:51
+#: quodlibet/browsers/playlists/prefs.py:52
 msgid "Playlist Browser Preferences"
 msgstr "播放清單瀏覽偏好設定"
 
-#: quodlibet/browsers/playlists/prefs.py:56
+#: quodlibet/browsers/playlists/prefs.py:58
+msgid "Sort playlists in _descending order"
+msgstr ""
+
+#: quodlibet/browsers/playlists/prefs.py:62
+msgid "Also applies to the playlists menu of songs"
+msgstr ""
+
+#: quodlibet/browsers/playlists/prefs.py:67
 msgid "Playlist display"
 msgstr "播放清單顯示"
 
@@ -729,7 +727,7 @@ msgid "_Add Tracks"
 msgstr "添加曲目(_A)"
 
 #: quodlibet/browsers/playlists/util.py:75
-#: quodlibet/browsers/playlists/util.py:165 quodlibet/util/collection.py:613
+#: quodlibet/browsers/playlists/util.py:165 quodlibet/util/collection.py:617
 msgid "New Playlist"
 msgstr "新建播放清單"
 
@@ -752,59 +750,59 @@ msgstr ""
 "\n"
 "%(current)d/%(total)d 曲目已經加入。"
 
-#: quodlibet/browsers/podcasts.py:245
+#: quodlibet/browsers/podcasts.py:256
 msgid "New Feed"
 msgstr "新建播送 Feed"
 
-#: quodlibet/browsers/podcasts.py:246
+#: quodlibet/browsers/podcasts.py:257
 msgid "Enter the podcast / audio feed location:"
 msgstr "輸入播客 Potcast 或 語音播放 Feed 的位置："
 
-#: quodlibet/browsers/podcasts.py:318
+#: quodlibet/browsers/podcasts.py:329
 msgid "Podcasts"
 msgstr "Poscast 播客"
 
-#: quodlibet/browsers/podcasts.py:319
+#: quodlibet/browsers/podcasts.py:330
 msgid "_Podcasts"
 msgstr "Poscast 播客(_P)"
 
-#: quodlibet/browsers/podcasts.py:421
+#: quodlibet/browsers/podcasts.py:432
 msgid "_Add Feed…"
 msgstr "添加播放 Feed(_A)…"
 
-#: quodlibet/browsers/podcasts.py:489 quodlibet/qltk/filesel.py:257
+#: quodlibet/browsers/podcasts.py:500 quodlibet/qltk/filesel.py:257
 #: quodlibet/qltk/pluginwin.py:425
 msgid "_Refresh"
 msgstr "重新整理(_R)"
 
-#: quodlibet/browsers/podcasts.py:491
+#: quodlibet/browsers/podcasts.py:502
 msgid "Search source for new episodes"
 msgstr "搜尋來源的新進插播"
 
-#: quodlibet/browsers/podcasts.py:494
+#: quodlibet/browsers/podcasts.py:505
 msgid "_Rebuild"
 msgstr "重新建立(_R)"
 
-#: quodlibet/browsers/podcasts.py:496
+#: quodlibet/browsers/podcasts.py:507
 msgid "Remove all existing episodes then reload from source"
 msgstr "移除現存全部插播，然後從來源重新載入"
 
-#: quodlibet/browsers/podcasts.py:501
+#: quodlibet/browsers/podcasts.py:512
 msgid "Remove this podcast and its episodes"
 msgstr "移除此播客及其插播"
 
-#: quodlibet/browsers/podcasts.py:565
+#: quodlibet/browsers/podcasts.py:576
 msgid "Unable to add feed"
 msgstr "無法添加 Feed"
 
-#: quodlibet/browsers/podcasts.py:567
+#: quodlibet/browsers/podcasts.py:578
 #, python-format
 msgid ""
 "%s could not be added. The server may be down, or the location may not be a "
 "podcast / audio feed."
 msgstr "%s 無法加入。伺服器可能關機中，或是此位置可能不是播客/音訊 Feed。"
 
-#: quodlibet/browsers/podcasts.py:589
+#: quodlibet/browsers/podcasts.py:600
 msgid ""
 "The current audio backend does not support URLs, Podcast browser disabled."
 msgstr "目前音訊後端不支援 URLs, Podcast 播客瀏覽已經停用。"
@@ -886,251 +884,260 @@ msgstr "輸入 Soundcloud 授權碼："
 msgid "Quod Libet is not running (add '--run' to start it)"
 msgstr "Quod Libet 並未執行。(加上 '--run' 來啟動程式)"
 
-#: quodlibet/cli.py:116
+#: quodlibet/cli.py:117
 msgid "a music library and player"
 msgstr "一個歌曲音樂庫與播放器"
 
-#: quodlibet/cli.py:116
+#: quodlibet/cli.py:117
 msgid "[option]"
 msgstr "[選項]"
 
-#: quodlibet/cli.py:119
+#: quodlibet/cli.py:120
 msgid "Print the playing song and exit"
 msgstr "顯示播放中的曲目並離開"
 
-#: quodlibet/cli.py:120
+#: quodlibet/cli.py:121
 msgid "Begin playing immediately"
 msgstr "立即開始播放"
 
-#: quodlibet/cli.py:121
+#: quodlibet/cli.py:122
 msgid "Don't show any windows on start"
 msgstr "在啟動時不要顯示任何視窗"
 
-#: quodlibet/cli.py:124
+#: quodlibet/cli.py:125
 msgid "Jump to next song"
 msgstr "跳到下一個曲目"
 
-#: quodlibet/cli.py:125
+#: quodlibet/cli.py:126
 msgid "Jump to previous song or restart if near the beginning"
 msgstr "跳至前一首曲目，或是重新開始如果剛剛開頭"
 
-#: quodlibet/cli.py:126
+#: quodlibet/cli.py:127
 msgid "Jump to previous song"
 msgstr "跳到上一個曲目"
 
-#: quodlibet/cli.py:127
+#: quodlibet/cli.py:128
 msgid "Start playback"
 msgstr "開始播放"
 
-#: quodlibet/cli.py:128
+#: quodlibet/cli.py:129
 msgid "Pause playback"
 msgstr "暫停播放"
 
-#: quodlibet/cli.py:129
+#: quodlibet/cli.py:130
 msgid "Toggle play/pause mode"
 msgstr "切換 播放／暫停 模式"
 
-#: quodlibet/cli.py:130
+#: quodlibet/cli.py:131
 msgid "Stop playback"
 msgstr "停止播放"
 
-#: quodlibet/cli.py:131
+#: quodlibet/cli.py:132
 msgid "Turn up volume"
 msgstr "調高音量"
 
-#: quodlibet/cli.py:132
+#: quodlibet/cli.py:133
 msgid "Turn down volume"
 msgstr "調低音量"
 
-#: quodlibet/cli.py:133
+#: quodlibet/cli.py:134
 msgid "Increase rating of playing song by one star"
 msgstr "現播曲目提高評分加一顆星"
 
-#: quodlibet/cli.py:134
+#: quodlibet/cli.py:135
 msgid "Decrease rating of playing song by one star"
 msgstr "現播曲目降低評分減一顆星"
 
-#: quodlibet/cli.py:135
+#: quodlibet/cli.py:136
 msgid "Print player status"
 msgstr "顯示播放器狀態"
 
-#: quodlibet/cli.py:136
+#: quodlibet/cli.py:137
 msgid "Hide main window"
 msgstr "隱藏主要視窗"
 
-#: quodlibet/cli.py:137
+#: quodlibet/cli.py:138
 msgid "Show main window"
 msgstr "顯示主要視窗"
 
-#: quodlibet/cli.py:138
+#: quodlibet/cli.py:139
 msgid "Toggle main window visibility"
 msgstr "切換主要視窗可見性"
 
-#: quodlibet/cli.py:139
+#: quodlibet/cli.py:140
 msgid "Focus the running player"
 msgstr "焦點移到執行中的播放器"
 
-#: quodlibet/cli.py:140
+#: quodlibet/cli.py:141
 msgid "Remove active browser filters"
 msgstr "移除現行瀏覽篩選"
 
-#: quodlibet/cli.py:141
+#: quodlibet/cli.py:142
 msgid "Refresh and rescan library"
 msgstr "重新整理重新掃瞄音樂庫"
 
-#: quodlibet/cli.py:142
+#: quodlibet/cli.py:143
 msgid "List available browsers"
 msgstr "列出可用的瀏覽"
 
-#: quodlibet/cli.py:143
+#: quodlibet/cli.py:144
 msgid "Print the current playlist"
 msgstr "顯示當前的播放清單"
 
-#: quodlibet/cli.py:144
+#: quodlibet/cli.py:145
 msgid "Print the contents of the queue"
 msgstr "顯示佇列的內容"
 
-#: quodlibet/cli.py:145
+#: quodlibet/cli.py:146
 msgid "Print the active text query"
 msgstr "顯示現行查詢文字"
 
-#: quodlibet/cli.py:146
+#: quodlibet/cli.py:147
 msgid "Start without plugins"
 msgstr "啟動無外掛"
 
-#: quodlibet/cli.py:147
+#: quodlibet/cli.py:148
 msgid "Start Quod Libet if it isn't running"
 msgstr "啟動 Quod Libet 如果尚未執行"
 
-#: quodlibet/cli.py:148
+#: quodlibet/cli.py:149
 msgid "Exit Quod Libet"
 msgstr "離開 Quod Libet"
 
-#: quodlibet/cli.py:153
+#: quodlibet/cli.py:154
 msgid "Seek within the playing song"
 msgstr "在其中找尋播放中的曲目"
 
-#: quodlibet/cli.py:153
+#: quodlibet/cli.py:154
 msgid "[+|-][HH:]MM:SS"
 msgstr "[+|-][HH:]MM:SS"
 
-#: quodlibet/cli.py:154
+#: quodlibet/cli.py:155
 msgid "Set or toggle shuffle mode"
 msgstr "設定或切換隨機模式"
 
-#: quodlibet/cli.py:155
+#: quodlibet/cli.py:156
 msgid "Set shuffle mode type"
 msgstr "設定隨機模式形式"
 
-#: quodlibet/cli.py:156
+#: quodlibet/cli.py:157
 msgid "Turn repeat off, on, or toggle it"
 msgstr "開關重複播放，或是切換"
 
-#: quodlibet/cli.py:157
+#: quodlibet/cli.py:158
 msgid "Set repeat mode type"
 msgstr "設定重複播放形式"
 
-#: quodlibet/cli.py:158
+#: quodlibet/cli.py:159
 msgid "Set the volume"
 msgstr "設定音量"
 
-#: quodlibet/cli.py:159
+#: quodlibet/cli.py:160
 msgid "Search your audio library"
 msgstr "搜尋您的歌曲音樂庫"
 
-#: quodlibet/cli.py:159 quodlibet/cli.py:171 quodlibet/cli.py:178
-#: quodlibet/cli.py:182
+#: quodlibet/cli.py:160 quodlibet/cli.py:172 quodlibet/cli.py:179
+#: quodlibet/cli.py:183
 msgid "query"
 msgstr "查詢"
 
-#: quodlibet/cli.py:160
+#: quodlibet/cli.py:161
 msgid "Play a file"
 msgstr "播放檔案"
 
-#: quodlibet/cli.py:160 quodlibet/cli.py:171 quodlibet/cli.py:182
+#: quodlibet/cli.py:161 quodlibet/cli.py:172 quodlibet/cli.py:183
 msgctxt "command"
 msgid "filename"
 msgstr "檔名"
 
-#: quodlibet/cli.py:161
+#: quodlibet/cli.py:162
 msgid "Set rating of playing song"
 msgstr "播放中曲目設定評分"
 
-#: quodlibet/cli.py:162
+#: quodlibet/cli.py:163
 msgid "Set the current browser"
 msgstr "設定目前的瀏覽"
 
-#: quodlibet/cli.py:163
+#: quodlibet/cli.py:164
 msgid "Stop after the playing song"
 msgstr "目前播放曲目結束後停止"
 
-#: quodlibet/cli.py:164
+#: quodlibet/cli.py:165
 msgid "Open a new browser"
 msgstr "開啟新的瀏覽"
 
-#: quodlibet/cli.py:165
+#: quodlibet/cli.py:166
 msgid "Show or hide the queue"
 msgstr "顯示或隱藏佇列"
 
-#: quodlibet/cli.py:166
+#: quodlibet/cli.py:167
 msgid "Filter on a random value"
 msgstr "以亂數篩選"
 
-#: quodlibet/cli.py:166
+#: quodlibet/cli.py:167
 msgctxt "command"
 msgid "tag"
 msgstr "標籤"
 
-#: quodlibet/cli.py:167
+#: quodlibet/cli.py:168
 msgid "Filter on a tag value"
 msgstr "以標籤值篩選"
 
-#: quodlibet/cli.py:167
+#: quodlibet/cli.py:168
 msgid "tag=value"
 msgstr "tag=value"
 
-#: quodlibet/cli.py:170
+#: quodlibet/cli.py:171
 msgid "Enqueue a file or query"
 msgstr "佇列檔案或查詢"
 
-#: quodlibet/cli.py:175
+#: quodlibet/cli.py:176
 msgid "Enqueue comma-separated files"
 msgstr "佇例檔案(逗號分開)"
 
-#: quodlibet/cli.py:176 quodlibet/util/tags.py:156
+#: quodlibet/cli.py:177 quodlibet/util/tags.py:158
 msgid "filename"
 msgstr "檔名"
 
-#: quodlibet/cli.py:178
+#: quodlibet/cli.py:179
 msgid "Print filenames of results of query to stdout"
 msgstr "列印查詢結果的檔名至標準輸出"
 
-#: quodlibet/cli.py:181
+#: quodlibet/cli.py:182
 msgid "Unqueue a file or query"
 msgstr "非佇列檔案或查詢"
 
-#: quodlibet/cli.py:184
+#: quodlibet/cli.py:185
 msgid "Add a file or directory to the library"
 msgstr "添加檔案或目錄至音樂庫"
 
-#: quodlibet/cli.py:184 quodlibet/util/tags.py:101
+#: quodlibet/cli.py:185 quodlibet/util/tags.py:101
 msgid "location"
 msgstr "位置"
 
-#: quodlibet/cli.py:185
+#: quodlibet/cli.py:186
 msgid "Set template for --print-* commands"
 msgstr "設定範本用於 --print-* 指令"
 
-#: quodlibet/cli.py:185 quodlibet/ext/songsmenu/custom_commands.py:57
+#: quodlibet/cli.py:186 quodlibet/ext/songsmenu/custom_commands.py:57
 msgid "pattern"
 msgstr "型式"
 
-#: quodlibet/cli.py:249
+#: quodlibet/cli.py:187
+#, fuzzy
+msgid "Set paned browser panes"
+msgstr "開啟新的瀏覽"
+
+#: quodlibet/cli.py:187
+msgid "set-panes"
+msgstr ""
+
+#: quodlibet/cli.py:251
 #, python-format
 msgid "Invalid argument for '%s'."
 msgstr "無效的參數 ' %s' 。"
 
-#: quodlibet/cli.py:250 quodlibet/util/__init__.py:194
+#: quodlibet/cli.py:252 quodlibet/util/__init__.py:194
 #, python-format
 msgid "Try %s --help."
 msgstr "試試 %s --help。"
@@ -1196,7 +1203,7 @@ msgstr "資料被發送："
 msgid "an audio tag editor"
 msgstr "一個音樂檔案標籤編輯器"
 
-#: quodlibet/exfalso.py:37 quodlibet/util/tags.py:157
+#: quodlibet/exfalso.py:37 quodlibet/util/tags.py:159
 msgid "directory"
 msgstr "目錄"
 
@@ -1356,7 +1363,7 @@ msgid "_Fill:"
 msgstr "填滿(_F)："
 
 #: quodlibet/ext/events/animosd/prefs.py:256
-#: quodlibet/ext/events/synchronizedlyrics.py:66
+#: quodlibet/ext/events/synchronizedlyrics.py:67
 msgid "Colors"
 msgstr "顏色"
 
@@ -2867,27 +2874,27 @@ msgid "skipped {count} file synchronized previously"
 msgid_plural "skipped {count} files synchronized previously"
 msgstr[0] "跳過 {count} 檔案先前已經同步過"
 
-#: quodlibet/ext/events/synchronizedlyrics.py:27
+#: quodlibet/ext/events/synchronizedlyrics.py:28
 msgid "Synchronized Lyrics"
 msgstr "同步歌詞"
 
-#: quodlibet/ext/events/synchronizedlyrics.py:29
+#: quodlibet/ext/events/synchronizedlyrics.py:30
 msgid "Shows synchronized lyrics from embedded lyrics, or a lyrics (lrc) file."
 msgstr "顯示同步取得歌詞，來自內嵌的歌詞、或是歌詞(lrc)檔案。"
 
-#: quodlibet/ext/events/synchronizedlyrics.py:69
+#: quodlibet/ext/events/synchronizedlyrics.py:70
 msgid "Text:"
 msgstr "文字："
 
-#: quodlibet/ext/events/synchronizedlyrics.py:79
+#: quodlibet/ext/events/synchronizedlyrics.py:80
 msgid "Background:"
 msgstr "背景："
 
-#: quodlibet/ext/events/synchronizedlyrics.py:90
+#: quodlibet/ext/events/synchronizedlyrics.py:91
 msgid "Font"
 msgstr "字型"
 
-#: quodlibet/ext/events/synchronizedlyrics.py:93
+#: quodlibet/ext/events/synchronizedlyrics.py:94
 msgid "Size (px):"
 msgstr "大小 (px)："
 
@@ -2995,24 +3002,24 @@ msgid "_Show %(application-name)s"
 msgstr "顯示(_S) %(application-name)s"
 
 #: quodlibet/ext/events/trayicon/menu.py:59
-#: quodlibet/qltk/quodlibetwindow.py:209 quodlibet/qltk/quodlibetwindow.py:998
-#: quodlibet/qltk/quodlibetwindow.py:1211
+#: quodlibet/qltk/quodlibetwindow.py:209 quodlibet/qltk/quodlibetwindow.py:1001
+#: quodlibet/qltk/quodlibetwindow.py:1214
 msgid "_Play"
 msgstr "播放(_P)"
 
 #: quodlibet/ext/events/trayicon/menu.py:62
-#: quodlibet/qltk/quodlibetwindow.py:211 quodlibet/qltk/quodlibetwindow.py:1213
+#: quodlibet/qltk/quodlibetwindow.py:211 quodlibet/qltk/quodlibetwindow.py:1216
 #: quodlibet/qltk/wlw.py:50
 msgid "P_ause"
 msgstr "暫停(_A)"
 
 #: quodlibet/ext/events/trayicon/menu.py:67
-#: quodlibet/qltk/quodlibetwindow.py:216 quodlibet/qltk/quodlibetwindow.py:992
+#: quodlibet/qltk/quodlibetwindow.py:216 quodlibet/qltk/quodlibetwindow.py:995
 msgid "Pre_vious"
 msgstr "上一首(_V)"
 
 #: quodlibet/ext/events/trayicon/menu.py:70
-#: quodlibet/qltk/quodlibetwindow.py:220 quodlibet/qltk/quodlibetwindow.py:1003
+#: quodlibet/qltk/quodlibetwindow.py:220 quodlibet/qltk/quodlibetwindow.py:1006
 msgid "_Next"
 msgstr "下一首(_N)"
 
@@ -3029,18 +3036,18 @@ msgid "Stop _After This Song"
 msgstr "在這首曲目播完之後停止(_A)"
 
 #: quodlibet/ext/events/trayicon/menu.py:93
-#: quodlibet/qltk/quodlibetwindow.py:961
+#: quodlibet/qltk/quodlibetwindow.py:964
 msgid "Open _Browser"
 msgstr "開啟瀏覽器(_B)"
 
 #. Stock edit doesn't have ellipsis chars.
 #: quodlibet/ext/events/trayicon/menu.py:105 quodlibet/qltk/prefs.py:121
-#: quodlibet/qltk/quodlibetwindow.py:982 quodlibet/qltk/songsmenu.py:449
+#: quodlibet/qltk/quodlibetwindow.py:985 quodlibet/qltk/songsmenu.py:449
 msgid "_Edit…"
 msgstr "編輯(_E)…"
 
 #: quodlibet/ext/events/trayicon/menu.py:114
-#: quodlibet/qltk/quodlibetwindow.py:919 quodlibet/qltk/songsmenu.py:434
+#: quodlibet/qltk/quodlibetwindow.py:914 quodlibet/qltk/songsmenu.py:434
 msgid "_Information"
 msgstr "資訊(_I)"
 
@@ -3049,7 +3056,7 @@ msgid "Play_lists"
 msgstr "播放清單(_L)"
 
 #: quodlibet/ext/events/trayicon/menu.py:133
-#: quodlibet/qltk/quodlibetwindow.py:977
+#: quodlibet/qltk/quodlibetwindow.py:980
 msgid "_Quit"
 msgstr "停止(_Q)"
 
@@ -4341,8 +4348,8 @@ msgid "_Remove all Images"
 msgstr "移除全部圖片(_R)"
 
 #: quodlibet/ext/songsmenu/embedded.py:115
-msgid "_Embed Current Image"
-msgstr "內嵌目前圖片(_E)"
+msgid "_Embed Detected Cover Art"
+msgstr "嵌入封面圖面已經偵測到(_E)"
 
 #: quodlibet/ext/songsmenu/embedded.py:119
 msgid "_Choose Image…"
@@ -5056,12 +5063,12 @@ msgid "List tags"
 msgstr "列示標籤"
 
 #: quodlibet/operon/commands.py:40 quodlibet/operon/commands.py:84
-#: quodlibet/operon/commands.py:521
+#: quodlibet/operon/commands.py:544
 msgid "Print terse output"
 msgstr "列印簡潔輸出"
 
 #: quodlibet/operon/commands.py:46 quodlibet/operon/commands.py:90
-#: quodlibet/operon/commands.py:527
+#: quodlibet/operon/commands.py:550
 #, python-format
 msgid "Columns to display and order in terse mode (%s)"
 msgstr "以簡潔模式顯示及排列的欄位 (%s)"
@@ -5071,26 +5078,26 @@ msgid "Also list programmatic tags"
 msgstr "也列示 programmatic 標籤"
 
 #: quodlibet/operon/commands.py:55 quodlibet/operon/commands.py:141
-#: quodlibet/operon/commands.py:258 quodlibet/operon/commands.py:331
-#: quodlibet/operon/commands.py:386 quodlibet/operon/commands.py:390
-#: quodlibet/operon/commands.py:450 quodlibet/operon/commands.py:453
-#: quodlibet/operon/commands.py:494 quodlibet/operon/commands.py:532
-#: quodlibet/operon/commands.py:586 quodlibet/operon/commands.py:622
-#: quodlibet/operon/commands.py:670
+#: quodlibet/operon/commands.py:282 quodlibet/operon/commands.py:354
+#: quodlibet/operon/commands.py:409 quodlibet/operon/commands.py:413
+#: quodlibet/operon/commands.py:473 quodlibet/operon/commands.py:476
+#: quodlibet/operon/commands.py:517 quodlibet/operon/commands.py:555
+#: quodlibet/operon/commands.py:609 quodlibet/operon/commands.py:645
+#: quodlibet/operon/commands.py:693
 msgid "Not enough arguments"
 msgstr "沒有足夠參數"
 
 #: quodlibet/operon/commands.py:57 quodlibet/operon/commands.py:98
-#: quodlibet/operon/commands.py:143 quodlibet/operon/commands.py:534
+#: quodlibet/operon/commands.py:143 quodlibet/operon/commands.py:557
 msgid "Too many arguments"
 msgstr "太多參數"
 
 #: quodlibet/operon/commands.py:60 quodlibet/operon/commands.py:100
-#: quodlibet/operon/commands.py:539 quodlibet/qltk/data_editors.py:374
+#: quodlibet/operon/commands.py:562 quodlibet/qltk/data_editors.py:374
 msgid "Description"
 msgstr "描述"
 
-#: quodlibet/operon/commands.py:60 quodlibet/operon/commands.py:539
+#: quodlibet/operon/commands.py:60 quodlibet/operon/commands.py:562
 #: quodlibet/qltk/edittags.py:516
 msgid "Value"
 msgstr "設定值"
@@ -5103,9 +5110,9 @@ msgstr "列示一般標籤"
 msgid "Copy tags from one file to another"
 msgstr "複製標籤從檔案至另一檔案"
 
-#: quodlibet/operon/commands.py:131 quodlibet/operon/commands.py:177
-#: quodlibet/operon/commands.py:326 quodlibet/operon/commands.py:369
-#: quodlibet/operon/commands.py:437
+#: quodlibet/operon/commands.py:131 quodlibet/operon/commands.py:195
+#: quodlibet/operon/commands.py:349 quodlibet/operon/commands.py:392
+#: quodlibet/operon/commands.py:460
 msgid "Show changes, don't apply them"
 msgstr "顯示變更，不要套用"
 
@@ -5118,123 +5125,123 @@ msgstr "跳過無法寫入的標籤"
 msgid "Can't copy tag {tagname} to file: {filename}"
 msgstr "無法複製標籤 {tagname} 至檔案： {filename}"
 
-#: quodlibet/operon/commands.py:172
+#: quodlibet/operon/commands.py:190
 msgid "Edit tags in a text editor"
 msgstr "在文字編輯器編輯標籤"
 
-#: quodlibet/operon/commands.py:287
-msgid "Editing aborted"
-msgstr "編蜈取消"
-
-#: quodlibet/operon/commands.py:291
+#: quodlibet/operon/commands.py:200
 #, python-format
 msgid "Starting text editor '%(editor-name)s' failed."
 msgstr "啟動文字編輯器 '%(editor-name)s' 失敗。"
 
-#: quodlibet/operon/commands.py:297
+#: quodlibet/operon/commands.py:313
+msgid "Editing aborted"
+msgstr "編蜈取消"
+
+#: quodlibet/operon/commands.py:320
 msgid "No changes detected"
 msgstr "沒有發現更改"
 
-#: quodlibet/operon/commands.py:321
+#: quodlibet/operon/commands.py:344
 msgid "Set a tag and remove existing values"
 msgstr "設定標籤並移除現存數值"
 
-#: quodlibet/operon/commands.py:348
+#: quodlibet/operon/commands.py:371
 #, python-format
 msgid "Can not set %(tag)r for %(format)s file %(file)r"
 msgstr "無法設定 %(tag)r 於 %(format)s 檔案 %(file)r"
 
-#: quodlibet/operon/commands.py:364
+#: quodlibet/operon/commands.py:387
 msgid "Remove tags"
 msgstr "移除標籤"
 
-#: quodlibet/operon/commands.py:376 quodlibet/operon/commands.py:444
+#: quodlibet/operon/commands.py:399 quodlibet/operon/commands.py:467
 msgid "Value is a regular expression"
 msgstr "數值是一個常態表達式"
 
-#: quodlibet/operon/commands.py:378
+#: quodlibet/operon/commands.py:401
 msgid "Remove all tags"
 msgstr "移除全部標籤"
 
-#: quodlibet/operon/commands.py:382
+#: quodlibet/operon/commands.py:405
 msgid "Can't combine '--all' with '--regexp'"
 msgstr "無法使用組合參數 '--all' 用 '--regexp'"
 
-#: quodlibet/operon/commands.py:416
+#: quodlibet/operon/commands.py:439
 #, python-brace-format
 msgid "Can't remove {tagname} from {filename}"
 msgstr "無法移除 {tagname} 來自 {filename}"
 
-#: quodlibet/operon/commands.py:432
+#: quodlibet/operon/commands.py:455
 msgid "Remove a tag value"
 msgstr "移除標籤設定"
 
-#: quodlibet/operon/commands.py:489
+#: quodlibet/operon/commands.py:512
 msgid "Add a tag value"
 msgstr "添加標籤設定值"
 
-#: quodlibet/operon/commands.py:505 quodlibet/operon/commands.py:763
+#: quodlibet/operon/commands.py:528 quodlibet/operon/commands.py:786
 #, python-format
 msgid "Can not set %r"
 msgstr "無法設定 %r"
 
-#: quodlibet/operon/commands.py:517
+#: quodlibet/operon/commands.py:540
 msgid "List file information"
 msgstr "列示檔案資訊"
 
-#: quodlibet/operon/commands.py:579
+#: quodlibet/operon/commands.py:602
 msgid ""
 "Set the provided image as primary embedded image and remove all other "
 "embedded images"
 msgstr "將所提供的圖片設定為主要嵌入圖片，並移除全部其他的嵌入圖片"
 
-#: quodlibet/operon/commands.py:593
+#: quodlibet/operon/commands.py:616
 #, python-format
 msgid "Failed to load image file: %r"
 msgstr "載入圖檔失敗：%r"
 
-#: quodlibet/operon/commands.py:601 quodlibet/operon/commands.py:631
+#: quodlibet/operon/commands.py:624 quodlibet/operon/commands.py:654
 #, python-format
 msgid "Image editing not supported for %(file_name)s (%(file_format)s)"
 msgstr "圖片編輯不支援於 %(file_name)s (%(file_format)s)"
 
-#: quodlibet/operon/commands.py:617
+#: quodlibet/operon/commands.py:640
 msgid "Remove all embedded images"
 msgstr "移除全部內嵌圖片"
 
-#: quodlibet/operon/commands.py:647
+#: quodlibet/operon/commands.py:670
 #, python-format
 msgid "Extract embedded images to %(filepath)s"
 msgstr "取出內嵌圖片至 %(filepath)s"
 
-#: quodlibet/operon/commands.py:663
+#: quodlibet/operon/commands.py:686
 msgid ""
 "Path to where the images will be saved to (defaults to the working directory)"
 msgstr "圖片將會被儲存的路徑 (預設為工作目錄)"
 
-#: quodlibet/operon/commands.py:724
+#: quodlibet/operon/commands.py:747
 msgid "Rename files based on tags"
 msgstr "依照標籤更改檔案名稱"
 
-#: quodlibet/operon/commands.py:740
+#: quodlibet/operon/commands.py:763
 msgid "Fill tags based on the file path"
 msgstr "按照檔案路徑更改標籤"
 
-#: quodlibet/operon/commands.py:791 quodlibet/qltk/information.py:271
+#: quodlibet/operon/commands.py:814 quodlibet/qltk/information.py:271
 #: quodlibet/qltk/properties.py:95 quodlibet/qltk/renamefiles.py:266
 #: quodlibet/qltk/tagsfrompath.py:236 quodlibet/qltk/tracknumbers.py:77
 msgid "File"
 msgstr "檔案"
 
-#: quodlibet/operon/commands.py:799
+#: quodlibet/operon/commands.py:822
 msgid "Fill tracknumbers for all files"
 msgstr "全部檔案填入曲目編號"
 
-#: quodlibet/operon/commands.py:817
+#: quodlibet/operon/commands.py:840
 msgid "Print tags based on the given pattern"
 msgstr "基於所給定型式來列印標籤"
 
-#: quodlibet/operon/commands.py:859
+#: quodlibet/operon/commands.py:882
 msgid "Display help information"
 msgstr "顯示輔助資訊"
 
@@ -5820,7 +5827,7 @@ msgstr "目前所選取的檔案不支援多重數值用於 %s 。"
 #. Can't add the new tag.
 #: quodlibet/qltk/edittags.py:821 quodlibet/qltk/edittags.py:1006
 #: quodlibet/qltk/tagsfrompath.py:218 quodlibet/util/__init__.py:534
-#: quodlibet/util/tags.py:243
+#: quodlibet/util/tags.py:245
 msgid "Invalid tag"
 msgid_plural "Invalid tags"
 msgstr[0] "無效標籤"
@@ -5892,15 +5899,15 @@ msgstr "取消動作(_U)"
 msgid "_Redo"
 msgstr "再次動作(_R)"
 
-#: quodlibet/qltk/exfalsowindow.py:99 quodlibet/qltk/quodlibetwindow.py:1021
+#: quodlibet/qltk/exfalsowindow.py:99 quodlibet/qltk/quodlibetwindow.py:1024
 msgid "_About"
 msgstr "關於(_A)"
 
-#: quodlibet/qltk/exfalsowindow.py:103 quodlibet/qltk/quodlibetwindow.py:1045
+#: quodlibet/qltk/exfalsowindow.py:103 quodlibet/qltk/quodlibetwindow.py:1048
 msgid "_Check for Updates…"
 msgstr "檢查更新(_C)…"
 
-#: quodlibet/qltk/exfalsowindow.py:109 quodlibet/qltk/quodlibetwindow.py:973
+#: quodlibet/qltk/exfalsowindow.py:109 quodlibet/qltk/quodlibetwindow.py:976
 #: quodlibet/qltk/songsmenu.py:312
 msgid "_Plugins"
 msgstr "外掛(_P)"
@@ -6001,7 +6008,7 @@ msgstr "藝人"
 
 #. for backwards compat
 #: quodlibet/qltk/information.py:205 quodlibet/util/tags.py:105
-#: quodlibet/util/tags.py:126
+#: quodlibet/util/tags.py:128
 msgid "performers"
 msgstr "演出者"
 
@@ -6016,23 +6023,23 @@ msgid "%(n)d time"
 msgid_plural "%(n)d times"
 msgstr[0] "%(n)d 次"
 
-#: quodlibet/qltk/information.py:234 quodlibet/util/tags.py:148
+#: quodlibet/qltk/information.py:234 quodlibet/util/tags.py:150
 msgid "added"
 msgstr "已經加入"
 
-#: quodlibet/qltk/information.py:235 quodlibet/util/tags.py:149
+#: quodlibet/qltk/information.py:235 quodlibet/util/tags.py:151
 msgid "last played"
 msgstr "上次播放"
 
-#: quodlibet/qltk/information.py:236 quodlibet/util/tags.py:159
+#: quodlibet/qltk/information.py:236 quodlibet/util/tags.py:161
 msgid "plays"
 msgstr "播放"
 
-#: quodlibet/qltk/information.py:237 quodlibet/util/tags.py:160
+#: quodlibet/qltk/information.py:237 quodlibet/util/tags.py:162
 msgid "skips"
 msgstr "跳過"
 
-#: quodlibet/qltk/information.py:238 quodlibet/util/tags.py:165
+#: quodlibet/qltk/information.py:238 quodlibet/util/tags.py:167
 msgid "rating"
 msgstr "評分"
 
@@ -6040,7 +6047,7 @@ msgstr "評分"
 msgid "path"
 msgstr "路徑"
 
-#: quodlibet/qltk/information.py:262 quodlibet/util/tags.py:163
+#: quodlibet/qltk/information.py:262 quodlibet/util/tags.py:165
 msgid "length"
 msgstr "長度"
 
@@ -6048,23 +6055,23 @@ msgstr "長度"
 msgid "format"
 msgstr "格式"
 
-#: quodlibet/qltk/information.py:264 quodlibet/util/tags.py:173
+#: quodlibet/qltk/information.py:264 quodlibet/util/tags.py:175
 msgid "codec"
 msgstr "解碼"
 
-#: quodlibet/qltk/information.py:265 quodlibet/util/tags.py:174
+#: quodlibet/qltk/information.py:265 quodlibet/util/tags.py:176
 msgid "encoding"
 msgstr "編碼"
 
-#: quodlibet/qltk/information.py:266 quodlibet/util/tags.py:170
+#: quodlibet/qltk/information.py:266 quodlibet/util/tags.py:172
 msgid "bitrate"
 msgstr "位元率"
 
-#: quodlibet/qltk/information.py:267 quodlibet/util/tags.py:171
+#: quodlibet/qltk/information.py:267 quodlibet/util/tags.py:173
 msgid "file size"
 msgstr "檔案大小"
 
-#: quodlibet/qltk/information.py:268 quodlibet/util/tags.py:158
+#: quodlibet/qltk/information.py:268 quodlibet/util/tags.py:160
 msgid "modified"
 msgstr "修改時間"
 
@@ -6568,11 +6575,11 @@ msgstr "標籤編輯"
 msgid "Updating for new ratings"
 msgstr "更新新的評分"
 
-#: quodlibet/qltk/prefs.py:784 quodlibet/qltk/quodlibetwindow.py:1059
+#: quodlibet/qltk/prefs.py:784 quodlibet/qltk/quodlibetwindow.py:1062
 msgid "_Scan Library"
 msgstr "掃瞄音樂庫(_S)"
 
-#: quodlibet/qltk/prefs.py:786 quodlibet/qltk/quodlibetwindow.py:1121
+#: quodlibet/qltk/prefs.py:786 quodlibet/qltk/quodlibetwindow.py:1124
 msgid "Check for changes in your library"
 msgstr "檢查您的音樂庫變更"
 
@@ -6609,7 +6616,7 @@ msgstr "掃瞄目錄"
 msgid "Advanced"
 msgstr "進階"
 
-#: quodlibet/qltk/properties.py:170 quodlibet/util/collection.py:345
+#: quodlibet/qltk/properties.py:170 quodlibet/util/collection.py:346
 #, python-format
 msgid "%(title)s and %(count)d more"
 msgid_plural "%(title)s and %(count)d more"
@@ -6689,121 +6696,126 @@ msgstr "不要現在(_N)"
 msgid "_Set Up"
 msgstr "設定(_S)"
 
-#: quodlibet/qltk/quodlibetwindow.py:896
+#: quodlibet/qltk/quodlibetwindow.py:891
 msgid "Unable to add songs"
 msgstr "無法添加曲目"
 
-#: quodlibet/qltk/quodlibetwindow.py:897 quodlibet/qltk/quodlibetwindow.py:1376
+#: quodlibet/qltk/quodlibetwindow.py:892 quodlibet/qltk/quodlibetwindow.py:1380
 #, python-format
 msgid "%s uses an unsupported protocol."
 msgstr "%s 使用了未支援的通訊協定。"
 
-#: quodlibet/qltk/quodlibetwindow.py:926
+#: quodlibet/qltk/quodlibetwindow.py:921
 msgid "_Jump to Playing Song"
 msgstr "跳到播放中的曲目(_J)"
 
-#: quodlibet/qltk/quodlibetwindow.py:933
+#: quodlibet/qltk/quodlibetwindow.py:929
+#, fuzzy
+msgid "Browse to Playing _Song"
+msgstr "跳到播放中的曲目(_J)"
+
+#: quodlibet/qltk/quodlibetwindow.py:936
 msgid "_File"
 msgstr "檔案(_F)"
 
-#: quodlibet/qltk/quodlibetwindow.py:934
+#: quodlibet/qltk/quodlibetwindow.py:937
 msgid "_Song"
 msgstr "曲目(_S)"
 
-#: quodlibet/qltk/quodlibetwindow.py:935
+#: quodlibet/qltk/quodlibetwindow.py:938
 msgid "_View"
 msgstr "檢視(_V)"
 
-#: quodlibet/qltk/quodlibetwindow.py:936
+#: quodlibet/qltk/quodlibetwindow.py:939
 msgid "_Browse"
 msgstr "瀏覽(_B)"
 
-#: quodlibet/qltk/quodlibetwindow.py:937
+#: quodlibet/qltk/quodlibetwindow.py:940
 msgid "_Control"
 msgstr "控制(_C)"
 
-#: quodlibet/qltk/quodlibetwindow.py:938
+#: quodlibet/qltk/quodlibetwindow.py:941
 msgid "_Help"
 msgstr "說明(_H)"
 
-#: quodlibet/qltk/quodlibetwindow.py:945
+#: quodlibet/qltk/quodlibetwindow.py:948
 msgid "_Add a Folder…"
 msgstr "加入資料夾(_A)…"
 
-#: quodlibet/qltk/quodlibetwindow.py:950
+#: quodlibet/qltk/quodlibetwindow.py:953
 msgid "_Add a File…"
 msgstr "加入檔案(_A)…"
 
-#: quodlibet/qltk/quodlibetwindow.py:955
+#: quodlibet/qltk/quodlibetwindow.py:958
 msgid "_Add a Location…"
 msgstr "加入位置(_A)…"
 
-#: quodlibet/qltk/quodlibetwindow.py:987
+#: quodlibet/qltk/quodlibetwindow.py:990
 msgid "Edit Bookmarks…"
 msgstr "編輯書籤…"
 
-#: quodlibet/qltk/quodlibetwindow.py:1007
+#: quodlibet/qltk/quodlibetwindow.py:1010
 msgid "Stop"
 msgstr "停止"
 
-#: quodlibet/qltk/quodlibetwindow.py:1011
+#: quodlibet/qltk/quodlibetwindow.py:1014
 msgid "Stop After This Song"
 msgstr "此首曲目播完之後停止"
 
-#: quodlibet/qltk/quodlibetwindow.py:1017
+#: quodlibet/qltk/quodlibetwindow.py:1020
 msgid "_Keyboard Shortcuts"
 msgstr "鍵盤快速鍵(_K)"
 
-#: quodlibet/qltk/quodlibetwindow.py:1026
+#: quodlibet/qltk/quodlibetwindow.py:1029
 msgid "Online Help"
 msgstr "線上輔助"
 
-#: quodlibet/qltk/quodlibetwindow.py:1035
+#: quodlibet/qltk/quodlibetwindow.py:1038
 msgid "Search Help"
 msgstr "搜尋輔助"
 
-#: quodlibet/qltk/quodlibetwindow.py:1360
+#: quodlibet/qltk/quodlibetwindow.py:1364
 msgid "Add a Location"
 msgstr "加入位置"
 
-#: quodlibet/qltk/quodlibetwindow.py:1361
+#: quodlibet/qltk/quodlibetwindow.py:1365
 msgid "Enter the location of an audio file:"
 msgstr "輸入音訊檔案位置："
 
-#: quodlibet/qltk/quodlibetwindow.py:1369
-#: quodlibet/qltk/quodlibetwindow.py:1375
+#: quodlibet/qltk/quodlibetwindow.py:1373
+#: quodlibet/qltk/quodlibetwindow.py:1379
 msgid "Unable to add location"
 msgstr "無法加入位置"
 
-#: quodlibet/qltk/quodlibetwindow.py:1370
+#: quodlibet/qltk/quodlibetwindow.py:1374
 #, python-format
 msgid "%s is not a valid location."
 msgstr "%s 不是有效的位置。"
 
-#: quodlibet/qltk/quodlibetwindow.py:1385
-#: quodlibet/qltk/quodlibetwindow.py:1394
+#: quodlibet/qltk/quodlibetwindow.py:1389
+#: quodlibet/qltk/quodlibetwindow.py:1398
 msgid "Add Music"
 msgstr "添加音樂"
 
-#: quodlibet/qltk/quodlibetwindow.py:1385 quodlibet/qltk/scanbox.py:139
+#: quodlibet/qltk/quodlibetwindow.py:1389 quodlibet/qltk/scanbox.py:139
 msgid "_Add Folders"
 msgstr "加入資料夾(_A)"
 
-#: quodlibet/qltk/quodlibetwindow.py:1393
+#: quodlibet/qltk/quodlibetwindow.py:1397
 msgid "Music Files"
 msgstr "音樂檔案"
 
-#: quodlibet/qltk/quodlibetwindow.py:1394
+#: quodlibet/qltk/quodlibetwindow.py:1398
 msgid "_Add Files"
 msgstr "加入檔案(_A)"
 
-#: quodlibet/qltk/quodlibetwindow.py:1488
+#: quodlibet/qltk/quodlibetwindow.py:1492
 #, python-format
 msgid "Are you sure you want to enqueue %d song?"
 msgid_plural "Are you sure you want to enqueue %d songs?"
 msgstr[0] "鄗定要佇列 %d 曲目？"
 
-#: quodlibet/qltk/quodlibetwindow.py:1501
+#: quodlibet/qltk/quodlibetwindow.py:1505
 msgid "_Enqueue"
 msgstr "排入佇列(_E)"
 
@@ -7142,39 +7154,39 @@ msgstr "在全部盤中選擇全部歌曲"
 msgid "_Filter on %s"
 msgstr "篩選於 %s (_F)"
 
-#: quodlibet/qltk/songlist.py:1221
+#: quodlibet/qltk/songlist.py:1223
 msgid "All _Headers"
 msgstr "全部檔頭(_H)"
 
-#: quodlibet/qltk/songlist.py:1222
+#: quodlibet/qltk/songlist.py:1224
 msgid "_Track Headers"
 msgstr "曲目檔頭(_T)"
 
-#: quodlibet/qltk/songlist.py:1223
+#: quodlibet/qltk/songlist.py:1225
 msgid "_Album Headers"
 msgstr "專輯檔頭(_A)"
 
-#: quodlibet/qltk/songlist.py:1224
+#: quodlibet/qltk/songlist.py:1226
 msgid "_People Headers"
 msgstr "人員檔頭(_P)"
 
-#: quodlibet/qltk/songlist.py:1225
+#: quodlibet/qltk/songlist.py:1227
 msgid "_Date Headers"
 msgstr "日期檔頭(_D)"
 
-#: quodlibet/qltk/songlist.py:1226
+#: quodlibet/qltk/songlist.py:1228
 msgid "_File Headers"
 msgstr "檔案檔頭(_F)"
 
-#: quodlibet/qltk/songlist.py:1227
+#: quodlibet/qltk/songlist.py:1229
 msgid "_Production Headers"
 msgstr "出品檔頭(_P)"
 
-#: quodlibet/qltk/songlist.py:1241
+#: quodlibet/qltk/songlist.py:1243
 msgid "_Customize Headers…"
 msgstr "自訂檔頭(_C)…"
 
-#: quodlibet/qltk/songlist.py:1246
+#: quodlibet/qltk/songlist.py:1248
 msgid "_Expand Column"
 msgstr "擴展欄位(_E)"
 
@@ -7381,15 +7393,15 @@ msgstr ""
 "\n"
 "請前往 <a href='%(url)s'>網站</a>"
 
-#: quodlibet/util/collection.py:341
+#: quodlibet/util/collection.py:342
 msgid "Empty Playlist"
 msgstr "清空播放清單"
 
-#: quodlibet/util/collection.py:441
+#: quodlibet/util/collection.py:442
 msgid "Playlists must have a name"
 msgstr "播放清單必須設置名稱"
 
-#: quodlibet/util/collection.py:652
+#: quodlibet/util/collection.py:656
 #, python-format
 msgid "A playlist named %(name)s already exists at %(path)s"
 msgstr "名為 %(name)s 的播放清單已經儲存於 %(path)s"
@@ -7559,7 +7571,7 @@ msgid ""
 "permission to edit it."
 msgstr "儲存 %s 時發生錯誤。這個檔案可能唯讀、損壞或是無編輯權限。"
 
-#: quodlibet/util/string/__init__.py:33 quodlibet/util/string/__init__.py:44
+#: quodlibet/util/string/__init__.py:35 quodlibet/util/string/__init__.py:57
 msgid "[Invalid Encoding]"
 msgstr "[無效的編碼]"
 
@@ -7701,52 +7713,57 @@ msgstr "版本"
 msgid "website"
 msgstr "網站"
 
-#: quodlibet/util/tags.py:110
+#. Translators: a musical work, e.g. a symphony or an opera
+#: quodlibet/util/tags.py:111
+msgid "work"
+msgstr ""
+
+#: quodlibet/util/tags.py:112
 msgid "album artist"
 msgstr "專輯藝人"
 
-#: quodlibet/util/tags.py:111
+#: quodlibet/util/tags.py:113
 msgid "BPM"
 msgstr "BPM"
 
 #. Translators: This used to be called "part".
-#: quodlibet/util/tags.py:114 quodlibet/util/tags.py:115
+#: quodlibet/util/tags.py:116 quodlibet/util/tags.py:117
 msgid "disc subtitle"
 msgstr "碟片副題"
 
-#: quodlibet/util/tags.py:116 quodlibet/util/tags.py:150
+#: quodlibet/util/tags.py:118 quodlibet/util/tags.py:152
 msgid "disc"
 msgstr "碟片"
 
-#: quodlibet/util/tags.py:117 quodlibet/util/tags.py:152
+#: quodlibet/util/tags.py:119 quodlibet/util/tags.py:154
 msgid "track"
 msgstr "曲目"
 
-#: quodlibet/util/tags.py:118
+#: quodlibet/util/tags.py:120
 msgid "label ID"
 msgstr "標籤 ID"
 
-#: quodlibet/util/tags.py:119
+#: quodlibet/util/tags.py:121
 msgid "original release date"
 msgstr "原版發行日期"
 
-#: quodlibet/util/tags.py:120
+#: quodlibet/util/tags.py:122
 msgid "original album"
 msgstr "原版專輯"
 
-#: quodlibet/util/tags.py:121
+#: quodlibet/util/tags.py:123
 msgid "original artist"
 msgstr "原版藝人"
 
-#: quodlibet/util/tags.py:122
+#: quodlibet/util/tags.py:124
 msgid "recording date"
 msgstr "錄製日期"
 
-#: quodlibet/util/tags.py:123
+#: quodlibet/util/tags.py:125
 msgid "release country"
 msgstr "發行國家"
 
-#: quodlibet/util/tags.py:124
+#: quodlibet/util/tags.py:126
 msgid "initial key"
 msgstr "起始音鍵"
 
@@ -7754,131 +7771,131 @@ msgstr "起始音鍵"
 #. Note: picard has changed musicbrainz_trackid to mean release track.
 #. We can't do that because of existing libraries, so use a new
 #. musicbrainz_releastrackid instead.
-#: quodlibet/util/tags.py:131
+#: quodlibet/util/tags.py:133
 msgid "MusicBrainz recording ID"
 msgstr "MusicBrainz 錄製 ID"
 
-#: quodlibet/util/tags.py:132
+#: quodlibet/util/tags.py:134
 msgid "MusicBrainz release track ID"
 msgstr "MusicBrainz 發行曲目 ID"
 
-#: quodlibet/util/tags.py:133
+#: quodlibet/util/tags.py:135
 msgid "MusicBrainz release ID"
 msgstr "MusicBrainz 發行 ID"
 
-#: quodlibet/util/tags.py:134
+#: quodlibet/util/tags.py:136
 msgid "MusicBrainz artist ID"
 msgstr "MusicBrainz 藝人 ID"
 
-#: quodlibet/util/tags.py:135
+#: quodlibet/util/tags.py:137
 msgid "MusicBrainz release artist ID"
 msgstr "MusicBrainz 發行藝人 ID"
 
-#: quodlibet/util/tags.py:136
+#: quodlibet/util/tags.py:138
 msgid "MusicBrainz TRM ID"
 msgstr "MusicBrainz TRM ID"
 
-#: quodlibet/util/tags.py:137
+#: quodlibet/util/tags.py:139
 msgid "MusicIP PUID"
 msgstr "MusicIP PUID"
 
-#: quodlibet/util/tags.py:138
+#: quodlibet/util/tags.py:140
 msgid "MusicBrainz album status"
 msgstr "MusicBrainz 專輯狀態"
 
-#: quodlibet/util/tags.py:139
+#: quodlibet/util/tags.py:141
 msgid "MusicBrainz album type"
 msgstr "MusicBrainz 專輯類型"
 
-#: quodlibet/util/tags.py:140
+#: quodlibet/util/tags.py:142
 msgid "MusicBrainz release group ID"
 msgstr "MusicBrainz 發行分類 ID"
 
 #. Translators: "gain" means a volume adjustment, not "to acquire".
-#: quodlibet/util/tags.py:142
+#: quodlibet/util/tags.py:144
 msgid "track gain"
 msgstr "曲目增益"
 
-#: quodlibet/util/tags.py:143
+#: quodlibet/util/tags.py:145
 msgid "track peak"
 msgstr "曲目高峰值"
 
 #. Translators: "gain" means a volume adjustment, not "to acquire".
-#: quodlibet/util/tags.py:145
+#: quodlibet/util/tags.py:147
 msgid "album gain"
 msgstr "專輯增益"
 
-#: quodlibet/util/tags.py:146
+#: quodlibet/util/tags.py:148
 msgid "album peak"
 msgstr "專輯高峰值"
 
-#: quodlibet/util/tags.py:147
+#: quodlibet/util/tags.py:149
 msgid "reference loudness"
 msgstr "偏好設定"
 
-#: quodlibet/util/tags.py:151
+#: quodlibet/util/tags.py:153
 msgid "discs"
 msgstr "碟片"
 
-#: quodlibet/util/tags.py:153
+#: quodlibet/util/tags.py:155
 msgid "tracks"
 msgstr "曲目"
 
-#: quodlibet/util/tags.py:154
+#: quodlibet/util/tags.py:156
 msgid "last started"
 msgstr "上次開動"
 
-#: quodlibet/util/tags.py:155
+#: quodlibet/util/tags.py:157
 msgid "full name"
 msgstr "全名"
 
-#: quodlibet/util/tags.py:162
+#: quodlibet/util/tags.py:164
 msgid "mount point"
 msgstr "掛載點"
 
-#: quodlibet/util/tags.py:164
+#: quodlibet/util/tags.py:166
 msgid "people"
 msgstr "個人或團體"
 
-#: quodlibet/util/tags.py:166
+#: quodlibet/util/tags.py:168
 msgid "year"
 msgstr "年份"
 
-#: quodlibet/util/tags.py:167
+#: quodlibet/util/tags.py:169
 msgid "original release year"
 msgstr "原版發行年份"
 
-#: quodlibet/util/tags.py:168
+#: quodlibet/util/tags.py:170
 msgid "bookmark"
 msgstr "書籤"
 
-#: quodlibet/util/tags.py:169
+#: quodlibet/util/tags.py:171
 msgid "bitdepth"
 msgstr "bit深度"
 
-#: quodlibet/util/tags.py:172
+#: quodlibet/util/tags.py:174
 msgid "file format"
 msgstr "檔案格式"
 
-#: quodlibet/util/tags.py:175
+#: quodlibet/util/tags.py:177
 msgid "playlists"
 msgstr "播放清單"
 
-#: quodlibet/util/tags.py:176
+#: quodlibet/util/tags.py:178
 msgid "sample rate"
 msgstr "樣本頻率"
 
-#: quodlibet/util/tags.py:177
+#: quodlibet/util/tags.py:179
 msgid "channel count"
 msgstr "頻道計數"
 
 #. Translators: e.g. "artist (sort)"
-#: quodlibet/util/tags.py:267
+#: quodlibet/util/tags.py:269
 msgid "sort"
 msgstr "排序"
 
 #. Translators: e.g. "performer (roles)"
-#: quodlibet/util/tags.py:275
+#: quodlibet/util/tags.py:277
 msgid "roles"
 msgstr "角色"
 
@@ -7954,6 +7971,9 @@ msgstr "專輯清單檢視"
 #: data/io.github.quodlibet.QuodLibet.appdata.xml.in:39
 msgid "Track list"
 msgstr "曲目清單"
+
+#~ msgid "_Embed Current Image"
+#~ msgstr "內嵌目前圖片(_E)"
 
 #~ msgid ""
 #~ "The album art image file(s) to use when available (supports wildcards). "

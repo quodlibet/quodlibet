@@ -580,3 +580,11 @@ def _print_playing(app, fstring=None):
 def _uri_received(app, uri):
     uri = arg2text(uri)
     app.browser.emit("uri-received", uri)
+
+
+@registry.register("set-panes", args=1)
+def _set_panes(app, value):
+    if "Paned" not in app.browser.keys:
+        raise CommandError("Panes can only be set in the Paned Browser")
+    # Real tabs are awkward to type in a shell
+    app.browser.set_panes_headers(arg2text(value).replace(r"\t", "\t"))

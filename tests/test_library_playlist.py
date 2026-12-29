@@ -154,6 +154,39 @@ class TPlaylistLibrary(TestCase):
         assert set(removed) == set(all_contents), "Not everything removed from lib"
         assert not pl, f"PL should be empty, has: {list(pl)}"
 
+    def reload_from_disk(self) -> PlaylistLibrary:
+        """Loads all playlists afresh, as if Quod Libet had restarted.
+
+        :returns: a new library, unaffected by later changes
+        """
+        reloaded = PlaylistLibrary(self.underlying, self.library.pl_dir)
+        reloaded.destroy()
+        return reloaded
+
+    def test_removed_songs_are_saved(self):
+        songs = sorted(self.underlying)[:3]
+        pl = self.library.create("temporary")
+        pl.extend(songs)
+        pl.remove_songs(songs[:1])
+        assert list(self.reload_from_disk()["temporary"]) == songs[1:]
+
+    def test_removed_duplicates_are_saved(self):
+        songs = sorted(self.underlying)[:3]
+        pl = self.library.create("temporary")
+        pl.extend(songs + songs)
+        pl.remove_songs(songs, leave_dupes=True)
+        assert list(self.reload_from_disk()["temporary"]) == songs
+
+    def test_reload_renamed_with_trailing_slash(self):
+        songs = sorted(self.underlying)[:3]
+        pl = self.library.create("temporary")
+        pl.extend(songs)
+        pl.rename("My Mix/")
+
+        reloaded = self.reload_from_disk()
+        assert set(reloaded.keys()) == {PL_NAME, "My Mix/"}
+        assert list(reloaded["My Mix/"]) == songs
+
     def test_misc(self):
         # It shouldn't implement FileLibrary etc
         assert not getattr(self.library, "filename", None)

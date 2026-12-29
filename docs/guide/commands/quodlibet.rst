@@ -140,6 +140,10 @@ OPTIONS
 --set-browser=BrowserName
     Set the current browser
 
+--set-panes=<PanesConfig>
+    Set the panes of the Paned Browser, separated by ``\t``,
+    e.g. ``--set-panes='genre\t~people\talbum'``
+
 --show-window
     Show main window
 

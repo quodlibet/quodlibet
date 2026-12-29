@@ -1,6 +1,26 @@
 name: "release"
 on:
   push:
+    tags:
+      - "release-*"
+  pull_request:
+    branches:
+      - main
+    # Only what can break the source dist or installers
+    paths:
+      - ".github/workflows/release.yml"
+      - ".github/workflows/wininst.yml"
+      - "dev-utils/osx_bundle/**"
+      - "dev-utils/win_installer/**"
+      - "gdist/**"
+      - "MANIFEST.in"
+      - "poetry.lock"
+      - "pyproject.toml"
+      - "setup.py"
+  schedule:
+    # Daily on main at a quiet time, to catch dead download URLs and the like
+    - cron: "17 4 * * *"
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -11,6 +31,24 @@ concurrency:
   cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
 
 jobs:
+  check-tag-version:
+    runs-on: ubuntu-latest
+    if: startsWith(github.ref, 'refs/tags/release-')
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+
+      - name: Check the tag matches the source version
+        env:
+          TAG: ${{ github.ref_name }}
+        run: |
+          version=$(python3 -c 'import tomllib; print(tomllib.load(open("pyproject.toml", "rb"))["project"]["version"])')
+          if [ "$TAG" != "release-$version" ]; then
+            echo "::error::Tag $TAG does not match pyproject.toml version $version"
+            exit 1
+          fi
+
   create-release-artifacts-linux:
     runs-on: ubuntu-24.04
     name: create-release-artifacts-linux
@@ -105,10 +143,12 @@ jobs:
   create-release-artifacts-windows:
     uses: ./.github/workflows/wininst.yml
     with:
-      ref: ${{ github.ref_name }}
+      # A PR's ref name (e.g. 123/merge) can't be checked out
+      ref: ${{ github.event_name == 'pull_request' && github.sha || github.ref_name }}
 
   create-release:
     needs:
+      - check-tag-version
       - create-release-artifacts-linux
       - create-release-artifacts-macos
       - create-release-artifacts-windows

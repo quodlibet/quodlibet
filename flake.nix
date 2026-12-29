@@ -1,7 +1,7 @@
 {
   description = "Development Flake for Quod Libet";
   inputs = {
-    nixpkgs.url = "github:nixos/nixpkgs/nixos-26.05";
+    nixpkgs.url = "github:nixos/nixpkgs/nixos-26.11";
     flake-parts.url = "github:hercules-ci/flake-parts";
     flake-parts.inputs.nixpkgs-lib.follows = "nixpkgs";
     treefmt-nix.url = "github:numtide/treefmt-nix";
@@ -34,7 +34,6 @@
               nixfmt.enable = pkgs.lib.meta.availableOn pkgs.stdenv.buildPlatform pkgs.nixfmt.compiler;
               shellcheck.enable = true;
               shfmt.enable = true;
-              shfmt.useEditorConfig = true;
               statix.enable = true;
               deadnix.enable = true;
               prettier.enable = true;
@@ -90,14 +89,14 @@
                 shared-mime-info
                 pkg-config
               ]
-              ++ lib.optionals stdenv.isLinux [
+              ++ lib.optionals stdenv.hostPlatform.isLinux [
                 glibcLocales
                 keybinder3
                 libappindicator-gtk3
                 libnotify
                 xvfb
               ]
-              ++ lib.optionals stdenv.isDarwin [
+              ++ lib.optionals stdenv.hostPlatform.isDarwin [
                 gettext
               ]
               ++ (with gst_all_1; [

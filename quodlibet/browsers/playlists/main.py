@@ -6,8 +6,8 @@
 # the Free Software Foundation; either version 2 of the License, or
 # (at your option) any later version.
 
-import os
 from collections import Counter
+import os
 
 from gi.repository import Gtk, GLib, Pango, Gdk
 
@@ -35,7 +35,7 @@ from quodlibet.qltk.songlist import SongList
 from quodlibet.qltk.songsmenu import SongsMenu
 from quodlibet.qltk.views import RCMHintedTreeView
 from quodlibet.qltk.x import ScrolledWindow, Align, MenuItem, SymbolicIconImage
-from quodlibet.util import connect_obj
+from quodlibet.util import connect_obj, InstanceTracker
 from quodlibet.util.collection import Playlist
 from quodlibet.util.dprint import print_d, print_w
 from quodlibet.util.library import background_filter
@@ -51,7 +51,7 @@ from .util import (
 DND_QL, DND_URI_LIST, DND_MOZ_URL = range(3)
 
 
-class PlaylistsBrowser(Browser, DisplayPatternMixin):
+class PlaylistsBrowser(Browser, DisplayPatternMixin, InstanceTracker):
     name = _("Playlists")
     accelerated_name = _("_Playlists")
     keys = ["Playlists", "PlaylistsBrowser"]
@@ -69,8 +69,9 @@ class PlaylistsBrowser(Browser, DisplayPatternMixin):
         except (AttributeError, TypeError) as e:
             raise BrowserError(f"No playlist library available in {songs_lib!r}") from e
 
+        self._register_instance(PlaylistsBrowser)
         self._lists = ObjectModelSort(model=ObjectStore())
-        self._lists.set_default_sort_func(ObjectStore._sort_on_value)
+        self._apply_sort()
         model = self._lists.get_model()
         print_d(f"Reading playlists from library: {self.pl_lib}")
         for playlist in self.pl_lib:
@@ -129,6 +130,22 @@ class PlaylistsBrowser(Browser, DisplayPatternMixin):
 
     def playlists(self):
         return [row[0] for row in self._lists]
+
+    @staticmethod
+    def _sort_descending(model, a, b, data):
+        return -ObjectStore._sort_on_value(model, a, b, data)
+
+    def _apply_sort(self):
+        descending = config.getboolean("browsers", "playlists_sort_descending")
+        self._lists.set_default_sort_func(
+            self._sort_descending if descending else ObjectStore._sort_on_value
+        )
+
+    @classmethod
+    def resort_all(cls):
+        """Re-sorts the playlists in all browsers, e.g. after a config change"""
+        for browser in cls.instances():
+            browser._apply_sort()
 
     def changed(self, playlist, refresh=True):
         for row in self._lists:
@@ -401,22 +418,15 @@ class PlaylistsBrowser(Browser, DisplayPatternMixin):
             if not removals:
                 print_w("No songs selected to remove")
                 return
-            if self._query is None or not self.get_filter_text():
-                # Calling playlist.remove_songs(songs) won't remove the
-                # right ones if there are duplicates
-                remove_from_model(removals.keys(), smodel)
-                self.__rebuild_playlist_from_songs_model(playlist, smodel)
-                # Emit manually
-                self.songs_lib.emit("changed", removals.values())
-            else:
-                # Update the model first: the playlist change will
-                # sync the song list, invalidating the iters
-                remove_from_model(removals.keys(), smodel)
-                playlist.remove_songs(removals.values(), True)
+            shown = [row[0] for row in smodel]
+            removed = {smodel.get_path(it).get_indices()[0] for it in removals}
+            kept = [None if i in removed else s for i, s in enumerate(shown)]
+            merged = self._replace_shown(playlist, shown, kept)
+            remove_from_model(removals.keys(), smodel)
+            self.pl_lib.recreate(playlist, merged)
+            # Emit manually
+            self.songs_lib.emit("changed", removals.values())
             print_d("Removed %d song(s) from %s" % (len(removals), playlist))
-
-    def __rebuild_playlist_from_songs_model(self, playlist, smodel):
-        self.pl_lib.recreate(playlist, [row[0] for row in smodel])
 
     def _selected_playlist(self) -> Playlist | None:
         """The currently selected playlist's, or None if none selected"""
@@ -728,12 +738,33 @@ class PlaylistsBrowser(Browser, DisplayPatternMixin):
     def scroll(self, song):
         self._view.iter_select_by_func(lambda r: song in r[0])
 
+    @staticmethod
+    def _replace_shown(playlist, shown, new):
+        """Replaces the `shown` songs of a playlist, keeping any others in place.
+
+        :param new: the replacements, in order, with None for each removed song
+        :returns: the playlist's new contents
+        """
+        # Filters, or songs on unmounted drives, mean the song list can be partial
+        hidden = Counter(playlist) - Counter(shown)
+        replacements = iter(new)
+        merged = []
+        for song in playlist:
+            if hidden[song]:
+                hidden[song] -= 1
+                merged.append(song)
+            else:
+                merged.append(next(replacements))
+        return [s for s in [*merged, *replacements] if s is not None]
+
     def reordered(self, songs):
         model, iter = self.__selected_playlists()
         playlist = None
         if iter:
             playlist = model[iter][0]
-            playlist[:] = songs
+            merged = self._replace_shown(playlist, songs, songs)
+            self.pl_lib.recreate(playlist, merged)
+            self.songs_lib.emit("changed", songs)
         elif songs:
             playlist = self.pl_lib.create_from_songs(songs)
             GLib.idle_add(self._select_playlist, playlist)

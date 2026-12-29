@@ -1,6 +1,8 @@
 include COPYING
 include NEWS.rst
 include README.rst
+include AGENTS.md
+include CLAUDE.md
 include po/*.po
 include po/*.pot
 include po/POTFILES.in
@@ -11,6 +13,7 @@ include tests/data/*
 recursive-include tests *.py
 recursive-include quodlibet update.sh *.pyi
 include gdist/*.py
+include dev-utils/set-version.py
 include data/*.desktop.in
 include data/*.ini
 include data/*.service.in

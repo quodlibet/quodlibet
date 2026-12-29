@@ -6,6 +6,7 @@
 # (at your option) any later version.
 
 import os
+import shutil
 import sys
 
 from quodlibet.util import is_osx, is_windows
@@ -279,6 +280,47 @@ class TOperonSet(TOperonBase):
         self.s.reload()
         self.assertEqual(self.s["artist"], "foobar")
 
+    def test_pairs(self):
+        self.check_false(["set", "foo=bar"], False, True)
+        self.check_true(["set", "foo=bar", "album=quux", self.f], False, False)
+        self.s.reload()
+        assert self.s["foo"] == "bar"
+        assert self.s["album"] == "quux"
+
+    def test_pair_multiple_values(self):
+        old = self.s.list("artist")
+        self.check_true(["set", "artist=one", "artist=two", self.f], False, False)
+        self.s.reload()
+        assert sorted(self.s.list("artist")) == ["one", "two"]
+        assert sorted(self.s.list("artist")) != sorted(old)
+
+    def test_pair_tag_with_dot(self):
+        self.check_true(["set", "my.tag=bar", self.f], False, False)
+        self.s.reload()
+        assert self.s["my.tag"] == "bar"
+
+    def test_pair_dry_run(self):
+        self.check_true(["set", "--dry-run", "foo=bar", self.f], False, False)
+        self.s.reload()
+        assert "foo" not in self.s
+
+    def test_pair_existing_file_with_equals(self):
+        # A file whose name contains "=" must not be read as a pair:
+        # the pair before it applies to it like to any other file.
+        eq = os.path.join(
+            os.path.dirname(self.f), "Love=Hate" + os.path.splitext(self.f)[1]
+        )
+        shutil.copyfile(self.f, eq)
+        try:
+            self.check_true(["set", "artist=X", eq, self.f], False, False)
+            s = MusicFile(eq)
+            assert s["artist"] == "X"
+            assert "love" not in s
+            self.s.reload()
+            assert self.s["artist"] == "X"
+        finally:
+            os.unlink(eq)
+
 
 class TOperonCopy(TOperonBase):
     # [--dry-run] [--ignore-errors] <source> <dest>
@@ -335,6 +377,17 @@ class TOperonEdit(TOperonBase):
         os.environ["VISUAL"] = editor
         e = self.check_false(["edit", self.f], False, True)[1]
         assert editor in e
+
+    def test_editor_exits_127(self):
+        # A resolvable program that exits 127 aborted the edit. The same
+        # status is what posix_spawn uses when exec fails and errno is not
+        # reported; that case is test_nonexist_editor.
+        if os.name == "nt":
+            return
+
+        os.environ["VISUAL"] = "sh -c 'exit 127'"
+        e = self.check_false(["edit", self.f], False, True)[1]
+        assert "'sh'" not in e
 
     def test_no_edit(self):
         if os.name == "nt":
