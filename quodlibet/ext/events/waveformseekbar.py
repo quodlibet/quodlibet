@@ -492,7 +492,7 @@ class WaveformScale(Gtk.Widget):
                 else:
                     fg_color = elapsed_color if x < position_width else remaining_color
 
-                cr.set_source_rgba(*list(fg_color))
+                Gdk.cairo_set_source_rgba(cr, fg_color)
 
                 # Basic anti-aliasing / oversampling
                 u1 = max(0, int(floor((x - hw) * ratio_width)))
@@ -521,12 +521,12 @@ class WaveformScale(Gtk.Widget):
         cr.set_line_width(line_width)
         cr.set_line_cap(cairo.LINE_CAP_ROUND)
         cr.set_line_join(cairo.LINE_JOIN_ROUND)
-        cr.set_source_rgba(*self.elapsed_color(self.get_style_context()))
+        Gdk.cairo_set_source_rgba(cr, self.elapsed_color(self.get_style_context()))
         cr.move_to(hw, half_height)
         cr.rectangle(hw, half_height - line_width, position_width - hw, line_width * 2)
         cr.fill()
 
-        cr.set_source_rgba(*color)
+        Gdk.cairo_set_source_rgba(cr, color)
         cr.move_to(position_width, half_height)
         cr.line_to(width, half_height)
         cr.stroke()
@@ -551,7 +551,7 @@ class WaveformScale(Gtk.Widget):
         # backgrounds come from CSS, so ask the theme for the colour by name
         found, bg_color = context.lookup_color("theme_bg_color")
         if found:
-            cr.set_source_rgba(*list(bg_color))
+            Gdk.cairo_set_source_rgba(cr, bg_color)
             cr.paint()
 
         if self._rms_vals:
