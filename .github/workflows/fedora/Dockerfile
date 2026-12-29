@@ -11,6 +11,8 @@ RUN dnf -y install \
       libsoup3 \
       Xvfb \
       gtk4 \
+      # Needed by GTK4 to draw windows \
+      libglvnd-gles \
       # Contains 'Gst' module \
       gstreamer1 \
       # Contains GStreamer replaygain plugin \
