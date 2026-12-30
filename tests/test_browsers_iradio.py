@@ -99,6 +99,17 @@ def test_hls_playlist_is_a_single_station(monkeypatch, content):
     assert [s("~uri") for s in stations] == [uri]
 
 
+@pytest.mark.parametrize("name", ["a.pls", "a.PLS?station=x", "a.pls?x=b.c#d"])
+def test_playlist_urls_can_have_parameters(monkeypatch, name):
+    content = b"[playlist]\nFile1=http://example.com/stream\nNumberOfEntries=1\n"
+    monkeypatch.setattr(iradio, "urlopen", lambda uri, timeout: io.BytesIO(content))
+    stations = []
+    iradio._get_stations_from(
+        f"https://example.com/{name}", lambda irfs, _uri: stations.extend(irfs)
+    )
+    assert [s("~uri") for s in stations] == ["http://example.com/stream"]
+
+
 class TQuestionBar(TestCase):
     def test_main(self):
         b = QuestionBar()
