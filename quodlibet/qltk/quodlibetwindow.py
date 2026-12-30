@@ -646,13 +646,15 @@ class QuodLibetWindow(Window, PersistentWindowMixin, AppWindow):
             self.add_sidebar_to_layout(self.side_book)
         self.side_book.append_page(vbox, label=name)
         self.side_book.set_tab_detachable(vbox, False)
+        self.side_book.set_visible(True)
         return vbox
 
     def remove_sidebar(self, widget):
         self.side_book.remove_page(self.side_book.page_num(widget))
         if self.side_book_empty:
             print_d("Hiding sidebar")
-            self.__paned.remove(qltk.get_children(self.__paned)[1])
+            self.side_book.get_parent().remove(self.side_book)
+            self.__paned.set_end_child(None)
 
     def add_sidebar_to_layout(self, widget):
         print_d("Recreating sidebar")
@@ -663,7 +665,7 @@ class QuodLibetWindow(Window, PersistentWindowMixin, AppWindow):
 
     @property
     def side_book_empty(self):
-        return not qltk.get_children(self.side_book)
+        return not self.side_book.get_n_pages()
 
     def set_seekbar_widget(self, widget):
         """Add an alternative seek bar widget.

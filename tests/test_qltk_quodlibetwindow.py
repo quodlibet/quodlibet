@@ -4,6 +4,8 @@
 # it under the terms of the GNU General Public License as published by
 # the Free Software Foundation; either version 2 of the License, or
 # (at your option) any later version.
+from gi.repository import Gtk
+
 from quodlibet.formats import AudioFile
 from quodlibet.library import SongFileLibrary, SongLibrarian
 from quodlibet.qltk.notif import TaskController
@@ -36,6 +38,17 @@ class TQuodLibetWindow(TestCase):
         pl = player.init_player("nullbe", lib.librarian)
         window = QuodLibetWindow(lib, pl, headless=True)
         assert window in window.windows
+        window.destroy()
+
+    def test_sidebar_can_be_added_again_after_removal(self):
+        window = QuodLibetWindow(app.library, app.player, headless=True)
+        for _ in range(2):
+            content = Gtk.Box()
+            sidebar = window.add_sidebar(content, "Test")
+            assert window.side_book.get_visible()
+            assert content.is_ancestor(window)
+            window.remove_sidebar(sidebar)
+            assert not window.side_book.is_ancestor(window)
         window.destroy()
 
     def test_playback_error_dialog(self):
