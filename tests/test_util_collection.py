@@ -914,3 +914,22 @@ def test_io_error_does_not_overwrite(xspf, monkeypatch):
     with pytest.raises(PermissionError):
         load_xspf(xspf)
     assert xspf.read_bytes() == data
+
+
+def test_removing_many_missing_songs_is_fast():
+    class CountingSong(AudioFile):
+        compared = 0
+
+        def __eq__(self, other):
+            CountingSong.compared += 1
+            return super().__eq__(other)
+
+        __hash__ = AudioFile.__hash__
+
+    songs = [CountingSong({"~filename": f"/missing/{i}.mp3"}) for i in range(100)]
+    pl = Playlist("many")
+    pl.extend(songs)
+    CountingSong.compared = 0
+    pl.remove_songs(songs, keep_missing=True)
+    assert pl.missing_paths == [f"/missing/{i}.mp3" for i in range(100)]
+    assert CountingSong.compared < 1000
