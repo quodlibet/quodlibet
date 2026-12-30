@@ -21,7 +21,7 @@ Highlights
 
 Packaging Changes
  * Ubuntu 22.04 is no longer supported :pr:`4782` (:user:`Christoph Reiter <lazka>`)
- * The Discord plugin now needs ``regex``, and ``pypresence`` 4.6.1+ :pr:`4778` (:user:`tulser`)
+ * The Discord plugin now needs ``pypresence`` 4.6.1+ :pr:`4778` (:user:`tulser`)
  * Support Python 3.15 :pr:`4843` :pr:`4845` :pr:`4846` (:user:`luk1337`)
  * The bundled ``raven`` and ``senf`` have been removed.
    A small Sentry client and ``quodlibet.fsn`` replace them :pr:`4873` :pr:`4877` (:user:`Christoph Reiter <lazka>`)
@@ -54,6 +54,7 @@ Library and browsers
  * Add a *Browse to Playing Song* menu item :pr:`5012` (:user:`Nick Boultbee <declension>`)
  * Follow songs moved to another watched folder, keeping their ratings, play counts and playlists :pr:`5025` (:user:`Nick Boultbee <declension>`)
  * Internet Radio: add HLS playlists as a single station :pr:`5028` (:user:`himanshu0699`)
+ * Internet Radio: support playlist links with parameters :pr:`5035` (:user:`Nick Boultbee <declension>`)
 
 Tags, lyrics and covers
  * Slightly faster loading of ID3 and Xiph tags :pr:`4695` (:user:`Nick Boultbee <declension>`)
@@ -112,6 +113,7 @@ macOS
 Windows
  * Mute and unmute instantly when using ``directsoundsink`` :pr:`4856` (:user:`Christoph Reiter <lazka>`)
  * Use ``wasapi2sink`` by default, and add an exclusive mode preference :pr:`4857` (:user:`Christoph Reiter <lazka>`)
+ * Include the modules needed by the Sonos and Discord plugins :pr:`5039` (:user:`Nick Boultbee <declension>`)
 
 Translations
  * Add Georgian and Lao, and update many others.
