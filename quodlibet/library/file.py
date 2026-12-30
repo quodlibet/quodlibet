@@ -484,14 +484,24 @@ class WatchedFileLibraryMixin(FileLibrary):
                 if other_file
                 else None
             )
-            if event in (Event.CREATED, Event.MOVED_IN):
+            moved_within_library = (
+                event == Event.MOVED_OUT
+                and other_path is not None
+                and self.is_monitored_dir(other_path.parent)
+            )
+            if event == Event.MOVED_IN and other_path and str(other_path) in self:
+                # This can arrive before the source's MOVED_OUT
+                file_path, other_path = other_path, file_path
+                song = self[str(file_path)]
+                moved_within_library = True
+            if event in (Event.CREATED, Event.MOVED_IN) and not moved_within_library:
                 if file_path.is_dir():
                     self.monitor_dir(file_path)
                     copool.add(self.scan, [str(file_path)])
                 elif not song:
                     print_d(f"Auto-adding created file: {file_path}", self._name)
                     self.add_filename(str(file_path))
-            elif event == Event.RENAMED:
+            elif event == Event.RENAMED or moved_within_library:
                 if not other_path:
                     print_w(
                         f"No destination found for rename of {file_path}", self._name
@@ -500,6 +510,8 @@ class WatchedFileLibraryMixin(FileLibrary):
                     print_d(f"Moving {file_path} to {other_path}...", self._name)
                     if self.move_song(song, str(other_path)):  # type:ignore
                         print_w(f"Song {file_path} has gone")
+                    # e.g. playlists need to save the new path
+                    self.changed([song])
                 elif self.is_monitored_dir(file_path):
                     if self.librarian:
                         print_d(
