@@ -487,24 +487,26 @@ class Playlist(Collection, abc.Iterable, HasKey):
         """
         songs = list(songs)
         changed = False
+        gone = set()
         for song in songs:
             # The library "masks" (hides, but remembers) songs on unmounted drives.
             # Like missing files, these often come back, so keep their place
             masked = self.songs_lib is not None and self.songs_lib.masked(song)
             if masked or (keep_missing and song in self._list and not song.exists()):
-                while True:
-                    try:
-                        self._list[self.index(song)] = song("~filename")
-                    except ValueError:
-                        break
-                    else:
-                        changed = True
+                gone.add(song)
             else:
                 while song in self._list:
                     self._list.remove(song)
                     changed = True
                     if leave_dupes:
                         break
+
+        # In one pass, as a whole drive's songs can go at once
+        if gone:
+            for i, item in enumerate(self._list):
+                if isinstance(item, AudioFile) and item in gone:
+                    self._list[i] = item("~filename")
+                    changed = True
 
         def songs_gone():
             return set(songs) - set(self._list)
