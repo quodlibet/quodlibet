@@ -144,25 +144,8 @@ ratings.
 How is album art handled?
 ~~~~~~~~~~~~~~~~~~~~~~~~~
 
-There are many ways users like to keep their album art, and Quod Libet
-supports graphics (primarily `.jpg` but `.gif` and `.png` also) in these ways:
-
-* Files in the *album* directory with fixed names eg ``folder.jpg``,
-  ``cover.jpg``, ``front.png``
-* A file containing the ``labelid`` (eg *COCX-32760 cover.jpg*)
-* Files of certain other names linked to a
-  given album in a shared directory:
-  ``<musicbrainz_albumid>.ext`` or ``<artist> - <title>.ext``
-* Sub-folders of certain names (``covers/`` or ``<labelid>/``)
-  with compatible images in them.
-* Embedded cover art in the file itself (incomplete support
-  in some formats).
-
-There are fuzzy-matching algorithms to try to determine the most
-specific match if multiple of the above exist.
-
-If you're adding new album art, the *Album Art downloader* plugin
-allows you to do so easily and is compatible with the above.
+Quod Libet can use image files next to your songs, images embedded in the songs,
+and covers it downloads. See :doc:`cover_art` for how it chooses between them.
 
 
 Why do songs disappear from my playlists?
