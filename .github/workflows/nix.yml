@@ -3,6 +3,7 @@ on:
   push:
     branches:
       - main
+      - "quodlibet-*"
     paths-ignore:
       - "docs/**"
       - "**.md"
@@ -10,6 +11,7 @@ on:
   pull_request:
     branches:
       - main
+      - "quodlibet-*"
     paths-ignore:
       - "docs/**"
       - "**.md"
