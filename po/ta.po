@@ -56,7 +56,7 @@ msgid "Sort _by…"
 msgstr "வரிசைப்படுத்தவும் _ பை…"
 
 #: quodlibet/browsers/albums/main.py:263 quodlibet/browsers/paned/prefs.py:205
-#: quodlibet/browsers/playlists/main.py:796 quodlibet/qltk/exfalsowindow.py:113
+#: quodlibet/browsers/playlists/main.py:815 quodlibet/qltk/exfalsowindow.py:113
 #: quodlibet/qltk/pluginwin.py:359 quodlibet/qltk/quodlibetwindow.py:970
 msgid "_Preferences"
 msgstr "_ முனைகள்"
@@ -136,7 +136,7 @@ msgstr "இன்லைன் _ தேடலில் மக்களை உள�
 #: quodlibet/browsers/albums/prefs.py:79
 #: quodlibet/browsers/covergrid/prefs.py:117
 #: quodlibet/browsers/playlists/prefs.py:65
-#: quodlibet/ext/songsmenu/cover_download.py:337
+#: quodlibet/ext/songsmenu/cover_download.py:335
 msgid "Options"
 msgstr "விருப்பங்கள்"
 
@@ -165,7 +165,7 @@ msgstr "நூலக உலாவி"
 #: quodlibet/browsers/_base.py:269 quodlibet/ext/songsmenu/console.py:46
 #: quodlibet/ext/songsmenu/refresh.py:30 quodlibet/qltk/exfalsowindow.py:254
 #: quodlibet/qltk/information.py:520 quodlibet/qltk/maskedbox.py:66
-#: quodlibet/util/collection.py:560
+#: quodlibet/util/collection.py:575
 #, python-format
 msgid "%d song"
 msgid_plural "%d songs"
@@ -201,7 +201,7 @@ msgstr "பல %s மதிப்புகள்"
 msgid "_Custom"
 msgstr "_ வாடிக்கையாளர்"
 
-#: quodlibet/browsers/collection/prefs.py:88 quodlibet/browsers/iradio.py:377
+#: quodlibet/browsers/collection/prefs.py:88 quodlibet/browsers/iradio.py:380
 #: quodlibet/browsers/paned/prefs.py:121
 #: quodlibet/browsers/playlists/menu.py:88 quodlibet/browsers/podcasts.py:258
 #: quodlibet/qltk/bookmarks.py:79 quodlibet/qltk/cbes.py:56
@@ -214,7 +214,7 @@ msgstr "_ADD"
 #: quodlibet/browsers/collection/prefs.py:92
 #: quodlibet/browsers/paned/prefs.py:125
 #: quodlibet/browsers/playlists/menu.py:89
-#: quodlibet/ext/playlist/remove_duplicates.py:67
+#: quodlibet/ext/playlist/remove_duplicates.py:64
 #: quodlibet/qltk/bookmarks.py:116 quodlibet/qltk/bookmarks.py:146
 #: quodlibet/qltk/cbes.py:84 quodlibet/qltk/cbes.py:91
 #: quodlibet/qltk/data_editors.py:79 quodlibet/qltk/data_editors.py:93
@@ -254,7 +254,7 @@ msgstr "_Aplay"
 #: quodlibet/ext/events/synchronize_to_device.py:437
 #: quodlibet/ext/playlist/export_to_folder.py:40
 #: quodlibet/ext/playlist/export_to_sonos.py:95
-#: quodlibet/ext/playlist/remove_duplicates.py:66
+#: quodlibet/ext/playlist/remove_duplicates.py:63
 #: quodlibet/ext/_shared/squeezebox/util.py:19
 #: quodlibet/ext/songsmenu/brainz/widgets.py:361
 #: quodlibet/ext/songsmenu/editplaycount.py:48
@@ -337,218 +337,218 @@ msgstr ""
 "அல்லது பிளேலிச்ட்கள் அல்ல. பின்வரும் இடங்களை ஏற்ற முடியாது:\n"
 " %s"
 
-#: quodlibet/browsers/iradio.py:230 quodlibet/browsers/iradio.py:273
-#: quodlibet/browsers/iradio.py:515
+#: quodlibet/browsers/iradio.py:233 quodlibet/browsers/iradio.py:276
+#: quodlibet/browsers/iradio.py:518
 msgid "Internet Radio"
 msgstr "இணைய வானொலி"
 
-#: quodlibet/browsers/iradio.py:230
+#: quodlibet/browsers/iradio.py:233
 msgid "Add stations"
 msgstr "நிலையங்களைச் சேர்க்கவும்"
 
-#: quodlibet/browsers/iradio.py:273
+#: quodlibet/browsers/iradio.py:276
 msgid "Downloading station list"
 msgstr "நிலைய பட்டியல் பதிவிறக்குகிறது"
 
-#: quodlibet/browsers/iradio.py:375
+#: quodlibet/browsers/iradio.py:378
 msgid "New Station"
 msgstr "புதிய நிலையம்"
 
-#: quodlibet/browsers/iradio.py:376
+#: quodlibet/browsers/iradio.py:379
 msgid "Enter the location of an Internet radio station:"
 msgstr "இணைய வானொலி நிலையத்தின் இருப்பிடத்தை உள்ளிடவும்:"
 
-#: quodlibet/browsers/iradio.py:397
+#: quodlibet/browsers/iradio.py:400
 msgid "Electronic"
 msgstr "மின்னணு"
 
-#: quodlibet/browsers/iradio.py:401
+#: quodlibet/browsers/iradio.py:404
 msgid "Hip Hop / Rap"
 msgstr "இப் ஆப் / ராப்"
 
-#: quodlibet/browsers/iradio.py:402
+#: quodlibet/browsers/iradio.py:405
 msgid "Oldies"
 msgstr "வயதானவர்கள்"
 
-#: quodlibet/browsers/iradio.py:403
+#: quodlibet/browsers/iradio.py:406
 msgid "R&B"
 msgstr "ஆர் & பி"
 
-#: quodlibet/browsers/iradio.py:404
+#: quodlibet/browsers/iradio.py:407
 msgid "Japanese"
 msgstr "சப்பானியர்கள்"
 
-#: quodlibet/browsers/iradio.py:405
+#: quodlibet/browsers/iradio.py:408
 msgid "Indian"
 msgstr "இந்தியன்"
 
-#: quodlibet/browsers/iradio.py:407
+#: quodlibet/browsers/iradio.py:410
 msgid "Religious"
 msgstr "மத"
 
-#: quodlibet/browsers/iradio.py:410
+#: quodlibet/browsers/iradio.py:413
 msgid "Charts"
 msgstr "விளக்கப்படங்கள்"
 
-#: quodlibet/browsers/iradio.py:411
+#: quodlibet/browsers/iradio.py:414
 msgid "Turkish"
 msgstr "துருக்கிய"
 
-#: quodlibet/browsers/iradio.py:412
+#: quodlibet/browsers/iradio.py:415
 msgid "Reggae / Dancehall"
 msgstr "ரெக்கே / டான்ச்ஆல்"
 
-#: quodlibet/browsers/iradio.py:413
+#: quodlibet/browsers/iradio.py:416
 msgid "Latin"
 msgstr "லத்தீன்"
 
-#: quodlibet/browsers/iradio.py:414
+#: quodlibet/browsers/iradio.py:417
 msgid "College Radio"
 msgstr "கல்லூரி வானொலி"
 
-#: quodlibet/browsers/iradio.py:415
+#: quodlibet/browsers/iradio.py:418
 msgid "Talk / News"
 msgstr "பேச்சு / செய்தி"
 
-#: quodlibet/browsers/iradio.py:416
+#: quodlibet/browsers/iradio.py:419
 msgid "Ambient"
 msgstr "சுற்றுப்புறம்"
 
-#: quodlibet/browsers/iradio.py:417
+#: quodlibet/browsers/iradio.py:420
 msgid "Jazz"
 msgstr "சாச்"
 
-#: quodlibet/browsers/iradio.py:418 quodlibet/ext/events/equalizer.py:139
+#: quodlibet/browsers/iradio.py:421 quodlibet/ext/events/equalizer.py:139
 msgid "Classical"
 msgstr "பாரம்பரிய"
 
-#: quodlibet/browsers/iradio.py:419 quodlibet/ext/events/equalizer.py:227
+#: quodlibet/browsers/iradio.py:422 quodlibet/ext/events/equalizer.py:227
 msgid "Pop"
 msgstr "பாப்"
 
-#: quodlibet/browsers/iradio.py:420
+#: quodlibet/browsers/iradio.py:423
 msgid "Alternative"
 msgstr "மாற்று"
 
-#: quodlibet/browsers/iradio.py:421
+#: quodlibet/browsers/iradio.py:424
 msgid "Metal"
 msgstr "மாழை"
 
-#: quodlibet/browsers/iradio.py:422
+#: quodlibet/browsers/iradio.py:425
 msgid "Country"
 msgstr "நாடு"
 
-#: quodlibet/browsers/iradio.py:423
+#: quodlibet/browsers/iradio.py:426
 msgid "News"
 msgstr "செய்தி"
 
-#: quodlibet/browsers/iradio.py:424
+#: quodlibet/browsers/iradio.py:427
 msgid "Schlager"
 msgstr "பேட்"
 
-#: quodlibet/browsers/iradio.py:425
+#: quodlibet/browsers/iradio.py:428
 msgid "Funk"
 msgstr "ஃபங்க்"
 
-#: quodlibet/browsers/iradio.py:426
+#: quodlibet/browsers/iradio.py:429
 msgid "Indie"
 msgstr "இண்டி"
 
-#: quodlibet/browsers/iradio.py:427
+#: quodlibet/browsers/iradio.py:430
 msgid "Blues"
 msgstr "ப்ளூச்"
 
-#: quodlibet/browsers/iradio.py:428
+#: quodlibet/browsers/iradio.py:431
 msgid "Soul"
 msgstr "ஆன்மா"
 
-#: quodlibet/browsers/iradio.py:429
+#: quodlibet/browsers/iradio.py:432
 msgid "Lounge"
 msgstr "லவுஞ்ச்"
 
-#: quodlibet/browsers/iradio.py:430
+#: quodlibet/browsers/iradio.py:433
 msgid "Punk"
 msgstr "பங்க்"
 
-#: quodlibet/browsers/iradio.py:431
+#: quodlibet/browsers/iradio.py:434
 msgid "Reggaeton"
 msgstr "ரெக்கேட்டன்"
 
-#: quodlibet/browsers/iradio.py:432
+#: quodlibet/browsers/iradio.py:435
 msgid "Slavic"
 msgstr "ச்லாவிக்"
 
-#: quodlibet/browsers/iradio.py:433
+#: quodlibet/browsers/iradio.py:436
 msgid "Greek"
 msgstr "கிரேக்கம்"
 
-#: quodlibet/browsers/iradio.py:434
+#: quodlibet/browsers/iradio.py:437
 msgid "Gothic"
 msgstr "கோதிக்"
 
-#: quodlibet/browsers/iradio.py:435 quodlibet/ext/events/equalizer.py:95
+#: quodlibet/browsers/iradio.py:438 quodlibet/ext/events/equalizer.py:95
 msgid "Rock"
 msgstr "பாறை"
 
-#: quodlibet/browsers/iradio.py:493
+#: quodlibet/browsers/iradio.py:496
 msgid "Would you like to load a list of popular radio stations?"
 msgstr "பிரபலமான வானொலி நிலையங்களின் பட்டியலை ஏற்ற விரும்புகிறீர்களா?"
 
-#: quodlibet/browsers/iradio.py:500
+#: quodlibet/browsers/iradio.py:503
 msgid "_Load Stations"
 msgstr "_ சுமை நிலையங்கள்"
 
-#: quodlibet/browsers/iradio.py:516
+#: quodlibet/browsers/iradio.py:519
 msgid "_Internet Radio"
 msgstr "இணைய வானொலி"
 
-#: quodlibet/browsers/iradio.py:606
+#: quodlibet/browsers/iradio.py:609
 msgid "All Stations"
 msgstr "அனைத்து நிலையங்களும்"
 
 #. Translators: Favorite radio stations
-#: quodlibet/browsers/iradio.py:609 quodlibet/browsers/soundcloud/main.py:77
+#: quodlibet/browsers/iradio.py:612 quodlibet/browsers/soundcloud/main.py:77
 msgid "Favorites"
 msgstr "பிடித்தவை"
 
-#: quodlibet/browsers/iradio.py:616
+#: quodlibet/browsers/iradio.py:619
 msgid "No Category"
 msgstr "வகை இல்லை"
 
-#: quodlibet/browsers/iradio.py:672
+#: quodlibet/browsers/iradio.py:675
 msgid "_Add Station…"
 msgstr "_ADD நிலையம்…"
 
-#: quodlibet/browsers/iradio.py:674
+#: quodlibet/browsers/iradio.py:677
 msgid "_Update Stations"
 msgstr "_வாத நிலையங்கள்"
 
-#: quodlibet/browsers/iradio.py:860
+#: quodlibet/browsers/iradio.py:863
 msgid "No stations found"
 msgstr "நிலையங்கள் எதுவும் கிடைக்கவில்லை"
 
-#: quodlibet/browsers/iradio.py:861
+#: quodlibet/browsers/iradio.py:864
 #, python-format
 msgid "No Internet radio stations were found at %s."
 msgstr "இணைய வானொலி நிலையங்கள் எதுவும் %s இல் காணப்படவில்லை."
 
-#: quodlibet/browsers/iradio.py:874
+#: quodlibet/browsers/iradio.py:877
 msgid "Nothing to add"
 msgstr "சேர்க்க எதுவும் இல்லை"
 
-#: quodlibet/browsers/iradio.py:875
+#: quodlibet/browsers/iradio.py:878
 msgid "All stations listed are already in your library."
 msgstr "பட்டியலிடப்பட்ட அனைத்து நிலையங்களும் ஏற்கனவே உங்கள் நூலகத்தில் உள்ளன."
 
-#: quodlibet/browsers/iradio.py:898
+#: quodlibet/browsers/iradio.py:901
 msgid "Add to Favorites"
 msgstr "பிடித்தவைகளில் சேர்க்கவும்"
 
-#: quodlibet/browsers/iradio.py:902
+#: quodlibet/browsers/iradio.py:905
 msgid "Remove from Favorites"
 msgstr "பிடித்தவைகளிலிருந்து அகற்று"
 
-#: quodlibet/browsers/iradio.py:1007
+#: quodlibet/browsers/iradio.py:1010
 #, python-format
 msgid "%(count)d station"
 msgid_plural "%(count)d stations"
@@ -583,7 +583,7 @@ msgid "All"
 msgstr "அனைத்தும்"
 
 #: quodlibet/browsers/paned/prefs.py:41
-#: quodlibet/ext/songsmenu/cover_download.py:166
+#: quodlibet/ext/songsmenu/cover_download.py:170
 msgid "Small"
 msgstr "சிறிய"
 
@@ -620,38 +620,38 @@ msgstr "நெடுவரிசை உள்ளடக்கம்"
 msgid "Equal pane width"
 msgstr "சமமான பலக அகலம்"
 
-#: quodlibet/browsers/playlists/main.py:55
+#: quodlibet/browsers/playlists/main.py:56
 #: quodlibet/browsers/playlists/main.py:694 quodlibet/qltk/pluginwin.py:37
 msgid "Playlists"
 msgstr "பிளேலிச்ட்கள்"
 
-#: quodlibet/browsers/playlists/main.py:56
+#: quodlibet/browsers/playlists/main.py:57
 msgid "_Playlists"
 msgstr "பிளேலிஸ்ட்கள்"
 
-#: quodlibet/browsers/playlists/main.py:235
+#: quodlibet/browsers/playlists/main.py:236
 msgid "_Remove from Playlist"
 msgstr "_ பிளேலிச்ட்டில் இருந்து அகற்றவும்"
 
-#: quodlibet/browsers/playlists/main.py:277 quodlibet/qltk/data_editors.py:95
+#: quodlibet/browsers/playlists/main.py:278 quodlibet/qltk/data_editors.py:95
 msgid "_New"
 msgstr "_ நியூ"
 
-#: quodlibet/browsers/playlists/main.py:279
+#: quodlibet/browsers/playlists/main.py:280
 msgid "_Import…"
 msgstr "_ இறக்குமதி…"
 
-#: quodlibet/browsers/playlists/main.py:521
+#: quodlibet/browsers/playlists/main.py:522
 msgid "Unable to import playlist"
 msgstr "பிளேலிச்ட்டை இறக்குமதி செய்ய முடியவில்லை"
 
-#: quodlibet/browsers/playlists/main.py:523
+#: quodlibet/browsers/playlists/main.py:524
 msgid "Quod Libet can only import playlists in the M3U/M3U8 and PLS formats."
 msgstr ""
 "குவாட் லிபெட் பிளேலிச்ட்களை M3U/M3U8 மற்றும் PLS வடிவங்களில் மட்டுமே இறக்குமதி செய்ய "
 "முடியும்."
 
-#: quodlibet/browsers/playlists/main.py:567
+#: quodlibet/browsers/playlists/main.py:568
 #: quodlibet/browsers/playlists/util.py:42 quodlibet/browsers/podcasts.py:510
 #: quodlibet/qltk/delete.py:147 quodlibet/qltk/filesel.py:254
 #: quodlibet/qltk/lyrics.py:36 quodlibet/qltk/maskedbox.py:28
@@ -659,7 +659,7 @@ msgstr ""
 msgid "_Delete"
 msgstr "_Delete"
 
-#: quodlibet/browsers/playlists/main.py:574
+#: quodlibet/browsers/playlists/main.py:575
 msgid "_Rename"
 msgstr "_ரினேம்"
 
@@ -739,20 +739,36 @@ msgstr[1] "\"{pl_name}\" ஐ {num} கூடுதல் தடங்களு�
 msgid "_Add Tracks"
 msgstr "_ADD தடங்கள்"
 
-#: quodlibet/browsers/playlists/util.py:75
-#: quodlibet/browsers/playlists/util.py:165 quodlibet/util/collection.py:617
+#: quodlibet/browsers/playlists/util.py:74
+#, python-format
+msgid "Change the order of the playlist '%s'?"
+msgstr ""
+
+#: quodlibet/browsers/playlists/util.py:76
+msgid ""
+"The song list is sorted by a column. Dropping songs here will reorder the "
+"playlist permanently."
+msgstr ""
+
+#: quodlibet/browsers/playlists/util.py:80
+#, fuzzy
+msgid "_Save Order"
+msgstr "ஆர்டர்"
+
+#: quodlibet/browsers/playlists/util.py:89
+#: quodlibet/browsers/playlists/util.py:179 quodlibet/util/collection.py:632
 msgid "New Playlist"
 msgstr "புதிய பிளேலிச்ட்"
 
-#: quodlibet/browsers/playlists/util.py:76
+#: quodlibet/browsers/playlists/util.py:90
 msgid "Enter a name for the new playlist:"
 msgstr "புதிய பிளேலிச்ட்டுக்கு ஒரு பெயரை உள்ளிடவும்:"
 
-#: quodlibet/browsers/playlists/util.py:77
+#: quodlibet/browsers/playlists/util.py:91
 msgid "_Create"
 msgstr "_ கிரேட்"
 
-#: quodlibet/browsers/playlists/util.py:113
+#: quodlibet/browsers/playlists/util.py:127
 #, python-format
 msgid ""
 "Importing playlist.\n"
@@ -1806,7 +1822,7 @@ msgstr "சேமிப்பதற்கான முன்னமைக்க�
 #: quodlibet/ext/playlist/export_to_squeezebox.py:90
 #: quodlibet/ext/songsmenu/albumart.py:223
 #: quodlibet/ext/songsmenu/brainz/widgets.py:362
-#: quodlibet/ext/songsmenu/cover_download.py:418
+#: quodlibet/ext/songsmenu/cover_download.py:416
 #: quodlibet/ext/songsmenu/fingerprint/search.py:278
 #: quodlibet/ext/songsmenu/html.py:73 quodlibet/ext/songsmenu/lastfmsync.py:209
 #: quodlibet/ext/songsmenu/playlist.py:56
@@ -2141,7 +2157,7 @@ msgstr "_PASSWORD:"
 
 #: quodlibet/ext/events/musicbrainzsync.py:116
 #: quodlibet/ext/events/qlscrobbler.py:575
-#: quodlibet/ext/songsmenu/lastfmsync.py:299
+#: quodlibet/ext/songsmenu/lastfmsync.py:300
 #: quodlibet/ext/events/listenbrainz/__init__.py:488
 msgid "Account"
 msgstr "கணக்கு"
@@ -3551,22 +3567,22 @@ msgstr "பிளேலிச்ட் பெயர் (இருப்பதை
 msgid "Export to Squeezebox playlist"
 msgstr "Sweezebox பிளேலிச்ட்டுக்கு ஏற்றுமதி"
 
-#: quodlibet/ext/playlist/remove_duplicates.py:20
+#: quodlibet/ext/playlist/remove_duplicates.py:19
 msgid "Remove Playlist Duplicates"
 msgstr "பிளேலிச்ட் நகல்களை அகற்றவும்"
 
-#: quodlibet/ext/playlist/remove_duplicates.py:21
+#: quodlibet/ext/playlist/remove_duplicates.py:20
 msgid "Removes duplicate entries in a playlist."
 msgstr "ஒரு பிளேலிச்ட்டில் நகல் உள்ளீடுகளை நீக்குகிறது."
 
-#: quodlibet/ext/playlist/remove_duplicates.py:51
+#: quodlibet/ext/playlist/remove_duplicates.py:48
 #, python-format
 msgid "Are you sure you want to remove %d duplicate song?"
 msgid_plural "Are you sure you want to remove %d duplicate songs?"
 msgstr[0] "%d நகல் பாடலை அகற்ற விரும்புகிறீர்களா?"
 msgstr[1] "%d நகல் பாடல்களை அகற்ற விரும்புகிறீர்களா?"
 
-#: quodlibet/ext/playlist/remove_duplicates.py:58
+#: quodlibet/ext/playlist/remove_duplicates.py:55
 #, python-format
 msgid "The duplicate songs will be removed from the playlist '%s'."
 msgstr "'%s' பிளேலிச்ட்டிலிருந்து நகல் பாடல்கள் அகற்றப்படும்."
@@ -4171,40 +4187,40 @@ msgid "Downloads high-quality album covers using Quod Libet cover plugins."
 msgstr ""
 "குவாட் லிபெட் கவர் செருகுநிரல்களைப் பயன்படுத்தி உயர்தர ஆல்பம் அட்டைகளைப் பதிவிறக்குகிறது."
 
-#: quodlibet/ext/songsmenu/cover_download.py:167
+#: quodlibet/ext/songsmenu/cover_download.py:171
 msgid "Classic"
 msgstr "கிளாசிக்"
 
-#: quodlibet/ext/songsmenu/cover_download.py:168
+#: quodlibet/ext/songsmenu/cover_download.py:172
 msgid "Large"
 msgstr "பெரிய"
 
-#: quodlibet/ext/songsmenu/cover_download.py:169
+#: quodlibet/ext/songsmenu/cover_download.py:173
 msgid "HD"
 msgstr "எச்டி"
 
-#: quodlibet/ext/songsmenu/cover_download.py:170
+#: quodlibet/ext/songsmenu/cover_download.py:174
 msgid "Full HD"
 msgstr "முழு எச்டி"
 
-#: quodlibet/ext/songsmenu/cover_download.py:171
+#: quodlibet/ext/songsmenu/cover_download.py:175
 msgid "WQXGA"
 msgstr "WQXGA"
 
-#: quodlibet/ext/songsmenu/cover_download.py:172
+#: quodlibet/ext/songsmenu/cover_download.py:176
 msgid "4K UHD"
 msgstr "4K UHD"
 
-#: quodlibet/ext/songsmenu/cover_download.py:184
+#: quodlibet/ext/songsmenu/cover_download.py:188
 msgid "Cover Art Download"
 msgstr "கவர் கலை பதிவிறக்க"
 
-#: quodlibet/ext/songsmenu/cover_download.py:248
+#: quodlibet/ext/songsmenu/cover_download.py:246
 #, python-format
 msgid "Loading %(source)s - %(dimensions)s…"
 msgstr "ஏற்றுதல் %(source)s - %(dimensions)s…"
 
-#: quodlibet/ext/songsmenu/cover_download.py:316
+#: quodlibet/ext/songsmenu/cover_download.py:314
 #, python-format
 msgid ""
 "Nothing found for albums:\n"
@@ -4219,30 +4235,30 @@ msgstr ""
 " பயன்படுத்தப்பட்ட வழங்குநர்கள்:\n"
 " %(providers)s"
 
-#: quodlibet/ext/songsmenu/cover_download.py:324
+#: quodlibet/ext/songsmenu/cover_download.py:322
 msgid "No covers found"
 msgstr "கவர்கள் எதுவும் கிடைக்கவில்லை"
 
-#: quodlibet/ext/songsmenu/cover_download.py:350
+#: quodlibet/ext/songsmenu/cover_download.py:348
 #, python-format
 msgid "%(size)d ✕ %(size)d px"
 msgstr "%(size)d ✕ %(size)d px"
 
-#: quodlibet/ext/songsmenu/cover_download.py:363
+#: quodlibet/ext/songsmenu/cover_download.py:361
 msgid "Preview size"
 msgstr "முன்னோட்டம் அளவு"
 
-#: quodlibet/ext/songsmenu/cover_download.py:372
+#: quodlibet/ext/songsmenu/cover_download.py:370
 msgid "Save destination"
 msgstr "இலக்கைச் சேமிக்கவும்"
 
-#: quodlibet/ext/songsmenu/cover_download.py:404
+#: quodlibet/ext/songsmenu/cover_download.py:402
 msgid ""
 "If not already a JPEG, convert the image to a high-quality JPEG of the same "
 "size"
 msgstr "ஏற்கனவே ஒரு JPEG இல்லையென்றால், படத்தை அதே அளவிலான உயர்தர JPEG ஆக மாற்றவும்"
 
-#: quodlibet/ext/songsmenu/cover_download.py:408
+#: quodlibet/ext/songsmenu/cover_download.py:406
 msgid "Save as JPEG"
 msgstr "JPEG ஆக சேமிக்கவும்"
 
@@ -4913,7 +4929,7 @@ msgid "Updates your library's statistics from your Last.fm profile."
 msgstr ""
 "உங்கள் LAST.FM சுயவிவரத்திலிருந்து உங்கள் நூலகத்தின் புள்ளிவிவரங்களை புதுப்பிக்கிறது."
 
-#: quodlibet/ext/songsmenu/lastfmsync.py:288
+#: quodlibet/ext/songsmenu/lastfmsync.py:289
 msgid "_Username:"
 msgstr "_SERNAME:"
 
@@ -5151,7 +5167,7 @@ msgstr "குறிச்சொல் \"%s\" காணப்படவில்�
 #: quodlibet/library/file.py:155 quodlibet/library/file.py:165
 #: quodlibet/library/file.py:228 quodlibet/library/file.py:247
 #: quodlibet/library/file.py:355 quodlibet/library/file.py:419
-#: quodlibet/library/file.py:592 quodlibet/qltk/information.py:243
+#: quodlibet/library/file.py:604 quodlibet/qltk/information.py:243
 #: quodlibet/qltk/prefs.py:779 quodlibet/util/library.py:120
 msgid "Library"
 msgstr "நூலகம்"
@@ -5181,12 +5197,12 @@ msgstr "நூலகக் கோப்புகளை நகர்த்தவ�
 msgid "Removing library files"
 msgstr "நூலகக் கோப்புகளை அகற்றுதல்"
 
-#: quodlibet/library/file.py:591
+#: quodlibet/library/file.py:603
 #, python-format
 msgid "Adding watches for %s"
 msgstr "%s கடிகாரங்களைச் சேர்ப்பது"
 
-#: quodlibet/library/playlist.py:79
+#: quodlibet/library/playlist.py:80
 #, python-format
 msgid ""
 "No library songs found in legacy playlist %(filename)r (of size %(size).1f "
@@ -5195,11 +5211,11 @@ msgstr ""
 "லெகசி பிளேலிச்ட் %(filename)r (அளவு %(size).1f இல் கேபி) நூலகப் பாடல்கள் எதுவும் "
 "காணப்படவில்லை."
 
-#: quodlibet/library/playlist.py:85
+#: quodlibet/library/playlist.py:86
 msgid "Have you changed library root dir(s), but not this playlist?"
 msgstr "நீங்கள் நூலக ரூட் டிர் (களை) மாற்றியிருக்கிறீர்களா, ஆனால் இந்த பிளேலிச்ட் அல்லவா?"
 
-#: quodlibet/library/playlist.py:104
+#: quodlibet/library/playlist.py:105
 #, python-format
 msgid "%d playlist failed to convert"
 msgid_plural "%d playlists failed to convert"
@@ -7639,11 +7655,11 @@ msgstr ""
 msgid "Empty Playlist"
 msgstr "வெற்று பிளேலிச்ட்"
 
-#: quodlibet/util/collection.py:442
+#: quodlibet/util/collection.py:449
 msgid "Playlists must have a name"
 msgstr "பிளேலிச்ட்களுக்கு ஒரு பெயர் இருக்க வேண்டும்"
 
-#: quodlibet/util/collection.py:656
+#: quodlibet/util/collection.py:671
 #, python-format
 msgid "A playlist named %(name)s already exists at %(path)s"
 msgstr "%(name)sற பெயரில் ஒரு பிளேலிச்ட் ஏற்கனவே %(path)s உள்ளது"

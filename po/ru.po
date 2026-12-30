@@ -65,7 +65,7 @@ msgid "Sort _by…"
 msgstr "Сортировать _по…"
 
 #: quodlibet/browsers/albums/main.py:263 quodlibet/browsers/paned/prefs.py:205
-#: quodlibet/browsers/playlists/main.py:796 quodlibet/qltk/exfalsowindow.py:113
+#: quodlibet/browsers/playlists/main.py:815 quodlibet/qltk/exfalsowindow.py:113
 #: quodlibet/qltk/pluginwin.py:359 quodlibet/qltk/quodlibetwindow.py:970
 msgid "_Preferences"
 msgstr "_Настройки"
@@ -149,7 +149,7 @@ msgstr "При быстром поиске _искать также исполн
 #: quodlibet/browsers/albums/prefs.py:79
 #: quodlibet/browsers/covergrid/prefs.py:117
 #: quodlibet/browsers/playlists/prefs.py:65
-#: quodlibet/ext/songsmenu/cover_download.py:337
+#: quodlibet/ext/songsmenu/cover_download.py:335
 msgid "Options"
 msgstr "Параметры"
 
@@ -178,7 +178,7 @@ msgstr "Обозреватель фонотеки"
 #: quodlibet/browsers/_base.py:269 quodlibet/ext/songsmenu/console.py:46
 #: quodlibet/ext/songsmenu/refresh.py:30 quodlibet/qltk/exfalsowindow.py:254
 #: quodlibet/qltk/information.py:520 quodlibet/qltk/maskedbox.py:66
-#: quodlibet/util/collection.py:560
+#: quodlibet/util/collection.py:575
 #, python-format
 msgid "%d song"
 msgid_plural "%d songs"
@@ -215,7 +215,7 @@ msgstr "Несколько значений %s"
 msgid "_Custom"
 msgstr "Св_ои"
 
-#: quodlibet/browsers/collection/prefs.py:88 quodlibet/browsers/iradio.py:377
+#: quodlibet/browsers/collection/prefs.py:88 quodlibet/browsers/iradio.py:380
 #: quodlibet/browsers/paned/prefs.py:121
 #: quodlibet/browsers/playlists/menu.py:88 quodlibet/browsers/podcasts.py:258
 #: quodlibet/qltk/bookmarks.py:79 quodlibet/qltk/cbes.py:56
@@ -228,7 +228,7 @@ msgstr "_Добавить"
 #: quodlibet/browsers/collection/prefs.py:92
 #: quodlibet/browsers/paned/prefs.py:125
 #: quodlibet/browsers/playlists/menu.py:89
-#: quodlibet/ext/playlist/remove_duplicates.py:67
+#: quodlibet/ext/playlist/remove_duplicates.py:64
 #: quodlibet/qltk/bookmarks.py:116 quodlibet/qltk/bookmarks.py:146
 #: quodlibet/qltk/cbes.py:84 quodlibet/qltk/cbes.py:91
 #: quodlibet/qltk/data_editors.py:79 quodlibet/qltk/data_editors.py:93
@@ -268,7 +268,7 @@ msgstr "_Применить"
 #: quodlibet/ext/events/synchronize_to_device.py:437
 #: quodlibet/ext/playlist/export_to_folder.py:40
 #: quodlibet/ext/playlist/export_to_sonos.py:95
-#: quodlibet/ext/playlist/remove_duplicates.py:66
+#: quodlibet/ext/playlist/remove_duplicates.py:63
 #: quodlibet/ext/_shared/squeezebox/util.py:19
 #: quodlibet/ext/songsmenu/brainz/widgets.py:361
 #: quodlibet/ext/songsmenu/editplaycount.py:48
@@ -351,218 +351,218 @@ msgstr ""
 "или плейлисты. Не удалось загрузить следующие станции:\n"
 "%s"
 
-#: quodlibet/browsers/iradio.py:230 quodlibet/browsers/iradio.py:273
-#: quodlibet/browsers/iradio.py:515
+#: quodlibet/browsers/iradio.py:233 quodlibet/browsers/iradio.py:276
+#: quodlibet/browsers/iradio.py:518
 msgid "Internet Radio"
 msgstr "Интернет-радио"
 
-#: quodlibet/browsers/iradio.py:230
+#: quodlibet/browsers/iradio.py:233
 msgid "Add stations"
 msgstr "Добавить станцию"
 
-#: quodlibet/browsers/iradio.py:273
+#: quodlibet/browsers/iradio.py:276
 msgid "Downloading station list"
 msgstr "Загрузка списка станций"
 
-#: quodlibet/browsers/iradio.py:375
+#: quodlibet/browsers/iradio.py:378
 msgid "New Station"
 msgstr "Новая станция"
 
-#: quodlibet/browsers/iradio.py:376
+#: quodlibet/browsers/iradio.py:379
 msgid "Enter the location of an Internet radio station:"
 msgstr "Введите адрес интернет-радиостанции:"
 
-#: quodlibet/browsers/iradio.py:397
+#: quodlibet/browsers/iradio.py:400
 msgid "Electronic"
 msgstr "Электронная"
 
-#: quodlibet/browsers/iradio.py:401
+#: quodlibet/browsers/iradio.py:404
 msgid "Hip Hop / Rap"
 msgstr "Хип-хоп / рэп"
 
-#: quodlibet/browsers/iradio.py:402
+#: quodlibet/browsers/iradio.py:405
 msgid "Oldies"
 msgstr "Ретро"
 
-#: quodlibet/browsers/iradio.py:403
+#: quodlibet/browsers/iradio.py:406
 msgid "R&B"
 msgstr "Ритм-н-блюз"
 
-#: quodlibet/browsers/iradio.py:404
+#: quodlibet/browsers/iradio.py:407
 msgid "Japanese"
 msgstr "Японская"
 
-#: quodlibet/browsers/iradio.py:405
+#: quodlibet/browsers/iradio.py:408
 msgid "Indian"
 msgstr "Индийская"
 
-#: quodlibet/browsers/iradio.py:407
+#: quodlibet/browsers/iradio.py:410
 msgid "Religious"
 msgstr "Религиозная"
 
-#: quodlibet/browsers/iradio.py:410
+#: quodlibet/browsers/iradio.py:413
 msgid "Charts"
 msgstr "Чарты"
 
-#: quodlibet/browsers/iradio.py:411
+#: quodlibet/browsers/iradio.py:414
 msgid "Turkish"
 msgstr "Турецкий"
 
-#: quodlibet/browsers/iradio.py:412
+#: quodlibet/browsers/iradio.py:415
 msgid "Reggae / Dancehall"
 msgstr "Регги / дэнсхолл"
 
-#: quodlibet/browsers/iradio.py:413
+#: quodlibet/browsers/iradio.py:416
 msgid "Latin"
 msgstr "Латинская"
 
-#: quodlibet/browsers/iradio.py:414
+#: quodlibet/browsers/iradio.py:417
 msgid "College Radio"
 msgstr "Радио колледжа"
 
-#: quodlibet/browsers/iradio.py:415
+#: quodlibet/browsers/iradio.py:418
 msgid "Talk / News"
 msgstr "Разговоры / новости"
 
-#: quodlibet/browsers/iradio.py:416
+#: quodlibet/browsers/iradio.py:419
 msgid "Ambient"
 msgstr "Эмбиент"
 
-#: quodlibet/browsers/iradio.py:417
+#: quodlibet/browsers/iradio.py:420
 msgid "Jazz"
 msgstr "Джаз"
 
-#: quodlibet/browsers/iradio.py:418 quodlibet/ext/events/equalizer.py:139
+#: quodlibet/browsers/iradio.py:421 quodlibet/ext/events/equalizer.py:139
 msgid "Classical"
 msgstr "Классическая"
 
-#: quodlibet/browsers/iradio.py:419 quodlibet/ext/events/equalizer.py:227
+#: quodlibet/browsers/iradio.py:422 quodlibet/ext/events/equalizer.py:227
 msgid "Pop"
 msgstr "Поп"
 
-#: quodlibet/browsers/iradio.py:420
+#: quodlibet/browsers/iradio.py:423
 msgid "Alternative"
 msgstr "Альтернативная"
 
-#: quodlibet/browsers/iradio.py:421
+#: quodlibet/browsers/iradio.py:424
 msgid "Metal"
 msgstr "Металл"
 
-#: quodlibet/browsers/iradio.py:422
+#: quodlibet/browsers/iradio.py:425
 msgid "Country"
 msgstr "Кантри"
 
-#: quodlibet/browsers/iradio.py:423
+#: quodlibet/browsers/iradio.py:426
 msgid "News"
 msgstr "Новости"
 
-#: quodlibet/browsers/iradio.py:424
+#: quodlibet/browsers/iradio.py:427
 msgid "Schlager"
 msgstr "Шлягер"
 
-#: quodlibet/browsers/iradio.py:425
+#: quodlibet/browsers/iradio.py:428
 msgid "Funk"
 msgstr "Фанк"
 
-#: quodlibet/browsers/iradio.py:426
+#: quodlibet/browsers/iradio.py:429
 msgid "Indie"
 msgstr "Инди"
 
-#: quodlibet/browsers/iradio.py:427
+#: quodlibet/browsers/iradio.py:430
 msgid "Blues"
 msgstr "Блюз"
 
-#: quodlibet/browsers/iradio.py:428
+#: quodlibet/browsers/iradio.py:431
 msgid "Soul"
 msgstr "Соул"
 
-#: quodlibet/browsers/iradio.py:429
+#: quodlibet/browsers/iradio.py:432
 msgid "Lounge"
 msgstr "Лаунж"
 
-#: quodlibet/browsers/iradio.py:430
+#: quodlibet/browsers/iradio.py:433
 msgid "Punk"
 msgstr "Панк"
 
-#: quodlibet/browsers/iradio.py:431
+#: quodlibet/browsers/iradio.py:434
 msgid "Reggaeton"
 msgstr "Реггетон"
 
-#: quodlibet/browsers/iradio.py:432
+#: quodlibet/browsers/iradio.py:435
 msgid "Slavic"
 msgstr "Славянская"
 
-#: quodlibet/browsers/iradio.py:433
+#: quodlibet/browsers/iradio.py:436
 msgid "Greek"
 msgstr "Греческая"
 
-#: quodlibet/browsers/iradio.py:434
+#: quodlibet/browsers/iradio.py:437
 msgid "Gothic"
 msgstr "Готика"
 
-#: quodlibet/browsers/iradio.py:435 quodlibet/ext/events/equalizer.py:95
+#: quodlibet/browsers/iradio.py:438 quodlibet/ext/events/equalizer.py:95
 msgid "Rock"
 msgstr "Рок"
 
-#: quodlibet/browsers/iradio.py:493
+#: quodlibet/browsers/iradio.py:496
 msgid "Would you like to load a list of popular radio stations?"
 msgstr "Хотите загрузить список популярных радиостанций?"
 
-#: quodlibet/browsers/iradio.py:500
+#: quodlibet/browsers/iradio.py:503
 msgid "_Load Stations"
 msgstr "_Загрузить станции"
 
-#: quodlibet/browsers/iradio.py:516
+#: quodlibet/browsers/iradio.py:519
 msgid "_Internet Radio"
 msgstr "_Интернет-радио"
 
-#: quodlibet/browsers/iradio.py:606
+#: quodlibet/browsers/iradio.py:609
 msgid "All Stations"
 msgstr "Все станции"
 
 #. Translators: Favorite radio stations
-#: quodlibet/browsers/iradio.py:609 quodlibet/browsers/soundcloud/main.py:77
+#: quodlibet/browsers/iradio.py:612 quodlibet/browsers/soundcloud/main.py:77
 msgid "Favorites"
 msgstr "Избранное"
 
-#: quodlibet/browsers/iradio.py:616
+#: quodlibet/browsers/iradio.py:619
 msgid "No Category"
 msgstr "Без категории"
 
-#: quodlibet/browsers/iradio.py:672
+#: quodlibet/browsers/iradio.py:675
 msgid "_Add Station…"
 msgstr "_Новая станция…"
 
-#: quodlibet/browsers/iradio.py:674
+#: quodlibet/browsers/iradio.py:677
 msgid "_Update Stations"
 msgstr "_Обновить станции"
 
-#: quodlibet/browsers/iradio.py:860
+#: quodlibet/browsers/iradio.py:863
 msgid "No stations found"
 msgstr "Станции не найдены"
 
-#: quodlibet/browsers/iradio.py:861
+#: quodlibet/browsers/iradio.py:864
 #, python-format
 msgid "No Internet radio stations were found at %s."
 msgstr "По адресу %s интернет-радиостанций не найдено."
 
-#: quodlibet/browsers/iradio.py:874
+#: quodlibet/browsers/iradio.py:877
 msgid "Nothing to add"
 msgstr "Добавить нечего"
 
-#: quodlibet/browsers/iradio.py:875
+#: quodlibet/browsers/iradio.py:878
 msgid "All stations listed are already in your library."
 msgstr "Все перечисленные станции уже в вашей фонотеке."
 
-#: quodlibet/browsers/iradio.py:898
+#: quodlibet/browsers/iradio.py:901
 msgid "Add to Favorites"
 msgstr "Добавить в избранное"
 
-#: quodlibet/browsers/iradio.py:902
+#: quodlibet/browsers/iradio.py:905
 msgid "Remove from Favorites"
 msgstr "Удалить из избранного"
 
-#: quodlibet/browsers/iradio.py:1007
+#: quodlibet/browsers/iradio.py:1010
 #, python-format
 msgid "%(count)d station"
 msgid_plural "%(count)d stations"
@@ -598,7 +598,7 @@ msgid "All"
 msgstr "Все"
 
 #: quodlibet/browsers/paned/prefs.py:41
-#: quodlibet/ext/songsmenu/cover_download.py:166
+#: quodlibet/ext/songsmenu/cover_download.py:170
 msgid "Small"
 msgstr "Маленький"
 
@@ -635,37 +635,37 @@ msgstr "Содержимое столбца"
 msgid "Equal pane width"
 msgstr "Равная ширина панелей"
 
-#: quodlibet/browsers/playlists/main.py:55
+#: quodlibet/browsers/playlists/main.py:56
 #: quodlibet/browsers/playlists/main.py:694 quodlibet/qltk/pluginwin.py:37
 msgid "Playlists"
 msgstr "Плейлисты"
 
-#: quodlibet/browsers/playlists/main.py:56
+#: quodlibet/browsers/playlists/main.py:57
 msgid "_Playlists"
 msgstr "П_лейлисты"
 
-#: quodlibet/browsers/playlists/main.py:235
+#: quodlibet/browsers/playlists/main.py:236
 msgid "_Remove from Playlist"
 msgstr "Удалить из плейли_ста"
 
-#: quodlibet/browsers/playlists/main.py:277 quodlibet/qltk/data_editors.py:95
+#: quodlibet/browsers/playlists/main.py:278 quodlibet/qltk/data_editors.py:95
 msgid "_New"
 msgstr "_Новый"
 
-#: quodlibet/browsers/playlists/main.py:279
+#: quodlibet/browsers/playlists/main.py:280
 msgid "_Import…"
 msgstr "_Импорт…"
 
-#: quodlibet/browsers/playlists/main.py:521
+#: quodlibet/browsers/playlists/main.py:522
 msgid "Unable to import playlist"
 msgstr "Не удалось импортировать плейлист"
 
-#: quodlibet/browsers/playlists/main.py:523
+#: quodlibet/browsers/playlists/main.py:524
 msgid "Quod Libet can only import playlists in the M3U/M3U8 and PLS formats."
 msgstr ""
 "Quod Libet может импортировать плейлисты только в форматах M3U/M3U8 и PLS."
 
-#: quodlibet/browsers/playlists/main.py:567
+#: quodlibet/browsers/playlists/main.py:568
 #: quodlibet/browsers/playlists/util.py:42 quodlibet/browsers/podcasts.py:510
 #: quodlibet/qltk/delete.py:147 quodlibet/qltk/filesel.py:254
 #: quodlibet/qltk/lyrics.py:36 quodlibet/qltk/maskedbox.py:28
@@ -673,7 +673,7 @@ msgstr ""
 msgid "_Delete"
 msgstr "_Удалить"
 
-#: quodlibet/browsers/playlists/main.py:574
+#: quodlibet/browsers/playlists/main.py:575
 msgid "_Rename"
 msgstr "_Переименовать"
 
@@ -754,20 +754,36 @@ msgstr[2] "Дополнить «{pl_name}» ещё {num} треками?"
 msgid "_Add Tracks"
 msgstr "_Добавить треки"
 
-#: quodlibet/browsers/playlists/util.py:75
-#: quodlibet/browsers/playlists/util.py:165 quodlibet/util/collection.py:617
+#: quodlibet/browsers/playlists/util.py:74
+#, python-format
+msgid "Change the order of the playlist '%s'?"
+msgstr ""
+
+#: quodlibet/browsers/playlists/util.py:76
+msgid ""
+"The song list is sorted by a column. Dropping songs here will reorder the "
+"playlist permanently."
+msgstr ""
+
+#: quodlibet/browsers/playlists/util.py:80
+#, fuzzy
+msgid "_Save Order"
+msgstr "_По порядку"
+
+#: quodlibet/browsers/playlists/util.py:89
+#: quodlibet/browsers/playlists/util.py:179 quodlibet/util/collection.py:632
 msgid "New Playlist"
 msgstr "Новый плейлист"
 
-#: quodlibet/browsers/playlists/util.py:76
+#: quodlibet/browsers/playlists/util.py:90
 msgid "Enter a name for the new playlist:"
 msgstr "Введите название нового плейлиста:"
 
-#: quodlibet/browsers/playlists/util.py:77
+#: quodlibet/browsers/playlists/util.py:91
 msgid "_Create"
 msgstr "_Создать"
 
-#: quodlibet/browsers/playlists/util.py:113
+#: quodlibet/browsers/playlists/util.py:127
 #, python-format
 msgid ""
 "Importing playlist.\n"
@@ -1821,7 +1837,7 @@ msgstr "Имя предустановки для сохранения:"
 #: quodlibet/ext/playlist/export_to_squeezebox.py:90
 #: quodlibet/ext/songsmenu/albumart.py:223
 #: quodlibet/ext/songsmenu/brainz/widgets.py:362
-#: quodlibet/ext/songsmenu/cover_download.py:418
+#: quodlibet/ext/songsmenu/cover_download.py:416
 #: quodlibet/ext/songsmenu/fingerprint/search.py:278
 #: quodlibet/ext/songsmenu/html.py:73 quodlibet/ext/songsmenu/lastfmsync.py:209
 #: quodlibet/ext/songsmenu/playlist.py:56
@@ -2151,7 +2167,7 @@ msgstr "_Пароль:"
 
 #: quodlibet/ext/events/musicbrainzsync.py:116
 #: quodlibet/ext/events/qlscrobbler.py:575
-#: quodlibet/ext/songsmenu/lastfmsync.py:299
+#: quodlibet/ext/songsmenu/lastfmsync.py:300
 #: quodlibet/ext/events/listenbrainz/__init__.py:488
 msgid "Account"
 msgstr "Аккаунт"
@@ -3564,15 +3580,15 @@ msgstr "Имя плейлиста (перезапишет существующи
 msgid "Export to Squeezebox playlist"
 msgstr "Экспорт в плейлист Squeezebox"
 
-#: quodlibet/ext/playlist/remove_duplicates.py:20
+#: quodlibet/ext/playlist/remove_duplicates.py:19
 msgid "Remove Playlist Duplicates"
 msgstr "Удаление дубликатов"
 
-#: quodlibet/ext/playlist/remove_duplicates.py:21
+#: quodlibet/ext/playlist/remove_duplicates.py:20
 msgid "Removes duplicate entries in a playlist."
 msgstr "Удаляет дубликаты записей из плейлиста."
 
-#: quodlibet/ext/playlist/remove_duplicates.py:51
+#: quodlibet/ext/playlist/remove_duplicates.py:48
 #, python-format
 msgid "Are you sure you want to remove %d duplicate song?"
 msgid_plural "Are you sure you want to remove %d duplicate songs?"
@@ -3580,7 +3596,7 @@ msgstr[0] "Удалить %d повтор?"
 msgstr[1] "Удалить %d повтора?"
 msgstr[2] "Удалить %d повторов?"
 
-#: quodlibet/ext/playlist/remove_duplicates.py:58
+#: quodlibet/ext/playlist/remove_duplicates.py:55
 #, python-format
 msgid "The duplicate songs will be removed from the playlist '%s'."
 msgstr "Из плейлиста '%s' будут удалены все дубли треков."
@@ -4188,40 +4204,40 @@ msgstr ""
 "Загружает высококачественные обложки альбомов с помощью плагинов обложек "
 "Quad Libet."
 
-#: quodlibet/ext/songsmenu/cover_download.py:167
+#: quodlibet/ext/songsmenu/cover_download.py:171
 msgid "Classic"
 msgstr "Обычные"
 
-#: quodlibet/ext/songsmenu/cover_download.py:168
+#: quodlibet/ext/songsmenu/cover_download.py:172
 msgid "Large"
 msgstr "Большие"
 
-#: quodlibet/ext/songsmenu/cover_download.py:169
+#: quodlibet/ext/songsmenu/cover_download.py:173
 msgid "HD"
 msgstr "HD"
 
-#: quodlibet/ext/songsmenu/cover_download.py:170
+#: quodlibet/ext/songsmenu/cover_download.py:174
 msgid "Full HD"
 msgstr "Full HD"
 
-#: quodlibet/ext/songsmenu/cover_download.py:171
+#: quodlibet/ext/songsmenu/cover_download.py:175
 msgid "WQXGA"
 msgstr "WQXGA"
 
-#: quodlibet/ext/songsmenu/cover_download.py:172
+#: quodlibet/ext/songsmenu/cover_download.py:176
 msgid "4K UHD"
 msgstr "4K UHD"
 
-#: quodlibet/ext/songsmenu/cover_download.py:184
+#: quodlibet/ext/songsmenu/cover_download.py:188
 msgid "Cover Art Download"
 msgstr "Загрузка обложек"
 
-#: quodlibet/ext/songsmenu/cover_download.py:248
+#: quodlibet/ext/songsmenu/cover_download.py:246
 #, python-format
 msgid "Loading %(source)s - %(dimensions)s…"
 msgstr "Загрузка %(source)s – %(dimensions)s…"
 
-#: quodlibet/ext/songsmenu/cover_download.py:316
+#: quodlibet/ext/songsmenu/cover_download.py:314
 #, python-format
 msgid ""
 "Nothing found for albums:\n"
@@ -4236,24 +4252,24 @@ msgstr ""
 "Используемые поставщики:\n"
 "%(providers)s"
 
-#: quodlibet/ext/songsmenu/cover_download.py:324
+#: quodlibet/ext/songsmenu/cover_download.py:322
 msgid "No covers found"
 msgstr "Обложки не найдены"
 
-#: quodlibet/ext/songsmenu/cover_download.py:350
+#: quodlibet/ext/songsmenu/cover_download.py:348
 #, python-format
 msgid "%(size)d ✕ %(size)d px"
 msgstr "%(size)d ✕ %(size)d пикс"
 
-#: quodlibet/ext/songsmenu/cover_download.py:363
+#: quodlibet/ext/songsmenu/cover_download.py:361
 msgid "Preview size"
 msgstr "Размер предпросмотра"
 
-#: quodlibet/ext/songsmenu/cover_download.py:372
+#: quodlibet/ext/songsmenu/cover_download.py:370
 msgid "Save destination"
 msgstr "Сохранить расположение"
 
-#: quodlibet/ext/songsmenu/cover_download.py:404
+#: quodlibet/ext/songsmenu/cover_download.py:402
 msgid ""
 "If not already a JPEG, convert the image to a high-quality JPEG of the same "
 "size"
@@ -4261,7 +4277,7 @@ msgstr ""
 "Если это не JPEG, конвертирует изображение в высококачественный JPEG того же "
 "размера"
 
-#: quodlibet/ext/songsmenu/cover_download.py:408
+#: quodlibet/ext/songsmenu/cover_download.py:406
 msgid "Save as JPEG"
 msgstr "Сохранить в JPEG"
 
@@ -4930,7 +4946,7 @@ msgstr "Синхронизация с Last.fm"
 msgid "Updates your library's statistics from your Last.fm profile."
 msgstr "Дополняет статистику фонотеки данными из профиля на Last.fm."
 
-#: quodlibet/ext/songsmenu/lastfmsync.py:288
+#: quodlibet/ext/songsmenu/lastfmsync.py:289
 msgid "_Username:"
 msgstr "_Имя пользователя:"
 
@@ -5167,7 +5183,7 @@ msgstr "Тег «%s» отсутствует."
 #: quodlibet/library/file.py:155 quodlibet/library/file.py:165
 #: quodlibet/library/file.py:228 quodlibet/library/file.py:247
 #: quodlibet/library/file.py:355 quodlibet/library/file.py:419
-#: quodlibet/library/file.py:592 quodlibet/qltk/information.py:243
+#: quodlibet/library/file.py:604 quodlibet/qltk/information.py:243
 #: quodlibet/qltk/prefs.py:779 quodlibet/util/library.py:120
 msgid "Library"
 msgstr "Фонотека"
@@ -5197,12 +5213,12 @@ msgstr "Перемещение файлов фонотеки"
 msgid "Removing library files"
 msgstr "Удаление файлов фонотеки"
 
-#: quodlibet/library/file.py:591
+#: quodlibet/library/file.py:603
 #, python-format
 msgid "Adding watches for %s"
 msgstr "Добавление наблюдения за %s"
 
-#: quodlibet/library/playlist.py:79
+#: quodlibet/library/playlist.py:80
 #, python-format
 msgid ""
 "No library songs found in legacy playlist %(filename)r (of size %(size).1f "
@@ -5211,11 +5227,11 @@ msgstr ""
 "В унаследованном плейлисте %(filename)r (размером %(size).1f КБ) не найдены "
 "песни из фонотеки."
 
-#: quodlibet/library/playlist.py:85
+#: quodlibet/library/playlist.py:86
 msgid "Have you changed library root dir(s), but not this playlist?"
 msgstr "Вы меняли корневой каталог(и) фонотеки, но не этот плейлист?"
 
-#: quodlibet/library/playlist.py:104
+#: quodlibet/library/playlist.py:105
 #, python-format
 msgid "%d playlist failed to convert"
 msgid_plural "%d playlists failed to convert"
@@ -7679,11 +7695,11 @@ msgstr ""
 msgid "Empty Playlist"
 msgstr "Пустой плейлист"
 
-#: quodlibet/util/collection.py:442
+#: quodlibet/util/collection.py:449
 msgid "Playlists must have a name"
 msgstr "Плейлисты должны иметь имя"
 
-#: quodlibet/util/collection.py:656
+#: quodlibet/util/collection.py:671
 #, python-format
 msgid "A playlist named %(name)s already exists at %(path)s"
 msgstr "Плейлист с названием %(name)s уже существует в %(path)s"
