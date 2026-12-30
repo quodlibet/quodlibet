@@ -137,7 +137,9 @@ Tests
 - Set any config a test depends on in the test, and assert on concrete expected values.
 - Reuse existing fixtures and helpers in `tests/helper.py` before writing new ones;
   don't over-mock.
-- Give test helpers a short docstring, and keep assertions in the tests themselves.
+- Keep assertions in the tests, not in helpers.
+  Give a helper a short docstring only where good naming isn't enough.
+- Add an assertion message only where the failure would be hard to understand without one.
 - Don't sleep for a fixed time: use `wait_until()` from `tests/helper.py`.
 - Don't loosen existing assertions or tolerances to make a test pass
   without explaining why in the PR.
