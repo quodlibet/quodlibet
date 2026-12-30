@@ -5,7 +5,6 @@
 # the Free Software Foundation; either version 2 of the License, or
 # (at your option) any later version.
 
-from quodlibet.formats import AudioFile
 from quodlibet import print_d, ngettext, _
 
 from quodlibet import qltk
@@ -25,11 +24,9 @@ class RemoveDuplicates(PlaylistPlugin):
         return len(playlists) == 1 and playlists[0].has_duplicates
 
     def plugin_playlist(self, playlist):
-        songs = filter(lambda s: isinstance(s, AudioFile), playlist.songs)
-
         unique = set()
         dupes = []
-        for s in songs:
+        for s in playlist.songs:
             if s in unique:
                 dupes.append(s)
             else:

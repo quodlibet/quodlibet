@@ -165,7 +165,7 @@ class PlaylistLibrary(Library[str, Playlist]):
                 pl.write()
             self.changed(changed)
 
-    def recreate(self, playlist: Playlist, songs: Iterable[AudioFile]):
+    def recreate(self, playlist: Playlist, songs: Iterable[AudioFile | str]):
         """Keep a playlist but entirely replace its contents
         This is useful for applying new external sorting etc"""
         playlist._list.clear()
