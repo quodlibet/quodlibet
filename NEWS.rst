@@ -70,6 +70,7 @@ Tags, lyrics and covers
  * Add the ``work`` tag :pr:`4967` (:user:`Zweifelsen`)
  * MP4: read and write lyrics :pr:`5001` (:user:`swifty5678`)
  * Don't allow saving a cover before it has loaded :pr:`5022` (:user:`jebinj22`)
+ * Tag editor: suggest values even if *Search after typing* is off :pr:`5046` (:user:`Nick Boultbee <declension>`)
 
 Player and interface
  * Rework the information and song properties dialogs :pr:`4712` (:user:`Nick Boultbee <declension>`).
@@ -109,7 +110,8 @@ macOS
  * Support SSL in the bundled Python, for plugins :pr:`4649` (:user:`jdykstra`)
  * Fix control-click :pr:`4718` (:user:`jdykstra`)
  * Fix an error when the Dock menu isn't available :pr:`4762` (:user:`umikosystems`)
- * Fix media keys, and show the playing song in the system controls :pr:`4899` (:user:`jost-s`)
+ * Fix media keys, and show the playing song in the system controls :pr:`4899` (:user:`jost-s`),
+   :pr:`5036` (:user:`Nick Boultbee <declension>`)
 
 Windows
  * Mute and unmute instantly when using ``directsoundsink`` :pr:`4856` (:user:`Christoph Reiter <lazka>`)
