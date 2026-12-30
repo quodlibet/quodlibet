@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: Quod Libet 0.24\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2021-04-25 11:38+0100\n"
-"PO-Revision-Date: 2026-12-01 15:51+0000\n"
+"PO-Revision-Date: 2026-12-30 12:35+0000\n"
 "Last-Translator: 麋麓 BigELK176 <BigELK176@gmail.com>\n"
 "Language-Team: Chinese (Traditional Han script) <https://hosted.weblate.org/"
 "projects/quodlibet/quodlibet/zh_Hant/>\n"
@@ -17,7 +17,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
-"X-Generator: Weblate 2026.12.dev0\n"
+"X-Generator: Weblate 2027.1.0.dev0\n"
 
 #: quodlibet/browsers/albums/main.py:222
 msgid "_Title"
@@ -695,11 +695,11 @@ msgstr "播放清單瀏覽偏好設定"
 
 #: quodlibet/browsers/playlists/prefs.py:58
 msgid "Sort playlists in _descending order"
-msgstr ""
+msgstr "排序播放清單．降冪(_D)"
 
 #: quodlibet/browsers/playlists/prefs.py:62
 msgid "Also applies to the playlists menu of songs"
-msgstr ""
+msgstr "也套用至歌曲的播放清單選單"
 
 #: quodlibet/browsers/playlists/prefs.py:67
 msgid "Playlist display"
@@ -729,18 +729,17 @@ msgstr "添加曲目(_A)"
 #: quodlibet/browsers/playlists/util.py:74
 #, python-format
 msgid "Change the order of the playlist '%s'?"
-msgstr ""
+msgstr "變更播放清單 '%s' 的順序？"
 
 #: quodlibet/browsers/playlists/util.py:76
 msgid ""
 "The song list is sorted by a column. Dropping songs here will reorder the "
 "playlist permanently."
-msgstr ""
+msgstr "歌曲清單依照某個欄位排序。在此拖放歌曲將永久地重新排序播放清單。"
 
 #: quodlibet/browsers/playlists/util.py:80
-#, fuzzy
 msgid "_Save Order"
-msgstr "順序(_I)"
+msgstr "儲存順序(_S)"
 
 #: quodlibet/browsers/playlists/util.py:89
 #: quodlibet/browsers/playlists/util.py:179 quodlibet/util/collection.py:632
@@ -1140,13 +1139,12 @@ msgid "pattern"
 msgstr "型式"
 
 #: quodlibet/cli.py:187
-#, fuzzy
 msgid "Set paned browser panes"
-msgstr "開啟新的瀏覽"
+msgstr "設定分割畫面瀏覽器板面"
 
 #: quodlibet/cli.py:187
 msgid "set-panes"
-msgstr ""
+msgstr "設定板面"
 
 #: quodlibet/cli.py:251
 #, python-format
@@ -6726,9 +6724,8 @@ msgid "_Jump to Playing Song"
 msgstr "跳到播放中的曲目(_J)"
 
 #: quodlibet/qltk/quodlibetwindow.py:929
-#, fuzzy
 msgid "Browse to Playing _Song"
-msgstr "跳到播放中的曲目(_J)"
+msgstr "瀏覽至進行播放曲目(_S)"
 
 #: quodlibet/qltk/quodlibetwindow.py:936
 msgid "_File"
@@ -7732,7 +7729,7 @@ msgstr "網站"
 #. Translators: a musical work, e.g. a symphony or an opera
 #: quodlibet/util/tags.py:111
 msgid "work"
-msgstr ""
+msgstr "作品"
 
 #: quodlibet/util/tags.py:112
 msgid "album artist"
