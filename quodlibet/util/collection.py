@@ -706,11 +706,12 @@ class XSPFBackedPlaylist(FileBackedPlaylist):
     _date: str | None = None
     """The `<date>` of the last persisted version, i.e. the last real change"""
 
-    _details: dict[str, dict[str, Any]]
-    """The last known track details by path, to keep for songs that go missing"""
+    _track_fields: dict[str, dict[str, Any]]
+    """The `<track>` fields (title, album etc) last read or saved for each path.
+    A missing song is only a path, so its fields are saved again from here."""
 
     def __init__(self, *args, **kwargs):
-        self._details = {}
+        self._track_fields = {}
         super().__init__(*args, **kwargs)
 
     @classmethod
@@ -771,8 +772,8 @@ class XSPFBackedPlaylist(FileBackedPlaylist):
                 except ValueError:
                     pass
                 # Ignore any namespaces
-                details = {el.tag.rpartition("}")[2]: el.text for el in node}
-                self._details[path] = details
+                fields = {el.tag.rpartition("}")[2]: el.text for el in node}
+                self._track_fields[path] = fields
                 if path in library:
                     self._list.append(library[path])
                 elif library and library.masked(path):
@@ -833,7 +834,7 @@ class XSPFBackedPlaylist(FileBackedPlaylist):
         track_list.text = "\n"
         for song in self._list:
             if isinstance(song, str):
-                track = {**self._details.get(song, {}), "location": fsn2uri(song)}
+                track = {**self._track_fields.get(song, {}), "location": fsn2uri(song)}
             else:
                 creator = self.CREATOR_PATTERN.format(song)
                 mbid = song("musicbrainz_trackid")
@@ -848,7 +849,7 @@ class XSPFBackedPlaylist(FileBackedPlaylist):
                     "trackNum": song("~#track"),
                     "duration": int(song("~#length") * 1000.0),
                 }
-                self._details[song("~filename")] = track
+                self._track_fields[song("~filename")] = track
             track_list.append(self._element_from("track", track, True))
         playlist = Element("playlist", attrib={"version": "1", "xmlns": XSPF_NS})
         # Be kind to cat, git, editors etc. by leaving a final newline
