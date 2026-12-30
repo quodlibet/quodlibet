@@ -54,7 +54,9 @@ Release Checklist
 New stable branch
 -----------------
 
-You can now use the ``dev-utils/new-branch.sh`` script to help do this.
+* Create the branch: ``git push origin main:refs/heads/quodlibet-x.y``
+* On the default branch, set the next version: ``dev-utils/set-version.py X.Y.Z-pre``
+* ``git commit -am "version bump"``
 
 New stable release
 ------------------
@@ -96,8 +98,6 @@ Then:
 On default branch
 ^^^^^^^^^^^^^^^^^
 
-* Set the next version: ``dev-utils/set-version.py X.Y.Z-pre``
-* ``git commit -m "version bump"``
 * Cherry-pick ``NEWS`` commit
 
 
