@@ -471,8 +471,8 @@ class Playlist(Collection, abc.Iterable, HasKey):
         songs = list(songs)
         changed = False
         for song in songs:
-            # TODO: document the "library.masked" business
-            # Missing files often come back (moved, restored etc), so keep their place
+            # The library "masks" (hides, but remembers) songs on unmounted drives.
+            # Like missing files, these often come back, so keep their place
             masked = self.songs_lib is not None and self.songs_lib.masked(song)
             if masked or (keep_missing and song in self._list and not song.exists()):
                 while True:
