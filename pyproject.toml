@@ -3,7 +3,7 @@ name = "quodlibet"
 description = "A music library, tagger, and player"
 license = { text = "GPL-2.0-or-later" }
 keywords = ["audio", "music", "player", "tags", "gtk"]
-version = "4.8.0-pre"
+version = "5.0.0-pre"
 authors = [
   { name = "Joe Wreschnig" },
   { name = "Michael Urman" },
