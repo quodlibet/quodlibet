@@ -1,5 +1,133 @@
 .. _News:
 
+.. _release-4.8.0:
+
+4.8.0 - TITLE GOES HERE
+-----------------------
+
+ℹ️ A highlight of the changes in 4.8.0 is below.
+For full details,
+see `the 4.8 commit log <https://github.com/quodlibet/quodlibet/compare/release-4.7.1...release-4.8.0>`_.
+
+This is expected to be the last feature release using GTK 3.
+
+Highlights
+ * Playlists are much safer: they keep songs whose files go missing,
+   survive damaged files, and should no longer lose songs or their order while filtered or sorted
+ * Songs moved between library folders keep their ratings, play counts and playlists,
+   if Quod Libet is running and set to watch for changes
+ * Better lyrics support: ``.lrc`` files, MP4 tags, and embedded lyrics in Synchronized Lyrics
+ * Better Wayland, macOS and Windows support
+
+Packaging Changes
+ * Ubuntu 22.04 is no longer supported :pr:`4782` (:user:`Christoph Reiter <lazka>`)
+ * The Discord plugin now needs ``pypresence`` 4.6.1+ :pr:`4778` (:user:`tulser`)
+ * Support Python 3.15 :pr:`4843` :pr:`4845` :pr:`4846` (:user:`luk1337`)
+ * The bundled ``raven`` and ``senf`` have been removed.
+   A small Sentry client and ``quodlibet.fsn`` replace them :pr:`4873` :pr:`4877` (:user:`Christoph Reiter <lazka>`)
+ * Launchers are now defined in ``pyproject.toml`` :pr:`4878` (:user:`Christoph Reiter <lazka>`)
+ * macOS now needs ``pyobjc-framework-mediaplayer`` and ``certifi`` :pr:`4899` :pr:`4905` (:user:`jost-s`)
+
+Playlists
+ * Add an option to sort playlists in descending order :pr:`4978` (:user:`remybruno-94`)
+ * Always save after removing songs :pr:`4996` (:user:`vefose`), :pr:`5011` (:user:`Nick Boultbee <declension>`)
+ * Fix playlists with names ending in a slash :pr:`4998` (:user:`tm-droid`)
+ * Only rewrite playlist files when their contents change :pr:`4976` (:user:`remybruno-94`)
+ * Keep hidden songs when reordering or deleting in a filtered playlist :pr:`5017` (:user:`vefose`)
+ * Keep the playlist's order when deleting from a sorted song list :pr:`5020` (:user:`Nick Boultbee <declension>`)
+ * Update the song list when its playlist changes elsewhere :pr:`4977` (:user:`remybruno-94`)
+ * Ask before dragging songs saves a column-sorted order :pr:`5027` (:user:`Nick Boultbee <declension>`)
+ * Keep songs whose files go missing, e.g. on an unmounted drive :pr:`5026` (:user:`Nick Boultbee <declension>`)
+ * Repair and back up damaged playlist files instead of losing their songs :pr:`5029` (:user:`Nick Boultbee <declension>`)
+
+Library and browsers
+ * Start watching the library only once the UI is ready :pr:`4722` (:user:`Nick Boultbee <declension>`)
+ * Podcasts: fix downloading and its error handling :pr:`4797` (:user:`Stevensonjr`)
+ * Internet Radio: fix the prompt to load stations :pr:`4815` (:user:`Nick Boultbee <declension>`)
+ * Soundcloud: move to the current API, and stream over HLS where possible :pr:`4823` (:user:`Nick Boultbee <declension>`)
+ * Add a ``~#position`` column, for a song's position in the list :pr:`4831` (:user:`bnbliss`)
+ * Album Collection: add a menu for sorting albums :pr:`4955` (:user:`Nick Boultbee <declension>`)
+ * Cover Grid: fix an error when the search is empty and a global filter is set :pr:`4932` (:user:`mvanhorn`)
+ * Cover Grid: don't reload every cover on each search (:user:`Nick Boultbee <declension>`)
+ * Podcasts: send a proper User-Agent when fetching feeds :pr:`4984` (:user:`b4zinga`)
+ * Fix a crash when removing songs that are partly selected :pr:`4999` (:user:`jchambeau`)
+ * Add a *Browse to Playing Song* menu item :pr:`5012` (:user:`Nick Boultbee <declension>`)
+ * Follow songs moved to another watched folder, keeping their ratings, play counts and playlists :pr:`5025` (:user:`Nick Boultbee <declension>`)
+ * Internet Radio: add HLS playlists as a single station :pr:`5028` (:user:`himanshu0699`)
+ * Internet Radio: support playlist links with parameters :pr:`5035` (:user:`Nick Boultbee <declension>`)
+ * Album Collection: restore the search and selected albums on startup :pr:`5041` (:user:`Nick Boultbee <declension>`)
+
+Tags, lyrics and covers
+ * Slightly faster loading of ID3 and Xiph tags :pr:`4695` (:user:`Nick Boultbee <declension>`)
+ * Find ``.lrc`` lyrics files, and add advanced preferences for where to look :pr:`4737` (:user:`Nick Boultbee <declension>`)
+ * Only use the preferred cover filename, if one is forced :pr:`4810` (:user:`Nick Boultbee <declension>`)
+ * Fix names in file renaming error messages :pr:`4926` (:user:`gwymor`)
+ * Fix renaming files after opening the tag editor by keyboard :pr:`4933` (:user:`gevhaz`)
+ * MP4: read capitalised ReplayGain tags :pr:`4935` (:user:`gwymor`)
+ * Clarify which cover art gets embedded :pr:`4979` (:user:`mvanhorn`)
+ * Handle failed cover searches better :pr:`5006` :pr:`5024` (:user:`Nick Boultbee <declension>`)
+ * Support lyrics files saved as UTF-16 :pr:`4997` (:user:`Claniel`)
+ * Add the ``work`` tag :pr:`4967` (:user:`Zweifelsen`)
+ * MP4: read and write lyrics :pr:`5001` (:user:`swifty5678`)
+ * Don't allow saving a cover before it has loaded :pr:`5022` (:user:`jebinj22`)
+
+Player and interface
+ * Rework the information and song properties dialogs :pr:`4712` (:user:`Nick Boultbee <declension>`).
+   Lyrics and bookmarks are now edited under *Edit…* (previously *Edit Tags*)
+ * Remove the old GNOME / MATE media keys support, as MPRIS replaces it :pr:`4770` (:user:`Christoph Reiter <lazka>`)
+ * Fix missing headings in some error and confirmation dialogs (:user:`Nick Boultbee <declension>`)
+ * Fix tooltips staying on screen on some systems :pr:`4870` (:user:`nemethf`)
+ * Don't fail at startup if the Unity launcher library is broken :pr:`4910` (:user:`luk1337`)
+ * Keep the volume and mute state when changing song, e.g. on PipeWire :pr:`4934` (:user:`luk1337`)
+ * Fix keyboard mnemonics on icon buttons :pr:`4981` (:user:`kuldeepsisodiya`)
+ * *Previous* goes to the previous song during the first 3 seconds, not 1.5 :pr:`5003` (:user:`nvmchris`)
+ * Wayland: fix a crash at startup, and enlarged covers locking the window :pr:`5023` (:user:`Nick Boultbee <declension>`)
+
+Plugins
+ * Synchronized Lyrics: fix preferences and special characters in filenames :pr:`4715` (:user:`sctrt`), :pr:`4820` (:user:`Egezenn`)
+ * Handle missing GStreamer plugins better :pr:`4721` (:user:`Nick Boultbee <declension>`)
+ * macOS Status Bar: new plugin, with playback controls in the menu bar :pr:`4763` (:user:`umikosystems`)
+ * Discord Status Message: show progress, and improve the display :pr:`4778` (:user:`tulser`)
+ * Synchronized Lyrics: support embedded lyrics :pr:`4830` (:user:`Nick Boultbee <declension>`)
+ * Tray Icon: support Ayatana indicators :pr:`4862` (:user:`nyuutsu`)
+ * Discord Status Message: handle another connection error :pr:`4855` (:user:`klausman`)
+ * View Lyrics: improve the display and edit button :pr:`4863` (:user:`Nick Boultbee <declension>`)
+ * Queue Only: explain better how to use it :pr:`4875` (:user:`everdred`)
+ * Inhibit Screensaver/Suspend: support KDE Plasma :pr:`4927` (:user:`Am-curious`)
+ * MusicBrainz Lookup: don't delete ``albumartist``, and write it for all releases if enabled :pr:`4902` (:user:`SAY-5`)
+ * MusicBrainz Lookup: cope with releases that have no media listed :pr:`4945` (:user:`lennartschaeffer`)
+ * Don't rewrite files when a plugin only resets internal tags, such as skip counts :pr:`5004` (:user:`glime32`)
+ * Import / Export: ask when the number of albums differs :pr:`4958` (:user:`kayaal34`)
+ * Last.fm Sync: fix syncing with Python 3.13+ :pr:`5021` (:user:`FYI88`)
+
+Command line
+ * Add ``--set-panes``, to change the panes in the Paned Browser :pr:`4851` (:user:`eauchat`)
+ * operon: report a missing text editor reliably :pr:`4960` (:user:`Xeonacid`)
+ * operon: ``set`` accepts ``tag=value`` pairs :pr:`4980` (:user:`CloudCorpRecords`)
+
+macOS
+ * Support SSL in the bundled Python, for plugins :pr:`4649` (:user:`jdykstra`)
+ * Fix control-click :pr:`4718` (:user:`jdykstra`)
+ * Fix an error when the Dock menu isn't available :pr:`4762` (:user:`umikosystems`)
+ * Fix media keys, and show the playing song in the system controls :pr:`4899` (:user:`jost-s`)
+
+Windows
+ * Mute and unmute instantly when using ``directsoundsink`` :pr:`4856` (:user:`Christoph Reiter <lazka>`)
+ * Use ``wasapi2sink`` by default, and add an exclusive mode preference :pr:`4857` (:user:`Christoph Reiter <lazka>`)
+ * Include the modules needed by the Sonos and Discord plugins :pr:`5039` (:user:`Nick Boultbee <declension>`)
+
+Translations
+ * Add Georgian and Lao, and update many others.
+   Thanks to everyone translating on `Weblate <https://hosted.weblate.org/engage/quodlibet/>`_!
+
+Developer
+ * Use standard dependency groups, so uv works too :pr:`4779` (:user:`Christoph Reiter <lazka>`)
+ * Fix the macOS app build :pr:`4880` :pr:`4893` (:user:`jost-s`), :pr:`5007` (:user:`Nick Boultbee <declension>`)
+ * Automate more of the release process :pr:`4905` (:user:`jost-s`), :pr:`4950` :pr:`4956` (:user:`Nick Boultbee <declension>`)
+ * Run fewer needless CI jobs :pr:`4951` :pr:`5009` (:user:`Nick Boultbee <declension>`)
+ * Add ``AGENTS.md``, with our AI contribution policy and project conventions :pr:`5005` (:user:`Nick Boultbee <declension>`)
+
+
 .. _release-4.7.1:
 
 4.7.1 - T-rex in: popular corn
