@@ -769,6 +769,14 @@ class PlaylistsBrowser(Browser, DisplayPatternMixin, InstanceTracker):
                 merged.append(next(remaining))
         return [*merged, *remaining]
 
+    def _can_save_order(self, playlist, songlist) -> bool:
+        """Checks with the user first if the song list is sorted by a column"""
+        if songlist is None or not songlist.is_sorted():
+            return True
+        return confirm_save_sorted_playlist_dialog_invoke(
+            self, playlist, self.Confirmer
+        )
+
     def _restore_order(self, songlist):
         """Puts the songs shown back in the playlist's own order"""
         # Not a new search, as removing the current song breaks playback
@@ -782,13 +790,7 @@ class PlaylistsBrowser(Browser, DisplayPatternMixin, InstanceTracker):
         if iter:
             playlist = model[iter][0]
             songlist = getattr(qltk.get_top_parent(self), "songlist", None)
-            if (
-                songlist is not None
-                and songlist.is_sorted()
-                and not confirm_save_sorted_playlist_dialog_invoke(
-                    self, playlist, self.Confirmer
-                )
-            ):
+            if not self._can_save_order(playlist, songlist):
                 GLib.idle_add(self._restore_order, songlist)
                 return
             merged = self._reorder_shown(playlist, songs)
