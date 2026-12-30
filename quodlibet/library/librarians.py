@@ -166,8 +166,9 @@ class SongLibrarian(Librarian):
         and playlists keep the place of those.
         """
         songs = list(items)
-        self.playlists.remove_songs(songs)
         super().remove(songs)
+        # Last, so a playlist that can't be saved doesn't keep songs in the library
+        self.playlists.remove_songs(songs)
 
     def tag_values(self, tag):
         """Return a set of all values for the given tag."""
