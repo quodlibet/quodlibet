@@ -12,6 +12,7 @@ from quodlibet import config
 from quodlibet.formats import AudioFile
 from quodlibet.library import SongFileLibrary
 from quodlibet.library.playlist import PlaylistLibrary
+from quodlibet.qltk import delete
 from quodlibet.util.collection import XSPF_NS, Playlist, XSPFBackedPlaylist
 from tests import get_data_path
 
@@ -76,6 +77,28 @@ def test_missing_song_keeps_its_details(library, playlist, middle):
 def test_user_can_remove_missing_song(playlist, middle):
     middle.unlink()
     playlist.remove_songs([playlist[1]])
+    assert names(playlist) == ["first", "last"]
+
+
+@pytest.mark.parametrize("noticed_first", [False, True])
+def test_deleted_song_leaves_playlists(library, playlist, middle, noticed_first):
+    song = playlist[1]
+    if noticed_first:
+        lose_file(library, middle)
+    playlist.pl_lib.remove_songs([song])
+    assert names(playlist) == ["first", "last"]
+    assert names(reload(playlist)) == ["first", "last"]
+
+
+def test_deleting_file_removes_song_from_playlists(
+    library, playlist, middle, monkeypatch
+):
+    library.playlists = playlist.pl_lib
+    dialog = delete.DeleteDialog
+    monkeypatch.setattr(dialog, "run", lambda _self: dialog.RESPONSE_DELETE)
+    monkeypatch.setattr(delete, "_check_for_playing_song", lambda _songs: None)
+    delete._do_delete_songs(None, [playlist[1]], library)
+    assert not middle.exists()
     assert names(playlist) == ["first", "last"]
 
 

@@ -146,6 +146,20 @@ class PlaylistLibrary(Library[str, Playlist]):
                 pl.add_songs(filenames, library)
         return restored
 
+    def remove_songs(self, songs: Iterable[AudioFile]) -> None:
+        """Removes songs the user no longer wants from all playlists,
+        without keeping their places as for songs that go missing"""
+        paths = {song("~filename") for song in songs}
+        for pl in list(self):
+            # The library may have noticed first, and left the path
+            wanted = [
+                item
+                for item in pl._list
+                if (item if isinstance(item, str) else item("~filename")) not in paths
+            ]
+            if len(wanted) < len(pl._list):
+                self.recreate(pl, wanted)
+
     def __songs_removed(self, library, songs):
         print_d(
             f"Removing {len(songs)} song(s) "
