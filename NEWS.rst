@@ -55,6 +55,7 @@ Library and browsers
  * Follow songs moved to another watched folder, keeping their ratings, play counts and playlists :pr:`5025` (:user:`Nick Boultbee <declension>`)
  * Internet Radio: add HLS playlists as a single station :pr:`5028` (:user:`himanshu0699`)
  * Internet Radio: support playlist links with parameters :pr:`5035` (:user:`Nick Boultbee <declension>`)
+ * Album Collection: restore the search and selected albums on startup :pr:`5041` (:user:`Nick Boultbee <declension>`)
 
 Tags, lyrics and covers
  * Slightly faster loading of ID3 and Xiph tags :pr:`4695` (:user:`Nick Boultbee <declension>`)
