@@ -67,9 +67,14 @@ class PlaylistLibrary(Library[str, Playlist]):
                 XSPFBackedPlaylist(self.pl_dir, fn, songs_lib=library, pl_lib=self)
             except TypeError as e:
                 # Don't add to library - it's temporary
-                legacy = FileBackedPlaylist(
-                    self.pl_dir, fn, songs_lib=library, pl_lib=None
-                )
+                try:
+                    legacy = FileBackedPlaylist(
+                        self.pl_dir, fn, songs_lib=library, pl_lib=None
+                    )
+                except OSError as read_error:
+                    print_w(f"Couldn't read legacy playlist {fn!r} ({read_error})")
+                    failed.append(fn)
+                    continue
                 if not len(legacy):
                     try:
                         size = os.stat(legacy._last_fn).st_size
