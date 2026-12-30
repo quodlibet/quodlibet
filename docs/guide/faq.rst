@@ -168,18 +168,17 @@ allows you to do so easily and is compatible with the above.
 Why do songs disappear from my playlists?
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-This is due to the way the library works, and that playlists entries are based
-on filename. One of several things might have happened, before a re-scan of
-the library (on start-up or otherwise)
+Playlist entries are based on filename,
+so songs are hidden from playlists while Quod Libet can't find their files.
+The playlist remembers their place,
+and they come back once the files are in the library again at the same path.
 
-* The songs have been renamed, moved, or their directory moved.
-  Note this includes using *Rename Files* from the tag editor.
-* A removable (mounted) media device - USB disk, network share,
-  internet folder or whatever is/was no longer available
-  (at the time of refresh).
+This can happen before a re-scan of the library (on start-up or otherwise) if:
 
-Note if you're using the Auto Library Update this will happen immediately
-(There are ideas to improve this: Issue 961).
+* The songs, or their directory, have been moved or renamed outside Quod Libet.
+  On Linux, turning on *Watch directories for changes* in the library preferences
+  lets Quod Libet follow moves within your library while it's running.
+* A removable device or network share isn't available.
 
 
 Can QL read my ID3 tags encoded in euc-kr / cp1251 / windows-1252 etc?

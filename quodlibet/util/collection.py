@@ -423,6 +423,11 @@ class Playlist(Collection, abc.Iterable, HasKey):
         """The available songs, i.e. without any missing ones"""
         return [s for s in self._list if isinstance(s, AudioFile)]
 
+    @property
+    def missing_paths(self) -> list[str]:
+        """The paths of missing songs, e.g. moved or on an unmounted drive"""
+        return [s for s in self._list if isinstance(s, str)]
+
     def rename(self, new_name):
         """Changes this playlist's name and re-saves, or raises an `ValueError`
         if the name is not allowed"""
@@ -444,30 +449,38 @@ class Playlist(Collection, abc.Iterable, HasKey):
             raise ValueError(_("Playlists must have a name"))
         return new_name
 
-    def add_songs(self, filenames, library):
-        # TODO: use Set here to avoid duplicate signals
-        changed = []
-        for i in range(len(self)):
-            if isinstance(self[i], str) and self._list[i] in filenames:
-                song = library[self._list[i]]
-                self._list[i] = song
-                changed.append(song)
-        if changed:
-            self._emit_changed(changed, msg="add")
-        return bool(changed)
+    def add_songs(self, filenames, library) -> bool:
+        """Swaps any of these paths in the playlist for their songs.
+        Emits no signals, so that callers can do so once for many playlists.
+        :returns True if any were found"""
+        changed = False
+        # Missing songs leave their path behind, so they can return to the same place
+        for i, item in enumerate(self._list):
+            if isinstance(item, str) and item in filenames:
+                self._list[i] = library[item]
+                changed = True
+        return changed
 
     def remove_songs(
-        self, songs: abc.Iterable[AudioFile], leave_dupes: bool = False
+        self,
+        songs: abc.Iterable[AudioFile],
+        leave_dupes: bool = False,
+        *,
+        keep_missing: bool = False,
     ) -> bool:
         """Removes `songs` from this playlist if they are there,
-        removing only the first reference if `leave_dupes` is True
+        removing only the first reference if `leave_dupes` is True.
+        If `keep_missing` is True, songs whose files are gone leave their path behind,
+        so that `add_songs` can restore them.
         :returns True if anything was removed
         """
         songs = list(songs)
         changed = False
         for song in songs:
-            # TODO: document the "library.masked" business
-            if self.songs_lib is not None and self.songs_lib.masked(song):
+            # The library "masks" (hides, but remembers) songs on unmounted drives.
+            # Like missing files, these often come back, so keep their place
+            masked = self.songs_lib is not None and self.songs_lib.masked(song)
+            if masked or (keep_missing and song in self._list and not song.exists()):
                 while True:
                     try:
                         self._list[self.index(song)] = song("~filename")
@@ -699,6 +712,14 @@ class XSPFBackedPlaylist(FileBackedPlaylist):
     _date: str | None = None
     """The `<date>` of the last persisted version, i.e. the last real change"""
 
+    _track_fields: dict[str, dict[str, Any]]
+    """The `<track>` fields (title, album etc) last read or saved for each path.
+    A missing song is only a path, so its fields are saved again from here."""
+
+    def __init__(self, *args, **kwargs):
+        self._track_fields = {}
+        super().__init__(*args, **kwargs)
+
     @classmethod
     def from_playlist(cls, old_pl: FileBackedPlaylist, songs_lib, pl_lib):
         """Migrate from an existing file-based playlist"""
@@ -756,6 +777,9 @@ class XSPFBackedPlaylist(FileBackedPlaylist):
                     path = uri2fsn(path)
                 except ValueError:
                     pass
+                # Ignore any namespaces
+                fields = {el.tag.rpartition("}")[2]: el.text for el in node}
+                self._track_fields[path] = fields
                 if path in library:
                     self._list.append(library[path])
                 elif library and library.masked(path):
@@ -816,7 +840,7 @@ class XSPFBackedPlaylist(FileBackedPlaylist):
         track_list.text = "\n"
         for song in self._list:
             if isinstance(song, str):
-                track: dict[str, Any] = {"location": fsn2uri(song)}
+                track = {**self._track_fields.get(song, {}), "location": fsn2uri(song)}
             else:
                 creator = self.CREATOR_PATTERN.format(song)
                 mbid = song("musicbrainz_trackid")
@@ -831,6 +855,7 @@ class XSPFBackedPlaylist(FileBackedPlaylist):
                     "trackNum": song("~#track"),
                     "duration": int(song("~#length") * 1000.0),
                 }
+                self._track_fields[song("~filename")] = track
             track_list.append(self._element_from("track", track, True))
         playlist = Element("playlist", attrib={"version": "1", "xmlns": XSPF_NS})
         # Be kind to cat, git, editors etc. by leaving a final newline

@@ -40,6 +40,7 @@ class PlaylistLibrary(Library[str, Playlist]):
         self._library = library
         self._read_playlists(library)
 
+        self._asig = library.connect("added", self.__songs_added)
         self._rsig = library.connect("removed", self.__songs_removed)
         self._csig = library.connect("changed", self.__songs_changed)
 
@@ -122,19 +123,54 @@ class PlaylistLibrary(Library[str, Playlist]):
         )
 
     def destroy(self):
-        for sig in [self._rsig, self._csig]:
+        for sig in [self._asig, self._rsig, self._csig]:
             self._library.disconnect(sig)
 
     def playlists_featuring(self, song: AudioFile) -> Generator[Playlist, None, None]:
         """Returns a generator yielding playlists in which this song appears"""
         return (pl for pl in self if song in pl._list)
 
+    @property
+    def missing_paths(self) -> set[str]:
+        """The paths of missing songs across all playlists"""
+        return {path for pl in self for path in pl.missing_paths}
+
+    def __songs_added(self, library, songs):
+        restored = self.__restore(library, songs)
+        if restored:
+            # Once for all playlists, as handling this checks every one of them
+            library.changed(restored)
+
+    def __restore(self, library, songs) -> list[AudioFile]:
+        """Puts songs that were missing back in their playlists, and returns them"""
+        missing = self.missing_paths
+        restored = [song for song in songs if song("~filename") in missing]
+        if restored:
+            filenames = {song("~filename") for song in restored}
+            for pl in self:
+                pl.add_songs(filenames, library)
+        return restored
+
+    def remove_songs(self, songs: Iterable[AudioFile]) -> None:
+        """Removes songs the user no longer wants from all playlists,
+        without keeping their places as for songs that go missing"""
+        paths = {song("~filename") for song in songs}
+        for pl in list(self):
+            # The library may have noticed first, and left the path
+            wanted = [
+                item
+                for item in pl._list
+                if (item if isinstance(item, str) else item("~filename")) not in paths
+            ]
+            if len(wanted) < len(pl._list):
+                self.recreate(pl, wanted)
+
     def __songs_removed(self, library, songs):
         print_d(
             f"Removing {len(songs)} song(s) "
             f"across {len(self)} playlist(s) in {self}"
         )
-        changed = {pl for pl in self if pl.remove_songs(songs)}
+        changed = {pl for pl in self if pl.remove_songs(songs, keep_missing=True)}
         if changed:
             self.changed(changed)
 
@@ -150,13 +186,12 @@ class PlaylistLibrary(Library[str, Playlist]):
     def __songs_changed(self, library, songs) -> None:
         # Q: what if the changes are entirely due to changes *from* this library?
         # A: seems safest to still emit 'changed' as collections can cache metadata etc
-        changed = set()
-        for playlist in self:
-            for song in songs:
-                if song in playlist.songs:
-                    changed.add(playlist)
-                    # It's definitely changed now, nothing else is interesting
-                    break
+
+        # Songs can also be moved to where a missing one was
+        current = [s for s in songs if isinstance(s, AudioFile) and s in library]
+        self.__restore(library, current)
+        songs = set(songs)
+        changed = {pl for pl in self if not songs.isdisjoint(pl.songs)}
         if changed:
             # TODO: only write if anything *persisted* changes (#3622)
             #  i.e. not internal stuff (notably: ~playlists itself)

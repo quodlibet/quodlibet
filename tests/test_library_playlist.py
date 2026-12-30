@@ -152,7 +152,7 @@ class TPlaylistLibrary(TestCase):
         assert all(song in self.underlying for song in pl), "Not all songs are in lib"
         removed = self.underlying.remove(all_contents)
         assert set(removed) == set(all_contents), "Not everything removed from lib"
-        assert not pl, f"PL should be empty, has: {list(pl)}"
+        assert not pl.songs, f"PL should have no songs, has: {list(pl)}"
 
     def reload_from_disk(self) -> PlaylistLibrary:
         """Loads all playlists afresh, as if Quod Libet had restarted.
