@@ -63,7 +63,7 @@ Tags, lyrics and covers
  * Support lyrics files saved as UTF-16 :pr:`4997` (:user:`Claniel`)
  * Only use the preferred cover filename, if one is forced :pr:`4810` (:user:`Nick Boultbee <declension>`)
  * Don't allow saving a cover before it has loaded :pr:`5022` (:user:`jebinj22`)
- * Handle failed cover searches better :pr:`4825` :pr:`5006` :pr:`5024` (:user:`Nick Boultbee <declension>`)
+ * Handle failed cover searches better :pr:`5006` :pr:`5024` (:user:`Nick Boultbee <declension>`)
  * Clarify which cover art gets embedded :pr:`4979` (:user:`mvanhorn`)
  * Fix renaming files after opening the tag editor by keyboard :pr:`4933` (:user:`gevhaz`)
  * Fix names in file renaming error messages :pr:`4926` (:user:`gwymor`)
@@ -112,7 +112,7 @@ macOS
 
 Windows
  * Use ``wasapi2sink`` by default, and add an exclusive mode preference :pr:`4857` (:user:`Christoph Reiter <lazka>`)
- * Mute and unmute instantly :pr:`4856` (:user:`Christoph Reiter <lazka>`)
+ * Mute and unmute instantly when using ``directsoundsink`` :pr:`4856` (:user:`Christoph Reiter <lazka>`)
 
 Translations
  * Add Georgian and Lao, and update many others.
