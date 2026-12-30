@@ -12,6 +12,7 @@ User Guide
     queue
     editing_tags
     renaming_files
+    cover_art
     playback/index
     shortcuts
     interacting
