@@ -121,6 +121,7 @@ def test_song_removed_from_library_leaves_playlist(library, playlist):
 
 
 def add_song(library: SongFileLibrary, path: Path) -> AudioFile:
+    """Creates a song file, titled after its filename, and adds it"""
     shutil.copy(get_data_path("silence-44-s.flac"), path)
     song = library.add_filename(str(path), add=False)
     song["title"] = path.stem
@@ -129,6 +130,7 @@ def add_song(library: SongFileLibrary, path: Path) -> AudioFile:
 
 
 def lose_file(library: SongFileLibrary, path: Path) -> None:
+    """Deletes the file outside Quod Libet, then rescans"""
     path.unlink()
     list(library.rebuild([]))
 
