@@ -32,8 +32,8 @@ AI tools are welcome here, but a person is always responsible for what they subm
     No drive-by refactors, reformatting or "while I was here" changes:
     they bury the real change and make review slower;
   - **atomic**: one logical change per commit, and one issue per PR.
-    If a branch starts to grow, move refactors and clean-ups into small PRs to `main` first,
-    then merge `main` back in;
+    If it starts to grow, take out any refactors and clean-ups the change doesn't need.
+    They're welcome as separate small PRs, but only if neither PR depends on the other;
   - **easy to follow**: a human reviewer should understand it in one read.
 - **No unattended agents.** Agents must not open issues, PRs or comments on their own,
   nor reply to reviewers on someone's behalf.
