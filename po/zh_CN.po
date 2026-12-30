@@ -8,8 +8,9 @@ msgstr ""
 "Project-Id-Version: Quod Libet 0.21\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2021-04-25 11:48+0100\n"
-"PO-Revision-Date: 2026-12-29 02:58+0000\n"
-"Last-Translator: Sketch6580 <sketch6580@users.noreply.hosted.weblate.org>\n"
+"PO-Revision-Date: 2026-12-30 12:34+0000\n"
+"Last-Translator: Hosted Weblate user 54392 "
+"<hamburger2048@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Chinese (Simplified Han script) <https://hosted.weblate.org/"
 "projects/quodlibet/quodlibet/zh_Hans/>\n"
 "Language: zh_CN\n"
@@ -730,13 +731,13 @@ msgstr "添加曲目(_A)"
 #: quodlibet/browsers/playlists/util.py:74
 #, python-format
 msgid "Change the order of the playlist '%s'?"
-msgstr ""
+msgstr "更改播放列表 “%s”的顺序吗？"
 
 #: quodlibet/browsers/playlists/util.py:76
 msgid ""
 "The song list is sorted by a column. Dropping songs here will reorder the "
 "playlist permanently."
-msgstr ""
+msgstr "歌曲列表按列排序。在此放置歌曲会永久性重新排列播放列表。"
 
 #: quodlibet/browsers/playlists/util.py:80
 #, fuzzy
