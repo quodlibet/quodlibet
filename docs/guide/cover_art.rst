@@ -16,32 +16,25 @@ To use embedded images first, turn on *Prefer embedded art* in the preferences.
 Image files
 -----------
 
-These can be JPEG, PNG or GIF files, in the same folder as the songs
-or in a sub-folder called ``covers``, ``artwork``, ``images``, ``scan`` or ``scans``.
+Put these in the same folder as the songs, or in a sub-folder such as ``covers``.
 
-Quod Libet picks the best match by name:
-
-* ``cover``, ``folder`` or ``front``, e.g. ``cover.jpg``
-* The artist or album, e.g. ``<artist> - <album>.jpg``
-* The ``labelid`` tag, e.g. ``COCX-32760.jpg``, which is useful for several albums in one folder
-
+Quod Libet picks the best match by name, e.g. ``cover.jpg``, ``folder.jpg``,
+or one containing the artist, album or ``labelid`` tag.
 To use other names, turn on *Restrict image filename(s)* in the preferences.
 
 
 Adding covers
 -------------
 
-These plugins can help:
+There are plugins to download covers, or to change the images embedded in songs.
+Search for "cover" or "embedded" in the *Plugins* window.
 
-* *Download Cover Art* and *Download Album Art* let you choose a cover,
-  and save it as an image file next to the songs.
-* *Edit Embedded Images* adds or removes the images inside songs.
-* The *Cover Source* plugins, e.g. *MusicBrainz Cover Source*,
-  automatically download missing covers to the cache as you play songs.
+Some save image files next to your songs.
+The *Cover Source* ones only download to the cache, as you play songs.
 
 
 Finding songs without covers
 ----------------------------
 
 Search for ``~picture = ''`` to find songs and albums with no *embedded* image.
-This includes any that have an image file, as there is no search for those yet.
+This includes any that have an image file instead.
