@@ -29,7 +29,7 @@ from quodlibet.util.collection import (
     XSPF_NS,
 )
 from quodlibet.fsn import bytes2fsn, uri2fsn
-from quodlibet.util import is_windows
+from quodlibet.util import is_osx, is_windows
 from tests import TestCase, mkdtemp
 
 config.RATINGS = config.HardCodedRatingsPrefs()
@@ -857,7 +857,9 @@ def test_tracks_without_a_location_are_skipped(tmp_path):
     assert list(pl) == ["/a"]
 
 
-@pytest.mark.skipif(is_windows(), reason="Windows filenames are Unicode")
+@pytest.mark.skipif(
+    is_windows() or is_osx(), reason="Filenames are always valid Unicode"
+)
 def test_repair_finds_songs_with_undecodable_filenames(tmp_path):
     songs_lib = FileLibrary()
     song = AudioFile({"~filename": bytes2fsn(b"/caf\xe9.mp3", "utf-8")})
