@@ -64,5 +64,8 @@ venv/
 .direnv
 .env
 
-# Claude Code local config / agent state
-.claude/
+# Claude Code local config / agent state, except shared skills
+.claude/*
+!.claude/skills/
+.claude/skills/*
+!.claude/skills/release/
