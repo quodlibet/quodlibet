@@ -233,11 +233,9 @@ def _get_stations_from(
     with Task(_("Internet Radio"), _("Add stations")) as task:
         irfs: Collection[IRFile] = []
         GLib.idle_add(task.pulse)
-        if (
-            uri.lower().endswith(".pls")
-            or uri.lower().endswith(".m3u")
-            or uri.lower().endswith(".m3u8")
-        ):
+        # Playlist URLs can have parameters, e.g. "/radio.pls?station=1"
+        ext = splitext(re.split("[?#]", uri)[0])[1].lower()
+        if ext in (".pls", ".m3u", ".m3u8"):
             if not re.match("^([^/:]+)://", uri):
                 # Assume HTTP if no protocol given. See #2731
                 uri = "http://" + uri
@@ -246,7 +244,6 @@ def _get_stations_from(
             # Error handling outside
             sock = None
             GLib.idle_add(task.pulse)
-            _fn, ext = splitext(uri.lower())
             try:
                 sock = urlopen(uri, timeout=6)
                 if ext == ".pls":
