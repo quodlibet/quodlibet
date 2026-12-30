@@ -819,95 +819,98 @@ class TXSPFBackedPlaylist(TFileBackedPlaylist):
         assert {s("~filename") for s in pl.songs}, set(test_filename)
 
 
-def write_xspf(path: Path, tracks: str) -> bytes:
-    """Writes an XSPF file, without the closing tags, returning its contents"""
-    data = f'<playlist xmlns="{XSPF_NS}"><trackList>{tracks}'.encode()
-    path.write_bytes(data)
-    return data
+def xspf_data(*locations: str) -> bytes:
+    """Returns the contents of an XSPF file with a track for each (raw XML) location"""
+    tracks = "".join(f"<track><location>{s}</location></track>" for s in locations)
+    xml = f'<playlist xmlns="{XSPF_NS}"><trackList>{tracks}</trackList></playlist>'
+    return xml.encode()
 
 
-def test_non_xml_characters_in_tags_survive_reload(tmp_path):
+TRUNCATED_XSPF = xspf_data("/a.mp3")[:-40]
+
+
+def load_xspf(path: Path, *songs: AudioFile) -> XSPFBackedPlaylist:
+    """Loads a playlist using a library that contains the songs"""
     songs_lib = FileLibrary()
-    song = AudioFile({"~filename": str(tmp_path / "b.mp3"), "title": "a\x01b\udce9"})
+    songs_lib.add(songs)
+    return XSPFBackedPlaylist(str(path.parent), path.name, songs_lib=songs_lib)
+
+
+@pytest.fixture
+def xspf(tmp_path) -> Path:
+    return tmp_path / "test.xspf"
+
+
+@pytest.fixture
+def backup(tmp_path) -> Path:
+    return tmp_path / ".backup" / "test.xspf"
+
+
+def test_non_xml_characters_in_tags_survive_reload(xspf):
+    song = AudioFile({"~filename": str(xspf.parent / "b.mp3"), "title": "a\x01b\udce9"})
     song.sanitize()
-    songs_lib.add([song])
-    pl = XSPFBackedPlaylist.new(str(tmp_path), "odd", songs_lib=songs_lib)
+    pl = load_xspf(xspf, song)
     pl.extend([song])
     pl.write()
-
-    reloaded = XSPFBackedPlaylist(str(tmp_path), "odd.xspf", songs_lib=songs_lib)
-    assert list(reloaded) == [song]
+    assert list(load_xspf(xspf, song)) == [song]
 
 
-def test_damaged_characters_are_replaced_and_backed_up(tmp_path):
+def test_damaged_characters_are_replaced_and_backed_up(xspf, backup):
     """See #3849"""
-    good = "<track><location>/good.mp3</location></track>"
-    bad = "<track><location>/bad&#1;&#99999999999;\x01.mp3</location></track>"
-    data = write_xspf(tmp_path / "bad.xspf", f"{good}{bad}</trackList></playlist>")
-
-    pl = XSPFBackedPlaylist(str(tmp_path), "bad.xspf", songs_lib=FileLibrary())
-    assert list(pl) == ["/good.mp3", "/bad\ufffd\ufffd\ufffd.mp3"]
-    assert (tmp_path / ".backup" / "bad.xspf").read_bytes() == data
+    data = xspf_data("/good.mp3", "/bad&#1;&#99999999999;\x01.mp3")
+    xspf.write_bytes(data)
+    assert list(load_xspf(xspf)) == ["/good.mp3", "/bad\ufffd\ufffd\ufffd.mp3"]
+    assert backup.read_bytes() == data
 
 
-def test_tracks_without_a_location_are_skipped(tmp_path):
-    tracks = "<track><title>?</title></track><track><location>/a</location></track>"
-    write_xspf(tmp_path / "odd.xspf", f"{tracks}</trackList></playlist>")
-    pl = XSPFBackedPlaylist(str(tmp_path), "odd.xspf", songs_lib=FileLibrary())
-    assert list(pl) == ["/a"]
+def test_tracks_without_a_location_are_skipped(xspf):
+    xspf.write_bytes(xspf_data("/a").replace(b"<track>", b"<track/><track>"))
+    assert list(load_xspf(xspf)) == ["/a"]
 
 
 @pytest.mark.skipif(
     is_windows() or is_osx(), reason="Filenames are always valid Unicode"
 )
-def test_repair_finds_songs_with_undecodable_filenames(tmp_path):
-    songs_lib = FileLibrary()
+def test_repair_finds_songs_with_undecodable_filenames(xspf):
     song = AudioFile({"~filename": bytes2fsn(b"/caf\xe9.mp3", "utf-8")})
     song.sanitize()
-    songs_lib.add([song])
-    track = "<track><location>/caf&#56553;.mp3</location></track>"
-    write_xspf(tmp_path / "old.xspf", f"{track}</trackList></playlist>")
-    pl = XSPFBackedPlaylist(str(tmp_path), "old.xspf", songs_lib=songs_lib)
-    assert list(pl) == [song]
+    xspf.write_bytes(xspf_data("/caf&#56553;.mp3"))
+    assert list(load_xspf(xspf, song)) == [song]
 
 
-def test_backup_of_damaged_xspf_is_not_replaced(tmp_path):
-    path = tmp_path / "bad.xspf"
-    first = write_xspf(path, "<track><loc")
-    for _start in range(2):
-        XSPFBackedPlaylist(str(tmp_path), path.name, songs_lib=FileLibrary())
-    path.write_bytes(b"")
-    XSPFBackedPlaylist(str(tmp_path), path.name, songs_lib=FileLibrary())
+def test_backup_of_damaged_xspf_is_not_replaced(xspf, backup):
+    xspf.write_bytes(TRUNCATED_XSPF)
+    load_xspf(xspf)
+    load_xspf(xspf)
+    xspf.write_bytes(b"")
+    load_xspf(xspf)
 
-    backups = {p.name: p.read_bytes() for p in (tmp_path / ".backup").iterdir()}
-    assert backups == {"bad.xspf": first, "bad.xspf.1": b""}
-
-
-def test_read_only_damaged_xspf_loads_every_time(tmp_path):
-    path = tmp_path / "bad.xspf"
-    track = "<track><location>/a\x01.mp3</location></track>"
-    write_xspf(path, f"{track}</trackList></playlist>")
-    path.chmod(0o444)
-    for _start in range(2):
-        pl = XSPFBackedPlaylist(str(tmp_path), path.name, songs_lib=FileLibrary())
-        assert list(pl) == ["/a\ufffd.mp3"]
+    backups = {p.name: p.read_bytes() for p in backup.parent.iterdir()}
+    assert backups == {"test.xspf": TRUNCATED_XSPF, "test.xspf.1": b""}
 
 
-def test_unreadable_xspf_is_backed_up_before_overwriting(tmp_path):
-    data = write_xspf(tmp_path / "cut.xspf", "<track><loc")
-    pl = XSPFBackedPlaylist(str(tmp_path), "cut.xspf", songs_lib=FileLibrary())
+def test_read_only_damaged_xspf_loads_every_time(xspf):
+    xspf.write_bytes(xspf_data("/a\x01.mp3"))
+    xspf.chmod(0o444)
+    assert list(load_xspf(xspf)) == ["/a\ufffd.mp3"]
+    assert list(load_xspf(xspf)) == ["/a\ufffd.mp3"]
+
+
+def test_unreadable_xspf_is_backed_up_before_overwriting(xspf, backup):
+    xspf.write_bytes(TRUNCATED_XSPF)
+    pl = load_xspf(xspf)
     pl.extend(NUMERIC_SONGS)
     pl.write()
-    assert (tmp_path / ".backup" / "cut.xspf").read_bytes() == data
+    assert backup.read_bytes() == TRUNCATED_XSPF
 
 
-def test_io_error_does_not_overwrite(tmp_path, monkeypatch):
+def test_io_error_does_not_overwrite(xspf, monkeypatch):
     def denied(_path):
         raise PermissionError
 
-    path = tmp_path / "locked.xspf"
-    data = write_xspf(path, "</trackList></playlist>")
+    data = xspf_data("/a.mp3")
+    xspf.write_bytes(data)
     monkeypatch.setattr(ET, "parse", denied)
     with pytest.raises(PermissionError):
-        XSPFBackedPlaylist(str(tmp_path), path.name, songs_lib=FileLibrary())
-    assert path.read_bytes() == data
+        load_xspf(xspf)
+    assert xspf.read_bytes() == data
