@@ -28,7 +28,7 @@ from quodlibet.util.collection import (
     XSPFBackedPlaylist,
     XSPF_NS,
 )
-from quodlibet.fsn import fsnative, uri2fsn
+from quodlibet.fsn import bytes2fsn, fsnative, uri2fsn
 from tests import TestCase, mkdtemp
 
 config.RATINGS = config.HardCodedRatingsPrefs()
@@ -840,12 +840,45 @@ def test_non_xml_characters_in_tags_survive_reload(tmp_path):
 def test_damaged_characters_are_replaced_and_backed_up(tmp_path):
     """See #3849"""
     good = "<track><location>/good.mp3</location></track>"
-    bad = "<track><location>/bad&#56553;\x01.mp3</location></track>"
+    bad = "<track><location>/bad&#1;&#99999999999;\x01.mp3</location></track>"
     data = write_xspf(tmp_path / "bad.xspf", f"{good}{bad}</trackList></playlist>")
 
     pl = XSPFBackedPlaylist(str(tmp_path), "bad.xspf", songs_lib=FileLibrary())
-    assert list(pl) == ["/good.mp3", "/bad\ufffd\ufffd.mp3"]
+    assert list(pl) == ["/good.mp3", "/bad\ufffd\ufffd\ufffd.mp3"]
     assert (tmp_path / ".backup" / "bad.xspf").read_bytes() == data
+
+
+def test_repair_finds_songs_with_undecodable_filenames(tmp_path):
+    songs_lib = FileLibrary()
+    song = AudioFile({"~filename": bytes2fsn(b"/caf\xe9.mp3", "utf-8")})
+    song.sanitize()
+    songs_lib.add([song])
+    track = "<track><location>/caf&#56553;.mp3</location></track>"
+    write_xspf(tmp_path / "old.xspf", f"{track}</trackList></playlist>")
+    pl = XSPFBackedPlaylist(str(tmp_path), "old.xspf", songs_lib=songs_lib)
+    assert list(pl) == [song]
+
+
+def test_backup_of_damaged_xspf_is_not_replaced(tmp_path):
+    path = tmp_path / "bad.xspf"
+    first = write_xspf(path, "<track><loc")
+    for _start in range(2):
+        XSPFBackedPlaylist(str(tmp_path), path.name, songs_lib=FileLibrary())
+    path.write_bytes(b"")
+    XSPFBackedPlaylist(str(tmp_path), path.name, songs_lib=FileLibrary())
+
+    backups = {p.name: p.read_bytes() for p in (tmp_path / ".backup").iterdir()}
+    assert backups == {"bad.xspf": first, "bad.xspf.1": b""}
+
+
+def test_read_only_damaged_xspf_loads_every_time(tmp_path):
+    path = tmp_path / "bad.xspf"
+    track = "<track><location>/a\x01.mp3</location></track>"
+    write_xspf(path, f"{track}</trackList></playlist>")
+    path.chmod(0o444)
+    for _start in range(2):
+        pl = XSPFBackedPlaylist(str(tmp_path), path.name, songs_lib=FileLibrary())
+        assert list(pl) == ["/a\ufffd.mp3"]
 
 
 def test_unreadable_xspf_is_backed_up_before_overwriting(tmp_path):

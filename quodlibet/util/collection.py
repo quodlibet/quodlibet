@@ -9,6 +9,7 @@
 
 from __future__ import annotations
 
+import filecmp
 import os
 import random
 import re
@@ -50,6 +51,11 @@ XSPF_NS = "http://xspf.org/ns/0/"
 
 # Characters that XML can't contain, even if escaped
 _NON_XML = re.compile("[^\t\n\r\x20-\ud7ff\ue000-\ufffd\U00010000-\U0010ffff]")
+
+# Undecodable bytes in filenames are lone surrogates, which XML can't contain,
+# so use private characters in their place while parsing
+_SURROGATE_TO_PRIVATE = {0xDC00 + b: 0x10FF00 + b for b in range(0x80, 0x100)}
+_PRIVATE_TO_SURROGATE = {v: k for k, v in _SURROGATE_TO_PRIVATE.items()}
 
 PEOPLE = list(_PEOPLE)
 # Collections value albumartist more than song artist (Issue 1034)
@@ -723,11 +729,17 @@ class XSPFBackedPlaylist(FileBackedPlaylist):
 
     @staticmethod
     def _backup_for(path: str) -> str:
+        """Returns a backup path, never one already used for different contents"""
         base = os.path.join(dirname(path), ".backup")
         if not exists(base):
             print_d(f"Creating playlist backup directory {base}")
             os.mkdir(base)
-        return os.path.join(base, basename(path))
+        backup = first = os.path.join(base, basename(path))
+        number = 0
+        while exists(backup) and not filecmp.cmp(path, backup, shallow=False):
+            number += 1
+            backup = f"{first}.{number}"
+        return backup
 
     def _parse(self) -> Element:
         """Returns the root, backing up the file and trying to repair it if damaged"""
@@ -736,17 +748,23 @@ class XSPFBackedPlaylist(FileBackedPlaylist):
         except ET.ParseError as e:
             backup = self._backup_for(self.path)
             print_w(f"{self.path!r} is damaged ({e}), copying it to {backup!r}")
-            shutil.copy(self.path, backup)
+            if not exists(backup):
+                shutil.copyfile(self.path, backup)
 
         def unescape(match: re.Match) -> str:
             number = match[1]
-            char = chr(int(number[1:], 16) if number[0] == "x" else int(number))
-            return "\ufffd" if _NON_XML.match(char) else match[0]
+            code = int(number[1:], 16) if number[0] == "x" else int(number)
+            if code > 0x10FFFF:
+                return "\ufffd"
+            return chr(code) if _NON_XML.match(chr(code)) else match[0]
 
-        with open(self.path, encoding="utf-8", errors="replace") as f:
-            text = _NON_XML.sub("\ufffd", f.read())
-        text = re.sub(r"&#(x[0-9a-fA-F]+|[0-9]+);", unescape, text)
-        return ET.fromstring(text.encode("utf-8"))
+        with open(self.path, encoding="utf-8", errors="surrogateescape") as f:
+            text = re.sub(r"&#(x[0-9a-fA-F]+|[0-9]+);", unescape, f.read())
+        text = _NON_XML.sub("\ufffd", text.translate(_SURROGATE_TO_PRIVATE))
+        root = ET.fromstring(text.encode("utf-8"))
+        for el in root.iter():
+            el.text = el.text and el.text.translate(_PRIVATE_TO_SURROGATE)
+        return root
 
     def _populate_from_file(self):
         library = self.songs_lib
