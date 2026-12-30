@@ -5,7 +5,7 @@
 # the Free Software Foundation; either version 2 of the License, or
 # (at your option) any later version.
 
-from tests import TestCase
+from tests import TestCase, destroy_fake_app, init_fake_app
 
 from quodlibet import config
 
@@ -113,8 +113,10 @@ class TCollectionAlbums(TestCase):
 class TCollectionBrowser(TestCase):
     def setUp(self):
         config.init()
+        init_fake_app()
 
     def tearDown(self):
+        destroy_fake_app()
         config.quit()
 
     def test_init(self):
