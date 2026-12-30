@@ -98,8 +98,7 @@ class Application:
 
         def idle_quit():
             if self.window:
-                # GTK4: window.close() removed - cleaned up automatically
-                pass
+                self.window.destroy()
 
         # so this can be called from a signal handler and before
         # the main loop starts
