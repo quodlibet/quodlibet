@@ -14,7 +14,8 @@ This is expected to be the last major release using GTK 3.
 Highlights
  * Playlists are much safer: they keep songs whose files go missing,
    survive damaged files, and no longer lose songs or their order while filtered or sorted
- * Songs moved between library folders keep their ratings, play counts and playlists
+ * Songs moved between library folders keep their ratings, play counts and playlists,
+   if Quod Libet is running and set to watch for changes
  * Internet Radio supports HLS (``.m3u8``) stations
  * Better Wayland, macOS and Windows support
 
@@ -48,7 +49,7 @@ Library and browsers
  * Podcasts: send a proper User-Agent when fetching feeds :pr:`4984` (:user:`b4zinga`)
  * Soundcloud: move to the current API, and stream over HLS where possible :pr:`4823` (:user:`Nick Boultbee <declension>`)
  * Album Collection: add a menu for sorting albums :pr:`4955` (:user:`Nick Boultbee <declension>`)
- * Cover Grid: fix searches with no results when a global filter is set :pr:`4932` (:user:`mvanhorn`)
+ * Cover Grid: fix an error when the search is empty and a global filter is set :pr:`4932` (:user:`mvanhorn`)
  * Cover Grid: don't reload every cover on each search (:user:`Nick Boultbee <declension>`)
  * Add a *Browse to Playing Song* menu item :pr:`5012` (:user:`Nick Boultbee <declension>`)
  * Add a ``~#position`` column, for a song's position in the list :pr:`4831` (:user:`bnbliss`)
@@ -69,13 +70,14 @@ Tags, lyrics and covers
  * Slightly faster loading of ID3 and Xiph tags :pr:`4695` (:user:`Nick Boultbee <declension>`)
 
 Player and interface
- * Rework the information and song properties dialogs :pr:`4712` (:user:`Nick Boultbee <declension>`)
+ * Rework the information and song properties dialogs :pr:`4712` (:user:`Nick Boultbee <declension>`).
+   Lyrics and bookmarks are now edited under *Edit…* (previously *Edit Tags*)
  * *Previous* goes to the previous song during the first 3 seconds, not 1.5 :pr:`5003` (:user:`nvmchris`)
  * Keep the volume and mute state when changing song, e.g. on PipeWire :pr:`4934` (:user:`luk1337`)
  * Wayland: fix a crash at startup, and enlarged covers locking the window :pr:`5023` (:user:`Nick Boultbee <declension>`)
  * Fix tooltips staying on screen on some systems :pr:`4870` (:user:`nemethf`)
  * Fix keyboard mnemonics on icon buttons :pr:`4981` (:user:`kuldeepsisodiya`)
- * Fix missing window titles (:user:`Nick Boultbee <declension>`)
+ * Fix missing headings in some error and confirmation dialogs (:user:`Nick Boultbee <declension>`)
  * Don't fail at startup if the Unity launcher library is broken :pr:`4910` (:user:`luk1337`)
  * Remove the old GNOME / MATE media keys support, as MPRIS replaces it :pr:`4770` (:user:`Christoph Reiter <lazka>`)
 
@@ -86,7 +88,7 @@ Plugins
  * Synchronized Lyrics: support embedded lyrics :pr:`4830` (:user:`Nick Boultbee <declension>`)
  * Synchronized Lyrics: fix preferences and special characters in filenames :pr:`4715` (:user:`sctrt`), :pr:`4820` (:user:`Egezenn`)
  * View Lyrics: improve the display and edit button :pr:`4863` (:user:`Nick Boultbee <declension>`)
- * MusicBrainz Lookup: keep the existing ``albumartist`` :pr:`4902` (:user:`SAY-5`)
+ * MusicBrainz Lookup: don't delete ``albumartist``, and write it for all releases if enabled :pr:`4902` (:user:`SAY-5`)
  * MusicBrainz Lookup: cope with releases that have no media listed :pr:`4945` (:user:`lennartschaeffer`)
  * Last.fm Sync: fix syncing with Python 3.13+ :pr:`5021` (:user:`FYI88`)
  * Import / Export: ask when the number of albums differs :pr:`4958` (:user:`kayaal34`)
