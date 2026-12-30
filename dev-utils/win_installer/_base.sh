@@ -104,7 +104,10 @@ function install_deps {
         "${MINGW_PACKAGE_PREFIX}"-python-certifi \
         "${MINGW_PACKAGE_PREFIX}"-python-pytest \
         "${MINGW_PACKAGE_PREFIX}"-python-coverage \
-        "${MINGW_PACKAGE_PREFIX}"-python-mutagen
+        "${MINGW_PACKAGE_PREFIX}"-python-mutagen \
+        "${MINGW_PACKAGE_PREFIX}"-python-requests \
+        "${MINGW_PACKAGE_PREFIX}"-python-ifaddr \
+        "${MINGW_PACKAGE_PREFIX}"-python-appdirs
 
     PIP_REQUIREMENTS="\
 feedparser
@@ -114,6 +117,10 @@ musicbrainzngs
     # shellcheck disable=SC2046
     build_pip install --break-system-packages --no-binary ":all:" \
         --force-reinstall $(echo "$PIP_REQUIREMENTS" | tr '\n' " ")
+
+    # For the Sonos plugin. The other dependencies are installed above
+    build_pip install --break-system-packages --no-binary ":all:" --no-deps \
+        "soco<0.28" xmltodict
 
     # transitive dependencies which we don't need
     build_pacman --noconfirm -Rdds \
