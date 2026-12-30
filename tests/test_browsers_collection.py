@@ -157,3 +157,20 @@ class TCollectionBrowser(TestCase):
 
     def test_albums_sort_by_title(self):
         assert self._album_titles_with_sort(0) == ["Alpha", "Beta"]
+
+    def test_restore_keeps_search_and_selected_album(self):
+        save_headers([("artist", 0)])
+        library = SongLibrary()
+        library.add(SONGS)
+        browser = CollectionBrowser(library)
+        browser.filter_text("album=two")
+        [album] = [a for a in library.albums.values() if a.title == "two"]
+        browser.view.select_album(album)
+        browser.save()
+        browser.destroy()
+
+        browser = CollectionBrowser(library)
+        browser.restore()
+        assert browser.get_filter_text() == "album=two"
+        assert browser.view.get_selected_albums() == {album}
+        browser.destroy()
