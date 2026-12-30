@@ -707,10 +707,10 @@ def titles(songs: Iterable[AudioFile]) -> list[str]:
 def test_confirming_drag_in_sorted_list_saves_new_order(playlist):
     accept = TPlaylistsBrowser.MockConfirmerAccepting
     browser, songlist = show_sorted(playlist, accept)
-    assert titles(songlist.get_songs()) == SORTED_ORDER, "List should start sorted"
+    assert titles(songlist.get_songs()) == SORTED_ORDER
 
     drag_first_song_to_end(browser, songlist)
-    assert titles(playlist) == DRAGGED_ORDER, "Playlist should have the new order"
+    assert titles(playlist) == DRAGGED_ORDER
 
 
 def test_declining_drag_in_sorted_list_restores_own_order(playlist):
@@ -718,9 +718,9 @@ def test_declining_drag_in_sorted_list_restores_own_order(playlist):
     browser, songlist = show_sorted(playlist, decline)
 
     drag_first_song_to_end(browser, songlist)
-    assert titles(playlist) == OWN_ORDER, "Playlist shouldn't have changed"
-    assert titles(songlist.get_songs()) == OWN_ORDER, "List should match the playlist"
-    assert not songlist.is_sorted(), "Column should no longer be marked as sorted"
+    assert titles(playlist) == OWN_ORDER
+    assert titles(songlist.get_songs()) == OWN_ORDER
+    assert not songlist.is_sorted()
 
 
 def test_declining_drag_keeps_playing_song_that_no_longer_matches_search(playlist):
