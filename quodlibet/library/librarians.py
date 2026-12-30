@@ -159,6 +159,16 @@ class Librarian(GObject.GObject):
 class SongLibrarian(Librarian):
     """A librarian for SongLibraries."""
 
+    def remove(self, items: Iterable):
+        """Remove songs the user no longer wants, including from playlists.
+
+        Libraries handle songs that go missing by themselves,
+        and playlists keep the place of those.
+        """
+        songs = list(items)
+        self.playlists.remove_songs(songs)
+        super().remove(songs)
+
     def tag_values(self, tag):
         """Return a set of all values for the given tag."""
         return {

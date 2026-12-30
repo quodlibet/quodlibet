@@ -11,8 +11,8 @@ import pytest
 from quodlibet import config
 from quodlibet.formats import AudioFile
 from quodlibet.library import SongFileLibrary
+from quodlibet.library.librarians import SongLibrarian
 from quodlibet.library.playlist import PlaylistLibrary
-from quodlibet.qltk import delete
 from quodlibet.util.collection import XSPF_NS, Playlist, XSPFBackedPlaylist
 from tests import get_data_path
 
@@ -82,25 +82,20 @@ def test_user_can_remove_missing_song(playlist, middle):
 
 
 @pytest.mark.parametrize("noticed_first", [False, True])
-def test_deleted_song_leaves_playlists(library, playlist, middle, noticed_first):
-    song = playlist[1]
-    if noticed_first:
-        lose_file(library, middle)
-    playlist.pl_lib.remove_songs([song])
-    assert names(playlist) == ["first", "last"]
-    assert names(reload(playlist)) == ["first", "last"]
-
-
-def test_deleting_file_removes_song_from_playlists(
-    library, playlist, middle, monkeypatch
+def test_song_removed_by_user_leaves_playlists(
+    library, playlist, middle, noticed_first
 ):
     library.playlists = playlist.pl_lib
-    dialog = delete.DeleteDialog
-    monkeypatch.setattr(dialog, "run", lambda _self: dialog.RESPONSE_DELETE)
-    monkeypatch.setattr(delete, "_check_for_playing_song", lambda _songs: None)
-    delete._do_delete_songs(None, [playlist[1]], library)
-    assert not middle.exists()
+    librarian = SongLibrarian()
+    librarian.register(library, "main")
+    song = playlist[1]
+    middle.unlink()
+    if noticed_first:
+        list(library.rebuild([]))
+    librarian.remove([song])
+    assert song not in library
     assert names(playlist) == ["first", "last"]
+    assert names(reload(playlist)) == ["first", "last"]
 
 
 def test_returning_songs_are_signalled_once(library, playlist):

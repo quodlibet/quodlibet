@@ -335,9 +335,7 @@ class SongsMenu(Gtk.Menu):
             self.separate()
 
         if remove:
-            self.init_remove(
-                in_lib, library, librarian, removal_confirmer, remove, songs
-            )
+            self.init_remove(in_lib, librarian, removal_confirmer, remove, songs)
 
         if delete:
             self.init_delete(accels, delete, is_file, songs, librarian)
@@ -480,20 +478,19 @@ class SongsMenu(Gtk.Menu):
             b.set_sensitive(is_file and bool(songs))
         self.append(b)
 
-    def init_remove(self, in_lib, library, librarian, removal_confirmer, remove, songs):
+    def init_remove(self, in_lib, librarian, removal_confirmer, remove, songs):
         self._confirm_song_removal = removal_confirmer or confirm_song_removal_invoke
         b = qltk.MenuItem(_("_Remove from Library…"), Icons.LIST_REMOVE)
         if callable(remove):
             b.connect("activate", lambda item: remove(songs))
         else:
 
-            def remove_cb(item, songs, library):
+            def remove_cb(item, songs, librarian):
                 parent = get_menu_item_top_parent(item)
                 if self._confirm_song_removal(parent, songs):
-                    librarian.playlists.remove_songs(songs)
-                    library.remove(songs)
+                    librarian.remove(songs)
 
-            b.connect("activate", remove_cb, songs, library)
+            b.connect("activate", remove_cb, songs, librarian)
             b.set_sensitive(in_lib and bool(songs))
         self.append(b)
 

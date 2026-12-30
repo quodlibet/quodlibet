@@ -180,7 +180,6 @@ def _do_trash_songs(parent, songs, librarian):
         ).run()
 
     if ok:
-        librarian.playlists.remove_songs(ok)
         librarian.remove(ok)
 
 
@@ -254,7 +253,6 @@ def _do_delete_songs(parent, songs, librarian):
         ).run()
 
     if ok:
-        librarian.playlists.remove_songs(ok)
         librarian.remove(ok)
 
 
