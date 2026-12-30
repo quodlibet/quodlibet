@@ -6,7 +6,6 @@
 import os
 import shutil
 from pathlib import Path
-from unittest.mock import patch
 
 import pytest
 from gi.repository import Gdk, Gtk
@@ -17,7 +16,12 @@ from quodlibet import qltk
 from quodlibet.browsers._base import BrowserError
 from quodlibet.browsers.playlists import PlaylistsBrowser
 from quodlibet.browsers.playlists.prefs import DEFAULT_PATTERN_TEXT
-from quodlibet.browsers.playlists.util import parse_m3u, parse_pls, _name_for
+from quodlibet.browsers.playlists.util import (
+    _name_for,
+    confirm_save_sorted_playlist_dialog_invoke,
+    parse_m3u,
+    parse_pls,
+)
 from quodlibet.library.file import FileLibrary
 from quodlibet.library.playlist import _DEFAULT_PLAYLIST_DIR, PlaylistLibrary
 from quodlibet.formats import AudioFile
@@ -400,17 +404,46 @@ class TPlaylistsBrowser(TestCase):
         songlist.set_column_headers(["artist"])
         songlist.toggle_column_sort(songlist.get_columns()[0])
         assert songlist.is_sorted()
+        songlist.get_model().set(SONGS[::-1])
         browser.reordered(SONGS[::-1])
+        return songlist
 
     def test_drag_in_sorted_list_saves_order_if_confirmed(self):
         self._drag_in_sorted_list(self.bar)
         assert list(self.big) == SONGS[::-1]
 
     def test_drag_in_sorted_list_restores_order_if_declined(self):
-        with patch.object(self.bar_decline, "activate") as refresh:
-            self._drag_in_sorted_list(self.bar_decline)
+        songlist = self._drag_in_sorted_list(self.bar_decline)
+        run_gtk_loop()
         assert list(self.big) == SONGS
-        refresh.assert_called_once()
+        assert songlist.get_songs() == SONGS
+        assert not songlist.is_sorted()
+
+    def test_declining_drag_keeps_playing_song_that_no_longer_matches(self):
+        browser = self.bar_decline
+        browser._select_playlist(self.big)
+        run_gtk_loop()
+        browser._set_text("no such song")
+        songlist = self._drag_in_sorted_list(browser)
+        songlist.get_model().go_to(SONGS[1])
+        # As the main window does
+        browser.connect(
+            "songs-selected", lambda _b, songs, _s: songlist.set_songs(songs)
+        )
+        run_gtk_loop()
+        assert songlist.get_model().current is SONGS[1]
+
+    def test_drag_prompt_shows_plain_playlist_name(self):
+        titles = []
+
+        class Confirmer(self.MockConfirmerAccepting):
+            def __init__(self, parent, title, *args):
+                super().__init__(parent, title, *args)
+                titles.append(title)
+
+        self.big.name = "Rock & Roll"
+        confirm_save_sorted_playlist_dialog_invoke(None, self.big, Confirmer)
+        assert "'Rock & Roll'" in titles[0]
 
     def _delete_from_big(self, shown, index):
         """Deletes the song at `index` of a song list showing only `shown`"""

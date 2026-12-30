@@ -769,6 +769,13 @@ class PlaylistsBrowser(Browser, DisplayPatternMixin, InstanceTracker):
                 merged.append(next(remaining))
         return [*merged, *remaining]
 
+    def _restore_order(self, songlist):
+        """Puts the songs shown back in the playlist's own order"""
+        # Not a new search, as removing the current song breaks playback
+        shown = set(songlist.get_songs())
+        songs = [s for s in self._get_playlist_songs() if s in shown]
+        songlist.set_songs(songs, sorted=True, scroll=False)
+
     def reordered(self, songs):
         model, iter = self.__selected_playlists()
         playlist = None
@@ -782,7 +789,7 @@ class PlaylistsBrowser(Browser, DisplayPatternMixin, InstanceTracker):
                     self, playlist, self.Confirmer
                 )
             ):
-                self.activate()
+                GLib.idle_add(self._restore_order, songlist)
                 return
             merged = self._reorder_shown(playlist, songs)
             self.pl_lib.recreate(playlist, merged)
