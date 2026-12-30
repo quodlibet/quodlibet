@@ -445,6 +445,7 @@ class Playlist(Collection, abc.Iterable, HasKey):
     def add_songs(self, filenames, library):
         # TODO: use Set here to avoid duplicate signals
         changed = []
+        # Missing songs leave their path as a placeholder, so they return to the same place
         for i, item in enumerate(self._list):
             if isinstance(item, str) and item in filenames:
                 song = library[item]
@@ -471,6 +472,7 @@ class Playlist(Collection, abc.Iterable, HasKey):
         changed = False
         for song in songs:
             # TODO: document the "library.masked" business
+            # Missing files often come back (moved, renamed, restored), so keep their place
             masked = self.songs_lib is not None and self.songs_lib.masked(song)
             if masked or (keep_missing and song in self._list and not song.exists()):
                 while True:
