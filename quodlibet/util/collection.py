@@ -421,6 +421,12 @@ class Playlist(Collection, abc.Iterable, HasKey):
     def songs(self):
         return [s for s in self._list if not isinstance(s, str)]
 
+    @property
+    def missing_paths(self) -> list[str]:
+        """Where songs should be that aren't in the library,
+        e.g. as they were moved, or are on an unmounted drive"""
+        return [s for s in self._list if isinstance(s, str)]
+
     def rename(self, new_name):
         """Changes this playlist's name and re-saves, or raises an `ValueError`
         if the name is not allowed"""

@@ -45,6 +45,7 @@ def middle(playlist) -> Path:
 def test_missing_song_keeps_its_place(library, playlist, middle):
     lose_file(library, middle)
     assert names(playlist) == ["first", "(middle)", "last"]
+    assert playlist.pl_lib.missing_paths == {str(middle)}
     assert names(reload(playlist)) == ["first", "(middle)", "last"]
 
 

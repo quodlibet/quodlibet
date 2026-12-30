@@ -130,6 +130,11 @@ class PlaylistLibrary(Library[str, Playlist]):
         """Returns a generator yielding playlists in which this song appears"""
         return (pl for pl in self if song in pl._list)
 
+    @property
+    def missing_paths(self) -> set[str]:
+        """The paths of missing songs across all playlists"""
+        return {path for pl in self for path in pl.missing_paths}
+
     def __songs_added(self, library, songs):
         restored = self.__restore(library, songs)
         if restored:
@@ -138,7 +143,7 @@ class PlaylistLibrary(Library[str, Playlist]):
 
     def __restore(self, library, songs) -> list[AudioFile]:
         """Puts songs that were missing back in their playlists, and returns them"""
-        missing = {item for pl in self for item in pl._list if isinstance(item, str)}
+        missing = self.missing_paths
         restored = [song for song in songs if song("~filename") in missing]
         if restored:
             filenames = {song("~filename") for song in restored}
