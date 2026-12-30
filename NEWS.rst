@@ -9,7 +9,7 @@
 For full details,
 see `the 4.8 commit log <https://github.com/quodlibet/quodlibet/compare/release-4.7.1...release-4.8.0>`_.
 
-This is expected to be the last significant release using GTK 3.
+This is expected to be the last feature release using GTK 3.
 
 Highlights
  * Playlists are much safer: they keep songs whose files go missing,
