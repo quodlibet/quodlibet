@@ -794,7 +794,10 @@ class XSPFBackedPlaylist(FileBackedPlaylist):
             self._date = root.findtext("date", namespaces=ns_mapping)
 
             for node in root.iterfind(".//track", namespaces=ns_mapping):
-                location = node.findtext("location", namespaces=ns_mapping).strip()
+                location = node.findtext("location", "", namespaces=ns_mapping).strip()
+                if not location:
+                    print_w(f"Skipping a track with no location in {self.path!r}")
+                    continue
                 path = location.replace("\n", "").replace("\r", "")
                 try:
                     # TODO: process relative URIs too?

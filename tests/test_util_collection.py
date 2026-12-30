@@ -848,6 +848,13 @@ def test_damaged_characters_are_replaced_and_backed_up(tmp_path):
     assert (tmp_path / ".backup" / "bad.xspf").read_bytes() == data
 
 
+def test_tracks_without_a_location_are_skipped(tmp_path):
+    tracks = "<track><title>?</title></track><track><location>/a</location></track>"
+    write_xspf(tmp_path / "odd.xspf", f"{tracks}</trackList></playlist>")
+    pl = XSPFBackedPlaylist(str(tmp_path), "odd.xspf", songs_lib=FileLibrary())
+    assert list(pl) == ["/a"]
+
+
 def test_repair_finds_songs_with_undecodable_filenames(tmp_path):
     songs_lib = FileLibrary()
     song = AudioFile({"~filename": bytes2fsn(b"/caf\xe9.mp3", "utf-8")})
