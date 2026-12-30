@@ -46,6 +46,7 @@ from .util import (
     _name_for,
     confirm_remove_playlist_dialog_invoke,
     confirm_dnd_playlist_dialog_invoke,
+    confirm_save_sorted_playlist_dialog_invoke,
 )
 
 DND_QL, DND_URI_LIST, DND_MOZ_URL = range(3)
@@ -767,11 +768,30 @@ class PlaylistsBrowser(Browser, DisplayPatternMixin, InstanceTracker):
                 merged.append(next(remaining))
         return [*merged, *remaining]
 
+    def _can_save_order(self, playlist, songlist) -> bool:
+        """Checks with the user first if the song list is sorted by a column"""
+        if songlist is None or not songlist.is_sorted():
+            return True
+        return confirm_save_sorted_playlist_dialog_invoke(
+            self, playlist, self.Confirmer
+        )
+
+    def _restore_order(self, songlist):
+        """Puts the songs shown back in the playlist's own order"""
+        # Not a new search, as removing the current song breaks playback
+        shown = set(songlist.get_songs())
+        songs = [s for s in self._get_playlist_songs() if s in shown]
+        songlist.set_songs(songs, sorted=True, scroll=False)
+
     def reordered(self, songs):
         model, iter = self.__selected_playlists()
         playlist = None
         if iter:
             playlist = model[iter][0]
+            songlist = getattr(qltk.get_top_parent(self), "songlist", None)
+            if not self._can_save_order(playlist, songlist):
+                GLib.idle_add(self._restore_order, songlist)
+                return
             merged = self._reorder_shown(playlist, songs)
             self.pl_lib.recreate(playlist, merged)
             self.songs_lib.emit("changed", songs)
