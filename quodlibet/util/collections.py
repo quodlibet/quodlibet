@@ -13,7 +13,7 @@ try:
 except ImportError:
     import collections as abc  # type: ignore
 from collections import defaultdict
-from typing import Any
+from typing import Any, TypeVar
 
 from .misc import total_ordering
 
@@ -146,7 +146,10 @@ class DictProxy(DictMixin):
         return self.__dict.keys()
 
 
-class HashedList(abc.MutableSequence):
+T = TypeVar("T")
+
+
+class HashedList(abc.MutableSequence[T]):
     """A list-like collection that can only take hashable items
     and provides fast membership tests.
 
@@ -205,7 +208,7 @@ class HashedList(abc.MutableSequence):
     def __contains__(self, item):
         return item in self._map
 
-    def __iter__(self):
+    def __iter__(self) -> abc.Iterator[T]:
         yield from self._data
 
     def has_duplicates(self):

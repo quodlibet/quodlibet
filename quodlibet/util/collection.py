@@ -350,7 +350,8 @@ class Playlist(Collection, abc.Iterable, HasKey):
 
     def __init__(self, name: str, songs_lib=None, pl_lib=None):
         super().__init__()
-        self._list: HashedList = HashedList()
+        # Songs, or just the paths of missing ones
+        self._list: HashedList[AudioFile | str] = HashedList()
         # we require a file library here with masking
         assert songs_lib is None or hasattr(songs_lib, "masked")
         self.songs_lib = songs_lib
@@ -380,7 +381,7 @@ class Playlist(Collection, abc.Iterable, HasKey):
     __call__ = get
 
     # List-like methods, for compatibility with original Playlist class.
-    def extend(self, songs: abc.Iterable[AudioFile]):
+    def extend(self, songs: abc.Iterable[AudioFile | str]):
         self._list.extend(songs)
         self.finalize()
         self._emit_changed(songs, msg="extend")
@@ -419,15 +420,12 @@ class Playlist(Collection, abc.Iterable, HasKey):
 
     @property
     def songs(self) -> list[AudioFile]:  # type: ignore[override]
-        """The available songs only, unlike iterating (or `len()`),
-        which includes the paths of missing ones (see `missing_paths`).
-        This is a copy, so changing it doesn't affect the playlist."""
-        return [s for s in self._list if not isinstance(s, str)]
+        """The available songs, i.e. without any missing ones"""
+        return [s for s in self._list if isinstance(s, AudioFile)]
 
     @property
     def missing_paths(self) -> list[str]:
-        """The paths of songs that aren't available,
-        e.g. as they were moved, or are on an unmounted drive"""
+        """The paths of missing songs, e.g. moved or on an unmounted drive"""
         return [s for s in self._list if isinstance(s, str)]
 
     def rename(self, new_name):
