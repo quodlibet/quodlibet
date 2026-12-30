@@ -108,7 +108,6 @@ macOS
  * Fix control-click :pr:`4718` (:user:`jdykstra`)
  * Fix an error when the Dock menu isn't available :pr:`4762` (:user:`umikosystems`)
  * Support SSL in the bundled Python, for plugins :pr:`4649` (:user:`jdykstra`)
- * Fix the app build :pr:`4880` :pr:`4893` (:user:`jost-s`), :pr:`5007` (:user:`Nick Boultbee <declension>`)
 
 Windows
  * Use ``wasapi2sink`` by default, and add an exclusive mode preference :pr:`4857` (:user:`Christoph Reiter <lazka>`)
@@ -122,6 +121,7 @@ Developer
  * Add ``AGENTS.md``, with our AI contribution policy and project conventions :pr:`5005` (:user:`Nick Boultbee <declension>`)
  * Automate more of the release process :pr:`4905` (:user:`jost-s`), :pr:`4950` :pr:`4956` (:user:`Nick Boultbee <declension>`)
  * Use standard dependency groups, so uv works too :pr:`4779` (:user:`Christoph Reiter <lazka>`)
+ * Fix the macOS app build :pr:`4880` :pr:`4893` (:user:`jost-s`), :pr:`5007` (:user:`Nick Boultbee <declension>`)
  * Run fewer needless CI jobs :pr:`4951` :pr:`5009` (:user:`Nick Boultbee <declension>`)
 
 
