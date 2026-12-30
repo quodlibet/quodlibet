@@ -14,6 +14,8 @@ import shutil
 import locale
 import errno
 import io
+import time
+from collections.abc import Callable
 from pathlib import Path
 
 from gi.repository import Gtk, Gdk
@@ -23,6 +25,7 @@ from quodlibet.fsn import fsnative
 
 from quodlibet.qltk import find_widgets, get_primary_accel_mod
 from quodlibet.util.path import normalize_path
+from tests import run_gtk_loop
 
 
 def dummy_path(path):
@@ -216,6 +219,18 @@ def visible(widget, width=None, height=None):
 
     while Gtk.events_pending():
         Gtk.main_iteration()
+
+
+def wait_until(condition: Callable[[], bool], description: str, timeout: float = 5):
+    """Runs the main loop until `condition()` is true, or fails after `timeout` seconds.
+
+    wait_until(lambda: window.is_active(), "the window is active")
+    """
+    deadline = time.monotonic() + timeout
+    while not condition():
+        assert time.monotonic() < deadline, f"Timed out waiting until {description}"
+        time.sleep(0.01)
+        run_gtk_loop()
 
 
 @contextlib.contextmanager
