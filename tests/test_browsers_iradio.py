@@ -12,6 +12,7 @@ from collections.abc import Generator
 import pytest
 
 import quodlibet.config
+from quodlibet.browsers import iradio
 from quodlibet.browsers.iradio import (
     InternetRadio,
     IRFile,
@@ -78,6 +79,24 @@ http://stream2.streamq.net:8020/
     r = parse_m3u(f)
     assert len(r) == 1
     assert r[0]("~uri") == "http://stream2.streamq.net:8020/"
+
+
+@pytest.mark.parametrize(
+    "content",
+    [
+        b"#EXTM3U\n#EXT-X-STREAM-INF:BANDWIDTH=128000\nchunklist_128.m3u8\n",
+        b"#EXTM3U\n#EXT-X-TARGETDURATION:10\n"
+        b"#EXTINF:10.0,\nhttp://example.com/1.ts\n"
+        b"#EXTINF:10.0,\nhttp://example.com/2.ts\n",
+    ],
+    ids=["master", "media"],
+)
+def test_hls_playlist_is_a_single_station(monkeypatch, content):
+    monkeypatch.setattr(iradio, "urlopen", lambda uri, timeout: io.BytesIO(content))
+    stations = []
+    uri = "https://example.com/master_128.m3u8"
+    iradio._get_stations_from(uri, lambda irfs, _uri: stations.extend(irfs))
+    assert [s("~uri") for s in stations] == [uri]
 
 
 class TQuestionBar(TestCase):
