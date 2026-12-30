@@ -418,12 +418,15 @@ class Playlist(Collection, abc.Iterable, HasKey):
         self.finalize()
 
     @property
-    def songs(self):
+    def songs(self) -> list[AudioFile]:  # type: ignore[override]
+        """The available songs only, unlike iterating (or `len()`),
+        which includes the paths of missing ones (see `missing_paths`).
+        This is a copy, so changing it doesn't affect the playlist."""
         return [s for s in self._list if not isinstance(s, str)]
 
     @property
     def missing_paths(self) -> list[str]:
-        """Where songs should be that aren't in the library,
+        """The paths of songs that aren't available,
         e.g. as they were moved, or are on an unmounted drive"""
         return [s for s in self._list if isinstance(s, str)]
 
