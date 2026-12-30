@@ -757,6 +757,48 @@
     </dependencies>
   </distutils>
 
+  <distutils id="python-pyobjc-framework-CoreAudio" python3="1">
+    <branch repo="pypi.org"
+            checkoutdir="python-pyobjc-framework-CoreAudio-${version}"
+            module="0e/71/bfbf1dffe9f08f31b444685e9d194e25cc3506db9f7a9d6ffdb56cc4408e/pyobjc_framework_coreaudio-${version}.tar.gz"
+            version="12.2.2"
+            hash="sha256:880214f7328d6502a0c60ee744fa1eabe77a0d0c9ae276009453b69474eacf38"/>
+    <dependencies>
+      <dep package="python-setuptools"/>
+      <dep package="python-pyobjc-core"/>
+      <dep package="python-pyobjc-framework-Cocoa"/>
+    </dependencies>
+  </distutils>
+
+  <distutils id="python-pyobjc-framework-CoreMedia" python3="1">
+    <branch repo="pypi.org"
+            checkoutdir="python-pyobjc-framework-CoreMedia-${version}"
+            module="f0/12/0b3896ea04f0fbbe3f2cb37802cadce334f9aef204d911a81934013eba8c/pyobjc_framework_coremedia-${version}.tar.gz"
+            version="12.2.2"
+            hash="sha256:fe9f972438674893e941e9db5b62f8ba99a33f94a7f1c2ce49b14416f154cd10"/>
+    <dependencies>
+      <dep package="python-setuptools"/>
+      <dep package="python-pyobjc-core"/>
+      <dep package="python-pyobjc-framework-Cocoa"/>
+    </dependencies>
+  </distutils>
+
+  <distutils id="python-pyobjc-framework-AVFoundation" python3="1">
+    <branch repo="pypi.org"
+            checkoutdir="python-pyobjc-framework-AVFoundation-${version}"
+            module="19/48/917494d86ea02372e922bc96ffb76a6161f847db21ae7885fe7e0c3d7755/pyobjc_framework_avfoundation-${version}.tar.gz"
+            version="12.2.2"
+            hash="sha256:5b9f33bf382af9a84b2394c98e3603a8abf03f29b0d2036e29698806ea22851a"/>
+    <dependencies>
+      <dep package="python-setuptools"/>
+      <dep package="python-pyobjc-core"/>
+      <dep package="python-pyobjc-framework-Cocoa"/>
+      <dep package="python-pyobjc-framework-CoreAudio"/>
+      <dep package="python-pyobjc-framework-CoreMedia"/>
+      <dep package="python-pyobjc-framework-Quartz"/>
+    </dependencies>
+  </distutils>
+
   <distutils id="python-pyobjc-framework-MediaPlayer" python3="1">
     <branch repo="pypi.org"
             checkoutdir="python-pyobjc-framework-MediaPlayer-${version}"
@@ -767,6 +809,7 @@
       <dep package="python-setuptools"/>
       <dep package="python-pyobjc-core"/>
       <dep package="python-pyobjc-framework-Cocoa"/>
+      <dep package="python-pyobjc-framework-AVFoundation"/>
     </dependencies>
   </distutils>
 

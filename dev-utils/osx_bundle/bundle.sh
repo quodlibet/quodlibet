@@ -105,6 +105,9 @@ function main {
     jhbuild run "$PYTHON" -m compileall -b -d "" -f "$EXFALSO_PREFIX"/lib/"$PYTHONID"
     jhbuild run "$PYTHON" -m compileall -b -d "" -f "$QUODLIBET_PREFIX"/lib/"$PYTHONID"
 
+    # Quod Libet runs without media keys if this fails, so check it here
+    "$QUODLIBET"/Contents/MacOS/run -c "import quodlibet.mmkeys.osx"
+
     VERSION=$("$QUODLIBET"/Contents/MacOS/run -c \
         "import sys, quodlibet.const;sys.stdout.write(quodlibet.const.VERSION)")
     jhbuild run "$PYTHON" ./misc/create_info.py "QuodLibet" "$VERSION" > \
