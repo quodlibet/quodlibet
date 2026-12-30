@@ -57,7 +57,7 @@ msgid "Sort _by…"
 msgstr "排序依据(_B) …"
 
 #: quodlibet/browsers/albums/main.py:263 quodlibet/browsers/paned/prefs.py:205
-#: quodlibet/browsers/playlists/main.py:728 quodlibet/qltk/exfalsowindow.py:113
+#: quodlibet/browsers/playlists/main.py:796 quodlibet/qltk/exfalsowindow.py:113
 #: quodlibet/qltk/pluginwin.py:359 quodlibet/qltk/quodlibetwindow.py:970
 msgid "_Preferences"
 msgstr "首选项(_P)"
@@ -614,36 +614,36 @@ msgstr "列内容"
 msgid "Equal pane width"
 msgstr "等宽窗格"
 
-#: quodlibet/browsers/playlists/main.py:53
-#: quodlibet/browsers/playlists/main.py:656 quodlibet/qltk/pluginwin.py:37
+#: quodlibet/browsers/playlists/main.py:55
+#: quodlibet/browsers/playlists/main.py:694 quodlibet/qltk/pluginwin.py:37
 msgid "Playlists"
 msgstr "播放列表"
 
-#: quodlibet/browsers/playlists/main.py:54
+#: quodlibet/browsers/playlists/main.py:56
 msgid "_Playlists"
 msgstr "播放列表(_P)"
 
-#: quodlibet/browsers/playlists/main.py:187
+#: quodlibet/browsers/playlists/main.py:235
 msgid "_Remove from Playlist"
 msgstr "从播放列表里删除(_R)"
 
-#: quodlibet/browsers/playlists/main.py:229 quodlibet/qltk/data_editors.py:95
+#: quodlibet/browsers/playlists/main.py:277 quodlibet/qltk/data_editors.py:95
 msgid "_New"
 msgstr "新建(_N)"
 
-#: quodlibet/browsers/playlists/main.py:231
+#: quodlibet/browsers/playlists/main.py:279
 msgid "_Import…"
 msgstr "导入(_I)…"
 
-#: quodlibet/browsers/playlists/main.py:487
+#: quodlibet/browsers/playlists/main.py:521
 msgid "Unable to import playlist"
 msgstr "无法导入播放列表"
 
-#: quodlibet/browsers/playlists/main.py:489
+#: quodlibet/browsers/playlists/main.py:523
 msgid "Quod Libet can only import playlists in the M3U/M3U8 and PLS formats."
 msgstr "Quod Libet 只能导入 M3U/M3U8 和 PLS 格式的播放列表。"
 
-#: quodlibet/browsers/playlists/main.py:533
+#: quodlibet/browsers/playlists/main.py:567
 #: quodlibet/browsers/playlists/util.py:42 quodlibet/browsers/podcasts.py:510
 #: quodlibet/qltk/delete.py:147 quodlibet/qltk/filesel.py:254
 #: quodlibet/qltk/lyrics.py:36 quodlibet/qltk/maskedbox.py:28
@@ -651,19 +651,19 @@ msgstr "Quod Libet 只能导入 M3U/M3U8 和 PLS 格式的播放列表。"
 msgid "_Delete"
 msgstr "删除(_D)"
 
-#: quodlibet/browsers/playlists/main.py:540
+#: quodlibet/browsers/playlists/main.py:574
 msgid "_Rename"
 msgstr "重命名(_R)"
 
-#: quodlibet/browsers/playlists/main.py:641
+#: quodlibet/browsers/playlists/main.py:679
 msgid "Unable to rename playlist"
 msgstr "无法重命名播放列表"
 
-#: quodlibet/browsers/playlists/main.py:657
+#: quodlibet/browsers/playlists/main.py:695
 msgid "Import Playlist"
 msgstr "导入播放列表"
 
-#: quodlibet/browsers/playlists/main.py:657
+#: quodlibet/browsers/playlists/main.py:695
 msgid "_Import"
 msgstr "导入(_I)"
 
@@ -5059,12 +5059,12 @@ msgid "List tags"
 msgstr "列表标签"
 
 #: quodlibet/operon/commands.py:40 quodlibet/operon/commands.py:84
-#: quodlibet/operon/commands.py:544
+#: quodlibet/operon/commands.py:583
 msgid "Print terse output"
 msgstr "打印简洁输出"
 
 #: quodlibet/operon/commands.py:46 quodlibet/operon/commands.py:90
-#: quodlibet/operon/commands.py:550
+#: quodlibet/operon/commands.py:589
 #, python-format
 msgid "Columns to display and order in terse mode (%s)"
 msgstr "以简洁模式显示和排序的列 (%s)"
@@ -5074,26 +5074,26 @@ msgid "Also list programmatic tags"
 msgstr "同时列出程序化的标签"
 
 #: quodlibet/operon/commands.py:55 quodlibet/operon/commands.py:141
-#: quodlibet/operon/commands.py:282 quodlibet/operon/commands.py:354
-#: quodlibet/operon/commands.py:409 quodlibet/operon/commands.py:413
-#: quodlibet/operon/commands.py:473 quodlibet/operon/commands.py:476
-#: quodlibet/operon/commands.py:517 quodlibet/operon/commands.py:555
-#: quodlibet/operon/commands.py:609 quodlibet/operon/commands.py:645
-#: quodlibet/operon/commands.py:693
+#: quodlibet/operon/commands.py:282 quodlibet/operon/commands.py:388
+#: quodlibet/operon/commands.py:391 quodlibet/operon/commands.py:448
+#: quodlibet/operon/commands.py:452 quodlibet/operon/commands.py:512
+#: quodlibet/operon/commands.py:515 quodlibet/operon/commands.py:556
+#: quodlibet/operon/commands.py:594 quodlibet/operon/commands.py:648
+#: quodlibet/operon/commands.py:684 quodlibet/operon/commands.py:732
 msgid "Not enough arguments"
 msgstr "参数过少"
 
 #: quodlibet/operon/commands.py:57 quodlibet/operon/commands.py:98
-#: quodlibet/operon/commands.py:143 quodlibet/operon/commands.py:557
+#: quodlibet/operon/commands.py:143 quodlibet/operon/commands.py:596
 msgid "Too many arguments"
 msgstr "参数过多"
 
 #: quodlibet/operon/commands.py:60 quodlibet/operon/commands.py:100
-#: quodlibet/operon/commands.py:562 quodlibet/qltk/data_editors.py:374
+#: quodlibet/operon/commands.py:601 quodlibet/qltk/data_editors.py:374
 msgid "Description"
 msgstr "描述"
 
-#: quodlibet/operon/commands.py:60 quodlibet/operon/commands.py:562
+#: quodlibet/operon/commands.py:60 quodlibet/operon/commands.py:601
 #: quodlibet/qltk/edittags.py:516
 msgid "Value"
 msgstr "值"
@@ -5107,8 +5107,8 @@ msgid "Copy tags from one file to another"
 msgstr "从一个文件复制标签到另一个文件"
 
 #: quodlibet/operon/commands.py:131 quodlibet/operon/commands.py:195
-#: quodlibet/operon/commands.py:349 quodlibet/operon/commands.py:392
-#: quodlibet/operon/commands.py:460
+#: quodlibet/operon/commands.py:380 quodlibet/operon/commands.py:431
+#: quodlibet/operon/commands.py:499
 msgid "Show changes, don't apply them"
 msgstr "显示修改变化，但是不要让修改生效"
 
@@ -5138,106 +5138,106 @@ msgstr "取消编辑"
 msgid "No changes detected"
 msgstr "未检测到更改"
 
-#: quodlibet/operon/commands.py:344
+#: quodlibet/operon/commands.py:372
 msgid "Set a tag and remove existing values"
 msgstr "输入标签，替换原有标签"
 
-#: quodlibet/operon/commands.py:371
+#: quodlibet/operon/commands.py:408
 #, python-format
 msgid "Can not set %(tag)r for %(format)s file %(file)r"
 msgstr "无法为 %(format)s 文件 %(file)r 设置 %(tag)r 标签"
 
-#: quodlibet/operon/commands.py:387
+#: quodlibet/operon/commands.py:426
 msgid "Remove tags"
 msgstr "移除标签"
 
-#: quodlibet/operon/commands.py:399 quodlibet/operon/commands.py:467
+#: quodlibet/operon/commands.py:438 quodlibet/operon/commands.py:506
 msgid "Value is a regular expression"
 msgstr "这是个正则表达式"
 
-#: quodlibet/operon/commands.py:401
+#: quodlibet/operon/commands.py:440
 msgid "Remove all tags"
 msgstr "移除所有标签"
 
-#: quodlibet/operon/commands.py:405
+#: quodlibet/operon/commands.py:444
 msgid "Can't combine '--all' with '--regexp'"
 msgstr "无法使用组合参数 '--all' '--regexp'"
 
-#: quodlibet/operon/commands.py:439
+#: quodlibet/operon/commands.py:478
 #, python-brace-format
 msgid "Can't remove {tagname} from {filename}"
 msgstr "无法从 {filename} 删除标签 {tagname}"
 
-#: quodlibet/operon/commands.py:455
+#: quodlibet/operon/commands.py:494
 msgid "Remove a tag value"
 msgstr "移除标签值"
 
-#: quodlibet/operon/commands.py:512
+#: quodlibet/operon/commands.py:551
 msgid "Add a tag value"
 msgstr "添加标签值"
 
-#: quodlibet/operon/commands.py:528 quodlibet/operon/commands.py:786
+#: quodlibet/operon/commands.py:567 quodlibet/operon/commands.py:825
 #, python-format
 msgid "Can not set %r"
 msgstr "无法设置 %r"
 
-#: quodlibet/operon/commands.py:540
+#: quodlibet/operon/commands.py:579
 msgid "List file information"
 msgstr "列出文件信息"
 
-#: quodlibet/operon/commands.py:602
+#: quodlibet/operon/commands.py:641
 msgid ""
 "Set the provided image as primary embedded image and remove all other "
 "embedded images"
 msgstr "将提供的图像设置为主要的嵌入图像，并删除所有其他的嵌入图像"
 
-#: quodlibet/operon/commands.py:616
+#: quodlibet/operon/commands.py:655
 #, python-format
 msgid "Failed to load image file: %r"
 msgstr "未能加载图像文件：%r"
 
-#: quodlibet/operon/commands.py:624 quodlibet/operon/commands.py:654
+#: quodlibet/operon/commands.py:663 quodlibet/operon/commands.py:693
 #, python-format
 msgid "Image editing not supported for %(file_name)s (%(file_format)s)"
 msgstr "无法编辑图片 %(file_name)s (%(file_format)s)"
 
-#: quodlibet/operon/commands.py:640
+#: quodlibet/operon/commands.py:679
 msgid "Remove all embedded images"
 msgstr "删除所有内嵌图片"
 
-#: quodlibet/operon/commands.py:670
+#: quodlibet/operon/commands.py:709
 #, python-format
 msgid "Extract embedded images to %(filepath)s"
 msgstr "将嵌入的图片导出到路径 %(filepath)s"
 
-#: quodlibet/operon/commands.py:686
+#: quodlibet/operon/commands.py:725
 msgid ""
 "Path to where the images will be saved to (defaults to the working directory)"
 msgstr "图片保存的路径（默认为工作目录）"
 
-#: quodlibet/operon/commands.py:747
+#: quodlibet/operon/commands.py:786
 msgid "Rename files based on tags"
 msgstr "根据标签重命名文件"
 
-#: quodlibet/operon/commands.py:763
+#: quodlibet/operon/commands.py:802
 msgid "Fill tags based on the file path"
 msgstr "根据文件路径填充标签"
 
-#: quodlibet/operon/commands.py:814 quodlibet/qltk/information.py:271
+#: quodlibet/operon/commands.py:853 quodlibet/qltk/information.py:271
 #: quodlibet/qltk/properties.py:95 quodlibet/qltk/renamefiles.py:266
 #: quodlibet/qltk/tagsfrompath.py:236 quodlibet/qltk/tracknumbers.py:77
 msgid "File"
 msgstr "文件"
 
-#: quodlibet/operon/commands.py:822
+#: quodlibet/operon/commands.py:861
 msgid "Fill tracknumbers for all files"
 msgstr "为所有文件填写曲目编号"
 
-#: quodlibet/operon/commands.py:840
+#: quodlibet/operon/commands.py:879
 msgid "Print tags based on the given pattern"
 msgstr "根据给定的模式打印标签"
 
-#: quodlibet/operon/commands.py:882
+#: quodlibet/operon/commands.py:921
 msgid "Display help information"
 msgstr "显示帮助信息"
 

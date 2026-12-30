@@ -63,7 +63,7 @@ msgid "Sort _by…"
 msgstr "Ordenar _por:"
 
 #: quodlibet/browsers/albums/main.py:263 quodlibet/browsers/paned/prefs.py:205
-#: quodlibet/browsers/playlists/main.py:728 quodlibet/qltk/exfalsowindow.py:113
+#: quodlibet/browsers/playlists/main.py:796 quodlibet/qltk/exfalsowindow.py:113
 #: quodlibet/qltk/pluginwin.py:359 quodlibet/qltk/quodlibetwindow.py:970
 #, fuzzy
 msgid "_Preferences"
@@ -649,38 +649,38 @@ msgstr ""
 msgid "Equal pane width"
 msgstr ""
 
-#: quodlibet/browsers/playlists/main.py:53
-#: quodlibet/browsers/playlists/main.py:656 quodlibet/qltk/pluginwin.py:37
+#: quodlibet/browsers/playlists/main.py:55
+#: quodlibet/browsers/playlists/main.py:694 quodlibet/qltk/pluginwin.py:37
 msgid "Playlists"
 msgstr "Listas"
 
-#: quodlibet/browsers/playlists/main.py:54
+#: quodlibet/browsers/playlists/main.py:56
 msgid "_Playlists"
 msgstr "_Listas"
 
-#: quodlibet/browsers/playlists/main.py:187
+#: quodlibet/browsers/playlists/main.py:235
 msgid "_Remove from Playlist"
 msgstr "_Eliminar da lista"
 
-#: quodlibet/browsers/playlists/main.py:229 quodlibet/qltk/data_editors.py:95
+#: quodlibet/browsers/playlists/main.py:277 quodlibet/qltk/data_editors.py:95
 msgid "_New"
 msgstr ""
 
-#: quodlibet/browsers/playlists/main.py:231
+#: quodlibet/browsers/playlists/main.py:279
 #, fuzzy
 msgid "_Import…"
 msgstr "_Importar"
 
-#: quodlibet/browsers/playlists/main.py:487
+#: quodlibet/browsers/playlists/main.py:521
 msgid "Unable to import playlist"
 msgstr "Non se puido importar a lista de reproducción"
 
-#: quodlibet/browsers/playlists/main.py:489
+#: quodlibet/browsers/playlists/main.py:523
 #, fuzzy
 msgid "Quod Libet can only import playlists in the M3U/M3U8 and PLS formats."
 msgstr "O Quod Libet só pode importar listas nos formatos M3U ou PLS."
 
-#: quodlibet/browsers/playlists/main.py:533
+#: quodlibet/browsers/playlists/main.py:567
 #: quodlibet/browsers/playlists/util.py:42 quodlibet/browsers/podcasts.py:510
 #: quodlibet/qltk/delete.py:147 quodlibet/qltk/filesel.py:254
 #: quodlibet/qltk/lyrics.py:36 quodlibet/qltk/maskedbox.py:28
@@ -689,19 +689,19 @@ msgstr "O Quod Libet só pode importar listas nos formatos M3U ou PLS."
 msgid "_Delete"
 msgstr "Eliminar os ficheiros"
 
-#: quodlibet/browsers/playlists/main.py:540
+#: quodlibet/browsers/playlists/main.py:574
 msgid "_Rename"
 msgstr "Muda_r o nome"
 
-#: quodlibet/browsers/playlists/main.py:641
+#: quodlibet/browsers/playlists/main.py:679
 msgid "Unable to rename playlist"
 msgstr "Non se puido mudar o nome da lista"
 
-#: quodlibet/browsers/playlists/main.py:657
+#: quodlibet/browsers/playlists/main.py:695
 msgid "Import Playlist"
 msgstr "Importar lista"
 
-#: quodlibet/browsers/playlists/main.py:657
+#: quodlibet/browsers/playlists/main.py:695
 msgid "_Import"
 msgstr "_Importar"
 
@@ -5284,12 +5284,12 @@ msgid "List tags"
 msgstr "Mostrar as etiquetas"
 
 #: quodlibet/operon/commands.py:40 quodlibet/operon/commands.py:84
-#: quodlibet/operon/commands.py:544
+#: quodlibet/operon/commands.py:583
 msgid "Print terse output"
 msgstr "Mostrar a saída para depuración"
 
 #: quodlibet/operon/commands.py:46 quodlibet/operon/commands.py:90
-#: quodlibet/operon/commands.py:550
+#: quodlibet/operon/commands.py:589
 #, python-format
 msgid "Columns to display and order in terse mode (%s)"
 msgstr "Colunas e orde para mostralas no modo depuración (%s)"
@@ -5300,28 +5300,28 @@ msgid "Also list programmatic tags"
 msgstr "Mostrar informaçom para de_puraçom"
 
 #: quodlibet/operon/commands.py:55 quodlibet/operon/commands.py:141
-#: quodlibet/operon/commands.py:282 quodlibet/operon/commands.py:354
-#: quodlibet/operon/commands.py:409 quodlibet/operon/commands.py:413
-#: quodlibet/operon/commands.py:473 quodlibet/operon/commands.py:476
-#: quodlibet/operon/commands.py:517 quodlibet/operon/commands.py:555
-#: quodlibet/operon/commands.py:609 quodlibet/operon/commands.py:645
-#: quodlibet/operon/commands.py:693
+#: quodlibet/operon/commands.py:282 quodlibet/operon/commands.py:388
+#: quodlibet/operon/commands.py:391 quodlibet/operon/commands.py:448
+#: quodlibet/operon/commands.py:452 quodlibet/operon/commands.py:512
+#: quodlibet/operon/commands.py:515 quodlibet/operon/commands.py:556
+#: quodlibet/operon/commands.py:594 quodlibet/operon/commands.py:648
+#: quodlibet/operon/commands.py:684 quodlibet/operon/commands.py:732
 msgid "Not enough arguments"
 msgstr "Sen argumentos dabondo"
 
 #: quodlibet/operon/commands.py:57 quodlibet/operon/commands.py:98
-#: quodlibet/operon/commands.py:143 quodlibet/operon/commands.py:557
+#: quodlibet/operon/commands.py:143 quodlibet/operon/commands.py:596
 #, fuzzy
 msgid "Too many arguments"
 msgstr "Demasiados erros"
 
 #: quodlibet/operon/commands.py:60 quodlibet/operon/commands.py:100
-#: quodlibet/operon/commands.py:562 quodlibet/qltk/data_editors.py:374
+#: quodlibet/operon/commands.py:601 quodlibet/qltk/data_editors.py:374
 #, fuzzy
 msgid "Description"
 msgstr "descriçom"
 
-#: quodlibet/operon/commands.py:60 quodlibet/operon/commands.py:562
+#: quodlibet/operon/commands.py:60 quodlibet/operon/commands.py:601
 #: quodlibet/qltk/edittags.py:516
 msgid "Value"
 msgstr "Valor"
@@ -5335,8 +5335,8 @@ msgid "Copy tags from one file to another"
 msgstr "Copiar as etiquetas dun arquivo a outro"
 
 #: quodlibet/operon/commands.py:131 quodlibet/operon/commands.py:195
-#: quodlibet/operon/commands.py:349 quodlibet/operon/commands.py:392
-#: quodlibet/operon/commands.py:460
+#: quodlibet/operon/commands.py:380 quodlibet/operon/commands.py:431
+#: quodlibet/operon/commands.py:499
 msgid "Show changes, don't apply them"
 msgstr "Mostrar as mudanzas, sen aplicalas"
 
@@ -5368,112 +5368,112 @@ msgstr ""
 msgid "No changes detected"
 msgstr "Sem canções seleccionadas."
 
-#: quodlibet/operon/commands.py:344
+#: quodlibet/operon/commands.py:372
 msgid "Set a tag and remove existing values"
 msgstr "Estabelece unha etiqueta e elimina os valores existentes"
 
-#: quodlibet/operon/commands.py:371
+#: quodlibet/operon/commands.py:408
 #, fuzzy, python-format
 msgid "Can not set %(tag)r for %(format)s file %(file)r"
 msgstr "Nom se puido copiar a etiqueta %r para o arquivo: %r"
 
-#: quodlibet/operon/commands.py:387
+#: quodlibet/operon/commands.py:426
 #, fuzzy
 msgid "Remove tags"
 msgstr "_Eliminar Emisora"
 
-#: quodlibet/operon/commands.py:399 quodlibet/operon/commands.py:467
+#: quodlibet/operon/commands.py:438 quodlibet/operon/commands.py:506
 msgid "Value is a regular expression"
 msgstr "O valor é unha expresión regular"
 
-#: quodlibet/operon/commands.py:401
+#: quodlibet/operon/commands.py:440
 #, fuzzy
 msgid "Remove all tags"
 msgstr "Eliminar a tag seleccionada"
 
-#: quodlibet/operon/commands.py:405
+#: quodlibet/operon/commands.py:444
 msgid "Can't combine '--all' with '--regexp'"
 msgstr "Non se pode combinar '--all' con '--regexp'"
 
-#: quodlibet/operon/commands.py:439
+#: quodlibet/operon/commands.py:478
 #, fuzzy, python-brace-format
 msgid "Can't remove {tagname} from {filename}"
 msgstr "Impossível eliminar %r de %r"
 
-#: quodlibet/operon/commands.py:455
+#: quodlibet/operon/commands.py:494
 #, fuzzy
 msgid "Remove a tag value"
 msgstr "Filtrar num valor da etiqueta"
 
-#: quodlibet/operon/commands.py:512
+#: quodlibet/operon/commands.py:551
 #, fuzzy
 msgid "Add a tag value"
 msgstr "Filtrar num valor da etiqueta"
 
-#: quodlibet/operon/commands.py:528 quodlibet/operon/commands.py:786
+#: quodlibet/operon/commands.py:567 quodlibet/operon/commands.py:825
 #, python-format
 msgid "Can not set %r"
 msgstr "Non se puido estabelecer %r"
 
-#: quodlibet/operon/commands.py:540
+#: quodlibet/operon/commands.py:579
 #, fuzzy
 msgid "List file information"
 msgstr "Sem informaçom sobre a duraçom"
 
-#: quodlibet/operon/commands.py:602
+#: quodlibet/operon/commands.py:641
 msgid ""
 "Set the provided image as primary embedded image and remove all other "
 "embedded images"
 msgstr ""
 
-#: quodlibet/operon/commands.py:616
+#: quodlibet/operon/commands.py:655
 #, fuzzy, python-format
 msgid "Failed to load image file: %r"
 msgstr "Erro ao carregar o arquivo: %r"
 
-#: quodlibet/operon/commands.py:624 quodlibet/operon/commands.py:654
+#: quodlibet/operon/commands.py:663 quodlibet/operon/commands.py:693
 #, python-format
 msgid "Image editing not supported for %(file_name)s (%(file_format)s)"
 msgstr ""
 
-#: quodlibet/operon/commands.py:640
+#: quodlibet/operon/commands.py:679
 #, fuzzy
 msgid "Remove all embedded images"
 msgstr "Extrair as imagens incrustadas"
 
-#: quodlibet/operon/commands.py:670
+#: quodlibet/operon/commands.py:709
 #, fuzzy, python-format
 msgid "Extract embedded images to %(filepath)s"
 msgstr "Extrair as imagens incrustadas"
 
-#: quodlibet/operon/commands.py:686
+#: quodlibet/operon/commands.py:725
 msgid ""
 "Path to where the images will be saved to (defaults to the working directory)"
 msgstr ""
 
-#: quodlibet/operon/commands.py:747
+#: quodlibet/operon/commands.py:786
 msgid "Rename files based on tags"
 msgstr "Mudar o nome dos arquivos baseándose nas etiquetas"
 
-#: quodlibet/operon/commands.py:763
+#: quodlibet/operon/commands.py:802
 msgid "Fill tags based on the file path"
 msgstr "Crear as etiquetas baseándose na rota ao arquivo"
 
-#: quodlibet/operon/commands.py:814 quodlibet/qltk/information.py:271
+#: quodlibet/operon/commands.py:853 quodlibet/qltk/information.py:271
 #: quodlibet/qltk/properties.py:95 quodlibet/qltk/renamefiles.py:266
 #: quodlibet/qltk/tagsfrompath.py:236 quodlibet/qltk/tracknumbers.py:77
 msgid "File"
 msgstr "Arquivo"
 
-#: quodlibet/operon/commands.py:822
+#: quodlibet/operon/commands.py:861
 msgid "Fill tracknumbers for all files"
 msgstr "Crear os números de pista para todos os arquivos"
 
-#: quodlibet/operon/commands.py:840
+#: quodlibet/operon/commands.py:879
 msgid "Print tags based on the given pattern"
 msgstr "Mostrar as etiquetas coincidentes co padrón indicado"
 
-#: quodlibet/operon/commands.py:882
+#: quodlibet/operon/commands.py:921
 #, fuzzy
 msgid "Display help information"
 msgstr "Mostra informaçom sumária sobre o modo de utilizaçom"
