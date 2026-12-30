@@ -50,19 +50,24 @@ If you want all the *optional* dependencies for various plugins::
 |linux-logo| Linux
 ------------------
 
-The easiest and recommended way to get all the dependencies needed for the
-development version is to install one of our unstable repositories. By doing
-so all the needed dependencies are automatically installed along the way. See
-the :ref:`download section <Downloads>` for a list of available repositories.
+Install GTK, GStreamer and the headers needed to build their Python bindings.
+For example, on Ubuntu 24.04 or later::
 
-In case your distribution is not supported you have to find/install the
-dependencies yourself. See the :ref:`PackagingGuide` for a list of
-dependencies.
+    $ sudo apt install build-essential git pipx pkg-config python3-dev \
+        gir1.2-gst-plugins-base-1.0 gir1.2-gtk-3.0 gir1.2-soup-3.0 \
+        gstreamer1.0-plugins-good libcairo2-dev libgirepository-2.0-dev
+    $ pipx install poetry
+
+For other distributions, see the list of :ref:`dependencies <Dependencies>`.
 
 Now clone the Git repository and start Quod Libet::
 
     $ git clone https://github.com/quodlibet/quodlibet.git
-    $ ./quodlibet/quodlibet/quodlibet.py
+    $ cd quodlibet
+    $ poetry install
+    $ poetry run ./quodlibet.py --debug
+
+To test a branch, run ``git switch BRANCH`` before ``poetry install``.
 
 
 |macosx-logo| MacOS
