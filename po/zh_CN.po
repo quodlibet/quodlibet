@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: Quod Libet 0.21\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2021-04-25 11:48+0100\n"
-"PO-Revision-Date: 2026-12-01 15:51+0000\n"
+"PO-Revision-Date: 2026-12-28 20:59+0000\n"
 "Last-Translator: Hosted Weblate user 54392 "
 "<hamburger2048@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Chinese (Simplified Han script) <https://hosted.weblate.org/"
@@ -18,7 +18,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=n<0;\n"
-"X-Generator: Weblate 2026.12.dev0\n"
+"X-Generator: Weblate 2027.1.0.dev0\n"
 
 #: quodlibet/browsers/albums/main.py:222
 msgid "_Title"
@@ -697,11 +697,11 @@ msgstr "播放列表浏览器首选项"
 
 #: quodlibet/browsers/playlists/prefs.py:58
 msgid "Sort playlists in _descending order"
-msgstr ""
+msgstr "降序排列播放列表(_D)"
 
 #: quodlibet/browsers/playlists/prefs.py:62
 msgid "Also applies to the playlists menu of songs"
-msgstr ""
+msgstr "同样应用到歌曲的播放列表菜单"
 
 #: quodlibet/browsers/playlists/prefs.py:67
 msgid "Playlist display"
@@ -1132,7 +1132,7 @@ msgstr "打开新的浏览器"
 
 #: quodlibet/cli.py:187
 msgid "set-panes"
-msgstr ""
+msgstr "设置窗格"
 
 #: quodlibet/cli.py:251
 #, python-format
@@ -6711,9 +6711,8 @@ msgid "_Jump to Playing Song"
 msgstr "跳转到正在播放的歌曲(_J)"
 
 #: quodlibet/qltk/quodlibetwindow.py:929
-#, fuzzy
 msgid "Browse to Playing _Song"
-msgstr "跳转到正在播放的歌曲(_J)"
+msgstr "浏览到正在播放的歌曲(_S)"
 
 #: quodlibet/qltk/quodlibetwindow.py:936
 msgid "_File"
@@ -7716,7 +7715,7 @@ msgstr "网站"
 #. Translators: a musical work, e.g. a symphony or an opera
 #: quodlibet/util/tags.py:111
 msgid "work"
-msgstr ""
+msgstr "作品"
 
 #: quodlibet/util/tags.py:112
 msgid "album artist"
