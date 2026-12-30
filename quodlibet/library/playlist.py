@@ -131,10 +131,20 @@ class PlaylistLibrary(Library[str, Playlist]):
         return (pl for pl in self if song in pl._list)
 
     def __songs_added(self, library, songs):
-        """Restores songs that were missing, now they're back"""
-        filenames = {song("~filename") for song in songs}
-        for pl in self:
-            pl.add_songs(filenames, library)
+        restored = self.__restore(library, songs)
+        if restored:
+            # Once for all playlists, as handling this checks every one of them
+            library.changed(restored)
+
+    def __restore(self, library, songs) -> list[AudioFile]:
+        """Puts songs that were missing back in their playlists, and returns them"""
+        missing = {item for pl in self for item in pl._list if isinstance(item, str)}
+        restored = [song for song in songs if song("~filename") in missing]
+        if restored:
+            filenames = {song("~filename") for song in restored}
+            for pl in self:
+                pl.add_songs(filenames, library)
+        return restored
 
     def __songs_removed(self, library, songs):
         print_d(
@@ -160,14 +170,9 @@ class PlaylistLibrary(Library[str, Playlist]):
 
         # Songs can also be moved to where a missing one was
         current = [s for s in songs if isinstance(s, AudioFile) and s in library]
-        self.__songs_added(library, current)
-        changed = set()
-        for playlist in self:
-            for song in songs:
-                if song in playlist.songs:
-                    changed.add(playlist)
-                    # It's definitely changed now, nothing else is interesting
-                    break
+        self.__restore(library, current)
+        songs = set(songs)
+        changed = {pl for pl in self if not songs.isdisjoint(pl.songs)}
         if changed:
             # TODO: only write if anything *persisted* changes (#3622)
             #  i.e. not internal stuff (notably: ~playlists itself)

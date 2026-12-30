@@ -79,6 +79,23 @@ def test_user_can_remove_missing_song(playlist, middle):
     assert names(playlist) == ["first", "last"]
 
 
+def test_returning_songs_are_signalled_once(library, playlist):
+    pl_lib = playlist.pl_lib
+    other = pl_lib.create_from_songs(playlist.songs, title="other")
+    paths = [Path(song.key) for song in playlist]
+    for path in paths:
+        path.unlink()
+    library.remove(playlist.songs)
+    for path in paths:
+        shutil.copy(get_data_path("silence-44-s.flac"), path)
+    changes = []
+    library.connect("changed", lambda _library, songs: changes.append(len(songs)))
+
+    library.add([library.add_filename(str(path), add=False) for path in paths])
+    assert names(playlist) == names(other) == ["first", "middle", "last"]
+    assert changes == [3]
+
+
 def test_song_removed_from_library_leaves_playlist(library, playlist):
     library.remove([playlist[1]])
     assert names(playlist) == ["first", "last"]

@@ -442,18 +442,17 @@ class Playlist(Collection, abc.Iterable, HasKey):
             raise ValueError(_("Playlists must have a name"))
         return new_name
 
-    def add_songs(self, filenames, library):
-        # TODO: use Set here to avoid duplicate signals
-        changed = []
+    def add_songs(self, filenames, library) -> bool:
+        """Swaps any of these paths in the playlist for their songs.
+        Emits no signals, so that callers can do so once for many playlists.
+        :returns True if any were found"""
+        changed = False
         # Missing songs leave their path behind, so they can return to the same place
         for i, item in enumerate(self._list):
             if isinstance(item, str) and item in filenames:
-                song = library[item]
-                self._list[i] = song
-                changed.append(song)
-        if changed:
-            self._emit_changed(changed, msg="add")
-        return bool(changed)
+                self._list[i] = library[item]
+                changed = True
+        return changed
 
     def remove_songs(
         self,
