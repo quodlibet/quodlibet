@@ -74,7 +74,7 @@ def confirm_save_sorted_playlist_dialog_invoke(
     """see confirm_remove_playlist_dialog_invoke above, except for
     replacing the playlist's own order with the one it's sorted by.
     """
-    title = _("Change the order of the playlist '%s'?") % escape(playlist.name)
+    title = _("Change the order of the playlist '%s'?") % playlist.name
     description = _(
         "The song list is sorted by a column. "
         "Dropping songs here will save that order, replacing the playlist's own."
