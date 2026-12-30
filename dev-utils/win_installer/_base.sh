@@ -118,9 +118,9 @@ musicbrainzngs
     build_pip install --break-system-packages --no-binary ":all:" \
         --force-reinstall $(echo "$PIP_REQUIREMENTS" | tr '\n' " ")
 
-    # For the Sonos plugin. The other dependencies are installed above
+    # For the Sonos and Discord plugins. Other dependencies are installed above
     build_pip install --break-system-packages --no-binary ":all:" --no-deps \
-        "soco<0.28" xmltodict
+        "soco<0.28" xmltodict "pypresence>=4.6.1,<5"
 
     # transitive dependencies which we don't need
     build_pacman --noconfirm -Rdds \
