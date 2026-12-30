@@ -8,9 +8,8 @@ msgstr ""
 "Project-Id-Version: Quod Libet 0.21\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2021-04-25 11:48+0100\n"
-"PO-Revision-Date: 2026-12-28 20:59+0000\n"
-"Last-Translator: Hosted Weblate user 54392 "
-"<hamburger2048@users.noreply.hosted.weblate.org>\n"
+"PO-Revision-Date: 2026-12-29 02:58+0000\n"
+"Last-Translator: Sketch6580 <sketch6580@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Chinese (Simplified Han script) <https://hosted.weblate.org/"
 "projects/quodlibet/quodlibet/zh_Hans/>\n"
 "Language: zh_CN\n"
@@ -553,11 +552,11 @@ msgstr[0] "%(count)d 个电台"
 #: quodlibet/browsers/paned/main.py:41 quodlibet/qltk/shortcuts.py:65
 #: data/io.github.quodlibet.QuodLibet.appdata.xml.in:43
 msgid "Paned Browser"
-msgstr "拼版式浏览器"
+msgstr "分栏浏览器"
 
 #: quodlibet/browsers/paned/main.py:42
 msgid "_Paned Browser"
-msgstr "分栏面板窗口"
+msgstr "分栏浏览器(_P)"
 
 #: quodlibet/browsers/paned/main.py:91
 msgid "Select _All"
@@ -601,7 +600,7 @@ msgstr ""
 
 #: quodlibet/browsers/paned/prefs.py:234
 msgid "Paned Browser Preferences"
-msgstr "分栏面板窗口设置"
+msgstr "分栏浏览器首选项"
 
 #: quodlibet/browsers/paned/prefs.py:239
 msgid "Column layout"
@@ -613,7 +612,7 @@ msgstr "列内容"
 
 #: quodlibet/browsers/paned/prefs.py:246
 msgid "Equal pane width"
-msgstr "面板分栏等宽"
+msgstr "等宽窗格"
 
 #: quodlibet/browsers/playlists/main.py:53
 #: quodlibet/browsers/playlists/main.py:656 quodlibet/qltk/pluginwin.py:37
@@ -1126,9 +1125,8 @@ msgid "pattern"
 msgstr "模式"
 
 #: quodlibet/cli.py:187
-#, fuzzy
 msgid "Set paned browser panes"
-msgstr "打开新的浏览器"
+msgstr "设置分栏浏览器窗格"
 
 #: quodlibet/cli.py:187
 msgid "set-panes"
@@ -7145,7 +7143,7 @@ msgstr "重做上次撤消的更改"
 
 #: quodlibet/qltk/shortcuts.py:67
 msgid "Select all songs in all panes"
-msgstr "选中所有面板中的曲目"
+msgstr "选中所有窗格中的所有歌曲"
 
 #. Translators: The substituted string is the name of the
 #. selected column (a translated tag name).
