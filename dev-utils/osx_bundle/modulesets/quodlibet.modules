@@ -10,8 +10,6 @@
       href="https://github.com/"/>
   <repository type="tarball" name="sourceforge"
           href="http://downloads.sourceforge.net/sourceforge/"/>
-  <repository type="tarball" name="savannah"
-          href="https://download.savannah.gnu.org/releases/"/>
   <repository type="tarball" name="pypi.org"
               href="https://files.pythonhosted.org/packages/"/>
   <repository type="tarball" name="cairographics"
@@ -328,7 +326,7 @@
              skip-autogen="never"
              autogenargs="--without-bzip2 --without-harfbuzz">
     <branch module="freetype/freetype-${version}.tar.gz" version="2.13.0"
-            repo="savannah"
+            repo="sourceforge"
             checkoutdir="freetype-no-harfbuzz-${version}"
             hash="sha256:a7aca0e532a276ea8d85bd31149f0a74c33d19c8d287116ef8f5f8357b4f1f80">
     </branch>
@@ -379,7 +377,7 @@
   <autotools id="freetype" autogen-sh="configure" skip-autogen="never"
          autogenargs="--without-bzip2 --with-harfbuzz">
     <branch module="freetype/freetype-${version}.tar.gz" version="2.13.0"
-            repo="savannah"
+            repo="sourceforge"
             hash="sha256:a7aca0e532a276ea8d85bd31149f0a74c33d19c8d287116ef8f5f8357b4f1f80">
     </branch>
     <dependencies>
