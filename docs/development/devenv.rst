@@ -13,21 +13,27 @@ install all the software which Quod Libet uses and depends on.
 Nix Flake
 ---------
 
-To help with consistent tooling across machines and platforms,
-we now include a basic `Nix Flake <https://nixos.wiki/wiki/Flakes>`__
-which currently provides suitable versions for Python and Poetry (see below)
-as well as some linter tooling.
-To run a Bash shell with this set up, install Nix (with Flake support),
-then run::
+The `Nix Flake <https://wiki.nixos.org/wiki/Flakes>`__ provides Python, Poetry,
+GTK, GStreamer and the linters, so nothing else needs installing.
+It supports Linux (x86-64) and macOS (Apple Silicon).
+
+With Nix installed and Flakes enabled, run this from the cloned repository::
 
     $ nix develop
-    $ python --version  # or whatever
+    $ poetry env use python3.12  # Poetry would otherwise use its own Python
+    $ poetry install -E plugins
+    $ poetry run ./quodlibet.py --debug
 
-Before the first ``poetry install``, point Poetry at the flake's Python
-(otherwise it uses its own, newer one)::
+Always run Quod Libet and its tests inside ``nix develop``,
+or they can crash or hang by mixing in your system's libraries.
+For a single command, use ``nix develop -c -- poetry run pytest tests/``.
 
-    $ poetry env use python3.12
+After ``flake.lock`` changes, old builds can cause GLIBC errors, missing audio
+or a hang at startup.
+Delete them, then repeat the steps above::
 
+    $ poetry env remove --all
+    $ rm -rf "$(poetry config cache-dir)/artifacts"
 
 
 Poetry
@@ -50,19 +56,24 @@ If you want all the *optional* dependencies for various plugins::
 |linux-logo| Linux
 ------------------
 
-The easiest and recommended way to get all the dependencies needed for the
-development version is to install one of our unstable repositories. By doing
-so all the needed dependencies are automatically installed along the way. See
-the :ref:`download section <Downloads>` for a list of available repositories.
+Install GTK, GStreamer and the headers needed to build their Python bindings.
+For example, on Ubuntu 24.04 or later::
 
-In case your distribution is not supported you have to find/install the
-dependencies yourself. See the :ref:`PackagingGuide` for a list of
-dependencies.
+    $ sudo apt install build-essential git pipx pkg-config python3-dev \
+        gir1.2-gst-plugins-base-1.0 gir1.2-gtk-3.0 gir1.2-soup-3.0 \
+        gstreamer1.0-plugins-good libcairo2-dev libgirepository-2.0-dev
+    $ pipx install poetry
+
+For other distributions, see the list of :ref:`dependencies <Dependencies>`.
 
 Now clone the Git repository and start Quod Libet::
 
     $ git clone https://github.com/quodlibet/quodlibet.git
-    $ ./quodlibet/quodlibet/quodlibet.py
+    $ cd quodlibet
+    $ poetry install
+    $ poetry run ./quodlibet.py --debug
+
+To test a branch, run ``git switch BRANCH`` before ``poetry install``.
 
 
 |macosx-logo| MacOS
