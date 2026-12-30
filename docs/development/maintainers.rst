@@ -54,7 +54,9 @@ Release Checklist
 New stable branch
 -----------------
 
-You can now use the ``dev-utils/new-branch.sh`` script to help do this.
+* Create the branch: ``git push origin main:refs/heads/quodlibet-x.y``
+* On the default branch, set the next version: ``dev-utils/set-version.py X.Y.Z-pre``
+* ``git commit -am "version bump"``
 
 New stable release
 ------------------
@@ -66,7 +68,8 @@ On the branch
 
 * Cherry-pick stuff from default branch
 * Grab a title from `Daily Dinosaur Comics <https://qwantz.com/archive.php/>`_
-* Update :ref:`News` with a list of all bugfixes and features since last release
+* Update :ref:`News` with a list of all bugfixes and features since last release.
+  Claude Code's ``/release`` skill can draft this (see ``.claude/skills/release/SKILL.md``)
 * ``git commit -m "update NEWS"``
 * Set the version: ``dev-utils/set-version.py X.Y.Z``
   (``pyproject.toml``, ``const.py`` and ``appdata.xml.in`` files)
@@ -96,8 +99,6 @@ Then:
 On default branch
 ^^^^^^^^^^^^^^^^^
 
-* Set the next version: ``dev-utils/set-version.py X.Y.Z-pre``
-* ``git commit -m "version bump"``
 * Cherry-pick ``NEWS`` commit
 
 
