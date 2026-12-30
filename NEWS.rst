@@ -9,11 +9,11 @@
 For full details,
 see `the 4.8 commit log <https://github.com/quodlibet/quodlibet/compare/release-4.7.1...release-4.8.0>`_.
 
-This is expected to be the last major release using GTK 3.
+This is expected to be the last significant release using GTK 3.
 
 Highlights
  * Playlists are much safer: they keep songs whose files go missing,
-   survive damaged files, and no longer lose songs or their order while filtered or sorted
+   survive damaged files, and should no longer lose songs or their order while filtered or sorted
  * Songs moved between library folders keep their ratings, play counts and playlists,
    if Quod Libet is running and set to watch for changes
  * Better lyrics support: ``.lrc`` files, MP4 tags, and embedded lyrics in Synchronized Lyrics
