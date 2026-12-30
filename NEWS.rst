@@ -141,6 +141,7 @@ Packaging Changes
  * Appdata is now installed into ``/usr/share/metainfo`` instead of ``/usr/share/appdata`` :pr:`4375`
  * The tests now use use ``appstream`` optionally instead of ``appstream-util`` :pr:`4376`
  * Move to zlib 1.3.1.  The previous version is no longer available upstream. :pr:`4491` (:user:`John Dykstra`)
+ * Update OS X build instructions re Python 3.12 :pr:`4446` (:user:`John Dykstra`)
  * libsoup 3 also needs ``gir1.2-soup-3.0`` :pr:`4391` (:user:`lbt`)
  * Update feedparser to avoid deprecated cgi :pr:`4479` (:user:`Nick Boultbee <declension>`)
 
@@ -206,7 +207,6 @@ Developer
  * Clean up loose ends in OS X support :pr:`4443` (:user:`John Dykstra`)
  * Update / expand maintainer guide :pr:`4359` (:user:`Nick Boultbee <declension>`)
  * Update OSX build scripts and associated data files. :pr:`4433` (:user:`John Dykstra`)
- * Update OS X build instructions re Python 3.12 :pr:`4446` (:user:`John Dykstra`)
 
 
 .. _release-4.6.0:
