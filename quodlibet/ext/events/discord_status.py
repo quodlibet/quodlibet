@@ -33,13 +33,6 @@ except ImportError as err:
 
     raise MissingModulePluginError("pypresence") from err
 
-try:
-    import regex as re
-except ImportError as err:
-    from quodlibet.plugins import MissingModulePluginError
-
-    raise MissingModulePluginError("regex") from err
-
 
 # The below resources are from/uploaded-to the Discord Application portal.
 DISCORD_APP_ID: str = "974521025356242984"
@@ -50,8 +43,6 @@ QL_HOMEPAGE_LINK: str = "https://github.com/quodlibet/quodlibet"
 DISCORD_RP_DETAILS_MIN_CODEUNITS: int = 2
 DISCORD_RP_DETAILS_MAX_CODEUNITS: int = 128
 DISCORD_RP_DETAILS_TRUNC_SUFFIX: str = "…"
-
-GRAPHEME_PATTERN: re.Pattern = re.compile(r"\X", re.UNICODE)
 
 VERSION: str = "1.0"
 
@@ -169,18 +160,15 @@ class DiscordStatusMessage(EventPlugin):
 
         # Factor in the code point length of the truncation character
         clen: int = trunc_char_len
-        # Iterate through unicode graphemes and build the string to return
+        # GTK knows which code points belong together, e.g. in an emoji
+        buffer = Gtk.TextBuffer(text=text)
+        end = buffer.get_start_iter()
         x: str = ""
-        for grapheme_match in GRAPHEME_PATTERN.finditer(text):
-            # O(num) worst case
-            grapheme: str = grapheme_match[0]
-            # Append the number of code points for the grapheme
-            # (bytes divided by 2)
-            clen += _utf16_cu_len(grapheme)
-            # Break when the total found code point length exceeds the limit
-            if clen > num:
+        while end.forward_cursor_position():
+            candidate = text[: end.get_offset()]
+            if clen + _utf16_cu_len(candidate) > num:
                 break
-            x += grapheme
+            x = candidate
 
         return str(
             (x + DISCORD_RP_DETAILS_TRUNC_SUFFIX).encode("utf-16"), encoding="utf-16"
