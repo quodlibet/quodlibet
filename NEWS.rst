@@ -16,7 +16,7 @@ Highlights
    survive damaged files, and no longer lose songs or their order while filtered or sorted
  * Songs moved between library folders keep their ratings, play counts and playlists,
    if Quod Libet is running and set to watch for changes
- * Internet Radio supports HLS (``.m3u8``) stations
+ * Better lyrics support: ``.lrc`` files, MP4 tags, and embedded lyrics in Synchronized Lyrics
  * Better Wayland, macOS and Windows support
 
 Packaging Changes
