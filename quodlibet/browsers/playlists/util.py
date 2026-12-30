@@ -71,13 +71,10 @@ def confirm_dnd_playlist_dialog_invoke(
 def confirm_save_sorted_playlist_dialog_invoke(
     parent, playlist, confirmer_cls=ConfirmationPrompt
 ):
-    """see confirm_remove_playlist_dialog_invoke above, except for
-    replacing the playlist's own order with the one it's sorted by.
-    """
     title = _("Change the order of the playlist '%s'?") % playlist.name
     description = _(
         "The song list is sorted by a column. "
-        "Dropping songs here will save that order, replacing the playlist's own."
+        "Dropping songs here will reorder the playlist permanently."
     )
     dialog = confirmer_cls(
         parent, title, description, _("_Save Order"), Icons.DOCUMENT_SAVE
