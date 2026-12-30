@@ -619,8 +619,7 @@ class PlaylistsBrowser(Browser, DisplayPatternMixin, InstanceTracker):
 
     def _get_playlist_songs(self):
         model, iter = self.__selected_playlists()
-        songs = iter and list(model[iter][0]) or []
-        return [s for s in songs if isinstance(s, AudioFile)]
+        return model[iter][0].songs if iter else []
 
     def can_filter_text(self):
         return True
