@@ -28,7 +28,8 @@ from quodlibet.util.collection import (
     XSPFBackedPlaylist,
     XSPF_NS,
 )
-from quodlibet.fsn import bytes2fsn, fsnative, uri2fsn
+from quodlibet.fsn import bytes2fsn, uri2fsn
+from quodlibet.util import is_windows
 from tests import TestCase, mkdtemp
 
 config.RATINGS = config.HardCodedRatingsPrefs()
@@ -827,7 +828,8 @@ def write_xspf(path: Path, tracks: str) -> bytes:
 
 def test_non_xml_characters_in_tags_survive_reload(tmp_path):
     songs_lib = FileLibrary()
-    song = AudioFile({"~filename": fsnative("/b.mp3"), "title": "a\x01b\udce9"})
+    song = AudioFile({"~filename": str(tmp_path / "b.mp3"), "title": "a\x01b\udce9"})
+    song.sanitize()
     songs_lib.add([song])
     pl = XSPFBackedPlaylist.new(str(tmp_path), "odd", songs_lib=songs_lib)
     pl.extend([song])
@@ -855,6 +857,7 @@ def test_tracks_without_a_location_are_skipped(tmp_path):
     assert list(pl) == ["/a"]
 
 
+@pytest.mark.skipif(is_windows(), reason="Windows filenames are Unicode")
 def test_repair_finds_songs_with_undecodable_filenames(tmp_path):
     songs_lib = FileLibrary()
     song = AudioFile({"~filename": bytes2fsn(b"/caf\xe9.mp3", "utf-8")})
