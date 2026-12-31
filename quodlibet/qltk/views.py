@@ -692,8 +692,12 @@ class RCMTreeView(BaseView):
         self.add_controller(key_ctrl)
 
     def __button_pressed(self, gesture, _n_press, x, y):
-        # Keep a multi-selection when right-clicking one of its rows
         bx, by = self.convert_widget_to_bin_window_coords(int(x), int(y))
+        if by < 0:
+            # Column headers have their own menus
+            gesture.set_state(Gtk.EventSequenceState.DENIED)
+            return
+        # Keep a multi-selection when right-clicking one of its rows
         hit = self.get_path_at_pos(bx, by)
         if hit and self.get_selection().path_is_selected(hit[0]):
             gesture.set_state(Gtk.EventSequenceState.CLAIMED)

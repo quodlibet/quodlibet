@@ -3,6 +3,8 @@
 # the Free Software Foundation; either version 2 of the License, or
 # (at your option) any later version.
 
+from unittest.mock import Mock
+
 from tests import TestCase
 from quodlibet.qltk.views import (
     AllTreeView,
@@ -251,6 +253,12 @@ class TRCMTreeView(TestCase):
             point = self.c.convert_bin_window_to_widget_coords(2, row.y + 2)
             self.c._RCMTreeView__check_popup(*point)
             assert self.c.get_cursor()[0] == Gtk.TreePath((3,))
+
+    def test_right_clicks_on_headers_are_left_to_them(self):
+        gesture = Mock()
+        with visible(self.c, 200, 200):
+            self.c._RCMTreeView__button_pressed(gesture, 1, 5, 2)
+        gesture.set_state.assert_called_once_with(Gtk.EventSequenceState.DENIED)
 
     def test_popup_points_at_the_cursor_row(self):
         menu = Gtk.PopoverMenu()
