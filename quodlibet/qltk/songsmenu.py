@@ -454,6 +454,12 @@ class SongsMenu(Gtk.PopoverMenu):
             self.init_download(section, songs)
             self._model.append_section(None, section)
 
+    @property
+    def action_group(self) -> Gio.SimpleActionGroup:
+        """What the menu model's "songs." actions do, for showing it elsewhere"""
+
+        return self._actions
+
     def _top_parent(self):
         return get_top_parent(self)
 

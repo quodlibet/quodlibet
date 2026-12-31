@@ -9,7 +9,7 @@
 
 import os
 
-from gi.repository import Gtk, Gdk, Pango
+from gi.repository import Gdk, Gio, Gtk, Pango
 
 from quodlibet import _
 
@@ -75,6 +75,14 @@ class SongInfo(Gtk.Box):
         click.connect("pressed", self._on_secondary_click)
         self.add_controller(click)
 
+        # Before the label shows its own menu
+        label_click = Gtk.GestureClick(
+            button=Gdk.BUTTON_SECONDARY,
+            propagation_phase=Gtk.PropagationPhase.CAPTURE,
+        )
+        label_click.connect("pressed", self._on_label_secondary_click)
+        label.add_controller(label_click)
+
         key = Gtk.EventControllerKey()
         key.connect("key-pressed", self._on_key_pressed)
         self.add_controller(key)
@@ -95,10 +103,29 @@ class SongInfo(Gtk.Box):
         return False
 
     def _on_secondary_click(self, gesture, n_press, x, y):
+        qltk.popup_menu_at(self._new_menu(), self, x, y)
+
+    def _on_label_secondary_click(self, gesture, n_press, x, y):
+        menu = self._new_menu()
+        has_selection = self._label.get_selection_bounds()[0]
+        if not has_selection:
+            gesture.set_state(Gtk.EventSequenceState.CLAIMED)
+            qltk.popup_menu_at(menu, self._label, x, y, parent=self)
+            return
+
+        # Let the label show its menu for the selected text, with ours inside
+        extra = Gio.Menu()
+        if self._player.song:
+            extra.append_submenu(_("Current _Song"), menu.get_menu_model())
+        self._label.insert_action_group("songs", menu.action_group)
+        self._label.set_extra_menu(extra)
+
+    def _new_menu(self):
         if self._menu is not None:
             self._menu.unparent()
-        self._menu = menu = self._get_menu(self._player, self._library)
-        qltk.popup_menu_at(menu, self, x, y)
+        self._menu = self._get_menu(self._player, self._library)
+        self._menu.set_parent(self)
+        return self._menu
 
     def _get_menu(self, player, library):
         edit_display = MenuItemSpec(
