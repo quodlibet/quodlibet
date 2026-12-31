@@ -490,6 +490,9 @@ class AlbumList(Browser, util.InstanceTracker, VisibleUpdate, DisplayPatternMixi
         sw = ScrolledWindow()
         self.view = view = AllTreeView()
         view.set_headers_visible(False)
+        # Cells draw covers at icon size, which must include the 1px border
+        icon_size = get_cover_size() + 2
+        qltk.add_css(view, f"treeview {{ -gtk-icon-size: {icon_size}px; }}")
         model_sort = AlbumSortModel(model=self.__model)
         model_filter = AlbumFilterModel(child_model=model_sort)
 
