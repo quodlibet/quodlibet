@@ -297,12 +297,15 @@ class ComboBoxEntrySave(Gtk.ComboBox):
         old_entry = self.get_child()
         new_entry = entry.ValidatingEntry(validator)
         clone_css_classes(old_entry, new_entry)
-        # GTK4: destroy() removed - old_entry cleaned up automatically
         use_mono = config.getboolean("settings", "monospace_query")
         font = "font-family: monospace; " if use_mono else ""
         size = escape(config.gettext("settings", "query_font_size"))
         add_css(new_entry, f"entry {{ {font} font-size: {size}; }}")
         self.set_child(new_entry)
+        # When the entry is replaced, GTK adds a blank one of its own too
+        spare = new_entry.get_next_sibling()
+        if isinstance(spare, Gtk.Entry):
+            spare.get_parent().remove(spare)
         if validator:
             # Call once more to ensure correct theme colours
             GLib.idle_add(new_entry._set_color, None, validator)

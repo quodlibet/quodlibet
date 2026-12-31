@@ -7,6 +7,9 @@ from tests import TestCase, mkstemp
 
 import os
 
+from gi.repository import Gtk
+
+from quodlibet.qltk import get_children
 from quodlibet.qltk.cbes import ComboBoxEntrySave, StandaloneEditor
 import quodlibet.config
 
@@ -64,6 +67,11 @@ class TComboBoxEntrySave(TestCase):
     def test_shared_model(self):
         self.cbes.prepend_text("a test")
         self.test_equivalence()
+
+    def test_only_has_one_entry(self):
+        entry = self.cbes.get_child()
+        siblings = get_children(entry.get_parent())
+        assert [c for c in siblings if isinstance(c, Gtk.Entry)] == [entry]
 
     def test_initial_size(self):
         # 1 saved, Edit, separator, 2 remembered
