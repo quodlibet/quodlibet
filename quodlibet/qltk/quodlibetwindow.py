@@ -647,10 +647,12 @@ class QuodLibetWindow(Window, PersistentWindowMixin, AppWindow):
         self.side_book.append_page(vbox, label=name)
         self.side_book.set_tab_detachable(vbox, False)
         self.side_book.set_visible(True)
+        self.side_book.set_show_tabs(self.side_book.get_n_pages() > 1)
         return vbox
 
     def remove_sidebar(self, widget):
         self.side_book.remove_page(self.side_book.page_num(widget))
+        self.side_book.set_show_tabs(self.side_book.get_n_pages() > 1)
         if self.side_book_empty:
             print_d("Hiding sidebar")
             self.side_book.get_parent().remove(self.side_book)

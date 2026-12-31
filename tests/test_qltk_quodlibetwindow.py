@@ -51,6 +51,17 @@ class TQuodLibetWindow(TestCase):
             assert not window.side_book.is_ancestor(window)
         window.destroy()
 
+    def test_sidebar_only_has_tabs_for_several_panels(self):
+        window = QuodLibetWindow(app.library, app.player, headless=True)
+        first = window.add_sidebar(Gtk.Box(), "First")
+        assert not window.side_book.get_show_tabs()
+        second = window.add_sidebar(Gtk.Box(), "Second")
+        assert window.side_book.get_show_tabs()
+        window.remove_sidebar(first)
+        assert not window.side_book.get_show_tabs()
+        window.remove_sidebar(second)
+        window.destroy()
+
     def test_playback_error_dialog(self):
         error = player.PlayerError("\xf6\xe4\xfc", "\xf6\xe4\xfc")
         PlaybackErrorDialog(None, error)
