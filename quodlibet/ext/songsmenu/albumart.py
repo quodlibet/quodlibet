@@ -31,9 +31,9 @@ from quodlibet.pattern import Pattern
 from quodlibet.plugins import PluginConfigMixin
 from quodlibet.plugins.songshelpers import any_song, is_a_file
 from quodlibet.plugins.songsmenu import SongsMenuPlugin
-from quodlibet.qltk import Icons, ConfigRHPaned, set_margins
+from quodlibet.qltk import Icons, ConfigRHPaned, add_css, set_margins
 from quodlibet.qltk.entry import ValidatingEntry
-from quodlibet.qltk.image import scale, add_border_widget, get_surface_for_pixbuf
+from quodlibet.qltk.image import add_border_widget
 from quodlibet.qltk.msg import ConfirmFileReplace
 from quodlibet.qltk.views import AllTreeView
 from quodlibet.qltk.window import PersistentWindowMixin
@@ -217,9 +217,10 @@ class CoverArea(Gtk.Box, PluginConfigMixin):
 
         self.data_cache = []
         self.current_data = None
-        self.current_pixbuf = None
 
-        self.image = Gtk.Image()
+        self.image = Gtk.Picture(
+            content_fit=Gtk.ContentFit.SCALE_DOWN, hexpand=True, vexpand=True
+        )
         self.button = Button(_("_Save"), Icons.DOCUMENT_SAVE_AS)
         self.button.set_sensitive(False)
         self.button.connect("clicked", self.__save)
@@ -228,7 +229,8 @@ class CoverArea(Gtk.Box, PluginConfigMixin):
         close_button.connect("clicked", lambda x: self.main_win.destroy())
 
         self.window_fit = self.ConfigCheckButton(_("Fit image to _window"), "fit", True)
-        self.window_fit.connect("toggled", self.__scale_pixbuf)
+        self.window_fit.connect("toggled", self.__fit_changed)
+        self.__fit_changed(self.window_fit)
 
         self.name_combo = Gtk.ComboBoxText()
         self.name_combo.set_tooltip_text(
@@ -394,36 +396,21 @@ class CoverArea(Gtk.Box, PluginConfigMixin):
             return
         pixbuf = loader.get_pixbuf()
 
-        def idle_set():
-            if pixbuf is not None:
-                surface = get_surface_for_pixbuf(self, pixbuf)
-                self.image.set_from_surface(surface)
+        if pixbuf is not None:
+            GLib.idle_add(self.__show_pixbuf, pixbuf)
 
-        GLib.idle_add(idle_set)
+    def __show_pixbuf(self, pixbuf: GdkPixbuf.Pixbuf) -> None:
+        self.image.set_paintable(Gdk.Texture.new_for_pixbuf(pixbuf))
 
-    def __scale_pixbuf(self, *data):
-        if not self.current_pixbuf:
-            return
-        pixbuf = self.current_pixbuf
-
-        if self.window_fit.get_active():
-            alloc = self.scrolled.get_allocation()
-            width = alloc.width
-            height = alloc.height
-            scale_factor = self.get_scale_factor()
-            boundary = (width * scale_factor, height * scale_factor)
-            pixbuf = scale(pixbuf, boundary, scale_up=False)
-
-        if not pixbuf:
-            return
-        surface = get_surface_for_pixbuf(self, pixbuf)
-        self.image.set_from_surface(surface)
+    def __fit_changed(self, button: Gtk.CheckButton) -> None:
+        self.image.set_can_shrink(button.get_active())
 
     def __close(self, loader, *data):
         if self.stop_loading:
             return
-        self.current_pixbuf = loader.get_pixbuf()
-        GLib.idle_add(self.__scale_pixbuf)
+        pixbuf = loader.get_pixbuf()
+        if pixbuf is not None:
+            GLib.idle_add(self.__show_pixbuf, pixbuf)
 
     def set_cover(self, url):
         thr = threading.Thread(target=self.__set_async, args=(url,))
@@ -449,7 +436,6 @@ class CoverArea(Gtk.Box, PluginConfigMixin):
         self.loading = True
 
         GLib.idle_add(self.button.set_sensitive, False)
-        self.current_pixbuf = None
 
         pbloader = GdkPixbuf.PixbufLoader()
         pbloader.connect("closed", self.__close)
@@ -537,6 +523,8 @@ class AlbumArtWindow(qltk.Window, PersistentWindowMixin, PluginConfigMixin):
         self.liststore = Gtk.ListStore(object, object)
         self.treeview = treeview = AllTreeView(model=self.liststore)
         self.treeview.set_headers_visible(False)
+        # Cells draw textures at icon size
+        add_css(treeview, f"treeview {{ -gtk-icon-size: {self.THUMB_SIZE}px; }}")
         # GTK4: set_rules_hint() removed (alternating row colors now automatic)
 
         treeselection = self.treeview.get_selection()
@@ -554,8 +542,7 @@ class AlbumArtWindow(qltk.Window, PersistentWindowMixin, PluginConfigMixin):
         img_col.pack_start(rend_pix, False)
 
         def cell_data_pb(column, cell, model, iter_, *args):
-            surface = model[iter_][0]
-            cell.set_property("surface", surface)
+            cell.set_property("texture", model[iter_][0])
 
         img_col.set_cell_data_func(rend_pix, cell_data_pb, None)
         treeview.append_column(img_col)
@@ -602,6 +589,7 @@ class AlbumArtWindow(qltk.Window, PersistentWindowMixin, PluginConfigMixin):
         sw_list.set_policy(Gtk.PolicyType.NEVER, Gtk.PolicyType.AUTOMATIC)
         # GTK4: set_shadow_type removed (now controlled via CSS)
         sw_list.set_child(treeview)
+        sw_list.set_vexpand(True)
 
         search_labelraw = Gtk.Label(label="raw")
         search_labelraw.set_halign(Gtk.Align.END)
@@ -792,7 +780,7 @@ class AlbumArtWindow(qltk.Window, PersistentWindowMixin, PluginConfigMixin):
             pixbuf = add_border_widget(pixbuf, self)
             if not pixbuf:
                 return
-            surface = get_surface_for_pixbuf(self, pixbuf)
+            texture = Gdk.Texture.new_for_pixbuf(pixbuf)
         except (OSError, GLib.GError):
             pass
         else:
@@ -800,7 +788,7 @@ class AlbumArtWindow(qltk.Window, PersistentWindowMixin, PluginConfigMixin):
             def append(data):
                 self.liststore.append(data)
 
-            GLib.idle_add(append, [surface, cover])
+            GLib.idle_add(append, [texture, cover])
 
     def __search_callback(self, covers, progress):
         for cover in covers:
