@@ -2,8 +2,8 @@
 
 .. _release-4.8.0:
 
-4.8.0 - TITLE GOES HERE
------------------------
+4.8.0 (2026-12-31) - unsolicited freelance helpers to the rescue, whether you are aware of it or not!
+-----------------------------------------------------------------------------------------------------
 
 ℹ️ A highlight of the changes in 4.8.0 is below.
 For full details,
