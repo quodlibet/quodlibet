@@ -56,6 +56,7 @@ Library and browsers
  * Internet Radio: add HLS playlists as a single station :pr:`5028` (:user:`himanshu0699`)
  * Internet Radio: support playlist links with parameters :pr:`5035` (:user:`Nick Boultbee <declension>`)
  * Album Collection: restore the search and selected albums on startup :pr:`5041` (:user:`Nick Boultbee <declension>`)
+ * Fix a crash, and then failing to start, when comparing numbers with some text tags in a search :pr:`5049` (:user:`olv13rn`)
 
 Tags, lyrics and covers
  * Slightly faster loading of ID3 and Xiph tags :pr:`4695` (:user:`Nick Boultbee <declension>`)
