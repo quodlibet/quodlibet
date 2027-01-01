@@ -9,7 +9,7 @@ msgstr ""
 "Project-Id-Version: Quod Libet 2.5\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2021-04-25 11:38+0100\n"
-"PO-Revision-Date: 2026-12-29 08:40+0000\n"
+"PO-Revision-Date: 2027-01-01 13:52+0000\n"
 "Last-Translator: bittin1ddc447d824349b2 "
 "<bittin1ddc447d824349b2@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Swedish <https://hosted.weblate.org/projects/quodlibet/"
@@ -743,18 +743,19 @@ msgstr "_Lägg till spår"
 #: quodlibet/browsers/playlists/util.py:74
 #, python-format
 msgid "Change the order of the playlist '%s'?"
-msgstr ""
+msgstr "Ändra ordningen i spellistan ”%s”?"
 
 #: quodlibet/browsers/playlists/util.py:76
 msgid ""
 "The song list is sorted by a column. Dropping songs here will reorder the "
 "playlist permanently."
 msgstr ""
+"Låtlistan är sorterad efter en kolumn. Om du släpper låtar här ändras "
+"ordningen i spellistan permanent."
 
 #: quodlibet/browsers/playlists/util.py:80
-#, fuzzy
 msgid "_Save Order"
-msgstr "_I ordning"
+msgstr "_Spara ordning"
 
 #: quodlibet/browsers/playlists/util.py:89
 #: quodlibet/browsers/playlists/util.py:179 quodlibet/util/collection.py:650
