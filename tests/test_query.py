@@ -554,6 +554,10 @@ class TQuery(TestCase):
         assert Query("#(date > 0004)").search(self.s1)
         assert Query("#(date > 0000)").search(self.s1)
 
+    def test_numexpr_ignores_text_from_tied_tags(self):
+        song = AudioFile({"originalyear": "1999"})
+        assert not Query("#(~year = ~originalyear)").search(song)
+
     def test_large_numbers(self):
         assert Query("#(playcount = 00024)").search(self.s1)
         assert Query("#(samplerate = 44100)").search(self.s1)
