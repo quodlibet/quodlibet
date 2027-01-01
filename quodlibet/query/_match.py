@@ -321,7 +321,8 @@ class NumexprTag(Numexpr):
                 return None
         else:
             num = data(self._ftag, None)
-        if num is not None:
+        # "~" in the name makes a tied tag, whose value is text and not a number
+        if isinstance(num, int | float):
             if self._base_ftag in TIME_TAGS:
                 num = time - num
             return round(num, 2)
