@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: Quod Libet 0.21\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2021-04-25 11:48+0100\n"
-"PO-Revision-Date: 2026-12-30 12:34+0000\n"
+"PO-Revision-Date: 2026-12-31 12:01+0000\n"
 "Last-Translator: Hosted Weblate user 54392 "
 "<hamburger2048@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Chinese (Simplified Han script) <https://hosted.weblate.org/"
@@ -740,9 +740,8 @@ msgid ""
 msgstr "歌曲列表按列排序。在此放置歌曲会永久性重新排列播放列表。"
 
 #: quodlibet/browsers/playlists/util.py:80
-#, fuzzy
 msgid "_Save Order"
-msgstr "顺序(_I)"
+msgstr "保存顺序(_S)"
 
 #: quodlibet/browsers/playlists/util.py:89
 #: quodlibet/browsers/playlists/util.py:179 quodlibet/util/collection.py:632
