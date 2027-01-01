@@ -9,9 +9,9 @@ msgstr ""
 "Project-Id-Version: Quod Libet\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2021-04-25 11:38+0100\n"
-"PO-Revision-Date: 2026-12-30 01:48+0000\n"
-"Last-Translator: Jindřich Šesták "
-"<khagaroth@users.noreply.hosted.weblate.org>\n"
+"PO-Revision-Date: 2026-12-31 12:01+0000\n"
+"Last-Translator: Jindřich Šesták <khagaroth@users.noreply.hosted.weblate.org>"
+"\n"
 "Language-Team: Czech <https://hosted.weblate.org/projects/quodlibet/"
 "quodlibet/cs/>\n"
 "Language: cs\n"
@@ -753,18 +753,19 @@ msgstr "_Přidat skladby"
 #: quodlibet/browsers/playlists/util.py:74
 #, python-format
 msgid "Change the order of the playlist '%s'?"
-msgstr ""
+msgstr "Změnit pořadí seznamu skladeb ‚%s‘?"
 
 #: quodlibet/browsers/playlists/util.py:76
 msgid ""
 "The song list is sorted by a column. Dropping songs here will reorder the "
 "playlist permanently."
 msgstr ""
+"Seznam skladeb je seřazen podle sloupce. Odebrání skladeb povede k trvalé "
+"změně pořadí v seznamu skladeb."
 
 #: quodlibet/browsers/playlists/util.py:80
-#, fuzzy
 msgid "_Save Order"
-msgstr "_V pořadí"
+msgstr "_Uložit pořadí"
 
 #: quodlibet/browsers/playlists/util.py:89
 #: quodlibet/browsers/playlists/util.py:179 quodlibet/util/collection.py:632
