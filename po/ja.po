@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: Quod Libet 0.23\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2021-04-25 11:38+0100\n"
-"PO-Revision-Date: 2026-12-30 09:35+0000\n"
+"PO-Revision-Date: 2026-12-31 12:01+0000\n"
 "Last-Translator: Takashi Ueda <samus39@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Japanese <https://hosted.weblate.org/projects/quodlibet/"
 "quodlibet/ja/>\n"
@@ -733,18 +733,19 @@ msgstr "トラックの追加(_A)"
 #: quodlibet/browsers/playlists/util.py:74
 #, python-format
 msgid "Change the order of the playlist '%s'?"
-msgstr ""
+msgstr "プレイリスト「%s」の曲順を変更しますか？"
 
 #: quodlibet/browsers/playlists/util.py:76
 msgid ""
 "The song list is sorted by a column. Dropping songs here will reorder the "
 "playlist permanently."
 msgstr ""
+"曲リストは列で並べ替えられています。ここに曲をドロップすると、プレイリストの"
+"曲順が恒久的に変更されます。"
 
 #: quodlibet/browsers/playlists/util.py:80
-#, fuzzy
 msgid "_Save Order"
-msgstr "並び順(_I)"
+msgstr "曲順を変更(_S)"
 
 #: quodlibet/browsers/playlists/util.py:89
 #: quodlibet/browsers/playlists/util.py:179 quodlibet/util/collection.py:632
