@@ -152,6 +152,10 @@ class Library(GObject.GObject, DictMixin, Generic[K, V]):
         """
         return list(self.values())
 
+    def masked(self, item) -> bool:
+        """Whether the item (or key) is in the library but hidden"""
+        return False
+
     def keys(self) -> Iterable[K]:
         return self._contents.keys()
 
