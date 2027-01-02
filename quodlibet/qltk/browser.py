@@ -16,6 +16,7 @@ from quodlibet import app
 from quodlibet import _
 
 from quodlibet.qltk import get_children
+from quodlibet.qltk.actionmenu import accel_menu_item, shortcut_controller
 from quodlibet.qltk.songlist import SongList
 from quodlibet.qltk.x import ScrolledWindow
 from quodlibet.qltk.window import Window, PersistentWindowMixin
@@ -29,6 +30,12 @@ class FilterMenu:
     callers can plug the resulting ``menu_model`` into their own menubar).
     Otherwise FilterMenu owns a standalone action group.
     """
+
+    ACCELS = {
+        "win.RandomGenre": "<Primary>g",
+        "win.RandomArtist": "<Primary>t",
+        "win.RandomAlbum": "<Primary>m",
+    }
 
     def __init__(self, library, player, action_group=None):
         self._browser = None
@@ -67,9 +74,12 @@ class FilterMenu:
         sec.append(_("On Current Al_bum"), "win.FilterAlbum")
         menu.append_section(None, sec)
         sec = Gio.Menu()
-        sec.append(_("Random _Genre"), "win.RandomGenre")
-        sec.append(_("Random _Artist"), "win.RandomArtist")
-        sec.append(_("Random Al_bum"), "win.RandomAlbum")
+        for label, action in [
+            (_("Random _Genre"), "win.RandomGenre"),
+            (_("Random _Artist"), "win.RandomArtist"),
+            (_("Random Al_bum"), "win.RandomAlbum"),
+        ]:
+            sec.append_item(accel_menu_item(label, action, self.ACCELS[action]))
         menu.append_section(None, sec)
         sec = Gio.Menu()
         sec.append(_("All _Songs"), "win.All")
@@ -241,6 +251,7 @@ class LibraryBrowser(Window, util.InstanceTracker, PersistentWindowMixin):
         self._filter_menu = filter_menu = FilterMenu(library, player)
         filter_menu.set_browser(self.browser)
         self.insert_action_group("win", filter_menu.action_group)
+        self.add_controller(shortcut_controller(filter_menu.ACCELS))
         outer = Gio.Menu()
         outer.append_submenu(_("_Filters"), filter_menu.menu_model)
         filter_button = Gtk.MenuButton.new()

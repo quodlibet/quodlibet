@@ -49,7 +49,11 @@ from quodlibet.qltk.playorder import (
 from quodlibet.qltk.pluginwin import PluginWindow
 from quodlibet.qltk.properties import SongProperties
 from quodlibet.qltk.prefs import PreferencesWindow
-from quodlibet.qltk.actionmenu import ActionMenu
+from quodlibet.qltk.actionmenu import (
+    ActionMenu,
+    accel_menu_item,
+    shortcut_controller,
+)
 from quodlibet.qltk.queue import QueueExpander
 from quodlibet.qltk.songlist import SongList, get_columns, set_columns
 from quodlibet.qltk.songmodel import PlaylistMux
@@ -413,6 +417,50 @@ class ConfirmLibDirSetup(WarningMessage):
         self.set_default_response(Gtk.ResponseType.CANCEL)
 
 
+ACCELS = {
+    "win.AddFolders": "<Primary>o",
+    "win.Preferences": "<Primary>p",
+    "win.RefreshLibrary": "<Primary>r",
+    "win.Quit": "<Primary>q",
+    "win.EditBookmarks": "<Primary>b",
+    "win.Information": "<Primary>i",
+    "win.Jump": "<Primary>j",
+    "win.BrowseToPlaying": "<Primary><Shift>j",
+    "win.OnlineHelp": "F1",
+    "win.Shortcuts": "<Primary>question",
+}
+
+PLAYBACK_ACCELS = {
+    "win.Previous": "<Primary>comma",
+    "win.PlayPause": "<Primary>space",
+    "win.Next": "<Primary>period",
+}
+
+STOP_AFTER_ACCEL = "<Shift>space"
+
+
+def browser_accels() -> dict[str, str]:
+    """Number keys for the first ten browsers, to switch to or open them"""
+
+    accels = {}
+    for number, kind in enumerate(browsers.browsers[:10], start=1):
+        key = number % 10
+        accels[f"win.SelectBrowser::{browsers.name(kind)}"] = f"<Primary>{key}"
+        accels[f"win.Browser{kind.__name__}"] = f"<Primary><Alt>{key}"
+    return accels
+
+
+def menu_item(label: str, action: str) -> Gio.MenuItem:
+    """A main menu item, showing its shortcut if it has one"""
+
+    accels = ACCELS | PLAYBACK_ACCELS | {"win.StopAfter": STOP_AFTER_ACCEL}
+    return accel_menu_item(label, action, accels.get(action))
+
+
+def browser_menu_item(kind, action: str) -> Gio.MenuItem:
+    return accel_menu_item(kind.accelerated_name, action, browser_accels().get(action))
+
+
 def _browser_kinds(external):
     return [k for k in browsers.browsers if k.uses_main_library ^ external]
 
@@ -522,7 +570,7 @@ class QuodLibetWindow(Window, PersistentWindowMixin, AppWindow):
         self._action_group = action_group
         menubar = Gtk.PopoverMenuBar.new_from_model(menu_model)
         main_box.append(menubar)
-        self.__wire_shortcuts(player)
+        self.__wire_shortcuts()
 
         top_bar = TopBar(self, player, library)
         main_box.append(top_bar)
@@ -757,9 +805,11 @@ class QuodLibetWindow(Window, PersistentWindowMixin, AppWindow):
         if not isinstance(value, Gdk.FileList):
             return False
         dirs = []
+        uris: list[str] = []
         for f in value.get_files():
             path = f.get_path()
             if not path:
+                uris.append(f.get_uri())
                 continue
             loc = os.path.normpath(path)
             if os.path.isdir(loc):
@@ -770,7 +820,7 @@ class QuodLibetWindow(Window, PersistentWindowMixin, AppWindow):
                     self.__library.add_filename(loc)
         if dirs:
             copool.add(self.__library.scan, dirs, cofuncid="library", funcid="library")
-        return True
+        return self.__add_uris(uris)
 
     def __on_drop_uri(self, target, value, x, y):
         if not isinstance(value, str):
@@ -800,44 +850,41 @@ class QuodLibetWindow(Window, PersistentWindowMixin, AppWindow):
                 escape_desc=False,
             ).run()
             return False
-        return self.__add_uris(uris)
+        return True
 
     def __songlist_key_press(self, controller, keyval, keycode, state):
         return self.browser.key_pressed(keyval, state)
 
     def __songlist_songs_dropped(self, view):
         if self.browser.can_reorder:
-        uris: list[str] = []
             songs = view.get_songs()
             self.browser.reordered(songs)
         self.songlist.clear_sort()
-                uris.append(f.get_uri())
 
-    def __wire_shortcuts(self, player):
+    def __wire_shortcuts(self):
         """Attach keyboard shortcuts that drive the action group."""
 
-        def add(trigger, action_name, target=None):
-            shortcut_trigger = Gtk.ShortcutTrigger.parse_string(trigger)
-            if target is None:
-                action = Gtk.NamedAction.new(action_name)
-            else:
-                action = Gtk.NamedAction.new(action_name)
-            sc = Gtk.Shortcut.new(shortcut_trigger, action)
-            if target is not None:
-                sc.set_arguments(target)
-            controller.add_shortcut(sc)
+        self.add_controller(
+            shortcut_controller(ACCELS | FilterMenu.ACCELS | browser_accels())
+        )
+        # An extra key that isn't shown in the menu
+        self.add_controller(shortcut_controller({"win.RefreshLibrary": "F5"}))
 
-        controller = Gtk.ShortcutController()
-        controller.set_scope(Gtk.ShortcutScope.GLOBAL)
+        # Captured, as the song list has its own uses for some of these
+        playback = shortcut_controller(PLAYBACK_ACCELS, Gtk.PropagationPhase.CAPTURE)
+        playback.add_shortcut(
+            Gtk.Shortcut.new(
+                Gtk.ShortcutTrigger.parse_string(STOP_AFTER_ACCEL),
+                Gtk.CallbackAction.new(self.__toggle_stop_after),
+            )
+        )
+        self.add_controller(playback)
 
-        add("<Primary>q", "win.Quit")
-        add("<Primary>i", "win.Information")
-        add("<Primary>j", "win.Jump")
-        add("<Primary><Shift>j", "win.BrowseToPlaying")
-        add("F5", "win.RefreshLibrary")
-        add("<Primary>p", "win.Preferences")
-
-        self.add_controller(controller)
+    def __toggle_stop_after(self, _widget, _args):
+        if isinstance(self.get_focus(), Gtk.Editable):
+            return False  # it's someone typing a space
+        self.stop_after.activate(None)
+        return True
 
     def __create_menu(self, player, library):
         """Build the main menubar (Gio.Menu) and its backing action group.
@@ -922,6 +969,8 @@ class QuodLibetWindow(Window, PersistentWindowMixin, AppWindow):
         )
 
         def on_select_browser(action, parameter):
+            if parameter == action.get_state():
+                return
             name = parameter.get_string()
             action.set_state(parameter)
             self._select_browser(action, name, library, player)
@@ -948,66 +997,70 @@ class QuodLibetWindow(Window, PersistentWindowMixin, AppWindow):
 
         file_menu = Gio.Menu()
         sec = Gio.Menu()
-        sec.append(_("_Add a Folder…"), "win.AddFolders")
+        sec.append_item(menu_item(_("_Add a Folder…"), "win.AddFolders"))
         sec.append(_("_Add a File…"), "win.AddFiles")
         sec.append(_("_Add a Location…"), "win.AddLocation")
         file_menu.append_section(None, sec)
         sec = Gio.Menu()
-        sec.append(_("_Preferences"), "win.Preferences")
+        sec.append_item(menu_item(_("_Preferences"), "win.Preferences"))
         sec.append(_("_Plugins"), "win.Plugins")
         file_menu.append_section(None, sec)
         sec = Gio.Menu()
-        item = Gio.MenuItem.new(_("_Scan Library"), "win.RefreshLibrary")
+        item = menu_item(_("_Scan Library"), "win.RefreshLibrary")
         item.set_attribute_value(
             "tooltip", GLib.Variant.new_string(_("Check for changes in your library"))
         )
         sec.append_item(item)
         file_menu.append_section(None, sec)
         sec = Gio.Menu()
-        sec.append(_("_Quit"), "win.Quit")
+        sec.append_item(menu_item(_("_Quit"), "win.Quit"))
         file_menu.append_section(None, sec)
         menu.append_submenu(_("_File"), file_menu)
 
         song_menu = Gio.Menu()
         sec = Gio.Menu()
-        sec.append(_("Edit Bookmarks…"), "win.EditBookmarks")
+        sec.append_item(menu_item(_("Edit Bookmarks…"), "win.EditBookmarks"))
         sec.append(_("_Edit…"), "win.EditTags")
         song_menu.append_section(None, sec)
         sec = Gio.Menu()
-        sec.append(_("_Information"), "win.Information")
+        sec.append_item(menu_item(_("_Information"), "win.Information"))
         song_menu.append_section(None, sec)
         sec = Gio.Menu()
-        sec.append(_("_Jump to Playing Song"), "win.Jump")
+        sec.append_item(menu_item(_("_Jump to Playing Song"), "win.Jump"))
         song_menu.append_section(None, sec)
         menu.append_submenu(_("_Song"), song_menu)
 
         control_menu = Gio.Menu()
-        control_menu.append(_("Pre_vious"), "win.Previous")
+        control_menu.append_item(menu_item(_("Pre_vious"), "win.Previous"))
         # PlayPause label flips between Play/Pause; we store the section
         # for dynamic relabeling in __update_paused.
         self._playpause_section = Gio.Menu()
-        self._playpause_section.append(_("_Play"), "win.PlayPause")
+        self._playpause_section.append_item(menu_item(_("_Play"), "win.PlayPause"))
         control_menu.append_section(None, self._playpause_section)
-        control_menu.append(_("_Next"), "win.Next")
+        control_menu.append_item(menu_item(_("_Next"), "win.Next"))
         control_menu.append(_("Stop"), "win.Stop")
-        control_menu.append(_("Stop After This Song"), "win.StopAfter")
+        control_menu.append_item(menu_item(_("Stop After This Song"), "win.StopAfter"))
         menu.append_submenu(_("_Control"), control_menu)
 
         browse_menu = Gio.Menu()
         # Filters submenu is owned by FilterMenu; it will append itself.
         self._filter_menu = FilterMenu(library, player, ag)
         browse_menu.append_submenu(_("_Filters"), self._filter_menu.menu_model)
-        browse_menu.append(_("Browse to Playing _Song"), "win.BrowseToPlaying")
+        browse_menu.append_item(
+            menu_item(_("Browse to Playing _Song"), "win.BrowseToPlaying")
+        )
 
         # "Open Browser" submenu - opens each browser kind in a new window
         open_browser = Gio.Menu()
         main_open = Gio.Menu()
         for Kind in _browser_kinds(external=False):
-            main_open.append(Kind.accelerated_name, "win.Browser" + Kind.__name__)
+            main_open.append_item(
+                browser_menu_item(Kind, "win.Browser" + Kind.__name__)
+            )
         open_browser.append_section(None, main_open)
         ext_open = Gio.Menu()
         for Kind in _browser_kinds(external=True):
-            ext_open.append(Kind.accelerated_name, "win.Browser" + Kind.__name__)
+            ext_open.append_item(browser_menu_item(Kind, "win.Browser" + Kind.__name__))
         if ext_open.get_n_items():
             open_browser.append_section(None, ext_open)
         browse_menu.append_submenu(_("Open _Browser"), open_browser)
@@ -1015,28 +1068,23 @@ class QuodLibetWindow(Window, PersistentWindowMixin, AppWindow):
         # View<Browser> radio section: switches the active main browser.
         view_section_main = Gio.Menu()
         for Kind in _browser_kinds(external=False):
-            item = Gio.MenuItem.new(Kind.accelerated_name, None)
-            item.set_action_and_target_value(
-                "win.SelectBrowser", GLib.Variant.new_string(browsers.name(Kind))
-            )
+            item = browser_menu_item(Kind, f"win.SelectBrowser::{browsers.name(Kind)}")
             view_section_main.append_item(item)
         browse_menu.append_section(None, view_section_main)
         ext_kinds = _browser_kinds(external=True)
         if ext_kinds:
             view_section_ext = Gio.Menu()
             for Kind in ext_kinds:
-                item = Gio.MenuItem.new(Kind.accelerated_name, None)
-                item.set_action_and_target_value(
-                    "win.SelectBrowser",
-                    GLib.Variant.new_string(browsers.name(Kind)),
+                item = browser_menu_item(
+                    Kind, f"win.SelectBrowser::{browsers.name(Kind)}"
                 )
                 view_section_ext.append_item(item)
             browse_menu.append_section(None, view_section_ext)
         menu.append_submenu(_("_Browse"), browse_menu)
 
         help_menu = Gio.Menu()
-        help_menu.append(_("Online Help"), "win.OnlineHelp")
-        help_menu.append(_("_Keyboard Shortcuts"), "win.Shortcuts")
+        help_menu.append_item(menu_item(_("Online Help"), "win.OnlineHelp"))
+        help_menu.append_item(menu_item(_("_Keyboard Shortcuts"), "win.Shortcuts"))
         help_menu.append(_("Search Help"), "win.SearchHelp")
         sec = Gio.Menu()
         sec.append(_("_Check for Updates…"), "win.CheckUpdates")
@@ -1124,7 +1172,7 @@ class QuodLibetWindow(Window, PersistentWindowMixin, AppWindow):
     def __update_paused(self, player, paused):
         label = _("_Play") if paused else _("P_ause")
         self._playpause_section.remove(0)
-        self._playpause_section.append(label, "win.PlayPause")
+        self._playpause_section.append_item(menu_item(label, "win.PlayPause"))
 
     def __song_ended(self, player, song, stopped):
         # Check if the song should be removed, based on the

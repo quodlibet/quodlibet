@@ -1,6 +1,6 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
 
-from collections.abc import Callable
+from collections.abc import Callable, Mapping
 from dataclasses import dataclass
 
 from gi.repository import Gio, GLib, Gtk
@@ -54,9 +54,7 @@ class ActionMenu(Gtk.PopoverMenu):
         action.connect("activate", lambda *_args: callback())
         action.set_enabled(enabled)
         self.actions.add_action(action)
-        item = Gio.MenuItem.new(label, f"{self._PREFIX}.{name}")
-        if accel:
-            item.set_attribute_value("accel", GLib.Variant("s", accel))
+        item = accel_menu_item(label, f"{self._PREFIX}.{name}", accel)
         (self._section if submenu is None else submenu).append_item(item)
         return action
 
@@ -77,3 +75,31 @@ class ActionMenu(Gtk.PopoverMenu):
 
         self._section = Gio.Menu()
         self._model.append_section(None, self._section)
+
+
+def accel_menu_item(label: str, action: str, accel: str | None) -> Gio.MenuItem:
+    """A menu item showing (but not handling) a keyboard shortcut"""
+
+    item = Gio.MenuItem.new(label, action)
+    if accel:
+        item.set_attribute_value("accel", GLib.Variant("s", accel))
+    return item
+
+
+def shortcut_controller(
+    accels: Mapping[str, str],
+    phase: Gtk.PropagationPhase = Gtk.PropagationPhase.BUBBLE,
+) -> Gtk.ShortcutController:
+    """Window-wide shortcuts for a mapping of detailed action names to accels"""
+
+    controller = Gtk.ShortcutController(
+        scope=Gtk.ShortcutScope.GLOBAL, propagation_phase=phase
+    )
+    for detailed_name, accel in accels.items():
+        _ok, name, target = Gio.Action.parse_detailed_name(detailed_name)
+        shortcut = Gtk.Shortcut.new(
+            Gtk.ShortcutTrigger.parse_string(accel), Gtk.NamedAction.new(name)
+        )
+        shortcut.set_arguments(target)
+        controller.add_shortcut(shortcut)
+    return controller
