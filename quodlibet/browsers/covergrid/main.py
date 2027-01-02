@@ -38,7 +38,8 @@ from quodlibet.browsers._base import DisplayPatternMixin
 from quodlibet.query import Query
 from quodlibet.qltk.information import Information
 from quodlibet.qltk.properties import SongProperties
-from quodlibet.qltk.songsmenu import SongsMenu, MenuItemSpec
+from quodlibet.qltk.actionmenu import MenuItemSpec
+from quodlibet.qltk.songsmenu import SongsMenu
 from quodlibet.qltk.x import Align, ScrolledWindow
 from quodlibet.qltk.searchbar import SearchBarBox
 from quodlibet.util import connect_destroy

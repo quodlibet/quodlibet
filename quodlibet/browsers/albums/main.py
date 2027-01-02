@@ -32,7 +32,8 @@ from quodlibet.qltk.information import Information
 from quodlibet.qltk.menubutton import MenuButton
 from quodlibet.qltk.properties import SongProperties
 from quodlibet.qltk.searchbar import SearchBarBox
-from quodlibet.qltk.songsmenu import SongsMenu, MenuItemSpec
+from quodlibet.qltk.actionmenu import MenuItemSpec
+from quodlibet.qltk.songsmenu import SongsMenu
 from quodlibet.qltk.views import AllTreeView
 from quodlibet.qltk.x import ScrolledWindow
 from quodlibet.qltk.x import SymbolicIconImage

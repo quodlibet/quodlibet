@@ -6,14 +6,12 @@
 # the Free Software Foundation; either version 2 of the License, or
 # (at your option) any later version.
 
-from collections.abc import Callable
-from dataclasses import dataclass
-
 from gi.repository import Gtk, Gio, GLib
 
 from quodlibet.formats import AudioFile
 from quodlibet.plugins.gui import MenuItemPlugin
 from quodlibet.plugins.songshelpers import is_a_file
+from quodlibet.qltk.actionmenu import MenuItemSpec
 from quodlibet.qltk.chooser import choose_folders
 from quodlibet.qltk.download import DownloadProgress
 from quodlibet.qltk.pluginwin import PluginWindow
@@ -34,20 +32,6 @@ from quodlibet.qltk import get_top_parent, Icons
 from quodlibet.plugins import PluginManager, PluginHandler
 from quodlibet.plugins.songsmenu import SongsMenuPlugin
 from quodlibet.util.songwrapper import list_wrapper, check_wrapper_changed
-
-
-@dataclass
-class MenuItemSpec:
-    """A declarative context-menu entry for :class:`SongsMenu`'s ``items=``.
-
-    ``callback`` is invoked with the toplevel window (or ``None``) as its
-    only argument when the entry is activated.
-    """
-
-    label: str
-    callback: Callable[[Gtk.Window | None], None]
-    enabled: bool = True
-    accel: str | None = None
 
 
 def confirm_song_removal_invoke(parent, songs):

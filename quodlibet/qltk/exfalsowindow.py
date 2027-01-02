@@ -16,10 +16,11 @@ from quodlibet import formats
 from quodlibet import qltk
 from quodlibet import app
 
+from quodlibet.qltk.actionmenu import ActionMenu
 from quodlibet.qltk.appwindow import AppWindow
 from quodlibet.formats import AudioFileError
 from quodlibet.plugins import PluginManager
-from quodlibet.qltk.delete import trash_files, TrashMenuItem
+from quodlibet.qltk.delete import trash_files, trash_label
 from quodlibet.qltk.edittags import EditTags
 from quodlibet.qltk.filesel import MainFileSelector
 from quodlibet.qltk.pluginwin import PluginWindow
@@ -31,10 +32,8 @@ from quodlibet.qltk.about import AboutDialog
 from quodlibet.qltk.songsmenu import SongsMenuPluginHandler
 from quodlibet.qltk.x import (
     Align,
-    SeparatorMenuItem,
     ConfigRHPaned,
     SymbolicIconImage,
-    MenuItem,
 )
 from quodlibet.qltk.window import PersistentWindowMixin, Window
 from quodlibet.qltk.msg import CancelRevertSave
@@ -95,25 +94,12 @@ class ExFalsoWindow(Window, PersistentWindowMixin, AppWindow):
             d.run()
             # GTK4: destroy() removed - d cleaned up automatically
 
-        menu = Gtk.PopoverMenu()
-
-        about_item = MenuItem(_("_About"), Icons.HELP_ABOUT)
-        about_item.connect("activate", about_cb)
-        menu.append(about_item)
-
-        check_item = MenuItem(_("_Check for Updates…"), Icons.NETWORK_SERVER)
-        check_item.connect("activate", update_cb)
-        menu.append(check_item)
-
-        menu.append(SeparatorMenuItem())
-
-        plugin_item = MenuItem(_("_Plugins"), Icons.SYSTEM_RUN)
-        plugin_item.connect("activate", plugin_window_cb)
-        menu.append(plugin_item)
-
-        pref_item = MenuItem(_("_Preferences"), Icons.PREFERENCES_SYSTEM)
-        pref_item.connect("activate", prefs_cb)
-        menu.append(pref_item)
+        self._menu = menu = ActionMenu()
+        menu.add_item(_("_About"), about_cb)
+        menu.add_item(_("_Check for Updates…"), update_cb)
+        menu.add_separator()
+        menu.add_item(_("_Plugins"), plugin_window_cb)
+        menu.add_item(_("_Preferences"), prefs_cb)
 
         menu_button = MenuButton(
             SymbolicIconImage(Icons.OPEN_MENU, Gtk.IconSize.LARGE),
@@ -238,21 +224,18 @@ class ExFalsoWindow(Window, PersistentWindowMixin, AppWindow):
         maybe_songs = [self.__library.get(f) for f in filenames]
         songs = [s for s in maybe_songs if s]
 
+        menu = ActionMenu()
+        menu.add_item(trash_label(), lambda: self.__delete(filenames, fs))
         if songs:
-            menu = self.pm.menu(self.__library, songs)
-            if menu is None:
-                menu = Gtk.PopoverMenu()
-            else:
-                menu.prepend(SeparatorMenuItem())
-        else:
-            menu = Gtk.PopoverMenu()
-
-        b = TrashMenuItem()
-        b.connect("activate", self.__delete, filenames, fs)
-        menu.prepend(b)
+            plugins = self.pm.build_menu_item(
+                self.__library, songs, menu.actions, "menu", lambda: self
+            )
+            if plugins:
+                menu.add_separator()
+                menu.append_item(plugins)
         return view.popup_menu(menu, 0, GLib.CURRENT_TIME)
 
-    def __delete(self, item, paths, fs):
+    def __delete(self, paths, fs):
         trash_files(self, paths)
         fs.rescan()
 

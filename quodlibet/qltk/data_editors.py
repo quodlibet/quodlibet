@@ -11,9 +11,10 @@ from gi.repository import Pango
 
 from quodlibet import _
 from quodlibet import qltk, util
+from quodlibet.qltk.actionmenu import ActionMenu
 from quodlibet.qltk.entry import UndoEntry, ValidatingEntry
-from quodlibet.qltk.views import RCMHintedTreeView, HintedTreeView
-from quodlibet.qltk.x import MenuItem, Button, Align
+from quodlibet.qltk.views import RCMHintedTreeView
+from quodlibet.qltk.x import Button, Align
 from quodlibet.qltk import Icons, is_accel_pressed, set_margins
 from quodlibet.query import Query
 from quodlibet.util.json_data import JSONObjectDict
@@ -75,10 +76,8 @@ class JSONBasedEditor(qltk.UniqueWindow):
         vbox.append(frame)
 
         # Add context menu
-        menu = Gtk.PopoverMenu()
-        rem = MenuItem(_("_Remove"), Icons.LIST_REMOVE)
-        connect_obj(rem, "activate", self.__remove, view)
-        menu.append(rem)
+        menu = ActionMenu()
+        menu.add_item(_("_Remove"), lambda: self.__remove(view))
         view.connect("popup-menu", self.__popup, menu)
         key_controller = Gtk.EventControllerKey()
         key_controller.connect("key-pressed", self.__view_key_press, view)
@@ -281,7 +280,7 @@ class TagListEditor(qltk.Window):
             view.set_cursor(path, view.get_columns()[0], start_editing=True)
 
         # Main view
-        view = self.view = HintedTreeView(model=self.model)
+        view = self.view = RCMHintedTreeView(model=self.model)
         view.set_fixed_height_mode(True)
         view.set_headers_visible(False)
         view.connect("row-activated", on_row_activated)
@@ -295,11 +294,9 @@ class TagListEditor(qltk.Window):
         self.__setup_column(view)
 
         # Context menu
-        menu = Gtk.PopoverMenu()
-        remove_item = MenuItem(_("_Remove"), Icons.LIST_REMOVE)
-        menu.append(remove_item)
+        menu = ActionMenu()
+        menu.add_item(_("_Remove"), lambda: self.__remove(view))
         view.connect("popup-menu", self.__popup, menu)
-        connect_obj(remove_item, "activate", self.__remove, view)
 
         # Add and Remove buttons
         vbbox = Gtk.Box(orientation=Gtk.Orientation.VERTICAL)
@@ -405,4 +402,4 @@ class TagListEditor(qltk.Window):
             self.model[path][0] = edited
 
     def __popup(self, view, menu):
-        return view.popup_menu(menu, 0, GLib.CURRENT_TIME).show()
+        return view.popup_menu(menu, 0, GLib.CURRENT_TIME)

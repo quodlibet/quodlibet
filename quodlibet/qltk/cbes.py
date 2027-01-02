@@ -12,6 +12,7 @@ from gi.repository import Gtk, Pango, GObject, GLib
 
 from quodlibet import _, config, util
 from quodlibet import qltk
+from quodlibet.qltk.actionmenu import ActionMenu
 from quodlibet.qltk.views import RCMHintedTreeView
 from quodlibet.qltk.util import GSignals
 from quodlibet.util import connect_obj, escape
@@ -84,11 +85,8 @@ class _KeyValueEditor(qltk.Window):
         sw.set_vexpand(True)
         self.get_child().append(sw)
 
-        menu = Gtk.PopoverMenu()
-        remove = qltk.MenuItem(_("_Remove"), Icons.LIST_REMOVE)
-        connect_obj(remove, "activate", self.__remove, view)
-        # TODO GTK4: show the Delete accel once this is a Gio.Menu
-        menu.append(remove)
+        menu = ActionMenu()
+        menu.add_item(_("_Remove"), lambda: self.__remove(view), accel="Delete")
 
         bbox = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL)
         rem_b = qltk.Button(_("_Remove"), Icons.LIST_REMOVE)

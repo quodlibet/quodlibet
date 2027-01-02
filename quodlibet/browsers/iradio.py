@@ -36,7 +36,8 @@ from quodlibet.formats._audio import TAG_TO_SORT, MIGRATE, AudioFile
 from quodlibet.library import SongLibrary
 from quodlibet.query import Query
 from quodlibet.qltk.getstring import GetStringDialog
-from quodlibet.qltk.songsmenu import SongsMenu, MenuItemSpec
+from quodlibet.qltk.actionmenu import MenuItemSpec
+from quodlibet.qltk.songsmenu import SongsMenu
 from quodlibet.qltk.notif import Task
 from quodlibet.qltk import Icons, ErrorMessage, WarningMessage
 from quodlibet.util import copool, connect_destroy, sanitize_tags

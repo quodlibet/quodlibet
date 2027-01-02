@@ -45,6 +45,39 @@ def menu_item_labels(model: Gio.MenuModel) -> list[str]:
     return labels
 
 
+def activate_menu_item(menu: Gtk.PopoverMenu, *labels: str) -> bool:
+    """Activate the item with the last of `labels`, as if it were clicked.
+
+    Any labels before that are the submenus to go through.
+    Returns whether there was an enabled action to activate.
+    """
+
+    def find(model, label):
+        for i in range(model.get_n_items()):
+            section = model.get_item_link(i, Gio.MENU_LINK_SECTION)
+            if section is not None:
+                found = find(section, label)
+                if found:
+                    return found
+            value = model.get_item_attribute_value(i, Gio.MENU_ATTRIBUTE_LABEL, None)
+            if value is not None and value.get_string() == label:
+                return model, i
+        return None
+
+    model = menu.get_menu_model()
+    *submenus, last = labels
+    for label in submenus:
+        found = find(model, label)
+        assert found, f"No submenu {label!r}"
+        model = found[0].get_item_link(found[1], Gio.MENU_LINK_SUBMENU)
+    found = find(model, last)
+    assert found, f"No item {last!r} in {menu_item_labels(model)}"
+    model, index = found
+    action = model.get_item_attribute_value(index, Gio.MENU_ATTRIBUTE_ACTION, None)
+    target = model.get_item_attribute_value(index, Gio.MENU_ATTRIBUTE_TARGET, None)
+    return menu.activate_action(action.get_string(), target)
+
+
 def dummy_path(path):
     path = fsnative(path)
     if os.name == "nt":

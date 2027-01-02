@@ -51,12 +51,8 @@ class Iconv(EditTagsPlugin):
             self.set_sensitive(False)
 
         for i in items:
-            item = Gtk.MenuItem()
+            item = Gtk.MenuItem(label=i)
             item.value = i
-            item_label = Gtk.Label(label=i)
-            item_label.set_xalign(0.0)
-            item_label.set_yalign(0.5)
-            item.add(item_label)
             item.connect("activate", self.__convert)
             submenu.append(item)
         self.set_submenu(submenu)

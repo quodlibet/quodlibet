@@ -9,6 +9,7 @@
 # (at your option) any later version.
 
 import os
+from functools import partial
 
 from gi.repository import Gtk, Gdk, GLib, Gio, GObject
 from quodlibet.fsn import uri2fsn, fsnative, path2fsn
@@ -48,17 +49,17 @@ from quodlibet.qltk.playorder import (
 from quodlibet.qltk.pluginwin import PluginWindow
 from quodlibet.qltk.properties import SongProperties
 from quodlibet.qltk.prefs import PreferencesWindow
+from quodlibet.qltk.actionmenu import ActionMenu
 from quodlibet.qltk.queue import QueueExpander
 from quodlibet.qltk.songlist import SongList, get_columns, set_columns
 from quodlibet.qltk.songmodel import PlaylistMux
 from quodlibet.qltk.x import RVPaned, Align, ScrolledWindow
 from quodlibet.qltk.x import HighlightToggleButton
-from quodlibet.qltk.x import MenuItem, SeparatorMenuItem
 from quodlibet.qltk import Icons
 from quodlibet.qltk.about import AboutDialog
 from quodlibet.util import copool, connect_destroy, connect_after_destroy
 from quodlibet.util.library import get_scan_dirs
-from quodlibet.util import connect_obj, print_d
+from quodlibet.util import print_d
 from quodlibet.util.library import background_filter, scan_library
 from quodlibet.util.path import uri_is_valid
 from quodlibet.qltk.window import PersistentWindowMixin, Window, on_first_map
@@ -199,7 +200,7 @@ class PlayerOptions(GObject.Object):
         self._stop_after.set_state(GLib.Variant.new_boolean(value))
 
 
-class DockMenu(Gtk.PopoverMenu):
+class DockMenu(ActionMenu):
     """Menu used for the OSX dock and the tray icon"""
 
     def __init__(self, app):
@@ -207,41 +208,22 @@ class DockMenu(Gtk.PopoverMenu):
 
         player = app.player
 
-        play_item = MenuItem(_("_Play"), Icons.MEDIA_PLAYBACK_START)
-        play_item.connect("activate", self._on_play, player)
-        pause_item = MenuItem(_("P_ause"), Icons.MEDIA_PLAYBACK_PAUSE)
-        pause_item.connect("activate", self._on_pause, player)
-        self.append(play_item)
-        self.append(pause_item)
+        self.add_item(_("_Play"), lambda: self._set_paused(player, False))
+        self.add_item(_("P_ause"), lambda: self._set_paused(player, True))
+        self.add_item(_("Pre_vious"), player.previous)
+        self.add_item(_("_Next"), player.next)
+        self.add_separator()
 
-        previous = MenuItem(_("Pre_vious"), Icons.MEDIA_SKIP_BACKWARD)
-        previous.connect("activate", lambda *args: player.previous())
-        self.append(previous)
-
-        next_ = MenuItem(_("_Next"), Icons.MEDIA_SKIP_FORWARD)
-        next_.connect("activate", lambda *args: player.next())
-        self.append(next_)
-
-        browse = qltk.MenuItem(_("_Browse Library"), Icons.EDIT_FIND)
-        browse_sub = Gtk.PopoverMenu()
-        for Kind in browsers.browsers:
-            i = Gtk.MenuItem(label=Kind.accelerated_name, use_underline=True)
-            connect_obj(
-                i, "activate", LibraryBrowser.open, Kind, app.library, app.player
+        browse = self.add_submenu(_("_Browse Library"))
+        for kind in browsers.browsers:
+            self.add_item(
+                kind.accelerated_name,
+                partial(LibraryBrowser.open, kind, app.library, player),
+                submenu=browse,
             )
-            browse_sub.append(i)
 
-        browse.set_submenu(browse_sub)
-        self.append(SeparatorMenuItem())
-        self.append(browse)
-
-        self.hide()
-
-    def _on_play(self, item, player):
-        player.paused = False
-
-    def _on_pause(self, item, player):
-        player.paused = True
+    def _set_paused(self, player, paused):
+        player.paused = paused
 
 
 class MainSongList(SongList):

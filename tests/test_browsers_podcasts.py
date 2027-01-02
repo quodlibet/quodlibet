@@ -12,6 +12,7 @@ from quodlibet.library import SongLibrary
 from quodlibet.util.config import Config
 from quodlibet.fsn import fsn2uri
 from tests import TestCase, get_data_path
+from tests.helper import activate_menu_item
 
 TEST_URL = "https://a@b:foo.example.com?bar=baz&quxx#anchor"
 
@@ -82,8 +83,8 @@ def test_menu_items_can_be_clicked(config: Config, podcasts: Podcasts):
     view.popup_menu = lambda *args: True
     menu = podcasts._popup_menu(None)
     assert menu
-    for item in menu.get_children():
-        item.emit("activate")
+    for label in ("_Refresh", "_Rebuild", "_Delete"):
+        assert activate_menu_item(menu, label)
 
 
 def test_feed_request_sends_user_agent():

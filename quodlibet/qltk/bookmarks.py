@@ -15,6 +15,7 @@ from quodlibet import util
 from quodlibet import _
 from quodlibet.formats import AudioFile
 
+from quodlibet.qltk.actionmenu import ActionMenu
 from quodlibet.qltk.views import RCMHintedTreeView
 from quodlibet.util import connect_obj
 from quodlibet.qltk import Icons, add_css, get_children, is_accel_pressed, set_margins
@@ -27,14 +28,11 @@ def MenuItems(marks, player, seekable):
         # Translators: Refers to the beginning of the playing song.
         marks.insert(0, (0, _("Beginning")))
     for time, mark in marks:
-        i = Gtk.MenuItem()
-        # older pygobject (~3.2) added a child on creation
-        if i.get_child():
-            i.remove(i.get_child())
-        connect_obj(i, "activate", player.seek, time * 1000)
+        i = Gtk.Button(has_frame=False)
+        connect_obj(i, "clicked", player.seek, time * 1000)
         i.set_sensitive(time >= 0 and seekable)
         hbox = Gtk.Box(spacing=12)
-        i.add(hbox)
+        i.set_child(hbox)
         if time < 0:
             l = Gtk.Label(label=_("N/A"))
         else:
@@ -145,17 +143,16 @@ class EditBookmarksPane(Gtk.Box):
         connect_obj(time, "activate", Gtk.Entry.grab_focus, name)
         name.set_placeholder_text(_("Bookmark Name"))
 
-        menu = Gtk.PopoverMenu()
-        remove = qltk.MenuItem(_("_Remove"), Icons.LIST_REMOVE)
-        remove.connect("activate", self.__remove, selection, library)
-        # TODO GTK4: show the Delete accel once this is a Gio.Menu
-        menu.append(remove)
+        menu = ActionMenu()
+        menu.add_item(
+            _("_Remove"),
+            lambda: self.__remove(None, selection, library),
+            accel="Delete",
+        )
         sw.get_child().connect("popup-menu", self.__popup, menu)
         key_controller = Gtk.EventControllerKey()
-        key_controller.connect("key-pressed", self.__view_key_press, remove)
+        key_controller.connect("key-pressed", self.__view_key_press, selection, library)
         sw.get_child().add_controller(key_controller)
-        # GTK4: Gtk.Menu removed, use PopoverMenu
-        self.connect("destroy", lambda _: menu.destroy())
         if parent:
             parent.connect("changed", self.__parent_changed)
 
@@ -180,9 +177,9 @@ class EditBookmarksPane(Gtk.Box):
         self.set_sensitive(value)
         self.set_tooltip_text(_("Select a single track to edit its bookmarks"))
 
-    def __view_key_press(self, controller, keyval, keycode, state, remove):
+    def __view_key_press(self, controller, keyval, keycode, state, selection, library):
         if is_accel_pressed(keyval, state, "Delete"):
-            remove.activate()
+            self.__remove(None, selection, library)
 
     def __popup(self, view, menu):
         return view.popup_menu(menu, 0, GLib.CURRENT_TIME)

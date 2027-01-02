@@ -8,6 +8,7 @@
 
 import sys
 from collections.abc import Sequence
+from functools import partial
 
 from gi.repository import Gtk, Pango, Gdk, GLib
 
@@ -29,7 +30,8 @@ from quodlibet.qltk.tagscombobox import TagsComboBox, TagsComboBoxEntry
 from quodlibet.qltk.views import RCMHintedTreeView, TreeViewColumn, BaseView
 from quodlibet.qltk.window import Dialog
 from quodlibet.qltk.wlw import WritingWindow
-from quodlibet.qltk.x import SeparatorMenuItem, Button, MenuItem
+from quodlibet.qltk.x import Button
+from quodlibet.qltk.actionmenu import ActionMenu
 from quodlibet.util import connect_obj
 from quodlibet.util import massagers
 from quodlibet.util.i18n import numeric_phrase
@@ -683,7 +685,7 @@ class EditTags(Gtk.Box):
             return item
 
     def _popup_menu(self, view: BaseView, _parent):
-        menu = Gtk.PopoverMenu()
+        menu = ActionMenu()
 
         view.ensure_popup_selection()
         model, rows = view.get_selection().get_selected_rows()
@@ -696,8 +698,20 @@ class EditTags(Gtk.Box):
             comment = entry.value
             text = comment.text
 
-            split_menu = Gtk.PopoverMenu()
+            print_d(
+                f"Adding {len(self.handler.plugins)} plugin(s) to menu: "
+                f"{', '.join(p.__name__ for p in self.handler.plugins)}"
+            )
+            for p_cls in self.handler.plugins:
+                item = self.__item_for(view, p_cls, entry.tag, text)
+                if not item:
+                    continue
+                results = item.activated(entry.tag, text)
+                # Only enable for the user if the plugin would do something
+                useful = results != [(entry.tag, text)]
+                self.__add_plugin(menu, item, can_change and useful)
 
+            split_menu = menu.add_submenu(_("_Split Tag"))
             for Item in self._SPLITTERS:
                 if Item.tags and entry.tag not in Item.tags:
                     continue
@@ -705,74 +719,57 @@ class EditTags(Gtk.Box):
                 if not item:
                     continue
                 vals = item.activated(entry.tag, text)
-                changeable = any(not self._group_info.can_change(k) for k in item.needs)
-                fixed = changeable or comment.is_special()
-                if fixed:
-                    item.set_sensitive(False)
                 if len(vals) > 1 and vals[1][1]:
-                    split_menu.append(item)
-            if qltk.get_children(split_menu):
-                split_menu.append(SeparatorMenuItem())
+                    allowed = all(self._group_info.can_change(k) for k in item.needs)
+                    enabled = can_change and allowed and not comment.is_special()
+                    menu.add_item(
+                        item.get_label(),
+                        partial(item.emit, "activate"),
+                        enabled=enabled and item.get_sensitive(),
+                        submenu=split_menu,
+                    )
+            menu.add_item(_("_Configure"), self.__show_prefs, submenu=split_menu)
 
-            plugins = self.handler.plugins
-            print_d(
-                f"Adding {len(plugins)} plugin(s) to menu: "
-                f"{', '.join(p.__name__ for p in plugins)}"
-            )
-            for p_cls in plugins:
-                item = self.__item_for(view, p_cls, entry.tag, text)
-                if not item:
-                    continue
-                results = item.activated(entry.tag, text)
-                # Only enable for the user if the plugin would do something
-                item.set_sensitive(results != [(entry.tag, text)])
-                menu.append(item)
-            pref_item = MenuItem(_("_Configure"), Icons.PREFERENCES_SYSTEM)
-            split_menu.append(pref_item)
-
-            def show_prefs(parent):
-                from quodlibet.qltk.exfalsowindow import ExFalsoWindow
-
-                if isinstance(app.window, ExFalsoWindow):
-                    from quodlibet.qltk.exfalsowindow import PreferencesWindow
-
-                    window = PreferencesWindow(parent)
-                else:
-                    from quodlibet.qltk.prefs import PreferencesWindow
-
-                    window = PreferencesWindow(parent, open_page="tagging")
-                window.show()
-
-            connect_obj(pref_item, "activate", show_prefs, self)
-
-            split_item = MenuItem(_("_Split Tag"), Icons.EDIT_FIND_REPLACE)
-
-            if qltk.get_children(split_menu):
-                split_item.set_submenu(split_menu)
-            else:
-                split_item.set_sensitive(False)
-
-            menu.append(split_item)
-
-        copy_b = MenuItem(_("_Copy Value(s)"), Icons.EDIT_COPY)
-        copy_b.connect("activate", self.__copy_tag_value, view)
-        # TODO GTK4: show the <Primary>c accel once this is a Gio.Menu
-        menu.append(copy_b)
-
-        remove_b = MenuItem(_("_Remove"), Icons.LIST_REMOVE)
-        remove_b.connect("activate", self.__remove_tag, view)
-        # TODO GTK4: show the Delete accel once this is a Gio.Menu
-        menu.append(remove_b)
-
-        # Setting the menu itself to be insensitive causes it to not
-        # be dismissed; see #473.
-        for c in qltk.get_children(menu):
-            c.set_sensitive(can_change and c.get_property("sensitive"))
-        copy_b.set_sensitive(True)
-        remove_b.set_sensitive(True)
+        menu.add_item(
+            _("_Copy Value(s)"),
+            lambda: self.__copy_tag_value(None, view),
+            accel="<Primary>c",
+        )
+        menu.add_item(
+            _("_Remove"), lambda: self.__remove_tag(None, view), accel="Delete"
+        )
         # XXX: Keep reference
         self.__menu = menu
         return view.popup_menu(menu, 3, GLib.CURRENT_TIME)
+
+    def __add_plugin(self, menu: ActionMenu, item: EditTagsPlugin, enabled: bool):
+        submenu = item.get_submenu()
+        if submenu is None:
+            menu.add_item(
+                item.get_label(), partial(item.emit, "activate"), enabled=enabled
+            )
+            return
+        model = menu.add_submenu(item.get_label())
+        for child in qltk.get_children(submenu):
+            menu.add_item(
+                child.get_label(),
+                partial(child.emit, "activate"),
+                enabled=enabled,
+                submenu=model,
+            )
+
+    def __show_prefs(self):
+        from quodlibet.qltk.exfalsowindow import ExFalsoWindow
+
+        if isinstance(app.window, ExFalsoWindow):
+            from quodlibet.qltk.exfalsowindow import PreferencesWindow
+
+            window = PreferencesWindow(self)
+        else:
+            from quodlibet.qltk.prefs import PreferencesWindow
+
+            window = PreferencesWindow(self, open_page="tagging")
+        window.show()
 
     def __tag_select(self, selection, remove):
         model, rows = selection.get_selected_rows()
@@ -850,8 +847,7 @@ class EditTags(Gtk.Box):
                 values.append(entry_text)
         text = "\n".join(values)
         if len(text) > 0:
-            clipboard = Gtk.Clipboard.get(Gdk.SELECTION_CLIPBOARD)
-            clipboard.set_text(text, -1)
+            view.get_clipboard().set(text)
 
     def __save_files(self, save, revert, model, library):
         updated = {}

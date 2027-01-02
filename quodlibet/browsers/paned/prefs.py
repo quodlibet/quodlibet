@@ -14,8 +14,9 @@ from quodlibet import util
 from quodlibet import qltk
 from quodlibet import _
 from quodlibet.qltk.views import BaseView
+from quodlibet.qltk.actionmenu import ActionMenu
 from quodlibet.qltk.tagscombobox import TagsComboBoxEntry
-from quodlibet.qltk.x import SymbolicIconImage, MenuItem, Button
+from quodlibet.qltk.x import SymbolicIconImage, Button
 from quodlibet.qltk import Icons, set_margins
 from quodlibet.qltk.menubutton import MenuButton
 from quodlibet.qltk.ccb import ConfigCheckButton
@@ -199,16 +200,8 @@ class PreferencesButton(qltk.Destroyable, Gtk.Box):
     def __init__(self, browser):
         super().__init__()
 
-        self._menu = menu = Gtk.PopoverMenu()
-
-        pref_item = MenuItem(_("_Preferences"), Icons.PREFERENCES_SYSTEM)
-
-        def preferences_cb(menu_item):
-            window = Preferences(browser)
-            window.show()
-
-        pref_item.connect("activate", preferences_cb)
-        menu.append(pref_item)
+        self._menu = menu = ActionMenu()
+        menu.add_item(_("_Preferences"), lambda: Preferences(browser).show())
 
         button = MenuButton(
             SymbolicIconImage(Icons.OPEN_MENU, Gtk.IconSize.NORMAL), arrow=True
@@ -277,5 +270,4 @@ class Preferences(qltk.UniqueWindow):
             browser.make_pane_widths_equal()
 
         if close:
-            # TODO: GTK4: destroy() removed
-            pass
+            self.destroy()

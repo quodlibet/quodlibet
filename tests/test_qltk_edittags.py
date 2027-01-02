@@ -26,7 +26,7 @@ from quodlibet.qltk.edittags import (
 )
 from quodlibet.qltk.properties import SongProperties
 from tests import TestCase, init_fake_app, destroy_fake_app, run_gtk_loop
-from tests.helper import visible
+from tests.helper import activate_menu_item, visible, wait_until
 
 
 class DummyEditPlugin(EditTagsPlugin):
@@ -85,6 +85,43 @@ class TEditTags(TestCase):
         box._popup_menu(box._view, props)
         box.show()
         assert plugin_cls.activations == [(tag, value)]
+
+    def _popup_menu(self, song):
+        """The tag editor for `song`, and the context menu of its only row"""
+        props = SongProperties(app.library, [song], app.window)
+        self.addCleanup(props.destroy)
+        box = EditTags(props, app.library)
+        box._update([song])
+        box._view.select_by_func(lambda _: True)
+        menus = []
+        box._view.popup_menu = lambda menu, *_args: menus.append(menu)
+        box._popup_menu(box._view, props)
+        return box, menus[0]
+
+    def test_remove_menu_item_removes_the_tag(self):
+        song = AudioFile({"~filename": "/dev/null", "artist": "Person"})
+        box, menu = self._popup_menu(song)
+        assert activate_menu_item(menu, "_Remove")
+        assert box._view.get_model()[0][0].deleted
+
+    def test_split_menu_item_splits_the_tag(self):
+        song = AudioFile({"~filename": "/dev/null", "title": "A Song (Live)"})
+        box, menu = self._popup_menu(song)
+        label = "title=A Song, version=Live"
+        assert activate_menu_item(menu, "_Split Tag", label)
+        entries = {row[0].tag: row[0].value.text for row in box._view.get_model()}
+        assert entries == {"title": "A Song", "version": "Live"}
+
+    def test_copy_menu_item_sets_the_clipboard(self):
+        song = AudioFile({"~filename": "/dev/null", "artist": "Person"})
+        box, menu = self._popup_menu(song)
+        assert activate_menu_item(menu, "_Copy Value(s)")
+        texts = []
+        box._view.get_clipboard().read_text_async(
+            None, lambda clip, result: texts.append(clip.read_text_finish(result))
+        )
+        wait_until(lambda: bool(texts), "the clipboard is read")
+        assert texts == ["Person"]
 
     def test_middle_click_pastes_primary_selection_into_value(self):
         song = AudioFile({"~filename": "/dev/null", "artist": "Person"})

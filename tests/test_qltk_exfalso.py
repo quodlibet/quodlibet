@@ -9,7 +9,9 @@ from gi.repository import Gtk
 
 from quodlibet.qltk import exfalsowindow
 from quodlibet.qltk.msg import CancelRevertSave
+from quodlibet.qltk.delete import trash_label
 from tests import TestCase
+from tests.helper import activate_menu_item
 
 from quodlibet.qltk.exfalsowindow import ExFalsoWindow
 from quodlibet.library import SongLibrary
@@ -37,6 +39,19 @@ class TExFalsoWindow(TestCase):
         pages = [type(nb.get_nth_page(i)) for i in range(nb.get_n_pages())]
         assert pages == [self.prefs.Tagging], "Wrong prefs pages"
         self.prefs.destroy()
+
+    def _file_list_menu(self):
+        view = self.ef._fs.get_end_child().get_child()
+        menus = []
+        view.popup_menu = lambda menu, *_args: menus.append(menu) or True
+        view.emit("popup-menu")
+        return menus[0]
+
+    def test_file_list_menu_can_trash_files(self):
+        menu = self._file_list_menu()
+        with patch.object(exfalsowindow, "trash_files") as trash_files:
+            assert activate_menu_item(menu, trash_label())
+        trash_files.assert_called_once()
 
     def _newest_file_list_controller(self, cls):
         view = self.ef._fs.get_end_child().get_child()

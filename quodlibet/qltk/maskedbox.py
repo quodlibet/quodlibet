@@ -10,6 +10,7 @@ from quodlibet.fsn import fsn2text
 
 from quodlibet import ngettext, _
 from quodlibet import qltk
+from quodlibet.qltk.actionmenu import ActionMenu
 from quodlibet.qltk.views import RCMHintedTreeView
 from quodlibet.qltk import Icons
 from quodlibet.util import connect_obj
@@ -38,14 +39,9 @@ class MaskedBox(Gtk.Box):
         view.set_headers_visible(False)
         self.view = view
 
-        menu = Gtk.PopoverMenu()
-        unhide_item = qltk.MenuItem(_("Unhide"), Icons.LIST_ADD)
-        connect_obj(unhide_item, "activate", self.__unhide, view, library)
-        menu.append(unhide_item)
-
-        remove_item = qltk.MenuItem(_("_Remove"), Icons.LIST_REMOVE)
-        connect_obj(remove_item, "activate", self.__remove, view, library)
-        menu.append(remove_item)
+        menu = ActionMenu()
+        menu.add_item(_("Unhide"), lambda: self.__unhide(view, library))
+        menu.add_item(_("_Remove"), lambda: self.__remove(view, library))
 
         view.connect("popup-menu", self.__popup, menu)
 

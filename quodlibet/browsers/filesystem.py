@@ -24,7 +24,8 @@ from quodlibet import _
 from quodlibet.browsers import Browser
 from quodlibet.library import SongFileLibrary
 from quodlibet.qltk.filesel import MainDirectoryTree
-from quodlibet.qltk.songsmenu import SongsMenu, MenuItemSpec
+from quodlibet.qltk.actionmenu import MenuItemSpec
+from quodlibet.qltk.songsmenu import SongsMenu
 from quodlibet.qltk.x import ScrolledWindow
 from quodlibet.qltk import get_children
 from quodlibet.util import copool

@@ -15,7 +15,8 @@ from quodlibet import _
 
 from quodlibet import print_w
 from quodlibet import qltk
-from quodlibet.qltk.songsmenu import SongsMenu, MenuItemSpec
+from quodlibet.qltk.actionmenu import MenuItemSpec
+from quodlibet.qltk.songsmenu import SongsMenu
 from quodlibet.qltk.x import Align
 from quodlibet.util import connect_destroy
 

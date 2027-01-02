@@ -10,7 +10,7 @@
 """
 Functions for deleting files and songs with user interaction.
 
-Only use trash_files() or trash_songs() and TrashMenuItem().
+Only use trash_files() or trash_songs() and trash_label().
 """
 
 import os
@@ -25,7 +25,7 @@ from quodlibet.qltk import get_top_parent
 from quodlibet.qltk import Icons
 from quodlibet.qltk.msg import ErrorMessage, WarningMessage
 from quodlibet.qltk.wlw import WaitLoadWindow
-from quodlibet.qltk.x import MenuItem, Align
+from quodlibet.qltk.x import Align
 from quodlibet.util.i18n import numeric_phrase
 from quodlibet.util.path import unexpand
 
@@ -140,10 +140,10 @@ class TrashDialog(WarningMessage):
         self.set_default_response(Gtk.ResponseType.CANCEL)
 
 
-def TrashMenuItem():
-    if trash.use_trash():
-        return MenuItem(_("_Move to Trash"), Icons.USER_TRASH)
-    return MenuItem(_("_Delete"), Icons.EDIT_DELETE)
+def trash_label() -> str:
+    """The menu label for trashing files, or deleting them if that's unsupported"""
+
+    return _("_Move to Trash") if trash.use_trash() else _("_Delete")
 
 
 def _do_trash_songs(parent, songs, librarian):

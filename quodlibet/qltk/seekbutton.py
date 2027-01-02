@@ -245,6 +245,7 @@ class SeekButton(HSlider):
 
         after = self.__separator
         for item in bookmarks.MenuItems(marks, player, self.__seekable):
+            connect_obj(item, "clicked", Gtk.Popover.popdown, self.__menu)
             self.__menu_box.insert_child_after(item, after)
             after = item
             self.__bookmark_items.append(item)
