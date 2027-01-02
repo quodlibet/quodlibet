@@ -153,7 +153,9 @@ class LibraryValueCompletion(Gtk.EntryCompletion):
 
     def __init__(self, tag, library):
         super().__init__()
-        self.set_model(Gtk.ListStore(str))
+        # Kept, as get_model() can crash once the entry has gone (seen on GTK 4.14)
+        self.__values = Gtk.ListStore(str)
+        self.set_model(self.__values)
         self.set_text_column(0)
         self.set_tag(tag, library)
 
@@ -174,10 +176,7 @@ class LibraryValueCompletion(Gtk.EntryCompletion):
         copool.add(self.__fill_tag, tag, library)
 
     def __fill_tag(self, tag, library):
-        model = self.get_model()
-        if model is None:
-            # disposed before the copool got round to us
-            return
+        model = self.__values
         model.clear()
         yield True
 
