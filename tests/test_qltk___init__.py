@@ -3,6 +3,8 @@
 # the Free Software Foundation; either version 2 of the License, or
 # (at your option) any later version.
 
+import pytest
+
 from tests import TestCase
 
 from gi.repository import Gtk, Gdk
@@ -21,6 +23,12 @@ def test_is_instance_of_gtype_name():
     assert qltk.is_instance_of_gtype_name(Gtk.Button(), "GtkWidget")
     assert not qltk.is_instance_of_gtype_name(Gtk.Button(), "GtkLabel")
     assert not qltk.is_instance_of_gtype_name(Gtk.Button(), "NopeNopeNope")
+
+
+@pytest.mark.skipif(not hasattr(Gtk, "FontRendering"), reason="needs GTK 4.16")
+def test_text_is_aligned_to_whole_pixels():
+    settings = Gtk.Settings.get_default()
+    assert settings.props.gtk_font_rendering == Gtk.FontRendering.MANUAL
 
 
 class TQltk(TestCase):

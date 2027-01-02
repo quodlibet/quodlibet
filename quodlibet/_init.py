@@ -223,6 +223,22 @@ def _init_g():
     sys.modules["gobject"] = None
 
 
+def _fix_trimmed_text(settings):
+    """Stop GTK trimming the top pixel line of tall letters such as É.
+
+    See https://gitlab.gnome.org/GNOME/gtk/-/issues/8535
+    """
+
+    from gi.repository import Gdk, Gtk
+
+    # Added in GTK 4.16
+    if not hasattr(settings.props, "gtk_font_rendering"):
+        return
+    monitors = Gdk.Display.get_default().get_monitors()
+    if all(monitor.get_scale_factor() == 1 for monitor in monitors):
+        settings.props.gtk_font_rendering = Gtk.FontRendering.MANUAL
+
+
 def _init_gtk():  # noqa: C901
     """Call before using Gtk/Gdk"""
 
@@ -569,6 +585,8 @@ def _init_gtk():  # noqa: C901
     if hasattr(settings.props, "gtk_primary_button_warps_slider"):
         # https://bugzilla.gnome.org/show_bug.cgi?id=737843
         settings.set_property("gtk-primary-button-warps-slider", True)
+
+    _fix_trimmed_text(settings)
 
     # Make sure PyGObject includes support for foreign cairo structs
     try:
