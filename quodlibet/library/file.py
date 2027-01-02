@@ -499,7 +499,7 @@ class WatchedFileLibraryMixin(FileLibrary):
                     self.monitor_dir(file_path)
                     copool.add(self.scan, [str(file_path)])
                 elif not song:
-                    print_d(f"Auto-adding created file: {file_path}", self._name)
+                    print_d(f"Trying to add created file: {file_path}", self._name)
                     self.add_filename(str(file_path))
             elif event == Event.RENAMED or moved_within_library:
                 if not other_path:
@@ -530,8 +530,11 @@ class WatchedFileLibraryMixin(FileLibrary):
                         self.monitor_dir(other_path)
                 else:
                     if other_path:
-                        print_w(
-                            f"Seems {file_path} is not a track (deleted?)", self._name
+                        # Usually a temporary file getting its final name
+                        print_d(
+                            f"{file_path} isn't in the library. "
+                            f"Trying to add {other_path}",
+                            self._name,
                         )
                         # On some (Windows?) systems CHANGED is called which can remove
                         # before we get here, so let's try adding the new path back
@@ -543,7 +546,7 @@ class WatchedFileLibraryMixin(FileLibrary):
                     if not song.valid():
                         self.reload(song)
                 else:
-                    print_d(f"Auto-adding new file: {file_path}", self._name)
+                    print_d(f"Trying to add changed file: {file_path}", self._name)
                     self.add_filename(file_path)
             elif event in (Event.MOVED_OUT, Event.DELETED):
                 if song:
@@ -572,13 +575,14 @@ class WatchedFileLibraryMixin(FileLibrary):
                             )
             else:
                 print_d(
-                    f"Unhandled event {event} on {file_path} ({other_path})", self._name
+                    f"Unhandled event {event.value_nick} on {file_path} ({other_path})",
+                    self._name,
                 )
                 return
         except Exception:
             print_w("Failed to run file monitor callback", self._name)
             print_exc()
-        print_d(f"Finished handling {event}", self._name)
+        print_d(f"Finished handling {event.value_nick}", self._name)
 
     def is_monitored_dir(self, path: Path) -> bool:
         return path in self._monitors
