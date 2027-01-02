@@ -440,7 +440,7 @@ class PreferencesWindow(UniqueWindow):
             return scale
 
         def __init__(self):
-            super().__init__(spacing=MARGIN)
+            super().__init__(orientation=Gtk.Orientation.VERTICAL, spacing=MARGIN)
             set_margins(self, 12)
             self.title = _("Playback")
 
@@ -756,7 +756,7 @@ class PreferencesWindow(UniqueWindow):
             return vbox
 
         def __init__(self):
-            super().__init__(spacing=MARGIN)
+            super().__init__(orientation=Gtk.Orientation.VERTICAL, spacing=MARGIN)
             set_margins(self, 12)
             self.title = _("Tags")
             self._songs = []
@@ -925,7 +925,7 @@ class PreferencesWindow(UniqueWindow):
             vbox = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=12)
             vbox.append(notebook)
             vbox.append(button_box)
-            self.add(vbox)
+            self.set_child(vbox)
 
         connect_obj(self, "destroy", PreferencesWindow.__destroy, self)
 

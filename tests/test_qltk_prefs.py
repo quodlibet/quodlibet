@@ -3,6 +3,8 @@
 # the Free Software Foundation; either version 2 of the License, or
 # (at your option) any later version.
 
+from gi.repository import Gtk
+
 from tests import TestCase, init_fake_app, destroy_fake_app
 
 from quodlibet.qltk.prefs import PreferencesWindow
@@ -20,6 +22,10 @@ class TPreferencesWindow(TestCase):
 
     def test_ctr(self):
         pass
+
+    def test_pages_are_vertical(self):
+        for page in [PreferencesWindow.Player(), PreferencesWindow.Tagging()]:
+            assert page.get_orientation() == Gtk.Orientation.VERTICAL
 
     def tearDown(self):
         destroy_fake_app()
