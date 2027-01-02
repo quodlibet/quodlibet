@@ -5,14 +5,16 @@
 # the Free Software Foundation; either version 2 of the License, or
 # (at your option) any later version.
 
-from gi.repository import Gtk, GObject
+from gi.repository import Gdk, Gio, GLib, Gtk, GObject
 
 from quodlibet import config
 from quodlibet import qltk
+from quodlibet import _
 from quodlibet.util import connect_obj, connect_destroy
 from quodlibet.qltk.x import SymbolicIconImage
 from quodlibet.qltk.util import GSignals
 from quodlibet.qltk.seekbutton import SeekButton
+from quodlibet.util.dprint import print_e
 
 
 class Volume(Gtk.VolumeButton):
@@ -37,6 +39,44 @@ class Volume(Gtk.VolumeButton):
         self._orig_icon_list = self.props.icons
         player.notify("volume")
         player.notify("mute")
+
+        motion = Gtk.EventControllerMotion()
+        motion.connect("enter", lambda *_args: self._refresh(player))
+        self.add_controller(motion)
+
+        self._menu = VolumeMenu(player)
+        # On release, as a popover opened by the press would close again
+        click = Gtk.GestureClick(button=Gdk.BUTTON_SECONDARY)
+        click.connect("released", lambda _click, _n, x, y: self._popup_menu(x, y))
+        self.add_controller(click)
+
+        keys = Gtk.EventControllerKey()
+        keys.connect("key-pressed", self.__key_pressed)
+        self.add_controller(keys)
+
+        middle_click = Gtk.GestureClick(button=Gdk.BUTTON_MIDDLE)
+        middle_click.connect("pressed", self.__toggle_mute, player)
+        self.add_controller(middle_click)
+
+    def _popup_menu(self, x, y):
+        self._menu.update_enabled()
+        qltk.popup_menu_at(self._menu, self, x, y, parent=self.get_root())
+
+    def __key_pressed(self, _controller, keyval, _keycode, state):
+        if qltk.is_accel_pressed(keyval, state, "Menu", "<Shift>F10"):
+            self._popup_menu(self.get_width() / 2, self.get_height())
+            return True
+        return False
+
+    def __toggle_mute(self, _click, _n_press, _x, _y, player):
+        # Ignored if the backend doesn't support muting
+        player.mute = not player.mute
+
+    def _refresh(self, player):
+        # pulsesink doesn't emit changes when it's paused, but fetching the
+        # values works, so don't let the user start from a wrong volume
+        self.__volume_notify(player, None)
+        self._update_mute(player)
 
     def __iadd__(self, v):
         self.set_value(self.get_value() + v)
@@ -66,6 +106,54 @@ class Volume(Gtk.VolumeButton):
             self.props.icons = [self._orig_icon_list[0]]
         else:
             self.props.icons = self._orig_icon_list
+
+
+class VolumeMenu(Gtk.PopoverMenu):
+    """Mute and Replay Gain mode. Also applies the saved mode when created."""
+
+    _MODES = {
+        "auto": (_("Auto_matic"), None),
+        "track": (_("_Track Mode"), ["track"]),
+        "album": (_("_Album Mode"), ["album", "track"]),
+    }
+
+    def __init__(self, player):
+        mode = config.gettext("player", "replaygain_mode", "auto")
+        if mode not in self._MODES:
+            print_e(f"Invalid replaygain mode: {mode!r}, falling back to automatic")
+            mode = "auto"
+        self._set_mode(player, mode)
+
+        modes = Gio.Menu()
+        for name, (label, _profile) in self._MODES.items():
+            modes.append(label, f"volume.replaygain-mode::{name}")
+        model = Gio.Menu()
+        # Translators: player state, no action
+        model.append(_("_Mute"), "volume.mute")
+        model.append_submenu(_("_Replay Gain Mode"), modes)
+        super().__init__(menu_model=model, flags=Gtk.PopoverMenuFlags.NESTED)
+
+        self._mode_action = Gio.SimpleAction.new_stateful(
+            "replaygain-mode", GLib.VariantType.new("s"), GLib.Variant("s", mode)
+        )
+        self._mode_action.connect("change-state", self._mode_changed, player)
+        self.actions = Gio.SimpleActionGroup()
+        self.actions.add_action(Gio.PropertyAction.new("mute", player, "mute"))
+        self.actions.add_action(self._mode_action)
+        self.insert_action_group("volume", self.actions)
+
+    def update_enabled(self):
+        self._mode_action.set_enabled(config.getboolean("player", "replaygain"))
+
+    def _mode_changed(self, action, value, player):
+        action.set_state(value)
+        mode = value.get_string()
+        config.settext("player", "replaygain_mode", mode)
+        self._set_mode(player, mode)
+
+    def _set_mode(self, player, mode):
+        player.replaygain_profiles[0] = self._MODES[mode][1]
+        player.reset_replaygain()
 
 
 class PlayPauseButton(Gtk.Button):
