@@ -224,10 +224,13 @@ def _init_g():
 
 
 def _fix_trimmed_text(settings):
-    """Stop GTK trimming the top pixel line of tall letters such as É.
+    """Stop GTK trimming the top pixel line of tall letters such as É or emoji.
 
     See https://gitlab.gnome.org/GNOME/gtk/-/work_items/7400
     """
+
+    # TODO: remove once we can rely on a Cairo release (after 1.18.6) that includes
+    # https://gitlab.freedesktop.org/cairo/cairo/-/merge_requests/686
 
     from gi.repository import Gdk, Gtk
 
