@@ -335,7 +335,7 @@ class MultiSearchBarBox(LimitSearchBarBox):
     def add_query_item(self, text):
         q = QueryItem(text, self._filter_changed)
         q.show()
-        self.flow_box.add(q)
+        self.flow_box.append(q)
 
     def load(self):
         try:

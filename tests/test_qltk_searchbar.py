@@ -5,7 +5,7 @@
 
 from gi.repository import Gtk
 
-from quodlibet.qltk.searchbar import SearchBarBox
+from quodlibet.qltk.searchbar import MultiSearchBarBox, SearchBarBox
 from quodlibet.query import Query
 
 from . import TestCase
@@ -35,3 +35,9 @@ class TSearchBarBox(TestCase):
         SearchBarBox(shortcuts=shortcuts)
         (shortcut,) = list(shortcuts)
         assert shortcut.get_trigger().to_string() == "<Control>l"
+
+
+def test_entering_a_query_adds_it_to_the_multiple_queries(tmp_path):
+    bar = MultiSearchBarBox(show_multi=True, multi_filename=str(tmp_path / "queries"))
+    bar.add_query_item("artist=a")
+    assert bar.flow_box.get_child_at_index(0).string == "artist=a"
