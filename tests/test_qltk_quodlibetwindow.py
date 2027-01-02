@@ -4,11 +4,14 @@
 # it under the terms of the GNU General Public License as published by
 # the Free Software Foundation; either version 2 of the License, or
 # (at your option) any later version.
+from pathlib import Path
+
 from gi.repository import Gtk
 
-from quodlibet.formats import AudioFile
+from quodlibet.formats import DUMMY_SONG, AudioFile
 from quodlibet.library import SongFileLibrary, SongLibrarian
 from quodlibet.qltk.notif import TaskController
+from quodlibet.qltk.queue import QUEUE
 from tests import TestCase, init_fake_app, run_gtk_loop
 
 from quodlibet.qltk.quodlibetwindow import QuodLibetWindow, PlaybackErrorDialog
@@ -39,6 +42,18 @@ class TQuodLibetWindow(TestCase):
         window = QuodLibetWindow(lib, pl, headless=True)
         assert window in window.windows
         window.destroy()
+
+    def test_closing_the_window_saves_the_queue(self):
+        window = QuodLibetWindow(app.library, app.player, headless=True)
+        window.qexpander.model.append([DUMMY_SONG])
+        window.destroy()
+        run_gtk_loop()
+        assert Path(QUEUE).read_text().split() == [DUMMY_SONG("~filename")]
+
+    def test_closing_the_window_stops_queue_autosave(self):
+        window = QuodLibetWindow(app.library, app.player, headless=True)
+        window.destroy()
+        assert window.qexpander.queue._tid is None
 
     def test_sidebar_can_be_added_again_after_removal(self):
         window = QuodLibetWindow(app.library, app.player, headless=True)
