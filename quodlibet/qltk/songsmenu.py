@@ -133,40 +133,30 @@ class SongsMenuPluginHandler(PluginHandler):
         submenu = Gio.Menu()
         plugins_section = Gio.Menu()
         for idx, plugin in enumerate(items):
-            widget_submenu = plugin.get_submenu()
-            if widget_submenu is not None:
-                sub = Gio.Menu()
-                for jdx, child in enumerate(qltk.get_children(widget_submenu)):
-                    if isinstance(child, Gtk.Separator):
-                        continue
-                    name = f"plugin-{idx}-{jdx}"
-                    self._add_plugin_action(
-                        action_group,
-                        prefix,
-                        name,
-                        plugin,
-                        child,
-                        library,
-                        songs,
-                        parent_getter,
-                        bool(songs),
-                    )
-                    sub.append(child.get_label() or "", f"{prefix}.{name}")
-                plugins_section.append_submenu(plugin.PLUGIN_NAME, sub)
-            else:
-                name = f"plugin-{idx}"
+            name = f"plugin-{idx}"
+            enabled = bool(songs) and plugin.get_sensitive()
+
+            def add_action(name, child, plugin=plugin, enabled=enabled):
                 self._add_plugin_action(
                     action_group,
-                    prefix,
                     name,
                     plugin,
-                    None,
+                    child,
                     library,
                     songs,
                     parent_getter,
-                    bool(songs),
+                    enabled and (child is None or child.get_sensitive()),
                 )
-                plugins_section.append(plugin.PLUGIN_NAME, f"{prefix}.{name}")
+                return f"{prefix}.{name}"
+
+            widget_submenu = plugin.get_submenu()
+            if widget_submenu is not None:
+                plugins_section.append_submenu(
+                    plugin.PLUGIN_NAME,
+                    self._submenu_model(widget_submenu, name, add_action),
+                )
+            else:
+                plugins_section.append(plugin.PLUGIN_NAME, add_action(name, None))
         submenu.append_section(None, plugins_section)
 
         config_section = Gio.Menu()
@@ -178,10 +168,27 @@ class SongsMenuPluginHandler(PluginHandler):
 
         return Gio.MenuItem.new_submenu(_("_Plugins"), submenu)
 
+    def _submenu_model(self, widget_submenu, name, add_action):
+        """A model for a plugin's submenu, including any nested ones"""
+
+        model = Gio.Menu()
+        for idx, child in enumerate(qltk.get_children(widget_submenu)):
+            if isinstance(child, Gtk.Separator):
+                continue
+            label = child.get_label() or ""
+            child_name = f"{name}-{idx}"
+            nested = child.get_submenu()
+            if nested is not None:
+                model.append_submenu(
+                    label, self._submenu_model(nested, child_name, add_action)
+                )
+            else:
+                model.append(label, add_action(child_name, child))
+        return model
+
     def _add_plugin_action(
         self,
         action_group,
-        prefix,
         name,
         plugin,
         widget_child,

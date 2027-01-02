@@ -107,6 +107,14 @@ class TSongsMenuPlugins(TestCase):
         self.pm.enable(plug, False)
         assert not self.pm.enabled(plug)
 
+    def test_plugins_that_cannot_handle_the_songs_are_disabled(self):
+        self.handler.plugin_enable(Plugin(FussySongsMenuPlugin))
+        actions = Gio.SimpleActionGroup()
+        self.handler.build_menu_item(
+            None, [AudioFile()], actions, "songs", lambda: None
+        )
+        assert not actions.lookup_action("plugin-0").get_enabled()
+
     def _menu_item(self):
         return self.handler.build_menu_item(
             None, [AudioFile()], Gio.SimpleActionGroup(), "songs", lambda: None
@@ -207,3 +215,13 @@ class FakeSongsMenuPlugin(SongsMenuPlugin):
                 "Shouldn't have called me on this many songs"
                 " (%d > %d)" % (self.total, self.MAX_INVOCATIONS)
             )
+
+
+class FussySongsMenuPlugin(SongsMenuPlugin):
+    PLUGIN_NAME = PLUGIN_ID = "Fussy"
+
+    def plugin_handles(self, songs):
+        return False
+
+    def plugin_song(self, song):
+        pass

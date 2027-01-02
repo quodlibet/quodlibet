@@ -11,6 +11,7 @@ from gi.repository import Gtk
 from quodlibet import _
 from quodlibet import app
 from quodlibet import qltk
+from quodlibet.util import connect_obj, format_time
 from quodlibet.plugins.songshelpers import any_song, has_bookmark
 from quodlibet.qltk.bookmarks import EditBookmarks
 from quodlibet.qltk.x import SeparatorMenuItem
@@ -55,8 +56,9 @@ class Bookmarks(SongsMenuPlugin):
                 song_item.set_submenu(song_menu)
                 menu.append(song_item)
 
-                items = qltk.bookmarks.MenuItems(marks, fake_player, True)
-                for item in items:
+                for time, mark in marks:
+                    item = Gtk.MenuItem(f"{format_time(time)}\t{mark}")
+                    connect_obj(item, "activate", fake_player.seek, time * 1000)
                     song_menu.append(item)
 
                 song_menu.append(SeparatorMenuItem())
@@ -69,7 +71,7 @@ class Bookmarks(SongsMenuPlugin):
                 i.connect("activate", edit_bookmarks_cb)
                 song_menu.append(i)
 
-        if menu.get_active() is None:
+        if not get_children(menu):
             no_marks = Gtk.MenuItem(_("No Bookmarks"))
             no_marks.set_sensitive(False)
             menu.append(no_marks)
