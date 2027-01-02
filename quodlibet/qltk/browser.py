@@ -229,7 +229,7 @@ class LibraryBrowser(Window, util.InstanceTracker, PersistentWindowMixin):
         self.songlist = view
         self.songlist.sortable = not browser_cls.can_reorder
 
-        sw = ScrolledWindow()
+        sw = ScrolledWindow(hexpand=True, vexpand=True)
         sw.set_child(view)
         sw.set_policy(Gtk.PolicyType.AUTOMATIC, Gtk.PolicyType.AUTOMATIC)
 
@@ -260,7 +260,7 @@ class LibraryBrowser(Window, util.InstanceTracker, PersistentWindowMixin):
         filter_button.set_use_underline(True)
         bottom.prepend(filter_button)
 
-        self.__statusbar = Gtk.Label()
+        self.__statusbar = Gtk.Label(hexpand=True)
         self.__statusbar.set_xalign(1.0)
         self.__statusbar.set_yalign(0.5)
         # GTK4: set_padding() removed, use margins
