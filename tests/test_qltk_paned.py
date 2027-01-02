@@ -3,6 +3,7 @@
 # the Free Software Foundation; either version 2 of the License, or
 # (at your option) any later version.
 
+import pytest
 from gi.repository import Gtk
 
 from quodlibet.qltk.paned import (
@@ -67,7 +68,7 @@ class TRPaned:
         p.set_shrink_end_child(True)
         p.set_relative(0.5)
         with visible(p) as p:
-            self.assertAlmostEqual(p.get_position(), p.get_width() / 2, delta=5)
+            assert p.get_relative() == pytest.approx(0.5, abs=0.025)
 
 
 class RHPaned(TestCase, TRPaned):

@@ -18,7 +18,7 @@ from quodlibet.qltk.views import (
 )
 import quodlibet.config
 from quodlibet.util import is_windows
-from gi.repository import Gtk, Gdk, Pango
+from gi.repository import Gtk, Gdk, Graphene, Pango
 
 import pytest
 
@@ -272,8 +272,11 @@ class TRCMTreeView(TestCase):
             rect = menu.get_pointing_to()[1]
             assert (rect.width, rect.height) == (1, 1)
             row = self.c.get_background_area(Gtk.TreePath((2,)), None)
-            below = self.c.convert_bin_window_to_widget_coords(0, row.y + row.height)
-            assert (rect.x, rect.y) == below
+            x, y = self.c.convert_bin_window_to_widget_coords(0, row.y + row.height)
+            # the menu is placed relative to the window, which may have a title bar
+            below = Graphene.Point().init(x, y)
+            _, at = self.c.compute_point(self.c.get_root(), below)
+            assert (rect.x, rect.y) == (at.x, at.y)
 
 
 class TDragIconTreeView(TestCase):
