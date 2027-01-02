@@ -1086,8 +1086,8 @@ class QuodLibetWindow(Window, PersistentWindowMixin, AppWindow):
             self.browser.unpack(container, self.songpane)
             if self.browser.accelerators is not None:
                 self.remove_controller(self.browser.accelerators)
-            # GTK4: destroy() removed - container cleaned up automatically
-            # GTK4: self.destroy() removed - browser cleaned up automatically
+            self.__browserbox.remove(container)
+            self.browser.destroy()
         self.browser = Browser(library)
         self.browser.connect("songs-selected", self.__browser_cb, library, player)
         self.browser.connect("songs-activated", self.__browser_activate)
