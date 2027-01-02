@@ -42,6 +42,19 @@ class TCoverImage(TestCase):
         w = BigCenteredImage("foobar", open(self.fn, "rb"), parent)
         w.destroy()
 
+    def test_big_window_updates_with_the_song(self):
+        cover = CoverImage()
+        window = Gtk.Window(child=cover)
+        cover.set_image(open(self.fn, "rb"))
+        cover._CoverImage__song = AudioFile({"~filename": "woo"})
+        cover._CoverImage__show_cover(AudioFile({"~filename": "woo"}))
+        first = cover._CoverImage__current_bci
+        cover.update_bci(open(self.fn, "rb"))
+        assert cover._CoverImage__current_bci not in (None, first)
+        cover.update_bci(None)
+        assert cover._CoverImage__current_bci is None
+        window.destroy()
+
     def test_resize(self):
         w = ResizeImage(False)
         w.set_file(open(self.fn, "rb"))

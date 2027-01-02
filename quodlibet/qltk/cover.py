@@ -301,6 +301,7 @@ class CoverImage(qltk.Destroyable, Gtk.Box):
     def update_bci(self, albumfile):
         # If there's a big image displaying, it should update.
         if self.__current_bci is not None:
+            self.__current_bci.destroy()
             if albumfile:
                 if self._scale:
                     self.__show_cover(self.__song, self._scale)
