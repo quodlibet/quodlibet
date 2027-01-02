@@ -5,7 +5,7 @@
 # the Free Software Foundation; either version 2 of the License, or
 # (at your option) any later version.
 
-from tests import TestCase
+from tests import TestCase, destroy_fake_app, init_fake_app
 
 from quodlibet import config
 
@@ -112,8 +112,10 @@ class TCollectionAlbums(TestCase):
 class TCollectionBrowser(TestCase):
     def setUp(self):
         config.init()
+        init_fake_app()
 
     def tearDown(self):
+        destroy_fake_app()
         config.quit()
 
     def test_init(self):
@@ -156,3 +158,18 @@ class TCollectionBrowser(TestCase):
 
     def test_albums_sort_by_title(self):
         assert self._album_titles_with_sort(0) == ["Alpha", "Beta"]
+
+    def test_restores_search_and_selected_album(self):
+        library = SongLibrary()
+        library.add(SONGS)
+        old = CollectionBrowser(library)
+        old.filter_text("album=two")
+        old.view.select_path((0, 0))
+        old.save()
+
+        new = CollectionBrowser(library)
+        new.restore()
+        assert new.get_filter_text() == "album=two"
+        assert [a.title for a in new.view.get_selected_albums()] == ["two"]
+        old.destroy()
+        new.destroy()

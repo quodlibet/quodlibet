@@ -7,11 +7,11 @@
 
 from unittest import mock
 
+from gi.repository import GdkPixbuf, GObject, Gtk
+
 from quodlibet.ext.songsmenu.cover_download import DownloadCoverArt, Config
 from quodlibet.formats import AudioFile
 from quodlibet.plugins import PluginManager
-from gi.repository import GObject, Gtk
-
 from quodlibet.qltk import find_widgets, get_children
 from quodlibet.util.cover.manager import CoverData
 from tests import init_fake_app, destroy_fake_app, run_gtk_loop
@@ -46,14 +46,33 @@ class TAlbumArt(PluginTestCase):
             200,
         )
 
-    def test_cover_art_window(self):
-        win = self.mod.CoverArtWindow(
+    def _window(self):
+        return self.mod.CoverArtWindow(
             self.songs,
             app.cover_manager,
             transient_for=app.window,
             config=Config(),
             headless=True,
         )
+
+    def test_cover_art_window(self):
+        win = self._window()
+        win.destroy()
+
+    def test_cannot_save_until_selected_image_has_loaded(self):
+        win = self._window()
+        cover = CoverData(url="https://example.com/a.png", source="test")
+        with mock.patch.object(self.mod, "download") as download:
+            win._covers_found(None, "test", [cover])
+        message, _cancellable, on_received = download.call_args.args[:3]
+
+        win.flow_box.select_child(win.flow_box.get_child_at_index(0))
+        assert not win.button.get_sensitive()
+
+        pixbuf = GdkPixbuf.Pixbuf.new(GdkPixbuf.Colorspace.RGB, False, 8, 1, 1)
+        message.get_response_headers().append("Content-Type", "image/png")
+        on_received(message, pixbuf.save_to_bufferv("png", [], [])[1], None)
+        assert win.button.get_sensitive()
         win.destroy()
 
     def test_found_cover_is_shown(self):

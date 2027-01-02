@@ -144,42 +144,24 @@ ratings.
 How is album art handled?
 ~~~~~~~~~~~~~~~~~~~~~~~~~
 
-There are many ways users like to keep their album art, and Quod Libet
-supports graphics (primarily `.jpg` but `.gif` and `.png` also) in these ways:
-
-* Files in the *album* directory with fixed names eg ``folder.jpg``,
-  ``cover.jpg``, ``front.png``
-* A file containing the ``labelid`` (eg *COCX-32760 cover.jpg*)
-* Files of certain other names linked to a
-  given album in a shared directory:
-  ``<musicbrainz_albumid>.ext`` or ``<artist> - <title>.ext``
-* Sub-folders of certain names (``covers/`` or ``<labelid>/``)
-  with compatible images in them.
-* Embedded cover art in the file itself (incomplete support
-  in some formats).
-
-There are fuzzy-matching algorithms to try to determine the most
-specific match if multiple of the above exist.
-
-If you're adding new album art, the *Album Art downloader* plugin
-allows you to do so easily and is compatible with the above.
+Quod Libet can use image files next to your songs, images embedded in the songs,
+and covers it downloads. See :doc:`cover_art` for how it chooses between them.
 
 
 Why do songs disappear from my playlists?
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-This is due to the way the library works, and that playlists entries are based
-on filename. One of several things might have happened, before a re-scan of
-the library (on start-up or otherwise)
+Playlist entries are based on filename,
+so songs are hidden from playlists while Quod Libet can't find their files.
+The playlist remembers their place,
+and they come back once the files are in the library again at the same path.
 
-* The songs have been renamed, moved, or their directory moved.
-  Note this includes using *Rename Files* from the tag editor.
-* A removable (mounted) media device - USB disk, network share,
-  internet folder or whatever is/was no longer available
-  (at the time of refresh).
+This can happen before a re-scan of the library (on start-up or otherwise) if:
 
-Note if you're using the Auto Library Update this will happen immediately
-(There are ideas to improve this: Issue 961).
+* The songs, or their directory, have been moved or renamed outside Quod Libet.
+  On Linux, turning on *Watch directories for changes* in the library preferences
+  lets Quod Libet follow moves within your library while it's running.
+* A removable device or network share isn't available.
 
 
 Can QL read my ID3 tags encoded in euc-kr / cp1251 / windows-1252 etc?

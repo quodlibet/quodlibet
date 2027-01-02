@@ -107,6 +107,10 @@ class ResizeWebImage(Gtk.Picture):
         self._pixbuf = None
 
     @property
+    def loaded(self) -> bool:
+        return self._pixbuf is not None
+
+    @property
     def extension(self):
         return (
             "jpg"
@@ -191,18 +195,11 @@ class CoverArtWindow(qltk.Dialog, PersistentWindowMixin):
         self.model = Gio.ListStore()
         self.songs = songs
         self._groups = {}
-        self.button = None
-
-        def selected(fb):
-            children = fb.get_selected_children()
-            if children:
-                cover = self.model.get_item(children[0].get_index())
-                if cover:
-                    self.button.set_sensitive(True)
+        self.button: Gtk.Button = None
 
         box.set_valign(Gtk.Align.START)
         box.set_max_children_per_line(4)
-        box.connect("selected-children-changed", selected)
+        box.connect("selected-children-changed", self._update_save_button)
 
         paned = Paned(orientation=Gtk.Orientation.VERTICAL)
         paned.ensure_wide_handle()
@@ -257,6 +254,7 @@ class CoverArtWindow(qltk.Dialog, PersistentWindowMixin):
             )
             frame.get_label_widget().set_markup(text)
             frame.get_child().set_reveal_child(True)
+            self._update_save_button()
 
         img = ResizeWebImage(item.url, config=self.config)
         text = _("Loading %(source)s - %(dimensions)s…") % {
@@ -441,6 +439,12 @@ class CoverArtWindow(qltk.Dialog, PersistentWindowMixin):
         self.button.set_sensitive(False)
         self.button.connect("clicked", self.__save)
         return frame
+
+    def _update_save_button(self, *_args) -> None:
+        children = self.flow_box.get_selected_children()
+        # There's nothing to save until the image has loaded
+        can_save = bool(children) and self._image_from_child(children[0]).loaded
+        self.button.set_sensitive(can_save)
 
     def __save(self, button):
         child = self.flow_box.get_selected_children()[0]

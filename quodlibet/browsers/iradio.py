@@ -198,10 +198,13 @@ def parse_pls(file) -> Collection[IRFile]:
     return files
 
 
-def parse_m3u(fileobj) -> Collection[IRFile]:
+def parse_m3u(fileobj, uri: str | None = None) -> Collection[IRFile]:
     files = []
     pending_title = None
     lines = fileobj.read().decode("utf-8", "replace").splitlines()
+    # An HLS playlist lists the parts of one stream, so it is the station itself
+    if uri and any(line.startswith("#EXT-X-") for line in lines):
+        return [IRFile(uri)]
     for line in lines:
         line = line.strip()
         if line.startswith("#EXTINF:"):
@@ -230,11 +233,9 @@ def _get_stations_from(
     with Task(_("Internet Radio"), _("Add stations")) as task:
         irfs: Collection[IRFile] = []
         GLib.idle_add(task.pulse)
-        if (
-            uri.lower().endswith(".pls")
-            or uri.lower().endswith(".m3u")
-            or uri.lower().endswith(".m3u8")
-        ):
+        # Playlist URLs can have parameters, e.g. "/radio.pls?station=1"
+        ext = splitext(re.split("[?#]", uri)[0])[1].lower()
+        if ext in (".pls", ".m3u", ".m3u8"):
             if not re.match("^([^/:]+)://", uri):
                 # Assume HTTP if no protocol given. See #2731
                 uri = "http://" + uri
@@ -243,13 +244,12 @@ def _get_stations_from(
             # Error handling outside
             sock = None
             GLib.idle_add(task.pulse)
-            _fn, ext = splitext(uri.lower())
             try:
                 sock = urlopen(uri, timeout=6)
                 if ext == ".pls":
                     irfs = parse_pls(sock)
                 elif ext in (".m3u", ".m3u8"):
-                    irfs = parse_m3u(sock)
+                    irfs = parse_m3u(sock, uri)
                 GLib.idle_add(task.pulse)
             except OSError as e:
                 print_e(f"Couldn't download from {uri} ({e})")

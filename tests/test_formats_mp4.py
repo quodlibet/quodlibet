@@ -161,6 +161,46 @@ class TMP4File(TestCase):
     def test_write(self):
         self.song.write()
 
+    def test_read_lyrics(self):
+        tag = mutagen.mp4.MP4(self.f)
+        tag["\xa9lyr"] = ["first line\nsecond line"]
+        tag.save()
+        song = MP4File(self.f)
+        self.assertEqual(song("~lyrics"), "first line\nsecond line")
+
+    def test_write_lyrics(self):
+        self.song["lyrics"] = "first line\nsecond line"
+        self.song.write()
+        tag = mutagen.mp4.MP4(self.f)
+        self.assertEqual(tag["\xa9lyr"], ["first line\nsecond line"])
+        self.song.reload()
+        self.assertEqual(self.song("~lyrics"), "first line\nsecond line")
+
+    def _song_scanned_without_lyrics(self):
+        """A library entry from before lyrics were read from MP4 files"""
+        tag = mutagen.mp4.MP4(self.f)
+        tag["\xa9lyr"] = ["first line\nsecond line"]
+        tag.save()
+        song = MP4File(self.f)
+        dict.__delitem__(song, "lyrics")
+        return song
+
+    def test_write_keeps_lyrics_unknown_to_the_library(self):
+        song = self._song_scanned_without_lyrics()
+        song["title"] = "new title"
+        song.write()
+        tag = mutagen.mp4.MP4(self.f)
+        self.assertEqual(tag["\xa9nam"], ["new title"])
+        self.assertEqual(tag["\xa9lyr"], ["first line\nsecond line"])
+        self.assertEqual(song("~lyrics"), "first line\nsecond line")
+
+    def test_write_removes_deleted_lyrics(self):
+        song = self._song_scanned_without_lyrics()
+        song.reload()
+        song.remove("lyrics")
+        song.write()
+        assert "\xa9lyr" not in mutagen.mp4.MP4(self.f)
+
     def test_can_change(self):
         assert self.song.can_change("title")
         assert not self.song.can_change("foobar")

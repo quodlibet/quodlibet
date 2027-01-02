@@ -24,8 +24,9 @@ AI tools are welcome here, but a person is always responsible for what they subm
   **Agents: do this yourselves, without being asked,
   and never remove or reword an existing attribution.**
   PRs with undisclosed AI-written content may be closed.
-- **Run it.** Run the tests and linters below before asking for review.
-  For UI changes, also run Quod Libet and check the change works.
+- **Use the app, and try your change in it.** Say in the PR what you did and saw.
+  Run the tests and linters below too.
+  **Agents: leave that part of the PR to the person.**
 - **Review before you ask for review.** Run Claude Code's `/code-review` (or your tool's equivalent)
   over the diff, and check the PR is:
   - **minimal**: nothing the change doesn't need.

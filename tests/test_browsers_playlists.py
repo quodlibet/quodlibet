@@ -5,7 +5,9 @@
 
 import os
 import shutil
+from collections.abc import Generator, Iterable
 from pathlib import Path
+from unittest.mock import Mock
 
 import pytest
 from gi.repository import Gtk
@@ -16,14 +18,23 @@ from quodlibet import qltk
 from quodlibet.browsers._base import BrowserError
 from quodlibet.browsers.playlists import PlaylistsBrowser
 from quodlibet.browsers.playlists.prefs import DEFAULT_PATTERN_TEXT
-from quodlibet.browsers.playlists.util import parse_m3u, parse_pls, _name_for
+from quodlibet.browsers.playlists.util import (
+    _name_for,
+    confirm_save_sorted_playlist_dialog_invoke,
+    parse_m3u,
+    parse_pls,
+)
 from quodlibet.library.file import FileLibrary
 from quodlibet.library.playlist import _DEFAULT_PLAYLIST_DIR, PlaylistLibrary
 from quodlibet.formats import AudioFile
 from quodlibet.library import SongFileLibrary
 from quodlibet.library.librarians import SongLibrarian
 from quodlibet.qltk.songlist import SongList
-from quodlibet.util.collection import FileBackedPlaylist, XSPFBackedPlaylist
+from quodlibet.util.collection import (
+    FileBackedPlaylist,
+    Playlist,
+    XSPFBackedPlaylist,
+)
 from quodlibet.util.path import mkdir
 from quodlibet.fsn import fsn2uri, fsn2bytes
 from tests import (
@@ -627,3 +638,96 @@ class TPlaylistUtils(TestCase):
 
     def test_naming_default(self):
         self.assertEqual(_name_for(""), __("New Playlist"))
+
+
+OWN_ORDER = ["C", "A", "B"]
+SORTED_ORDER = ["A", "B", "C"]
+DRAGGED_ORDER = ["B", "C", "A"]
+
+
+@pytest.fixture
+def playlist(tmp_path) -> Generator[Playlist, None, None]:
+    """A playlist of three songs, in `OWN_ORDER`"""
+    init_fake_app()
+    library = SongFileLibrary()
+    library.librarian = SongLibrarian()
+    library.playlists = PlaylistLibrary(library, str(tmp_path))
+    songs = [
+        AudioFile({"title": title, "~filename": dummy_path(f"/{title}.mp3")})
+        for title in OWN_ORDER
+    ]
+    for song in songs:
+        song.sanitize()
+    library.add(songs)
+    PlaylistsBrowser.init(library)
+    yield library.playlists.create_from_songs(songs, title="Rock & Roll")
+    library.destroy()
+    destroy_fake_app()
+
+
+def show_sorted(playlist: Playlist, confirmer) -> tuple[PlaylistsBrowser, SongList]:
+    """Shows a playlist in a window like the main one, then sorts it by title"""
+    browser = PlaylistsBrowser(playlist.songs_lib, confirmer)
+    window = Gtk.Window()
+    window.songlist = songlist = SongList(playlist.songs_lib)
+    box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL)
+    box.append(browser)
+    box.append(songlist)
+    window.set_child(box)
+    browser.connect("songs-selected", lambda _b, songs, _s: songlist.set_songs(songs))
+    browser._select_playlist(playlist)
+    run_gtk_loop()
+
+    songlist.set_column_headers(["title"])
+    songlist.toggle_column_sort(songlist.get_columns()[0])
+    return browser, songlist
+
+
+def drag_first_song_to_end(browser: PlaylistsBrowser, songlist: SongList) -> None:
+    """Moves the song as dragging does, and tells the browser"""
+    model = songlist.get_model()
+    model.move_after(model[0].iter, model[-1].iter)
+    browser.reordered(songlist.get_songs())
+    run_gtk_loop()
+
+
+def titles(songs: Iterable[AudioFile]) -> list[str]:
+    """Song titles, for readable failures"""
+    return [song("title") for song in songs]
+
+
+def test_confirming_drag_in_sorted_list_saves_new_order(playlist):
+    accept = TPlaylistsBrowser.MockConfirmerAccepting
+    browser, songlist = show_sorted(playlist, accept)
+    assert titles(songlist.get_songs()) == SORTED_ORDER
+
+    drag_first_song_to_end(browser, songlist)
+    assert titles(playlist) == DRAGGED_ORDER
+
+
+def test_declining_drag_in_sorted_list_restores_own_order(playlist):
+    decline = TPlaylistsBrowser.MockConfirmerDeclining
+    browser, songlist = show_sorted(playlist, decline)
+
+    drag_first_song_to_end(browser, songlist)
+    assert titles(playlist) == OWN_ORDER
+    assert titles(songlist.get_songs()) == OWN_ORDER
+    assert not songlist.is_sorted()
+
+
+def test_declining_drag_keeps_playing_song_that_no_longer_matches_search(playlist):
+    decline = TPlaylistsBrowser.MockConfirmerDeclining
+    browser, songlist = show_sorted(playlist, decline)
+    playing = playlist[1]
+    songlist.get_model().go_to(playing)
+    browser._set_text("matches nothing")
+
+    drag_first_song_to_end(browser, songlist)
+    assert songlist.get_model().current is playing, "Playback lost its place"
+
+
+def test_sorted_drag_prompt_shows_unescaped_name(playlist):
+    confirmer = Mock()
+    confirm_save_sorted_playlist_dialog_invoke(None, playlist, confirmer)
+    _parent, title, *_rest = confirmer.call_args.args
+    assert "'Rock & Roll'" in title

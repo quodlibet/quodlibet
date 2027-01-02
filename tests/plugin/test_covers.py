@@ -47,6 +47,15 @@ class TCovers(PluginTestCase):
         assert isinstance(plugin_cls(self.song).cover_path, fsnative)
         assert isinstance(plugin_cls(self.blank_song).cover_path, fsnative)
 
+    def test_lastfm_image_without_url_is_skipped(self):
+        """See #3616"""
+        found = []
+        plugin = self.plugins["lastfm-cover"].cls(self.song)
+        plugin.connect("search-complete", lambda _p, results: found.append(results))
+        album = {"artist": AN_ARTIST, "name": AN_ALBUM, "image": [{"size": "mega"}]}
+        plugin._handle_search_response(None, {"album": album})
+        assert found == [[]]
+
     def test_cover_path_musicbrainz(self):
         plugin_cls = self.plugins["musicbrainz-cover"].cls
         assert isinstance(plugin_cls(self.song).cover_path, fsnative)

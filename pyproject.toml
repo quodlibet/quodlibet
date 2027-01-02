@@ -3,7 +3,7 @@ name = "quodlibet"
 description = "A music library, tagger, and player"
 license = { text = "GPL-2.0-or-later" }
 keywords = ["audio", "music", "player", "tags", "gtk"]
-version = "4.7.0-pre"
+version = "5.0.0-pre"
 authors = [
   { name = "Joe Wreschnig" },
   { name = "Michael Urman" },
@@ -30,7 +30,6 @@ plugins = [
   # 0.28 switched to lxml which is proving tricky on Windows
   "soco>=0.27,<0.28",
   "pypresence>=4.6.1,<5.0.0",
-  "regex>=2025.9.18",
   "paho-mqtt>=1.6.1,<2.0.0",
 ]
 

@@ -393,6 +393,12 @@ class CollectionBrowser(Browser, util.InstanceTracker):
         self.view.get_selection().emit("changed")
 
     def restore(self):
+        text = config.gettext("browsers", "query_text")
+        self.__search.set_text(text)
+        if Query(text).is_parsable:
+            self.__update_filter(self.__search, text)
+
+        # The saved paths are positions in the filtered list
         paths = config.get("browsers", "collection", "").split("\t")
         paths = [tuple(map(int, path.split())) for path in paths]
         self.__inhibit()
@@ -414,6 +420,7 @@ class CollectionBrowser(Browser, util.InstanceTracker):
         model, paths = self.view.get_selection().get_selected_rows()
         paths = "\t".join([" ".join(map(str, path)) for path in paths])
         config.set("browsers", "collection", paths)
+        config.settext("browsers", "query_text", self.__search.get_text())
 
 
 browsers = [CollectionBrowser]

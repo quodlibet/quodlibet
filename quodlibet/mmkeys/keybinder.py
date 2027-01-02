@@ -8,6 +8,8 @@
 
 import sys
 
+from quodlibet.qltk import is_wayland
+
 from ._base import MMKeysBackend, MMKeysAction, MMKeysImportError
 
 if sys.platform != "linux":
@@ -51,6 +53,11 @@ class KeybinderBackend(MMKeysBackend):
         "XF86AudioRepeat": MMKeysAction.REPEAT,
         "XF86AudioRandomPlay": MMKeysAction.SHUFFLE,
     }
+
+    @classmethod
+    def is_active(cls):
+        # Keybinder needs X11, and crashes without it
+        return not is_wayland()
 
     def __init__(self, name, callback):
         self._callback = callback

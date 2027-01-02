@@ -68,6 +68,20 @@ def confirm_dnd_playlist_dialog_invoke(
     return prompt == confirmer_cls.RESPONSE_INVOKE
 
 
+def confirm_save_sorted_playlist_dialog_invoke(
+    parent, playlist, confirmer_cls=ConfirmationPrompt
+):
+    title = _("Change the order of the playlist '%s'?") % playlist.name
+    description = _(
+        "The song list is sorted by a column. "
+        "Dropping songs here will reorder the playlist permanently."
+    )
+    dialog = confirmer_cls(
+        parent, title, description, _("_Save Order"), Icons.DOCUMENT_SAVE
+    )
+    return dialog.run() == confirmer_cls.RESPONSE_INVOKE
+
+
 class GetPlaylistName(GetStringDialog):
     def __init__(self, parent):
         super().__init__(

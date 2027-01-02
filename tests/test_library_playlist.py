@@ -10,7 +10,11 @@ from quodlibet import app
 from quodlibet.formats import AudioFile
 from quodlibet.library import SongFileLibrary
 from quodlibet.util import connect_obj
-from quodlibet.util.collection import Playlist, FileBackedPlaylist
+from quodlibet.util.collection import (
+    FileBackedPlaylist,
+    Playlist,
+    XSPFBackedPlaylist,
+)
 from tests import TestCase, _TEMP_DIR
 from tests.test_library_libraries import FakeSong
 from quodlibet.library.playlist import _DEFAULT_PLAYLIST_DIR, PlaylistLibrary
@@ -152,7 +156,7 @@ class TPlaylistLibrary(TestCase):
         assert all(song in self.underlying for song in pl), "Not all songs are in lib"
         removed = self.underlying.remove(all_contents)
         assert set(removed) == set(all_contents), "Not everything removed from lib"
-        assert not pl, f"PL should be empty, has: {list(pl)}"
+        assert not pl.songs, f"PL should have no songs, has: {list(pl)}"
 
     def reload_from_disk(self) -> PlaylistLibrary:
         """Loads all playlists afresh, as if Quod Libet had restarted.
@@ -258,3 +262,14 @@ class TPlaylistLibrarySignals(TestCase):
         for s in self._sigs:
             self.lib.disconnect(s)
         self.lib.destroy()
+
+
+def test_unreadable_legacy_playlist_does_not_stop_others(tmp_path, monkeypatch):
+    def denied(_self):
+        raise PermissionError
+
+    monkeypatch.setattr(FileBackedPlaylist, "_populate_from_file", denied)
+    (tmp_path / "legacy").write_text("/a.mp3\n")
+    XSPFBackedPlaylist.new(str(tmp_path), "good", songs_lib=SongFileLibrary()).write()
+    assert list(PlaylistLibrary(SongFileLibrary(), str(tmp_path)).keys()) == ["good"]
+    assert (tmp_path / "legacy").read_text() == "/a.mp3\n"

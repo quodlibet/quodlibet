@@ -15,6 +15,7 @@ import locale
 import errno
 import io
 import time
+from collections.abc import Callable
 from pathlib import Path
 
 from gi.repository import Gtk, Gdk, Gio, GLib
@@ -211,6 +212,18 @@ def visible(widget, width=None, height=None):
         window.destroy()
 
     run_gtk_loop()
+
+
+def wait_until(condition: Callable[[], bool], description: str, timeout: float = 5):
+    """Runs the main loop until `condition()` is true, or fails after `timeout` seconds.
+
+    wait_until(lambda: window.is_active(), "the window is active")
+    """
+    deadline = time.monotonic() + timeout
+    while not condition():
+        assert time.monotonic() < deadline, f"Timed out waiting until {description}"
+        time.sleep(0.01)
+        run_gtk_loop()
 
 
 @contextlib.contextmanager

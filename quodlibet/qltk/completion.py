@@ -9,7 +9,7 @@
 
 from gi.repository import Gtk
 
-from quodlibet import formats, config, print_d
+from quodlibet import formats, print_d
 from quodlibet.util import copool, massagers
 from quodlibet.util.tags import MACHINE_TAGS
 
@@ -158,8 +158,6 @@ class LibraryValueCompletion(Gtk.EntryCompletion):
         self.set_tag(tag, library)
 
     def set_tag(self, tag, library):
-        if not config.getboolean("settings", "eager_search"):
-            return
         if tag is None:
             return
         if (

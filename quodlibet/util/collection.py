@@ -1,6 +1,6 @@
 # Copyright 2004-2013 Joe Wreschnig, Michael Urman, Iñigo Serna,
 #                     Christoph Reiter, Steven Robertson
-#           2011-2024 Nick Boultbee
+#           2011-2026 Nick Boultbee
 #
 # This program is free software; you can redistribute it and/or modify
 # it under the terms of the GNU General Public License as published by
@@ -9,8 +9,11 @@
 
 from __future__ import annotations
 
+import filecmp
 import os
 import random
+import re
+import shutil
 from io import BytesIO
 from typing import Any
 from urllib.parse import quote
@@ -45,6 +48,14 @@ from xml.etree import ElementTree as ET
 from xml.etree.ElementTree import ElementTree, Element
 
 XSPF_NS = "http://xspf.org/ns/0/"
+
+# Characters that XML can't contain, even if escaped
+_NON_XML = re.compile("[^\t\n\r\x20-\ud7ff\ue000-\ufffd\U00010000-\U0010ffff]")
+
+# Undecodable bytes in filenames are lone surrogates, which XML can't contain,
+# so use private characters in their place while parsing
+_SURROGATE_TO_PRIVATE = {0xDC00 + b: 0x10FF00 + b for b in range(0x80, 0x100)}
+_PRIVATE_TO_SURROGATE = {v: k for k, v in _SURROGATE_TO_PRIVATE.items()}
 
 PEOPLE = list(_PEOPLE)
 # Collections value albumartist more than song artist (Issue 1034)
@@ -350,7 +361,8 @@ class Playlist(Collection, abc.Iterable, HasKey):
 
     def __init__(self, name: str, songs_lib=None, pl_lib=None):
         super().__init__()
-        self._list: HashedList = HashedList()
+        # Songs, or just the paths of missing ones
+        self._list: HashedList[AudioFile | str] = HashedList()
         # we require a file library here with masking
         assert songs_lib is None or hasattr(songs_lib, "masked")
         self.songs_lib = songs_lib
@@ -380,7 +392,7 @@ class Playlist(Collection, abc.Iterable, HasKey):
     __call__ = get
 
     # List-like methods, for compatibility with original Playlist class.
-    def extend(self, songs: abc.Iterable[AudioFile]):
+    def extend(self, songs: abc.Iterable[AudioFile | str]):
         self._list.extend(songs)
         self.finalize()
         self._emit_changed(songs, msg="extend")
@@ -418,8 +430,14 @@ class Playlist(Collection, abc.Iterable, HasKey):
         self.finalize()
 
     @property
-    def songs(self):
-        return [s for s in self._list if not isinstance(s, str)]
+    def songs(self) -> list[AudioFile]:  # type: ignore[override]
+        """The available songs, i.e. without any missing ones"""
+        return [s for s in self._list if isinstance(s, AudioFile)]
+
+    @property
+    def missing_paths(self) -> list[str]:
+        """The paths of missing songs, e.g. moved or on an unmounted drive"""
+        return [s for s in self._list if isinstance(s, str)]
 
     def rename(self, new_name):
         """Changes this playlist's name and re-saves, or raises an `ValueError`
@@ -442,43 +460,53 @@ class Playlist(Collection, abc.Iterable, HasKey):
             raise ValueError(_("Playlists must have a name"))
         return new_name
 
-    def add_songs(self, filenames, library):
-        # TODO: use Set here to avoid duplicate signals
-        changed = []
-        for i in range(len(self)):
-            if isinstance(self[i], str) and self._list[i] in filenames:
-                song = library[self._list[i]]
-                self._list[i] = song
-                changed.append(song)
-        if changed:
-            self._emit_changed(changed, msg="add")
-        return bool(changed)
+    def add_songs(self, filenames, library) -> bool:
+        """Swaps any of these paths in the playlist for their songs.
+        Emits no signals, so that callers can do so once for many playlists.
+        :returns True if any were found"""
+        changed = False
+        # Missing songs leave their path behind, so they can return to the same place
+        for i, item in enumerate(self._list):
+            if isinstance(item, str) and item in filenames:
+                self._list[i] = library[item]
+                changed = True
+        return changed
 
     def remove_songs(
-        self, songs: abc.Iterable[AudioFile], leave_dupes: bool = False
+        self,
+        songs: abc.Iterable[AudioFile],
+        leave_dupes: bool = False,
+        *,
+        keep_missing: bool = False,
     ) -> bool:
         """Removes `songs` from this playlist if they are there,
-        removing only the first reference if `leave_dupes` is True
+        removing only the first reference if `leave_dupes` is True.
+        If `keep_missing` is True, songs whose files are gone leave their path behind,
+        so that `add_songs` can restore them.
         :returns True if anything was removed
         """
         songs = list(songs)
         changed = False
+        gone = set()
         for song in songs:
-            # TODO: document the "library.masked" business
-            if self.songs_lib is not None and self.songs_lib.masked(song):
-                while True:
-                    try:
-                        self._list[self.index(song)] = song("~filename")
-                    except ValueError:
-                        break
-                    else:
-                        changed = True
+            # The library "masks" (hides, but remembers) songs on unmounted drives.
+            # Like missing files, these often come back, so keep their place
+            masked = self.songs_lib is not None and self.songs_lib.masked(song)
+            if masked or (keep_missing and song in self._list and not song.exists()):
+                gone.add(song)
             else:
                 while song in self._list:
                     self._list.remove(song)
                     changed = True
                     if leave_dupes:
                         break
+
+        # In one pass, as a whole drive's songs can go at once
+        if gone:
+            for i, item in enumerate(self._list):
+                if isinstance(item, AudioFile) and item in gone:
+                    self._list[i] = item("~filename")
+                    changed = True
 
         def songs_gone():
             return set(songs) - set(self._list)
@@ -583,10 +611,15 @@ class FileBackedPlaylist(Playlist):
         self._last_fn = os.path.join(dir_, filename)
         try:
             self._populate_from_file()
-        except OSError:
+        except FileNotFoundError:
             if self.name:
                 print_d(f"Playlist '{self.name}' not found, creating new.")
                 self.write()
+        except OSError:
+            # Don't leave an empty playlist around that could replace the file
+            if self.pl_lib is not None:
+                self.pl_lib.remove([self])
+            raise
 
     @classmethod
     def name_for(cls, filename: fsnative) -> str:
@@ -697,16 +730,17 @@ class XSPFBackedPlaylist(FileBackedPlaylist):
     _date: str | None = None
     """The `<date>` of the last persisted version, i.e. the last real change"""
 
+    _track_fields: dict[str, dict[str, Any]]
+    """The `<track>` fields (title, album etc) last read or saved for each path.
+    A missing song is only a path, so its fields are saved again from here."""
+
+    def __init__(self, *args, **kwargs):
+        self._track_fields = {}
+        super().__init__(*args, **kwargs)
+
     @classmethod
     def from_playlist(cls, old_pl: FileBackedPlaylist, songs_lib, pl_lib):
         """Migrate from an existing file-based playlist"""
-
-        def backup_for(path: str) -> str:
-            base = os.path.join(dirname(path), ".backup")
-            if not exists(base):
-                print_d(f"Creating playlist backup directory {base}")
-                os.mkdir(base)
-            return os.path.join(base, basename(path))
 
         name = old_pl.name
         new = XSPFBackedPlaylist.new(
@@ -714,17 +748,55 @@ class XSPFBackedPlaylist(FileBackedPlaylist):
         )
         new.extend(old_pl)
         new.write()
-        os.rename(old_pl.path, backup_for(old_pl.path))
+        os.rename(old_pl.path, cls._backup_for(old_pl.path))
         old_pl.delete()
         return new
+
+    @staticmethod
+    def _backup_for(path: str) -> str:
+        """Returns a backup path, never one already used for different contents"""
+        base = os.path.join(dirname(path), ".backup")
+        if not exists(base):
+            print_d(f"Creating playlist backup directory {base}")
+            os.mkdir(base)
+        backup = first = os.path.join(base, basename(path))
+        number = 0
+        while exists(backup) and not filecmp.cmp(path, backup, shallow=False):
+            number += 1
+            backup = f"{first}.{number}"
+        return backup
+
+    def _parse(self) -> Element:
+        """Returns the root, backing up the file and trying to repair it if damaged"""
+        try:
+            return ET.parse(self.path).getroot()
+        except ET.ParseError as e:
+            backup = self._backup_for(self.path)
+            print_w(f"{self.path!r} is damaged ({e}), copying it to {backup!r}")
+            if not exists(backup):
+                shutil.copyfile(self.path, backup)
+
+        def unescape(match: re.Match) -> str:
+            number = match[1]
+            code = int(number[1:], 16) if number[0] == "x" else int(number)
+            if code > 0x10FFFF:
+                return "\ufffd"
+            return chr(code) if _NON_XML.match(chr(code)) else match[0]
+
+        with open(self.path, encoding="utf-8", errors="surrogateescape") as f:
+            text = re.sub(r"&#(x[0-9a-fA-F]+|[0-9]+);", unescape, f.read())
+        text = _NON_XML.sub("\ufffd", text.translate(_SURROGATE_TO_PRIVATE))
+        root = ET.fromstring(text.encode("utf-8"))
+        for el in root.iter():
+            el.text = el.text and el.text.translate(_PRIVATE_TO_SURROGATE)
+        return root
 
     def _populate_from_file(self):
         library = self.songs_lib
         try:
-            tree = ET.parse(self.path)
+            root = self._parse()
             # TODO: validate some top-level tag data
 
-            root = tree.getroot()
             if root.tag == "playlist":
                 ns_mapping = None
                 print_w(f"Using legacy namespace for import of {self.path}")
@@ -746,14 +818,20 @@ class XSPFBackedPlaylist(FileBackedPlaylist):
                 )
             self._date = root.findtext("date", namespaces=ns_mapping)
 
-            for node in tree.iterfind(".//track", namespaces=ns_mapping):
-                location = node.findtext("location", namespaces=ns_mapping).strip()
+            for node in root.iterfind(".//track", namespaces=ns_mapping):
+                location = node.findtext("location", "", namespaces=ns_mapping).strip()
+                if not location:
+                    print_w(f"Skipping a track with no location in {self.path!r}")
+                    continue
                 path = location.replace("\n", "").replace("\r", "")
                 try:
                     # TODO: process relative URIs too?
                     path = uri2fsn(path)
                 except ValueError:
                     pass
+                # Ignore any namespaces
+                fields = {el.tag.rpartition("}")[2]: el.text for el in node}
+                self._track_fields[path] = fields
                 if path in library:
                     self._list.append(library[path])
                 elif library and library.masked(path):
@@ -814,7 +892,7 @@ class XSPFBackedPlaylist(FileBackedPlaylist):
         track_list.text = "\n"
         for song in self._list:
             if isinstance(song, str):
-                track: dict[str, Any] = {"location": fsn2uri(song)}
+                track = {**self._track_fields.get(song, {}), "location": fsn2uri(song)}
             else:
                 creator = self.CREATOR_PATTERN.format(song)
                 mbid = song("musicbrainz_trackid")
@@ -829,6 +907,7 @@ class XSPFBackedPlaylist(FileBackedPlaylist):
                     "trackNum": song("~#track"),
                     "duration": int(song("~#length") * 1000.0),
                 }
+                self._track_fields[song("~filename")] = track
             track_list.append(self._element_from("track", track, True))
         playlist = Element("playlist", attrib={"version": "1", "xmlns": XSPF_NS})
         # Be kind to cat, git, editors etc. by leaving a final newline
@@ -854,7 +933,7 @@ class XSPFBackedPlaylist(FileBackedPlaylist):
     @classmethod
     def _text_element(cls, name: str, value: Any) -> Element:
         el = Element(name)
-        el.text = str(value)
+        el.text = _NON_XML.sub("\ufffd", str(value))
         return el
 
     @classmethod

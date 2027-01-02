@@ -65,9 +65,9 @@ class LastFMCover(ApiCoverSourcePlugin):
         results = []
         for img in album["image"]:
             if img["size"] in ("mega", "extralarge"):
-                url = img["#text"]
+                url = img.get("#text")
                 if not url:
-                    # Yes sometimes it's there but blank
+                    # Yes sometimes it's missing or blank
                     continue
                 print_d(f"Got last.fm image: {img}")
                 results.append(

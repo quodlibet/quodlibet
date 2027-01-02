@@ -129,6 +129,7 @@ class DistcheckCmd(sdist):
             tracked_files = out.splitlines()
             ignore_tracked = [
                 "dev-utils/*",
+                ".claude/*",
                 ".github/*",
                 ".ci/*",
                 ".codecov.yml",

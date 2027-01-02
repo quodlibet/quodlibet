@@ -430,7 +430,7 @@ class SongsMenu(Gtk.PopoverMenu):
 
         rm_section = Gio.Menu()
         if remove:
-            self.init_remove(rm_section, in_lib, library, remove, songs)
+            self.init_remove(rm_section, in_lib, librarian, remove, songs)
         if delete:
             self.init_delete(rm_section, delete, is_file, songs, librarian)
         if rm_section.get_n_items():
@@ -581,7 +581,7 @@ class SongsMenu(Gtk.PopoverMenu):
             self._add_action("delete", trash_cb, is_file and bool(songs))
             section.append_item(self._menu_item(label, "delete", "<Primary>Delete"))
 
-    def init_remove(self, section, in_lib, library, remove, songs):
+    def init_remove(self, section, in_lib, librarian, remove, songs):
         if callable(remove):
             self._add_action("remove", lambda: remove(songs))
             section.append(_("_Remove from Library…"), "songs.remove")
@@ -590,7 +590,7 @@ class SongsMenu(Gtk.PopoverMenu):
             def remove_cb():
                 parent = self._top_parent()
                 if self._removal_confirmer(parent, songs):
-                    library.remove(songs)
+                    librarian.remove(songs)
 
             self._add_action("remove", remove_cb, in_lib and bool(songs))
             section.append(_("_Remove from Library…"), "songs.remove")
