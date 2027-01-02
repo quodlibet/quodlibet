@@ -6,6 +6,7 @@
 # (at your option) any later version.
 
 import time
+from importlib import import_module
 
 
 try:
@@ -37,6 +38,12 @@ class TFingerprint(PluginTestCase):
         config.quit()
 
         self.mod  # noqa
+
+    def test_search_window_opens(self):
+        search = import_module(f"{self.mod.__name__}.search")
+        window = search.SearchWindow([], title="Fingerprints")
+        assert window.get_title() == "Fingerprints"
+        window.destroy()
 
     def test_analyze_silence(self):
         pipeline = self.mod.analyze.FingerPrintPipeline()

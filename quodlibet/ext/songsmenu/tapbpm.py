@@ -181,7 +181,9 @@ class TapBpm(SongsMenuPlugin):
     PLUGIN_VERSION = "0.1"
 
     def plugin_song(self, song):
-        self._window = window = Dialog(title=_("Tap BPM"), parent=self.plugin_window)
+        self._window = window = Dialog(
+            title=_("Tap BPM"), transient_for=self.plugin_window
+        )
 
         window.add_button(_("_Cancel"), Gtk.ResponseType.CANCEL)
         window.add_icon_button(_("_Save"), Icons.DOCUMENT_SAVE, Gtk.ResponseType.OK)
@@ -191,7 +193,7 @@ class TapBpm(SongsMenuPlugin):
         self.__resp_sig = window.connect("response", self.response)
 
         self._panel = TapBpmPanel(window, song)
-        window.vbox.append(self._panel)
+        window.get_content_area().append(self._panel)
 
         window.present()
 

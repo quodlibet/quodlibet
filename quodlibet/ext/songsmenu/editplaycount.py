@@ -43,19 +43,21 @@ class EditPlaycount(SongsMenuPlugin):
         # Create a dialog.
         dlg = Gtk.Dialog(
             title=_("Edit Playcount"),
-            flags=(Gtk.DialogFlags.MODAL | Gtk.DialogFlags.DESTROY_WITH_PARENT),
+            modal=True,
+            transient_for=self.plugin_window,
+            destroy_with_parent=True,
         )
         dlg.add_button(_("_Cancel"), Gtk.ResponseType.REJECT)
         dlg.add_button(_("_Apply"), Gtk.ResponseType.APPLY)
         dlg.set_default_response(Gtk.ResponseType.APPLY)
         set_margins(dlg, 4)
-        dlg.vbox.set_spacing(4)
+        dlg.get_content_area().set_spacing(4)
 
         # Create some spinners.
         play = Gtk.SpinButton()
-        play.set_adjustment(Gtk.Adjustment(0, -1000, 1000, 1, 1))
+        play.set_adjustment(Gtk.Adjustment.new(0, -1000, 1000, 1, 1, 0))
         skip = Gtk.SpinButton()
-        skip.set_adjustment(Gtk.Adjustment(0, -1000, 1000, 1, 1))
+        skip.set_adjustment(Gtk.Adjustment.new(0, -1000, 1000, 1, 1, 0))
 
         # Connect the signals.
         play.connect("activate", response, Gtk.ResponseType.APPLY)
@@ -75,12 +77,12 @@ class EditPlaycount(SongsMenuPlugin):
         table.attach(play, 1, 0, 1, 1)
         skip.set_hexpand(True)
         table.attach(skip, 1, 1, 1, 1)
-        dlg.vbox.append(table)
+        dlg.get_content_area().append(table)
 
         # Make a couple tweaks based on the current mode.
         if len(songs) == 1:
-            play.set_adjustment(Gtk.Adjustment(0, 0, 9999, 1, 1))
-            skip.set_adjustment(Gtk.Adjustment(0, 0, 9999, 1, 1))
+            play.set_adjustment(Gtk.Adjustment.new(0, 0, 9999, 1, 1, 0))
+            skip.set_adjustment(Gtk.Adjustment.new(0, 0, 9999, 1, 1, 0))
             play.set_value(songs[0].get("~#playcount", 0))
             skip.set_value(songs[0].get("~#skipcount", 0))
         else:
@@ -91,7 +93,7 @@ class EditPlaycount(SongsMenuPlugin):
                 + "\n"
                 + _("Counts will be incremented.")
             )
-            dlg.vbox.append(note)
+            dlg.get_content_area().append(note)
 
         # Only operate if apply is pressed.
         if dlg.run() == Gtk.ResponseType.APPLY:
@@ -119,5 +121,5 @@ class EditPlaycount(SongsMenuPlugin):
                 if song.get("~#skipcount", 0) == 0:
                     song.pop("~#skipcount", None)
 
-        dlg.close()
+        dlg.destroy()
         return

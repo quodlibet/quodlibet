@@ -355,7 +355,7 @@ class ReplayGainPipeline(GObject.Object):
 
 class RGDialog(Dialog):
     def __init__(self, albums, parent, process_mode):
-        super().__init__(title=_("ReplayGain Analyzer"), parent=parent)
+        super().__init__(title=_("ReplayGain Analyzer"), transient_for=parent)
 
         self.add_button(_("_Cancel"), Gtk.ResponseType.CANCEL)
         self.add_icon_button(_("_Save"), Icons.DOCUMENT_SAVE, Gtk.ResponseType.OK)
@@ -369,7 +369,7 @@ class RGDialog(Dialog):
         hbox.append(info)
         self.get_content_area().append(hbox)
 
-        swin = Gtk.ScrolledWindow()
+        swin = Gtk.ScrolledWindow(vexpand=True)
         swin.set_policy(Gtk.PolicyType.AUTOMATIC, Gtk.PolicyType.AUTOMATIC)
 
         self.get_content_area().append(swin)

@@ -16,7 +16,7 @@ from quodlibet import _
 from quodlibet.qltk.models import ObjectStore
 from quodlibet.qltk.views import AllTreeView
 from quodlibet.qltk.window import Window
-from quodlibet.qltk import Button, Icons
+from quodlibet.qltk import Button, Icons, set_margins
 from quodlibet import util
 from quodlibet.util import print_w
 from quodlibet.qltk.ccb import ConfigCheckButton
@@ -234,13 +234,11 @@ def score_release(release):
 
 class SearchWindow(Window):
     def __init__(self, songs, title=None):
-        super().__init__(
-            default_width=800, default_height=400, border_width=12, title=title
-        )
+        super().__init__(default_width=800, default_height=400, title=title)
 
         self._thread = AcoustidLookupThread(self.__lookup_cb)
 
-        sw = Gtk.ScrolledWindow()
+        sw = Gtk.ScrolledWindow(vexpand=True)
         sw.set_policy(Gtk.PolicyType.NEVER, Gtk.PolicyType.AUTOMATIC)
 
         model = ObjectStore()
@@ -309,6 +307,7 @@ class SearchWindow(Window):
 
         outer_box.append(bottom_box)
 
+        set_margins(outer_box, 12)
         self.set_child(outer_box)
 
         self.__album_mode = True

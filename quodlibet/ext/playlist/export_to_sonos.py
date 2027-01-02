@@ -94,7 +94,7 @@ class GetSonosPlaylistDialog(Dialog):
         self.set_resizable(True)
         self.add_button(_("_Cancel"), Gtk.ResponseType.CANCEL)
         self.add_button(_("_OK"), Gtk.ResponseType.OK)
-        self.vbox.set_spacing(6)
+        self.get_content_area().set_spacing(6)
         self.set_default_response(Gtk.ResponseType.OK)
 
         box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=6)
@@ -112,7 +112,7 @@ class GetSonosPlaylistDialog(Dialog):
         self._combo = ComboBoxEntry(choices)
         box.append(self._combo)
 
-        self.vbox.append(box)
+        self.get_content_area().append(box)
 
     def run(self, text: str | None = None) -> tuple[Name | None, str] | None:
         self.show()

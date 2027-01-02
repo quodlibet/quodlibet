@@ -36,7 +36,7 @@ class ExportToFolderDialog(Dialog):
         self.set_default_size(400, -1)
         self.set_resizable(True)
         set_margins(self, 6)
-        self.vbox.set_spacing(6)
+        self.get_content_area().set_spacing(6)
 
         self.add_button(_("_Cancel"), Gtk.ResponseType.CANCEL)
         self.add_button(_("_Export"), Gtk.ResponseType.OK)
@@ -68,20 +68,13 @@ class ExportToFolderDialog(Dialog):
         self.pattern_entry.set_text(pattern)
         box.append(self.pattern_entry)
 
-        self.vbox.append(box)
+        self.get_content_area().append(box)
 
-        self.set_response_sensitive(Gtk.ResponseType.OK, False)
+        def changed(entry):
+            self.set_response_sensitive(Gtk.ResponseType.OK, bool(entry.get_text()))
 
-        def changed(*args):
-            has_directory = chooser_path(self.directory_chooser) is not None
-            self.set_response_sensitive(Gtk.ResponseType.OK, has_directory)
-
-            pattern_text = self.pattern_entry.get_text()
-            has_pattern = bool(pattern_text)
-            self.set_response_sensitive(Gtk.ResponseType.OK, has_pattern)
-
-        self.directory_chooser.connect("selection-changed", changed)
         self.pattern_entry.connect("changed", changed)
+        changed(self.pattern_entry)
 
 
 class Config:
@@ -144,8 +137,9 @@ class ExportToFolder(PlaylistPlugin):
     def plugin_playlist(self, playlist):
         pattern_text = CONFIG.default_pattern
         dialog = ExportToFolderDialog(self.plugin_window, pattern_text)
-        if dialog.run() == Gtk.ResponseType.OK:
-            directory = chooser_path(dialog.directory_chooser)
+        response = dialog.run()
+        directory = chooser_path(dialog.directory_chooser)
+        if response == Gtk.ResponseType.OK and directory is not None:
             pattern = FileFromPattern(dialog.pattern_entry.get_text())
 
             task = Task(
@@ -161,7 +155,7 @@ class ExportToFolder(PlaylistPlugin):
                 funcid="export-playlist-folder",
             )
 
-        dialog.close()
+        dialog.destroy()
 
     @classmethod
     def PluginPreferences(cls, parent):
