@@ -555,7 +555,7 @@ class Equalizer(EventPlugin):
         hb.append(delete)
 
         main_bottom_vbox.append(hb)
-        hs = Gtk.HSeparator()
+        hs = Gtk.Separator()
         main_bottom_vbox.append(hs)
 
         hb = Gtk.Box()

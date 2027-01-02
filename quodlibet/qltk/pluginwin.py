@@ -110,7 +110,7 @@ class PluginErrorWindow(UniqueWindow):
             b.append(close)
             vbox2.append(scrolledwin)
             vbox2.append(b)
-            self.add(vbox2)
+            self.set_child(vbox2)
             close.grab_focus()
         else:
             self.set_child(scrolledwin)

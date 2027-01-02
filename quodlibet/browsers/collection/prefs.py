@@ -207,7 +207,7 @@ class Preferences(qltk.UniqueWindow):
         vbox.append(editor)
         vbox.append(box)
 
-        self.add(vbox)
+        self.set_child(vbox)
 
         apply.grab_focus()
 
@@ -217,5 +217,4 @@ class Preferences(qltk.UniqueWindow):
             self._browser.set_hierarchy()
 
         if close:
-            # TODO: destroy, but GTK4
-            pass
+            self.destroy()

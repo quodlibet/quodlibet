@@ -17,7 +17,7 @@ from quodlibet import app
 from quodlibet import qltk
 from quodlibet.browsers._base import BrowserError
 from quodlibet.browsers.playlists import PlaylistsBrowser
-from quodlibet.browsers.playlists.prefs import DEFAULT_PATTERN_TEXT
+from quodlibet.browsers.playlists.prefs import DEFAULT_PATTERN_TEXT, Preferences
 from quodlibet.browsers.playlists.util import (
     _name_for,
     confirm_save_sorted_playlist_dialog_invoke,
@@ -544,6 +544,11 @@ class TPlaylistsBrowser(TestCase):
                 assert [pl.name for pl in b.playlists()] == ["Small", "Big"]
         finally:
             quodlibet.config.set("browsers", "playlists_sort_descending", "false")
+
+    def test_preferences_window_opens(self):
+        window = Preferences(self.bar)
+        assert window.get_child()
+        window.destroy()
 
     def test_right_click_menu_can_delete_the_playlist(self):
         b = self.bar

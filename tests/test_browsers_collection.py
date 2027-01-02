@@ -16,7 +16,12 @@ from quodlibet.browsers.collection.models import (
     build_tree,
     MultiNode,
 )
-from quodlibet.browsers.collection.prefs import save_headers, get_headers, PatternEditor
+from quodlibet.browsers.collection.prefs import (
+    save_headers,
+    get_headers,
+    PatternEditor,
+    Preferences,
+)
 from quodlibet.formats import AudioFile
 from quodlibet.library import SongLibrary
 
@@ -45,6 +50,11 @@ class TCollectionPreferences(TestCase):
 
     def test_pref_dialog(self):
         PatternEditor()
+
+    def test_preferences_window_opens(self):
+        window = Preferences(None)
+        assert window.get_child()
+        window.destroy()
 
 
 class TCollectionAlbums(TestCase):
