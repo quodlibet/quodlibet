@@ -398,8 +398,7 @@ class PlaylistsBrowser(Browser, DisplayPatternMixin, InstanceTracker):
         return Gdk.DragAction.COPY
 
     def __on_drop_leave(self, target):
-        view = target.get_widget()
-        view.get_parent().remove_css_class("drop-target")
+        target.get_widget().unset_drag_dest()
 
     def __remove_songs(self, iters, smodel):
         def song_at(itr):

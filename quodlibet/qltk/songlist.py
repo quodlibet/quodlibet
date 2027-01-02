@@ -331,6 +331,7 @@ class SongListDnDMixin(GObject.GObject):
 
     def _on_drop_leave(self, target):
         """Clean up when drag leaves."""
+        self.unset_drag_dest()
         self.scroll_disable()
 
     def _on_drop(self, target, value, x, y):

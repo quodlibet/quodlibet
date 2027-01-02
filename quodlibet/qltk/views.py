@@ -170,6 +170,10 @@ class BaseView(Destroyable, Gtk.TreeView):
         event_controller.connect("key-pressed", self.__key_pressed)
         self.add_controller(event_controller)
 
+        # GTK crashes when drawing the drop marker unless this has been called.
+        # Subclasses accept drops with their own controllers, so no formats here.
+        self.enable_model_drag_dest(Gdk.ContentFormats.new([]), Gdk.DragAction(0))
+
         self._setup_selection_signal()
 
     def do_size_allocate(self, width, height, baseline):
@@ -397,6 +401,12 @@ class BaseView(Destroyable, Gtk.TreeView):
                 elif pos == Gtk.TreeViewDropPosition.AFTER:
                     pos = Gtk.TreeViewDropPosition.INTO_OR_AFTER
             self.set_drag_dest_row(path, pos)
+
+    def unset_drag_dest(self) -> None:
+        """Removes the marker shown by `set_drag_dest`"""
+
+        self.remove_css_class("drop-target")
+        self.set_drag_dest_row(None, Gtk.TreeViewDropPosition.BEFORE)
 
     def __remove_iters(self, iters, force_restore=False):
         if not iters:

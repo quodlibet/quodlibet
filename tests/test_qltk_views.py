@@ -177,14 +177,11 @@ class TBaseView(TestCase):
         column = self.c.get_columns()[0]
         assert column.get_sort_indicator()
 
-    @pytest.mark.skip(
-        reason="GTK4: set_drag_dest_row deprecated TreeView API crashes on realize"
-    )
     def test_set_drag_dest(self):
         x, y = self.c.convert_bin_window_to_widget_coords(0, 0)
 
         # empty model
-        self.c.unset_rows_drag_dest()
+        self.c.unset_drag_dest()
         self.c.set_drag_dest(x, y)
         path, pos = self.c.get_drag_dest_row()
         assert path is None
@@ -199,13 +196,13 @@ class TBaseView(TestCase):
         with realized(self.c):
             x, y = self.c.convert_bin_window_to_widget_coords(0, 0)
 
-            self.c.unset_rows_drag_dest()
+            self.c.unset_drag_dest()
             self.c.set_drag_dest(x, y, into_only=False)
             path, pos = self.c.get_drag_dest_row()
             self.assertEqual(model[0].path, path)
             self.assertEqual(pos, Gtk.TreeViewDropPosition.BEFORE)
 
-            self.c.unset_rows_drag_dest()
+            self.c.unset_drag_dest()
             self.c.set_drag_dest(x, y, into_only=True)
             path, pos = self.c.get_drag_dest_row()
             self.assertEqual(model[0].path, path)
@@ -335,6 +332,18 @@ def test_only_cut_off_cells_have_their_full_text_as_a_hint():
         )
     assert long == (renderer, "a &amp; b " * 20)
     assert short is None
+
+
+def test_drop_marker_is_drawn_and_cleared():
+    view = BaseView()
+    _fill_view(view)
+    with visible(view, 200, 200):
+        view.set_drag_dest(10, 10)
+        wait_until(lambda: view.get_height() > 0, "the view is laid out")
+        view.get_parent().snapshot_child(view, Gtk.Snapshot())
+        assert view.get_drag_dest_row()[0] is not None
+        view.unset_drag_dest()
+        assert view.get_drag_dest_row()[0] is None
 
 
 def test_inline_editor_covers_its_row():
