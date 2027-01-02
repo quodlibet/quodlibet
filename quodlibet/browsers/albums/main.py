@@ -564,6 +564,7 @@ class AlbumList(Browser, util.InstanceTracker, VisibleUpdate, DisplayPatternMixi
         sw.set_vexpand(True)
 
         view.connect("row-activated", self.__play_selection)
+        connect_obj(view, "popup-menu", self.__popup, view, library)
         self.__songs_deferred = util.DeferredSignal(self.__update_songs, owner=view)
         self.__sig = view.connect("selection-changed", self.__songs_deferred)
 

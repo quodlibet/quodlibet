@@ -179,6 +179,12 @@ class TAlbumBrowser(TestCase):
     def _wait(self):
         run_gtk_loop()
 
+    def test_right_click_opens_a_menu(self):
+        menus = []
+        self.bar.view.popup_menu = lambda menu, *_args: menus.append(menu) or True
+        self.bar.view.emit("popup-menu")
+        assert len(menus) == 1
+
     def test_activated(self):
         with realized(self.bar):
             view = self.bar.view
