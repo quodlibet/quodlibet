@@ -532,7 +532,7 @@ class WatchedFileLibraryMixin(FileLibrary):
                     if other_path:
                         # Usually a temporary file getting its final name
                         print_d(
-                            f"{file_path} isn't in the library. "
+                            f"{file_path} isn't in the library (temporary?). "
                             f"Trying to add {other_path}",
                             self._name,
                         )
