@@ -185,7 +185,7 @@ class Library(GObject.GObject, DictMixin, Generic[K, V]):
         if not items:
             return items
         if len(items) == 1:
-            print_d(f"Adding {next(iter(items))}", self._name)
+            print_d(f"Adding {next(iter(items)).key}", self._name)
         else:
             print_d(f"Adding {len(items)} items.", self._name)
         for item in items:
