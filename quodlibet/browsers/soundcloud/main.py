@@ -120,6 +120,7 @@ class SoundcloudBrowser(Browser, util.InstanceTracker):
         self.connect("destroy", self.__destroy)
         self.connect("uri-received", self.__handle_incoming_uri)
         connect_destroy(self.api_client, "authenticated", self.__on_authenticated)
+        connect_destroy(self.api_client, "logged-out", self.__on_logged_out)
         connect_destroy(self.library, "changed", self.__changed)
         self.login_state = State.LOGGED_IN if self.online else State.LOGGED_OUT
         self._create_searchbar(self.library)
@@ -201,14 +202,6 @@ class SoundcloudBrowser(Browser, util.InstanceTracker):
             state = self.login_state
             if state == State.LOGGED_IN:
                 self.api_client.log_out()
-                # Reset the selection, lest it get stuck...
-                sel = self.view.get_selection()
-                sel.unselect_all()
-                first_path = self.view.get_model()[0].path.copy()
-                self.view.set_cursor(first_path)
-                sel.select_path(first_path)
-                self._refresh_online_filters()
-                self.login_state = State.LOGGED_OUT
             elif state == State.LOGGING_IN:
                 dialog = EnterAuthCodeDialog(app.window)
                 value = dialog.run(clipboard=True)
@@ -464,6 +457,20 @@ class SoundcloudBrowser(Browser, util.InstanceTracker):
             self.api_client.get_tokens(code)
         else:
             print_w(f"Unknown URL format ({uri})")
+
+    def __on_logged_out(self, _client: SoundcloudApiClient) -> None:
+        """Also called when the saved login has expired"""
+        if self.login_state != State.LOGGED_IN:
+            return
+        # Reset the selection, lest it get stuck: this needs to be before logging out
+        sel = self.view.get_selection()
+        sel.unselect_all()
+        first_path = self.view.get_model()[0].path.copy()
+        self.view.set_cursor(first_path)
+        sel.select_path(first_path)
+        self.login_state = State.LOGGED_OUT
+        self._refresh_online_filters()
+        self.update_connect_button()
 
     def __on_authenticated(self, obj, data):
         name = data.username
