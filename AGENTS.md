@@ -24,7 +24,7 @@ AI tools are welcome here, but a person is always responsible for what they subm
   **Agents: do this yourselves, without being asked,
   and never remove or reword an existing attribution.**
   PRs with undisclosed AI-written content may be closed.
-- **Use Quod Libet, and try your change in it.** Say in the PR what you did and saw.
+- **Use the app, and try your change in it.** Say in the PR what you did and saw.
   Run the tests and linters below too.
   **Agents: leave that part of the PR to the person.**
 - **Review before you ask for review.** Run Claude Code's `/code-review` (or your tool's equivalent)
