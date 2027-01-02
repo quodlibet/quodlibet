@@ -278,6 +278,8 @@ class DirectoryTree(RCMHintedTreeView, MultiDragTreeView):
         model.append(_("_Select all Sub-Folders"), "dirtree.expand")
         menu = Gtk.PopoverMenu.new_from_model_full(model, Gtk.PopoverMenuFlags.NESTED)
         menu.set_has_arrow(False)
+        # The menu hangs from the window, so it can't find the view's actions
+        menu.insert_action_group("dirtree", self._action_group)
         # Keep a reference to the model for label lookup
         menu.gio_model = model
         return menu

@@ -6,7 +6,7 @@
 from gi.repository import GLib
 
 from tests import TestCase, mkdtemp
-from tests.helper import __, visible
+from tests.helper import __, activate_menu_item, visible
 
 import os
 import time
@@ -117,6 +117,14 @@ class TDirectoryTree(TestCase):
         delete_label = gio_model.get_item_attribute_value(1, "label").get_string()
         self.assertEqual(delete_label, __("_Delete"))
         assert delete_action.get_enabled()
+
+    def test_menu_actions_work_when_attached_to_the_window(self):
+        dt = DirectoryTree(None, folders=self.ROOTS)
+        with visible(dt):
+            menu = dt._create_menu()
+            menu.set_parent(dt.get_root())
+            assert activate_menu_item(menu, __("_Refresh"))
+            menu.unparent()
 
     def test_multiple_selections(self):
         dt = DirectoryTree(None, folders=self.ROOTS)
