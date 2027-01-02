@@ -259,6 +259,17 @@ class TSongList(TestCase):
         librarian.destroy()
         self.lib.librarian = None
 
+    def test_replaygain_columns_are_in_the_header_menu(self):
+        self.songlist.set_column_headers(["artist"])
+        menu = self.songlist._menu(self.songlist.get_columns()[0])
+        submenus = {
+            item.get_label(): [i.get_label() for i in item.get_submenu()]
+            for item in menu
+            if item.get_submenu()
+        }
+        assert "Track Gain" in submenus["_Track Headers"]
+        assert "Album Gain" in submenus["_Album Headers"]
+
     def test_get_columns_migrated(self):
         assert not config.get("settings", "headers", None)
         columns = "~album,~#replaygain_track_gain,foobar"
