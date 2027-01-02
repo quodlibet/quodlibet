@@ -10,7 +10,7 @@
 """
 Functions for deleting files and songs with user interaction.
 
-Only use trash_files() or trash_songs() and TrashMenuItem().
+Only use trash_files() or trash_songs() and trash_label().
 """
 
 import os
@@ -25,7 +25,7 @@ from quodlibet.qltk import get_top_parent
 from quodlibet.qltk import Icons
 from quodlibet.qltk.msg import ErrorMessage, WarningMessage
 from quodlibet.qltk.wlw import WaitLoadWindow
-from quodlibet.qltk.x import MenuItem, Align
+from quodlibet.qltk.x import Align
 from quodlibet.util.i18n import numeric_phrase
 from quodlibet.util.path import unexpand
 
@@ -39,15 +39,14 @@ class FileListExpander(Gtk.Expander):
 
         paths = [fsn2text(unexpand(p)) for p in paths]
         lab = Gtk.Label(label="\n".join(paths))
-        lab.set_alignment(0.0, 0.0)
+        lab.set_xalign(0.0)
+        lab.set_yalign(0.0)
         lab.set_selectable(True)
         win = Gtk.ScrolledWindow()
-        win.add_with_viewport(Align(lab, border=6))
+        win.set_child(Align(lab, border=6))
         win.set_policy(Gtk.PolicyType.AUTOMATIC, Gtk.PolicyType.AUTOMATIC)
-        win.set_shadow_type(Gtk.ShadowType.ETCHED_OUT)
         win.set_size_request(-1, 100)
-        self.add(win)
-        win.show_all()
+        self.set_child(win)
 
 
 class DeleteDialog(WarningMessage):
@@ -88,7 +87,7 @@ class DeleteDialog(WarningMessage):
         area = self.get_message_area()
         exp = FileListExpander(paths)
         exp.show()
-        area.pack_start(exp, False, True, 0)
+        area.append(exp)
 
         self.add_button(_("_Cancel"), Gtk.ResponseType.CANCEL)
         self.add_icon_button(
@@ -134,17 +133,17 @@ class TrashDialog(WarningMessage):
         area = self.get_message_area()
         exp = FileListExpander(paths)
         exp.show()
-        area.pack_start(exp, False, True, 0)
+        area.append(exp)
 
         self.add_button(_("_Cancel"), Gtk.ResponseType.CANCEL)
         self.add_icon_button(_("_Move to Trash"), Icons.USER_TRASH, self.RESPONSE_TRASH)
         self.set_default_response(Gtk.ResponseType.CANCEL)
 
 
-def TrashMenuItem():
-    if trash.use_trash():
-        return MenuItem(_("_Move to Trash"), Icons.USER_TRASH)
-    return MenuItem(_("_Delete"), Icons.EDIT_DELETE)
+def trash_label() -> str:
+    """The menu label for trashing files, or deleting them if that's unsupported"""
+
+    return _("_Move to Trash") if trash.use_trash() else _("_Delete")
 
 
 def _do_trash_songs(parent, songs, librarian):

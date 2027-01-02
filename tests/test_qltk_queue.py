@@ -6,6 +6,9 @@
 import os
 from time import sleep
 
+from gi.repository import Gtk
+
+from quodlibet.qltk import find_widgets
 from quodlibet.order.reorder import OrderShuffle
 from quodlibet.fsn import bytes2fsn
 from tests import TestCase, run_gtk_loop
@@ -89,6 +92,16 @@ class TQueueExpander(TestCase):
         self.queue = self.queue = QueueExpander(SongLibrary(), NullPlayer())
         # See issue #2411
         assert isinstance(self.queue.model.order, OrderShuffle)
+
+    def test_switching_mode_saves_the_choice(self):
+        modes = {
+            button.get_label(): button
+            for button in find_widgets(self.queue.get_label_widget(), Gtk.CheckButton)
+        }
+        modes["Persistent"].set_active(True)
+        assert quodlibet.config.getboolean("memory", "queue_keep_songs")
+        modes["Ephemeral"].set_active(True)
+        assert not quodlibet.config.getboolean("memory", "queue_keep_songs")
 
     def tearDown(self):
         self.queue.destroy()

@@ -11,13 +11,13 @@ from quodlibet import _
 from quodlibet.plugins.songsmenu import SongsMenuPlugin
 from quodlibet.util.tags import MACHINE_TAGS
 from quodlibet.util import build_filter_query
-from quodlibet.qltk import Window, Icons, Button
+from quodlibet.qltk import Window, Icons, Button, set_margins
 
 
 class SelectionWindow(Window):
     def __init__(self, filters, browser, parent=None):
         super().__init__()
-        self.set_border_width(10)
+        set_margins(self, 10)
         self.set_title(FilterAll.PLUGIN_NAME)
         self.set_default_size(200, 250)
         self.set_transient_for(parent)
@@ -33,29 +33,26 @@ class SelectionWindow(Window):
         toggle_column = Gtk.TreeViewColumn("", toggle, active=0)
         column = Gtk.TreeViewColumn(_("Tag"), text, text=1)
 
-        view = Gtk.TreeView(model)
+        view = Gtk.TreeView(model=model)
         view.append_column(toggle_column)
         view.append_column(column)
 
         sw = Gtk.ScrolledWindow()
         sw.set_policy(Gtk.PolicyType.AUTOMATIC, Gtk.PolicyType.AUTOMATIC)
-        sw.set_shadow_type(Gtk.ShadowType.IN)
-        sw.add(view)
+        sw.set_child(view)
+        sw.set_vexpand(True)
 
-        buttons = Gtk.HButtonBox()
+        buttons = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, halign=Gtk.Align.END)
         buttons.set_spacing(6)
-        buttons.set_layout(Gtk.ButtonBoxStyle.END)
         close = Button(_("_Close"), Icons.WINDOW_CLOSE)
         close.connect("clicked", lambda *x: self.destroy())
-        buttons.pack_start(close, True, True, 0)
+        buttons.append(close)
 
-        box = Gtk.VBox(spacing=12)
-        box.pack_start(sw, True, True, 0)
-        box.pack_start(buttons, False, True, 0)
+        box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=12)
+        box.append(sw)
+        box.append(buttons)
 
-        self.add(box)
-
-        self.show_all()
+        self.set_child(box)
 
     def __filter(self, model, browser):
         selected = {}
@@ -97,4 +94,4 @@ class FilterAll(SongsMenuPlugin):
                 values.update(song.list(key))
             filters[key] = build_filter_query(key, values)
 
-        SelectionWindow(filters, browser, parent=self.plugin_window)
+        SelectionWindow(filters, browser, parent=self.plugin_window).show()

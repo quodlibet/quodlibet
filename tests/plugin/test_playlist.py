@@ -7,9 +7,14 @@
 
 import os
 from textwrap import dedent
+from unittest.mock import patch
+
+from gi.repository import Gtk
 
 from quodlibet.formats import AudioFile
+from quodlibet.util import is_osx
 
+from tests import skipIf
 from tests.plugin import PluginTestCase
 from tests.helper import temp_filename
 
@@ -17,6 +22,15 @@ from tests.helper import temp_filename
 class TPlaylistExport(PluginTestCase):
     def setUp(self):
         self.mod = self.modules["Playlist Export"]
+
+    @skipIf(is_osx(), "file choosers crash on macOS")
+    def test_dialog_starts_in_the_last_folder(self):
+        with (
+            patch.object(Gtk.FileChooserDialog, "set_current_folder") as set_folder,
+            patch.object(Gtk.Dialog, "run", return_value=Gtk.ResponseType.CANCEL),
+        ):
+            self.mod.PlaylistExport().plugin_songs([])
+        assert set_folder.call_args.args[0].get_path() == self.mod.lastfolder
 
     def test_m3u_playlist(self):
         plugin = self.mod.PlaylistExport()

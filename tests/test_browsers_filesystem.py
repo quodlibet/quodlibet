@@ -6,6 +6,7 @@
 from collections.abc import Generator
 
 import pytest
+from gi.repository import Gtk
 
 import quodlibet.config
 from quodlibet.browsers.filesystem import FileSystem
@@ -26,3 +27,6 @@ class TestFileSystem:
         for key in ["foo", "title", "fake~key", "~woobar", "~#huh"]:
             assert not bar.can_filter(key)
         assert bar.can_filter("~dirname")
+
+    def test_folders_fill_the_browser(self, bar):
+        assert bar.get_first_child().compute_expand(Gtk.Orientation.HORIZONTAL)

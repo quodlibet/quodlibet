@@ -39,9 +39,6 @@ from quodlibet.plugins import PluginConfigMixin
 from quodlibet.util.dprint import print_d, print_w
 from quodlibet.qltk import Icons, ErrorMessage, Message
 
-EXPAND = Gtk.AttachOptions.EXPAND
-FILL = Gtk.AttachOptions.FILL
-
 
 class Config:
     STATUS_SONGLESS = "no_song_text", ""
@@ -167,22 +164,22 @@ class MqttPublisherPlugin(EventPlugin, PluginConfigMixin):
         return cfg[0] in (Config.PAT_PLAYING[0], Config.PAT_PAUSED[0])
 
     def PluginPreferences(self, parent):
-        outer_vb = Gtk.VBox(spacing=12)
+        outer_vb = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=12)
 
         t = self.config_table_for(self._CONFIG[:_TOTAL_MQTT_ITEMS])
         frame = qltk.Frame(_("MQTT Configuration"), child=t)
-        outer_vb.pack_start(frame, False, True, 0)
+        outer_vb.append(frame)
 
         t = self.config_table_for(self._CONFIG[_TOTAL_MQTT_ITEMS:])
         frame = qltk.Frame(_("Status Text"), child=t)
-        outer_vb.pack_start(frame, False, True, 0)
+        outer_vb.append(frame)
 
         return outer_vb
 
     def config_table_for(self, config_data):
-        t = Gtk.Table(n_rows=2, n_columns=len(config_data))
-        t.set_col_spacings(6)
-        t.set_row_spacings(6)
+        t = Gtk.Grid()
+        t.set_column_spacing(6)
+        t.set_row_spacing(6)
         for i, (label, cfg, tooltip) in enumerate(config_data):
             entry = (
                 ValidatingEntry(validator=validator)
@@ -193,12 +190,14 @@ class MqttPublisherPlugin(EventPlugin, PluginConfigMixin):
             entry.connect("changed", self._on_changed, cfg)
             lbl = Gtk.Label(label=label + ":")
             lbl.set_size_request(140, -1)
-            lbl.set_alignment(xalign=0.0, yalign=0.5)
+            lbl.set_halign(Gtk.Align.START)
+            lbl.set_valign(Gtk.Align.CENTER)
             if tooltip is not None:
                 entry.set_tooltip_markup(tooltip)
             lbl.set_mnemonic_widget(entry)
-            t.attach(lbl, 0, 1, i, i + 1, xoptions=FILL)
-            t.attach(entry, 1, 2, i, i + 1, xoptions=FILL | EXPAND)
+            t.attach(lbl, 0, i, 1, 1)
+            entry.set_hexpand(True)
+            t.attach(entry, 1, i, 1, 1)
         return t
 
     def _on_changed(self, entry, cfg):

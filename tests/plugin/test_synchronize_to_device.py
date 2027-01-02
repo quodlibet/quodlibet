@@ -18,8 +18,11 @@ from quodlibet import library
 from quodlibet import get_user_dir
 from quodlibet.formats import AudioFile
 from quodlibet.plugins import PM
+from quodlibet.qltk import get_children
 from quodlibet.qltk.ccb import ConfigCheckButton
+from quodlibet.util import is_osx
 from quodlibet.util.path import strip_win32_incompat_from_path
+from tests import skipIf
 from tests.plugin import PluginTestCase
 
 
@@ -172,7 +175,7 @@ class TSyncToDevice(PluginTestCase):
         self.main_vbox = self._start_plugin()
 
         self.searches = {}
-        for button in self.plugin.saved_search_vbox.get_children():
+        for button in get_children(self.plugin.saved_search_vbox):
             self.searches[button] = button.get_active()
 
         self.dest_entry = self.plugin.destination_entry
@@ -203,6 +206,17 @@ class TSyncToDevice(PluginTestCase):
     def _start_plugin(self):
         return self.plugin.PluginPreferences(self.gtk_window)
 
+    @skipIf(is_osx(), "file choosers crash on macOS")
+    def test_choosing_a_destination_path(self):
+        chosen = os.path.join(self.path_dest, "chosen")
+        with (
+            patch.object(Gtk.FileChooserDialog, "set_current_folder"),
+            patch.object(Gtk.Dialog, "run", return_value=Gtk.ResponseType.OK),
+            patch.object(self.module, "chooser_path", return_value=chosen),
+        ):
+            self.plugin._select_destination_path(None)
+        assert self.dest_entry.get_text() == chosen
+
     def _make_query_config(self, label):
         return (
             self.module.PLUGIN_CONFIG_SECTION
@@ -212,7 +226,7 @@ class TSyncToDevice(PluginTestCase):
         )
 
     def _select_searches(self, *labels):
-        for button in self.plugin.saved_search_vbox.get_children():
+        for button in get_children(self.plugin.saved_search_vbox):
             if button.get_label() in labels:
                 button.set_active(True)
 
@@ -321,16 +335,16 @@ class TSyncToDevice(PluginTestCase):
         self.assertEqual(type(self.main_vbox), Gtk.Frame)
 
     def test_pluginpreferences_success(self):
-        self.assertEqual(type(self.main_vbox), Gtk.VBox)
+        self.assertEqual(type(self.main_vbox), Gtk.Box)
 
         self.assertEqual(len(self.plugin.queries), len(QUERIES))
         assert all(
             isinstance(button, ConfigCheckButton)
-            for button in self.plugin.saved_search_vbox.get_children()
+            for button in get_children(self.plugin.saved_search_vbox)
         )
         assert not any(
             button.get_active()
-            for button in self.plugin.saved_search_vbox.get_children()
+            for button in get_children(self.plugin.saved_search_vbox)
         )
 
         self.assertNotEqual(self.plugin.destination_entry.get_placeholder_text(), "")
@@ -355,7 +369,7 @@ class TSyncToDevice(PluginTestCase):
         assert not self.plugin.sync_stop_button.get_visible()
 
     def test_select_saved_search(self):
-        button = self.plugin.saved_search_vbox.get_children()[0]
+        button = get_children(self.plugin.saved_search_vbox)[0]
 
         button.set_active(True)
         assert button.get_active()

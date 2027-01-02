@@ -69,3 +69,5 @@ venv/
 !.claude/skills/
 .claude/skills/*
 !.claude/skills/release/
+
+/Screenshot*

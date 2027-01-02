@@ -7,15 +7,16 @@
 # the Free Software Foundation; either version 2 of the License, or
 # (at your option) any later version.
 
+import time
 from functools import cmp_to_key
 
-from gi.repository import Gtk
+from gi.repository import GLib, Gtk
 
 from quodlibet.browsers._base import DisplayPatternMixin
-from . import TestCase, run_gtk_loop
-from .helper import realized
+from . import TestCase, destroy_fake_app, init_fake_app, run_gtk_loop
+from .helper import realized, visible
 
-from quodlibet import config
+from quodlibet import app, config
 
 from quodlibet.browsers.albums import AlbumList
 from quodlibet.browsers.albums.models import AlbumItem
@@ -31,6 +32,7 @@ from quodlibet.browsers.albums.main import (
 from quodlibet.formats import AudioFile
 from quodlibet.library import SongLibrary, SongLibrarian
 from quodlibet.util.collection import Album
+from quodlibet.util.cover import CoverManager
 
 
 SONGS = [
@@ -148,6 +150,7 @@ class TAlbumSort(TestCase):
 class TAlbumBrowser(TestCase):
     def setUp(self):
         config.init()
+        app.cover_manager = CoverManager()
 
         library = SongLibrary()
         library.librarian = SongLibrarian()
@@ -175,6 +178,12 @@ class TAlbumBrowser(TestCase):
 
     def _wait(self):
         run_gtk_loop()
+
+    def test_right_click_opens_a_menu(self):
+        menus = []
+        self.bar.view.popup_menu = lambda menu, *_args: menus.append(menu) or True
+        self.bar.view.emit("popup-menu")
+        assert len(menus) == 1
 
     def test_activated(self):
         with realized(self.bar):
@@ -220,6 +229,22 @@ class TAlbumBrowser(TestCase):
     def test_header(self):
         assert not self.bar.headers
 
+    def test_showing_albums_scans_their_covers(self):
+        init_fake_app()
+        self.addCleanup(destroy_fake_app)
+        config.set("browsers", "album_covers", True)
+        AlbumList.toggle_covers()
+        model = self.bar.view.get_model()
+
+        def all_scanned():
+            return all(row[0].scanned for row in model if row[0].album)
+
+        with visible(self.bar, 400, 400):
+            deadline = time.monotonic() + 2
+            while not all_scanned() and time.monotonic() < deadline:
+                GLib.MainContext.default().iteration(False)
+        assert all_scanned()
+
     def test_list(self):
         albums = self.bar.list_albums()
         self.assertEqual(set(albums), {s.album_key for s in SONGS})
@@ -246,4 +271,5 @@ class TAlbumBrowser(TestCase):
         self.bar.disconnect(self._id2)
         self.bar.destroy()
         del self.bar
+        app.cover_manager = None
         config.quit()

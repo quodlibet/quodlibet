@@ -7,10 +7,9 @@
 
 import os
 
-from gi.repository import Gtk
+from gi.repository import Gio
 
 import quodlibet
-from quodlibet import qltk
 from quodlibet.browsers.playlists.menu import PlaylistMenu
 from quodlibet.library.playlist import _DEFAULT_PLAYLIST_DIR, PlaylistLibrary
 from quodlibet.formats import AudioFile
@@ -69,11 +68,12 @@ class TPlaylistMenu(TestCase):
                 quodlibet.config.set(
                     "browsers", "playlists_sort_descending", str(descending).lower()
                 )
-                menu = PlaylistMenu(self.SONGS, pl_lib)
+                actions = Gio.SimpleActionGroup()
+                menu = PlaylistMenu(self.SONGS, pl_lib, actions, "songs")
+                section = menu.submenu.get_item_link(1, Gio.MENU_LINK_SECTION)
                 labels = [
-                    item.get_label()
-                    for item in menu.get_children()
-                    if isinstance(item, Gtk.CheckMenuItem)
+                    section.get_item_attribute_value(i, "label").get_string()
+                    for i in range(section.get_n_items())
                 ]
                 shown = [label for label in labels if label in names]
                 assert shown == sorted(names, reverse=descending)
@@ -82,12 +82,13 @@ class TPlaylistMenu(TestCase):
                 pl.delete()
 
     def test__on_new_playlist_activate(self):
-        main = qltk.MenuItem("Menu")
-        menu = StubbedPlaylistMenu(self.SONGS, PlaylistLibrary(SongFileLibrary()))
-        main.set_submenu(menu)
+        actions = Gio.SimpleActionGroup()
+        menu = StubbedPlaylistMenu(
+            self.SONGS, PlaylistLibrary(SongFileLibrary()), actions, "songs"
+        )
 
         # Run it (with stubbed dialog)
-        pl = menu._on_new_playlist_activate(main, self.SONGS)
+        pl = menu._on_new_playlist_activate(None, self.SONGS)
 
         assert pl, "No playlists added"
         assert pl.name == FIXED_NAME, "Wrong name used"

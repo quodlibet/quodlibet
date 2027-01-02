@@ -3,8 +3,11 @@
 # the Free Software Foundation; either version 2 of the License, or
 # (at your option) any later version.
 
-from tests import TestCase
+from unittest.mock import Mock
+
+from tests import TestCase, run_gtk_loop
 from quodlibet.qltk.views import (
+    HintedTreeView,
     AllTreeView,
     BaseView,
     TreeViewColumn,
@@ -14,11 +17,14 @@ from quodlibet.qltk.views import (
     DragIconTreeView,
 )
 import quodlibet.config
+from quodlibet.qltk import get_children
 from quodlibet.util import is_windows
-from gi.repository import Gtk, Gdk
+from gi.repository import Gtk, Gdk, Graphene, Pango
+
+import pytest
 
 from . import skipIf
-from .helper import send_key_click, visible, send_button_click, realized
+from .helper import send_key_click, visible, send_button_click, realized, wait_until
 
 
 def _fill_view(view):
@@ -175,7 +181,7 @@ class TBaseView(TestCase):
         x, y = self.c.convert_bin_window_to_widget_coords(0, 0)
 
         # empty model
-        self.c.unset_rows_drag_dest()
+        self.c.unset_drag_dest()
         self.c.set_drag_dest(x, y)
         path, pos = self.c.get_drag_dest_row()
         assert path is None
@@ -190,13 +196,13 @@ class TBaseView(TestCase):
         with realized(self.c):
             x, y = self.c.convert_bin_window_to_widget_coords(0, 0)
 
-            self.c.unset_rows_drag_dest()
+            self.c.unset_drag_dest()
             self.c.set_drag_dest(x, y, into_only=False)
             path, pos = self.c.get_drag_dest_row()
             self.assertEqual(model[0].path, path)
             self.assertEqual(pos, Gtk.TreeViewDropPosition.BEFORE)
 
-            self.c.unset_rows_drag_dest()
+            self.c.unset_drag_dest()
             self.c.set_drag_dest(x, y, into_only=True)
             path, pos = self.c.get_drag_dest_row()
             self.assertEqual(model[0].path, path)
@@ -228,7 +234,7 @@ class TRCMTreeView(TestCase):
             send_button_click(self.c, Gdk.BUTTON_SECONDARY, primary=True)
 
     def test_popup(self):
-        menu = Gtk.Menu()
+        menu = Gtk.PopoverMenu()
         selection = self.c.get_selection()
         selection.set_mode(Gtk.SelectionMode.MULTIPLE)
 
@@ -237,6 +243,38 @@ class TRCMTreeView(TestCase):
             # so select all first
             selection.select_all()
             assert self.c.popup_menu(menu, Gdk.BUTTON_SECONDARY, 0)
+
+    def test_right_click_targets_the_row_under_the_pointer(self):
+        with visible(self.c, 200, 200):
+            row = self.c.get_background_area(Gtk.TreePath((3,)), None)
+            # a gesture reports widget coords, offset from the bin window
+            # by the header, which is about one row high
+            point = self.c.convert_bin_window_to_widget_coords(2, row.y + 2)
+            self.c._RCMTreeView__check_popup(*point)
+            assert self.c.get_cursor()[0] == Gtk.TreePath((3,))
+
+    def test_right_clicks_on_headers_are_left_to_them(self):
+        gesture = Mock()
+        with visible(self.c, 200, 200):
+            self.c._RCMTreeView__button_pressed(gesture, 1, 5, 2)
+        gesture.set_state.assert_called_once_with(Gtk.EventSequenceState.DENIED)
+
+    def test_popup_points_at_the_cursor_row(self):
+        menu = Gtk.PopoverMenu()
+        with visible(self.c, 200, 200):
+            self.c.set_cursor(Gtk.TreePath((2,)))
+            run_gtk_loop()
+            assert self.c.popup_menu(menu, Gdk.BUTTON_SECONDARY, 0)
+            assert menu.get_parent() is self.c.get_root()
+            # not the view's centre, which is where an unpositioned popover goes
+            rect = menu.get_pointing_to()[1]
+            assert (rect.width, rect.height) == (1, 1)
+            row = self.c.get_background_area(Gtk.TreePath((2,)), None)
+            x, y = self.c.convert_bin_window_to_widget_coords(0, row.y + row.height)
+            # the menu is placed relative to the window, which may have a title bar
+            below = Graphene.Point().init(x, y)
+            _, at = self.c.compute_point(self.c.get_root(), below)
+            assert (rect.x, rect.y) == (at.x, at.y)
 
 
 class TDragIconTreeView(TestCase):
@@ -277,3 +315,49 @@ class TTreeViewColumn(TestCase):
         area = Gtk.CellAreaBox()
         tvc = TreeViewColumn(cell_area=area)
         self.assertEqual(tvc.get_area(), area)
+
+
+def test_only_cut_off_cells_have_their_full_text_as_a_hint():
+    view = HintedTreeView(model=Gtk.ListStore(str))
+    renderer = Gtk.CellRendererText(ellipsize=Pango.EllipsizeMode.END)
+    column = Gtk.TreeViewColumn("x", renderer, text=0)
+    column.set_sizing(Gtk.TreeViewColumnSizing.FIXED)
+    column.set_fixed_width(80)
+    view.append_column(column)
+    view.get_model().append(["a & b " * 20])
+    view.get_model().append(["a"])
+    with visible(view, 80, 200):
+        long, short = (
+            view._truncated_cell(row.path, column, 5) for row in view.props.model
+        )
+    assert long == (renderer, "a &amp; b " * 20)
+    assert short is None
+
+
+def test_drop_marker_is_drawn_and_cleared():
+    view = BaseView()
+    _fill_view(view)
+    with visible(view, 200, 200):
+        view.set_drag_dest(10, 10)
+        wait_until(lambda: view.get_height() > 0, "the view is laid out")
+        view.get_parent().snapshot_child(view, Gtk.Snapshot())
+        assert view.get_drag_dest_row()[0] is not None
+        view.unset_drag_dest()
+        assert view.get_drag_dest_row()[0] is None
+
+
+def test_inline_editor_covers_its_row():
+    view = BaseView(model=Gtk.ListStore(str))
+    for name in "abc":
+        view.get_model().append([name])
+    renderer = Gtk.CellRendererText(editable=True)
+    column = Gtk.TreeViewColumn("Name", renderer, text=0)
+    view.append_column(column)
+    with visible(view, 200, 200):
+        view.set_cursor(Gtk.TreePath(1), column, start_editing=True)
+        [editor] = [c for c in get_children(view) if isinstance(c, Gtk.CellEditable)]
+        wait_until(lambda: editor.get_height() > 0, "the editor is placed")
+        row = view.get_cell_area(Gtk.TreePath(1), column)
+        _, top = view.convert_bin_window_to_widget_coords(row.x, row.y)
+        _, bounds = editor.compute_bounds(view)
+        assert bounds.get_center().y == pytest.approx(top + row.height / 2, abs=2)

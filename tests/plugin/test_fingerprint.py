@@ -6,8 +6,8 @@
 # (at your option) any later version.
 
 import time
+from importlib import import_module
 
-from gi.repository import Gtk
 
 try:
     from gi.repository import Gst
@@ -20,9 +20,11 @@ else:
     vorbisdec = Gst.ElementFactory.find("vorbisdec")
 
 
+from gi.repository import Gtk
+
 from quodlibet import config
 from quodlibet.formats import MusicFile
-from tests import get_data_path, skipUnless
+from tests import get_data_path, skipUnless, run_gtk_loop
 from tests.plugin import PluginTestCase
 
 
@@ -39,6 +41,21 @@ class TFingerprint(PluginTestCase):
 
         self.mod  # noqa
 
+    def test_search_window_opens(self):
+        search = import_module(f"{self.mod.__name__}.search")
+        window = search.SearchWindow([], title="Fingerprints")
+        assert window.get_title() == "Fingerprints"
+        window.destroy()
+
+    def test_submit_window_opens(self):
+        config.set("plugins", "fingerprint_acoustid_api_key", "key")
+        plugin = self.plugins["AcoustidSubmit"].cls([])
+        before = Gtk.Window.list_toplevels()
+        plugin.plugin_songs([])
+        [window] = set(Gtk.Window.list_toplevels()) - set(before)
+        assert window.is_visible()
+        window.destroy()
+
     def test_analyze_silence(self):
         pipeline = self.mod.analyze.FingerPrintPipeline()
         song = MusicFile(get_data_path("silence-44-s.ogg"))
@@ -50,7 +67,7 @@ class TFingerprint(PluginTestCase):
         pipeline.start(song, callback)
         t = time.time()
         while not done and time.time() - t < self.TIMEOUT:
-            Gtk.main_iteration_do(False)
+            run_gtk_loop()
         assert done
         s, result, error = done
         # silence doesn't produce a fingerprint
@@ -74,7 +91,7 @@ class TFingerprint(PluginTestCase):
 
         t = time.time()
         while len(events) < 2 and time.time() - t < self.TIMEOUT:
-            Gtk.main_iteration_do(False)
+            run_gtk_loop()
 
         self.assertEqual(len(events), 2)
         self.assertEqual(events[0][-1], "start")

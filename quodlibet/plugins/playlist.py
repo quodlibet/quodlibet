@@ -5,10 +5,12 @@
 # the Free Software Foundation; either version 2 of the License, or
 # (at your option) any later version.
 
+from functools import partial
+
 from quodlibet import ngettext, _
-from quodlibet.qltk import get_top_parent, get_menu_item_top_parent
+from quodlibet.qltk import get_top_parent
 from quodlibet.qltk.msg import ConfirmationPrompt
-from quodlibet.qltk.x import SeparatorMenuItem
+from quodlibet.qltk.actionmenu import MenuItemSpec
 from quodlibet.util import print_exc, format_int_locale
 from quodlibet.util.dprint import print_d, print_e
 from quodlibet.plugins import PluginHandler, PluginManager
@@ -95,9 +97,8 @@ class PlaylistPluginHandler(PluginHandler):
         self.__plugins = []
         self._confirm_multiple = confirmer or confirm_multi_playlist_invoke
 
-    def populate_menu(self, menu, library, browser, playlists):
-        """Appends items onto `menu` for each enabled playlist plugin,
-        separated as necessary."""
+    def menu_items(self, library, browser, playlists) -> list[MenuItemSpec]:
+        """Menu items for each enabled playlist plugin"""
 
         attrs = ["plugin_playlist", "plugin_playlists"]
 
@@ -118,20 +119,14 @@ class PlaylistPluginHandler(PluginHandler):
                     print_exc()
         items = [i for i in items if i.initialized]
 
-        if items:
-            menu.append(SeparatorMenuItem())
-            for item in items:
-                try:
-                    menu.append(item)
-                    args = (library, browser, playlists)
-                    if item.get_submenu():
-                        for subitem in item.get_submenu().get_children():
-                            subitem.connect("activate", self.__on_activate, item, *args)
-                    else:
-                        item.connect("activate", self.__on_activate, item, *args)
-                except Exception:
-                    print_exc()
-                    item.destroy()
+        return [
+            MenuItemSpec(
+                item.PLUGIN_NAME,
+                partial(self.__handle, item, library, browser, playlists),
+                enabled=item.get_sensitive(),
+            )
+            for item in items
+        ]
 
     def handle(self, plugin_id, library, browser, playlists):
         """Start a plugin directly without a menu"""
@@ -146,10 +141,6 @@ class PlaylistPluginHandler(PluginHandler):
                     parent = get_top_parent(browser)
                     self.__handle(plugin, library, browser, playlists, parent)
                 return
-
-    def __on_activate(self, item, plugin, library, browser, playlists):
-        parent = get_menu_item_top_parent(item)
-        self.__handle(plugin, library, browser, playlists, parent)
 
     def __handle(self, plugin, library, browser, playlists, parent):
         if len(playlists) == 0:

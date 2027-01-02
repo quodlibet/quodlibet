@@ -10,6 +10,7 @@ from quodlibet.formats import AudioFile
 import pytest
 
 from tests import skipUnless
+from tests.helper import wait_until
 from . import PluginTestCase, modules
 
 brainz = modules.get("MusicBrainz lookup", None)
@@ -661,3 +662,18 @@ class TBrainz(PluginTestCase):
         self.assertEqual(track.tracknumber, "1")
         self.assertEqual(track.track_count, 2)
         self.assertEqual(track.discnumber, "1")
+
+
+@skipUnless(brainz, "brainz plugin not loaded")
+def test_search_window_lists_a_found_release(monkeypatch):
+    widgets = brainz.widgets
+    release = brainz.mb.Release(TEST_SEARCH_RESULT["release-list"][0])
+    monkeypatch.setattr(widgets, "search_releases", lambda _query: [release])
+    monkeypatch.setattr(release, "fetch_full", lambda: None)
+    album = [AudioFile({"~filename": "/a", "album": "Quay", "artist": "The Necks"})]
+    window = widgets.SearchWindow(None, album)
+    wait_until(lambda: len(window._resultlist) == 1, "the results arrive")
+    assert window.get_title() == "MusicBrainz lookup"
+    assert window.search_button.get_label() == "S_earch"
+    assert window.result_combo.get_active() == 0
+    window.destroy()

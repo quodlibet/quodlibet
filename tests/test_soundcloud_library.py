@@ -64,7 +64,12 @@ class TSoundcloudLibrary(TestCase):
 
     def test_artwork_url(self):
         lib = SoundcloudLibrary(self.FakeClient())
-        lib.query_with_refresh(SoundcloudQuery(""))
+        lib.query_with_refresh(SoundcloudQuery("dummy search"))
         s = list(lib._contents.values())[0]
         url = s("artwork_url")
         assert url == "https://i1.sndcdn.com/artworks-000121689963-0b0pdr-t500x500.jpg"
+
+    def test_queries_without_search_terms_fetch_nothing(self):
+        for text in ("", "#(rating = 1.0)"):
+            self.lib.query_with_refresh(SoundcloudQuery(text))
+        assert not self.lib

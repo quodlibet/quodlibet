@@ -30,7 +30,7 @@ class Iconv(EditTagsPlugin):
     def __init__(self, tag, value):
         super().__init__(_("_Convert Encoding…"), use_underline=True)
 
-        submenu = Gtk.Menu()
+        submenu = Gtk.PopoverMenu()
 
         items = []
 
@@ -51,11 +51,8 @@ class Iconv(EditTagsPlugin):
             self.set_sensitive(False)
 
         for i in items:
-            item = Gtk.MenuItem()
+            item = Gtk.MenuItem(label=i)
             item.value = i
-            item_label = Gtk.Label(label=i)
-            item_label.set_alignment(0.0, 0.5)
-            item.add(item_label)
             item.connect("activate", self.__convert)
             submenu.append(item)
         self.set_submenu(submenu)

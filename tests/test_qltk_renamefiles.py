@@ -31,9 +31,6 @@ class TFilter(TestCase):
     def setUp(self):
         self.c = self.Kind()
 
-    def tearDown(self):
-        self.c.destroy()
-
 
 class TFilterMixin:
     def test_mix_empty(self):
@@ -153,7 +150,7 @@ class TLowercase(TFilter, TFilterMixin):
         assert isinstance(v, fsnative)
 
 
-class Renamer(Gtk.EventBox):
+class Renamer(Gtk.Box):
     __gsignals__ = {
         "changed": (GObject.SignalFlags.RUN_LAST, None, (object,)),
     }
@@ -164,9 +161,9 @@ class Renamer(Gtk.EventBox):
         from quodlibet.library import SongLibrary
 
         self.library = SongLibrary()
-        box = Gtk.EventBox()
+        box = Gtk.Box()
         self.renamer = RenameFiles(self.library, box)
-        box.add(self.renamer)
+        box.append(self.renamer)
 
         self.renamer.test_mode = True
 
@@ -199,9 +196,6 @@ class TMoveArt(TestCase):
     def setUp(self):
         self.renamer = self.Kind()
         self.reset_environment()
-
-    def tearDown(self):
-        self.renamer.destroy()
 
     def reset_environment(self):
         config.init()
@@ -379,3 +373,17 @@ class TMoveArt(TestCase):
         self.moveart_set()
         target_files = glob.glob(os.path.join(target, "*.jpg"))
         assert len(target_files) == 2, "album art should be merged"
+
+
+def test_changing_a_filter_updates_the_preview(tmp_path):
+    song = Song(str(tmp_path), 0)
+    parent = Renamer()
+    parent.add_songs([song])
+    renamer = parent.renamer
+    renamer.combo.get_child().set_text("New Name")
+    renamer._preview([song])
+    lowercase = next(f for f in renamer.filter_box.filters if isinstance(f, Lowercase))
+
+    lowercase.set_active(True)
+
+    assert [row[0].new_name for row in renamer.view.get_model()] == ["new name.mp3"]

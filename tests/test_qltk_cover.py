@@ -4,12 +4,11 @@
 # (at your option) any later version.
 
 import os
-from unittest.mock import patch
 
-from gi.repository import Gtk, GdkPixbuf, Gdk
+from gi.repository import Gtk, GdkPixbuf
 
 from tests import TestCase, mkstemp, init_fake_app, destroy_fake_app
-from quodlibet import config, qltk
+from quodlibet import config
 from quodlibet.formats import AudioFile
 from quodlibet.qltk.cover import (
     CoverImage,
@@ -36,9 +35,6 @@ class TCoverImage(TestCase):
     def test_set_song(self):
         c = CoverImage()
         c.set_song(AudioFile({"~filename": "woo"}))
-        event = Gdk.Event.new(Gdk.EventType.BUTTON_PRESS)
-        event.type.button = 1
-        c.emit("button-press-event", event)
         c.destroy()
 
     def test_big_window(self):
@@ -46,11 +42,20 @@ class TCoverImage(TestCase):
         w = BigCenteredImage("foobar", open(self.fn, "rb"), parent)
         w.destroy()
 
-    def test_big_window_is_not_a_popup_on_wayland(self):
-        with patch.object(qltk, "is_wayland", return_value=True):
-            w = BigCenteredImage("foobar", open(self.fn, "rb"), Gtk.Window())
-        assert w.get_window_type() == Gtk.WindowType.TOPLEVEL
-        w.destroy()
+    def test_big_window_updates_with_the_song(self):
+        cover = CoverImage()
+        window = Gtk.Window(child=cover)
+        image = open(self.fn, "rb")
+        cover.set_image(image)
+        cover._CoverImage__song = AudioFile({"~filename": "woo"})
+        cover._CoverImage__show_cover(AudioFile({"~filename": "woo"}))
+        first = cover._CoverImage__current_bci
+        cover.update_bci(image)
+        assert cover._CoverImage__current_bci not in (None, first)
+        cover.update_bci(None)
+        assert cover._CoverImage__current_bci is None
+        window.destroy()
+        image.close()
 
     def test_resize(self):
         w = ResizeImage(False)

@@ -208,13 +208,21 @@ def init_test_environ():
     os.environ["GTK_THEME"] = "Adwaita"
 
     if pyvirtualdisplay is not None:
-        _VDISPLAY = pyvirtualdisplay.Display()
-        _VDISPLAY.start()
+        if shutil.which("Xvfb") is None:
+            _VDISPLAY = None
+        else:
+            # GTK4 defaults to Wayland, but Xvfb only provides X11
+            os.environ["GDK_BACKEND"] = "x11"
+            # Xvfb exits with its last client: GTK fails if it's stopped before that
+            _VDISPLAY = pyvirtualdisplay.Display(extra_args=["-terminate"])
+            _VDISPLAY.start()
 
     _BUS_INFO = None
     if os.name != "nt" and sys.platform != "darwin":
-        _BUS_INFO = dbus_launch_user()
-        os.environ.update(_BUS_INFO)
+        # Only launch a new dbus-daemon if there isn't one already
+        if "DBUS_SESSION_BUS_ADDRESS" not in os.environ:
+            _BUS_INFO = dbus_launch_user()
+            os.environ.update(_BUS_INFO)
 
     quodlibet.init(no_translations=True, no_excepthook=True)
     quodlibet.app.name = "QL Tests"
@@ -235,7 +243,7 @@ def init_test_environ():
 def exit_test_environ():
     """Call after init_test_environ() and all tests are finished"""
 
-    global _TEMP_DIR, _BUS_INFO, _VDISPLAY
+    global _TEMP_DIR, _BUS_INFO
 
     try:
         shutil.rmtree(_TEMP_DIR)
@@ -243,10 +251,6 @@ def exit_test_environ():
         pass
 
     dbus_kill_user(_BUS_INFO)
-
-    if _VDISPLAY is not None:
-        _VDISPLAY.stop()
-        _VDISPLAY = None
 
 
 # we have to do this on import so the tests work with other test runners
@@ -307,14 +311,14 @@ def run_gtk_loop():
     """Exhausts the GTK main loop of any events"""
 
     # Import late as various version / init checks fail otherwise
-    from gi.repository import GLib, Gtk
+    from gi.repository import GLib
 
     # If another thread briefly owns the context, no events seem to be pending
     context = GLib.MainContext.default()
     while not context.acquire():
         time.sleep(0.001)
     try:
-        while Gtk.events_pending():
-            Gtk.main_iteration()
+        while context.pending():
+            context.iteration(False)
     finally:
         context.release()

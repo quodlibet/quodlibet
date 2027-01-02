@@ -87,9 +87,9 @@ def build_shortcut_window(data):
         for accel, shortcut_title in shortcuts:
             short = Gtk.ShortcutsShortcut(title=shortcut_title, accelerator=accel)
             short.show()
-            group.add(short)
-        section.add(group)
-    w.add(section)
+            group.add_shortcut(short)
+        section.add_group(group)
+    w.add_section(section)
 
     return w
 
@@ -108,14 +108,7 @@ def show_shortcuts(parent):
     if has_shortcut_window():
         window = build_shortcut_window(SHORTCUTS)
         window.set_transient_for(parent)
-        window.set_position(Gtk.WindowPosition.CENTER_ON_PARENT)
         window.set_modal(True)
-        window.show()
-        # XXX: The windows does some weird size changes on start which confuses
-        # window placement. This fixes the jumping around and wrong position
-        # with some WMs and under Windows.
-        window.hide()
-        window.unrealize()
-        window.show()
+        window.present()
     else:
         util.website(const.SHORTCUTS_HELP)

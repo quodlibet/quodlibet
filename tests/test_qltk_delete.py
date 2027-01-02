@@ -9,7 +9,7 @@ from tests import TestCase
 
 from quodlibet import config
 from quodlibet.formats import AudioFile
-from quodlibet.qltk.delete import DeleteDialog, TrashDialog, TrashMenuItem
+from quodlibet.qltk.delete import DeleteDialog, TrashDialog, trash_label
 
 SONG = AudioFile({"~filename": "/dev/null"})
 SONG.sanitize()
@@ -59,4 +59,4 @@ class TDeleteDialog(TestCase):
         dialog.destroy()
 
     def test_menu_item(self):
-        TrashMenuItem().destroy()
+        assert trash_label()

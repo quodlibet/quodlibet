@@ -10,8 +10,9 @@ RUN dnf -y install \
       cairo-gobject-devel \
       libsoup3 \
       Xvfb \
-      # Contains 'GdkPixbuf' namespace (used by 'gi') \
-      gtk3 \
+      gtk4 \
+      # Needed by GTK4 to draw windows \
+      libglvnd-gles \
       # Contains 'Gst' module \
       gstreamer1 \
       # Contains GStreamer replaygain plugin \

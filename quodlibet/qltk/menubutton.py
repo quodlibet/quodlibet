@@ -18,21 +18,16 @@ class MenuButton(Gtk.MenuButton):
     def __init__(self, widget=None, arrow=False, down=True):
         super().__init__()
 
-        bbox = Gtk.HBox(spacing=3)
         if widget:
-            bbox.pack_start(widget, True, True, 0)
-        if arrow:
-            arrow_type = Gtk.ArrowType.DOWN if down else Gtk.ArrowType.UP
-            bbox.pack_start(Gtk.Arrow.new(arrow_type, Gtk.ShadowType.IN), True, True, 0)
-
-        self.add(bbox)
+            self.set_child(widget)
+        self.set_always_show_arrow(arrow)
         self.set_direction(Gtk.ArrowType.DOWN if down else Gtk.ArrowType.UP)
 
     def get_menu(self):
-        return self.get_popup()
+        return self.get_popover()
 
     def set_menu(self, menu):
-        self.set_popup(menu)
+        self.set_popover(menu)
 
 
 class SmallMenuButton(MenuButton):

@@ -11,10 +11,11 @@ from gi.repository import Gtk
 from quodlibet import _
 from quodlibet import app
 from quodlibet import qltk
+from quodlibet.util import connect_obj, format_time
 from quodlibet.plugins.songshelpers import any_song, has_bookmark
 from quodlibet.qltk.bookmarks import EditBookmarks
 from quodlibet.qltk.x import SeparatorMenuItem
-from quodlibet.qltk import Icons
+from quodlibet.qltk import Icons, get_children
 from quodlibet.plugins.songsmenu import SongsMenuPlugin
 
 
@@ -28,7 +29,7 @@ class Bookmarks(SongsMenuPlugin):
 
     def __init__(self, songs, *args, **kwargs):
         super().__init__(songs, *args, **kwargs)
-        self.__menu = Gtk.Menu()
+        self.__menu = Gtk.PopoverMenu()
         self.__create_children(self.__menu, songs)
         self.set_submenu(self.__menu)
 
@@ -51,12 +52,13 @@ class Bookmarks(SongsMenuPlugin):
                 fake_player = self.FakePlayer(song)
 
                 song_item = Gtk.MenuItem(song.comma("title"))
-                song_menu = Gtk.Menu()
+                song_menu = Gtk.PopoverMenu()
                 song_item.set_submenu(song_menu)
                 menu.append(song_item)
 
-                items = qltk.bookmarks.MenuItems(marks, fake_player, True)
-                for item in items:
+                for time, mark in marks:
+                    item = Gtk.MenuItem(f"{format_time(time)}\t{mark}")
+                    connect_obj(item, "activate", fake_player.seek, time * 1000)
                     song_menu.append(item)
 
                 song_menu.append(SeparatorMenuItem())
@@ -69,15 +71,13 @@ class Bookmarks(SongsMenuPlugin):
                 i.connect("activate", edit_bookmarks_cb)
                 song_menu.append(i)
 
-        if menu.get_active() is None:
+        if not get_children(menu):
             no_marks = Gtk.MenuItem(_("No Bookmarks"))
             no_marks.set_sensitive(False)
             menu.append(no_marks)
 
-        menu.show_all()
-
     def __remove_children(self, menu):
-        for child in menu.get_children():
+        for child in get_children(menu):
             menu.remove(child)
 
     def plugin_songs(self, songs):

@@ -120,6 +120,7 @@ class TestStockIcons:
         white += ["gtk-dialogs-use-header", "gtk-primary-button-warps-slider"]
         # some more..
         white += ["gtk-tooltip", "gtk-", "gtk-update-icon-cache-"]
+        white += ["gtk-entry-completion"]
         return white
 
     def test_icons_used(self, py_path: Path, res, white):

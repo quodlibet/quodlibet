@@ -10,8 +10,22 @@
 from gi.repository import Gtk
 
 from quodlibet import formats, print_d
+from quodlibet.qltk import find_widgets
 from quodlibet.util import copool, massagers
 from quodlibet.util.tags import MACHINE_TAGS
+
+
+def set_editor_completion(entry: Gtk.Entry, completion: Gtk.EntryCompletion) -> None:
+    """Adds completion to the inline editor of a tree view cell"""
+
+    entry.set_completion(completion)
+    # Focus leaving the editor cancels the edit, so clicks mustn't move it
+    for popover in find_widgets(entry, Gtk.Popover):
+        popover.set_can_focus(False)
+    # The editor ends the edit on Up and Down, so the suggestions need them first
+    for controller in entry.get_delegate().observe_controllers():
+        if controller.get_name() == "gtk-entry-completion":
+            controller.set_propagation_phase(Gtk.PropagationPhase.CAPTURE)
 
 
 class EntryWordCompletion(Gtk.EntryCompletion):
@@ -153,7 +167,9 @@ class LibraryValueCompletion(Gtk.EntryCompletion):
 
     def __init__(self, tag, library):
         super().__init__()
-        self.set_model(Gtk.ListStore(str))
+        # Kept, as get_model() can crash once the entry has gone (seen on GTK 4.14)
+        self.__values = Gtk.ListStore(str)
+        self.set_model(self.__values)
         self.set_text_column(0)
         self.set_tag(tag, library)
 
@@ -174,7 +190,7 @@ class LibraryValueCompletion(Gtk.EntryCompletion):
         copool.add(self.__fill_tag, tag, library)
 
     def __fill_tag(self, tag, library):
-        model = self.get_model()
+        model = self.__values
         model.clear()
         yield True
 

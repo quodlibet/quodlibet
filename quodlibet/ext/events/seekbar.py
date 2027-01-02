@@ -15,11 +15,11 @@ from quodlibet.plugins.events import EventPlugin
 from quodlibet.qltk import Icons
 from quodlibet.qltk.seekbutton import TimeLabel
 from quodlibet.qltk.tracker import TimeTracker
-from quodlibet.qltk import Align
+from quodlibet.qltk import Align, Destroyable
 from quodlibet.util import connect_destroy
 
 
-class SeekBar(Gtk.Box):
+class SeekBar(Destroyable, Gtk.Box):
     def __init__(self, player, library):
         super().__init__()
 
@@ -30,12 +30,9 @@ class SeekBar(Gtk.Box):
         scale.set_draw_value(False)
         self._scale = scale
 
-        self.pack_start(Align(self._elapsed_label, border=6), False, True, 0)
-        self.pack_start(scale, True, True, 0)
-        self.pack_start(Align(self._remaining_label, border=6), False, True, 0)
-        for child in self.get_children():
-            child.show_all()
-
+        self.append(Align(self._elapsed_label, border=6))
+        self.append(scale)
+        self.append(Align(self._remaining_label, border=6))
         self._id = self._scale.connect("value-changed", self._on_user_changed, player)
         self._scale.connect("value-changed", self._on_scale_value_changed, player)
 

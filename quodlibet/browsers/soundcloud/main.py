@@ -19,7 +19,7 @@ from quodlibet.qltk.completion import LibraryTagCompletion
 from quodlibet.qltk.searchbar import SearchBarBox
 from quodlibet.qltk.songsmenu import SongsMenu
 from quodlibet.qltk.views import RCMHintedTreeView
-from quodlibet.qltk.x import Align, ScrolledWindow, WebImage
+from quodlibet.qltk.x import Align, ScrolledWindow
 from quodlibet.util import (
     connect_destroy,
     DeferredSignal,
@@ -124,19 +124,31 @@ class SoundcloudBrowser(Browser, util.InstanceTracker):
         connect_destroy(self.library, "changed", self.__changed)
         self.login_state = State.LOGGED_IN if self.online else State.LOGGED_OUT
         self._create_searchbar(self.library)
-        vbox = Gtk.VBox()
-        vbox.pack_start(self._create_header(), False, False, 0)
-        vbox.pack_start(self._create_category_widget(), True, True, 0)
-        vbox.pack_start(self.create_login_button(), False, False, 0)
+        vbox = Gtk.Box(orientation=Gtk.Orientation.VERTICAL)
+        vbox.append(self._create_header())
+        vbox.append(self._create_category_widget())
+        vbox.append(self.create_login_button())
         vbox.show()
         pane = qltk.ConfigRHPaned("browsers", "soundcloud_pos", 0.4)
         pane.show()
-        pane.pack1(vbox, resize=False, shrink=False)
-        self._songs_box = songs_box = Gtk.VBox(spacing=6)
-        songs_box.pack_start(self._searchbox, False, True, 0)
+        # GTK4: pack1() → set_start_child()
+
+        pane.set_start_child(vbox)
+
+        pane.set_resize_start_child(False)
+        pane.set_shrink_start_child(False)
+        self._songs_box = songs_box = Gtk.Box(
+            orientation=Gtk.Orientation.VERTICAL, spacing=6
+        )
+        songs_box.append(self._searchbox)
         songs_box.show()
-        pane.pack2(songs_box, resize=True, shrink=False)
-        self.pack_start(pane, True, True, 0)
+        # GTK4: pack2() → set_end_child()
+
+        pane.set_end_child(songs_box)
+
+        pane.set_resize_end_child(True)
+        pane.set_shrink_end_child(False)
+        self.append(pane)
         self.show()
 
     def menu(self, songs, library, items):
@@ -147,22 +159,20 @@ class SoundcloudBrowser(Browser, util.InstanceTracker):
         return self.api_client.online
 
     def _create_header(self):
-        hbox = Gtk.HBox()
-        button = Gtk.Button(always_show_image=True, relief=Gtk.ReliefStyle.NONE)
+        hbox = Gtk.Box(margin_start=6, margin_end=6)
+        button = Gtk.Button(label=SOUNDCLOUD_NAME, has_frame=False, hexpand=True)
         button.connect("clicked", lambda _: website(SITE_URL))
         button.set_tooltip_text(_("Go to %s") % SITE_URL)
-        button.add(self._logo_image)
-        hbox.pack_start(button, True, True, 6)
-        hbox.show_all()
+        hbox.append(button)
         return hbox
 
     def _create_searchbar(self, library):
         completion = LibraryTagCompletion(library)
-        self.accelerators = Gtk.AccelGroup()
+        self.accelerators = Gtk.ShortcutController(scope=Gtk.ShortcutScope.GLOBAL)
         search = SearchBarBox(
             completion=completion,
             validator=SoundcloudQuery.validator,
-            accel_group=self.accelerators,
+            shortcuts=self.accelerators,
             timeout=3000,
         )
         self.__searchbar = search
@@ -174,18 +184,13 @@ class SoundcloudBrowser(Browser, util.InstanceTracker):
         search.connect("focus-out", focus)
 
         self._searchbox = Align(search, left=0, right=6, top=0)
-        self._searchbox.show_all()
 
     def update_connect_button(self):
         but = self.login_button
         but.set_sensitive(False)
         tooltip, icon = self._login_state_data[self.login_state]
         but.set_tooltip_text(tooltip)
-        child = but.get_child()
-        if child:
-            print_d("Removing old image...")
-            but.remove(child)
-        but.add(icon if icon else Gtk.Label(tooltip))
+        but.set_child(icon if icon else Gtk.Label(label=tooltip))
 
         but.get_child().show()
         but.set_sensitive(True)
@@ -209,25 +214,24 @@ class SoundcloudBrowser(Browser, util.InstanceTracker):
                 self.login_state = State.LOGGING_IN
             self.update_connect_button()
 
-        hbox = Gtk.HBox()
+        hbox = Gtk.Box()
         self.login_button = login = Gtk.Button(
-            always_show_image=True, relief=Gtk.ReliefStyle.NONE
+            has_frame=False, hexpand=True, halign=Gtk.Align.CENTER
         )
         self.update_connect_button()
         login.connect("clicked", clicked_login)
-        hbox.pack_start(login, True, False, 0)
-        hbox.show_all()
+        hbox.append(login)
         return hbox
 
     def _create_category_widget(self):
         scrolled_window = ScrolledWindow()
         scrolled_window.show()
-        scrolled_window.set_shadow_type(Gtk.ShadowType.IN)
         self.view = view = RCMHintedTreeView()
         view.show()
         view.set_headers_visible(False)
         scrolled_window.set_policy(Gtk.PolicyType.NEVER, Gtk.PolicyType.AUTOMATIC)
-        scrolled_window.add(view)
+        scrolled_window.set_child(view)
+        scrolled_window.set_vexpand(True)
         model = Gtk.ListStore(int, str, str, str, bool)
         filters = self.filters
         for _i, (name, data) in enumerate(filters):
@@ -262,6 +266,7 @@ class SoundcloudBrowser(Browser, util.InstanceTracker):
         column.set_cell_data_func(renderpb, cdf)
 
         view.append_column(column)
+        # GTK4: TreeViewColumn.prepend() removed - use pack_start() instead
         column.pack_start(render, True)
         column.add_attribute(render, "text", self.ModelIndex.NAME)
         view.set_model(model)
@@ -306,9 +311,11 @@ class SoundcloudBrowser(Browser, util.InstanceTracker):
         self.activate()
 
     def pack(self, songpane):
-        container = Gtk.VBox()
-        container.add(self)
-        self._songs_box.add(songpane)
+        container = Gtk.Box(
+            orientation=Gtk.Orientation.VERTICAL,
+        )
+        container.append(self)
+        self._songs_box.append(songpane)
         return container
 
     def unpack(self, container, songpane):
@@ -477,12 +484,6 @@ class SoundcloudBrowser(Browser, util.InstanceTracker):
             _("Quod Libet is now connected, %s!") % name,
         )
         msg.run()
-
-    @cached_property
-    def _logo_image(self):
-        return WebImage(
-            "https://developers.soundcloud.com/assets/logo_black.png", 104, 16
-        )
 
     @cached_property
     def _login_state_data(self):

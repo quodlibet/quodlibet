@@ -11,7 +11,7 @@ from gi.repository import Gtk
 from quodlibet import _, util
 from quodlibet.plugins.songshelpers import each_song, is_writable
 from quodlibet.plugins.songsmenu import SongsMenuPlugin
-from quodlibet.qltk import Icons
+from quodlibet.qltk import Icons, set_margins
 
 
 class EditPlaycount(SongsMenuPlugin):
@@ -43,19 +43,21 @@ class EditPlaycount(SongsMenuPlugin):
         # Create a dialog.
         dlg = Gtk.Dialog(
             title=_("Edit Playcount"),
-            flags=(Gtk.DialogFlags.MODAL | Gtk.DialogFlags.DESTROY_WITH_PARENT),
+            modal=True,
+            transient_for=self.plugin_window,
+            destroy_with_parent=True,
         )
         dlg.add_button(_("_Cancel"), Gtk.ResponseType.REJECT)
         dlg.add_button(_("_Apply"), Gtk.ResponseType.APPLY)
         dlg.set_default_response(Gtk.ResponseType.APPLY)
-        dlg.set_border_width(4)
-        dlg.vbox.set_spacing(4)
+        set_margins(dlg, 4)
+        dlg.get_content_area().set_spacing(4)
 
         # Create some spinners.
         play = Gtk.SpinButton()
-        play.set_adjustment(Gtk.Adjustment(0, -1000, 1000, 1, 1))
+        play.set_adjustment(Gtk.Adjustment.new(0, -1000, 1000, 1, 1, 0))
         skip = Gtk.SpinButton()
-        skip.set_adjustment(Gtk.Adjustment(0, -1000, 1000, 1, 1))
+        skip.set_adjustment(Gtk.Adjustment.new(0, -1000, 1000, 1, 1, 0))
 
         # Connect the signals.
         play.connect("activate", response, Gtk.ResponseType.APPLY)
@@ -66,19 +68,21 @@ class EditPlaycount(SongsMenuPlugin):
         skip.set_numeric(True)
 
         # Put all this stuff in a pretty table.
-        table = Gtk.Table(rows=2, columns=2)
-        table.set_row_spacings(4)
-        table.set_col_spacings(4)
-        table.attach(Gtk.Label(_("Play Count")), 0, 1, 0, 1)
-        table.attach(Gtk.Label(_("Skip Count")), 0, 1, 1, 2)
-        table.attach(play, 1, 2, 0, 1)
-        table.attach(skip, 1, 2, 1, 2)
-        dlg.vbox.add(table)
+        table = Gtk.Grid()
+        table.set_row_spacing(4)
+        table.set_column_spacing(4)
+        table.attach(Gtk.Label(label=_("Play Count")), 0, 0, 1, 1)
+        table.attach(Gtk.Label(label=_("Skip Count")), 0, 1, 1, 1)
+        play.set_hexpand(True)
+        table.attach(play, 1, 0, 1, 1)
+        skip.set_hexpand(True)
+        table.attach(skip, 1, 1, 1, 1)
+        dlg.get_content_area().append(table)
 
         # Make a couple tweaks based on the current mode.
         if len(songs) == 1:
-            play.set_adjustment(Gtk.Adjustment(0, 0, 9999, 1, 1))
-            skip.set_adjustment(Gtk.Adjustment(0, 0, 9999, 1, 1))
+            play.set_adjustment(Gtk.Adjustment.new(0, 0, 9999, 1, 1, 0))
+            skip.set_adjustment(Gtk.Adjustment.new(0, 0, 9999, 1, 1, 0))
             play.set_value(songs[0].get("~#playcount", 0))
             skip.set_value(songs[0].get("~#skipcount", 0))
         else:
@@ -89,9 +93,7 @@ class EditPlaycount(SongsMenuPlugin):
                 + "\n"
                 + _("Counts will be incremented.")
             )
-            dlg.vbox.add(note)
-
-        dlg.show_all()
+            dlg.get_content_area().append(note)
 
         # Only operate if apply is pressed.
         if dlg.run() == Gtk.ResponseType.APPLY:

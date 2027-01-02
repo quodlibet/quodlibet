@@ -3,6 +3,9 @@
 # the Free Software Foundation; either version 2 of the License, or
 # (at your option) any later version.
 
+import pytest
+from gi.repository import Gtk
+
 from tests import TestCase, skipIf
 
 from quodlibet.qltk.window import Window, on_first_map, Dialog
@@ -83,3 +86,26 @@ class TDialog(TestCase):
         d = Dialog()
         w = d.add_icon_button("foo", "bar", 100)
         self.assertEqual(d.get_widget_for_response(100), w)
+
+
+@pytest.fixture
+def dialog_events():
+    """A shown dialog, and the signals it has emitted"""
+    dialog = Dialog(title="foo")
+    events = []
+    dialog.connect("response", lambda _, response: events.append(response))
+    dialog.connect("destroy", lambda _: events.append("destroy"))
+    dialog.show()
+    return dialog, events
+
+
+def test_destroying_a_dialog_runs_its_cleanup(dialog_events):
+    dialog, events = dialog_events
+    dialog.destroy()
+    assert events == ["destroy"]
+
+
+def test_closing_a_dialog_responds_then_runs_its_cleanup(dialog_events):
+    dialog, events = dialog_events
+    dialog.close()
+    assert events == [Gtk.ResponseType.DELETE_EVENT, "destroy"]

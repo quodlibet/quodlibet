@@ -10,14 +10,15 @@ from pathlib import Path
 from unittest.mock import Mock
 
 import pytest
-from gi.repository import Gdk, Gtk
+from gi.repository import Gtk
 
 import quodlibet.config
 from quodlibet import app
 from quodlibet import qltk
 from quodlibet.browsers._base import BrowserError
 from quodlibet.browsers.playlists import PlaylistsBrowser
-from quodlibet.browsers.playlists.prefs import DEFAULT_PATTERN_TEXT
+from quodlibet.browsers.playlists.main import PreferencesButton
+from quodlibet.browsers.playlists.prefs import DEFAULT_PATTERN_TEXT, Preferences
 from quodlibet.browsers.playlists.util import (
     _name_for,
     confirm_save_sorted_playlist_dialog_invoke,
@@ -29,7 +30,7 @@ from quodlibet.library.playlist import _DEFAULT_PLAYLIST_DIR, PlaylistLibrary
 from quodlibet.formats import AudioFile
 from quodlibet.library import SongFileLibrary
 from quodlibet.library.librarians import SongLibrarian
-from quodlibet.qltk.songlist import DND_QL, SongList
+from quodlibet.qltk.songlist import SongList
 from quodlibet.util.collection import (
     FileBackedPlaylist,
     Playlist,
@@ -47,6 +48,7 @@ from tests import (
     run_gtk_loop,
 )
 from tests.gtk_helpers import MockSelData
+from tests.helper import activate_menu_item
 from tests.test_browsers_search import SONGS
 from .helper import dummy_path, __, temp_filename
 
@@ -324,14 +326,6 @@ class TPlaylistsBrowser(TestCase):
         self.assertEqual(pattern_text, DEFAULT_PATTERN_TEXT)
         assert "<~name>" in pattern_text
 
-    def test_drag_data_get(self):
-        b = self.bar
-        song = AudioFile()
-        song["~filename"] = "foo"
-        sel = MockSelData()
-        qltk.selection_set_songs(sel, [song])
-        b._drag_data_get(None, None, sel, DND_QL, None)
-
     def test_drop_while_filtered_without_selection_creates_playlist(self):
         self.bar._view.get_selection().unselect_all()
         self.bar.filter_text("artist = piman")
@@ -384,7 +378,7 @@ class TPlaylistsBrowser(TestCase):
         app.window.songlist.select_by_func(lambda x: True, scroll=False, one=True)
         original_length = len(self.big)
 
-        ret = b.key_pressed(self.a_delete_event())
+        ret = b.key_pressed(*self.a_delete_keypress())
         assert ret
         assert len(self.big) == original_length - 1
         for song in SONGS:
@@ -411,7 +405,7 @@ class TPlaylistsBrowser(TestCase):
         run_gtk_loop()
         app.window.songlist.set_songs(shown)
         app.window.songlist.get_selection().select_path((index,))
-        assert self.bar.key_pressed(self.a_delete_event())
+        assert self.bar.key_pressed(*self.a_delete_keypress())
 
     def test_delete_preserves_songs_on_unmounted_drives(self):
         unmounted = dummy_path("/unmounted/song.ogg")
@@ -469,13 +463,13 @@ class TPlaylistsBrowser(TestCase):
     def test_songs_deletion(self):
         b = self.bar
         self._fake_browser_pack(b)
-        event = self.a_delete_event()
+        keyval, state = self.a_delete_keypress()
         # This is selected in setUp() call
         first_pl = b.playlists()[0]
         app.window.songlist.set_songs(first_pl)
         app.window.songlist.select_by_func(lambda x: True, scroll=False, one=True)
         original_length = len(first_pl)
-        ret = b.key_pressed(event)
+        ret = b.key_pressed(keyval, state)
         assert ret, "Didn't simulate a delete keypress"
         self.assertEqual(len(first_pl), original_length - 1)
 
@@ -484,10 +478,10 @@ class TPlaylistsBrowser(TestCase):
         showing the selected playlist"""
         window = Gtk.Window()
         window.songlist = SongList(self.lib)
-        box = Gtk.VBox()
-        box.pack_start(browser, True, True, 0)
-        box.pack_start(window.songlist, True, True, 0)
-        window.add(box)
+        box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL)
+        box.append(browser)
+        box.append(window.songlist)
+        window.set_child(box)
         window.songlist.set_songs(browser._filtered_playlist_songs(), sorted=True)
         self.addCleanup(window.destroy)
         return window.songlist
@@ -552,15 +546,32 @@ class TPlaylistsBrowser(TestCase):
         finally:
             quodlibet.config.set("browsers", "playlists_sort_descending", "false")
 
+    def test_preferences_window_opens(self):
+        button = PreferencesButton(self.bar)
+        [menu] = qltk.find_widgets(button, Gtk.PopoverMenu)
+        assert activate_menu_item(menu, "_Preferences")
+        [window] = [w for w in Preferences.windows if isinstance(w, Preferences)]
+        assert window.is_visible()
+        window.destroy()
+
+    def test_right_click_menu_can_delete_the_playlist(self):
+        b = self.bar
+        menus = []
+        b._view.popup_menu = lambda menu, *_args: menus.append(menu) or True
+        b._view.emit("popup-menu")
+        before = b.playlists()
+        assert activate_menu_item(menus[0], "_Delete")
+        assert b.playlists() == before[1:]
+
     def test_playlist_deletion_ACCEPT(self):
         b = self.bar
         orig_length = len(b.playlists())
-        event = self.a_delete_event()
+        keyval, state = self.a_delete_keypress()
         first_pl = b.playlists()[0]
         second_pl = b.playlists()[1]
         b._select_playlist(first_pl)
 
-        ret = b._PlaylistsBrowser__key_pressed(b, event)
+        ret = b._PlaylistsBrowser__key_pressed(None, keyval, 0, state)
         assert ret, "Didn't simulate a delete keypress"
         self.assertEqual(len(b.playlists()), orig_length - 1)
         self.assertEqual(b.playlists()[0], second_pl)
@@ -568,12 +579,12 @@ class TPlaylistsBrowser(TestCase):
     def test_playlist_deletion_CANCEL(self):
         b = self.bar_decline
         orig_length = len(b.playlists())
-        event = self.a_delete_event()
+        keyval, state = self.a_delete_keypress()
         first_pl = b.playlists()[0]
         second_pl = b.playlists()[1]
         b._select_playlist(first_pl)
 
-        ret = b._PlaylistsBrowser__key_pressed(b, event)
+        ret = b._PlaylistsBrowser__key_pressed(None, keyval, 0, state)
         assert ret, "Didn't simulate a delete keypress"
         self.assertEqual(len(b.playlists()), orig_length)
         self.assertEqual(b.playlists()[0], first_pl)
@@ -609,16 +620,16 @@ class TPlaylistsBrowser(TestCase):
             assert PlaylistsBrowser(FileLibrary("no-playlists"))
 
     @staticmethod
-    def a_delete_event():
-        ev = Gdk.Event()
-        ev.type = Gdk.EventType.KEY_PRESS
-        ev.keyval, accel_mod = Gtk.accelerator_parse("Delete")
-        ev.state = Gtk.accelerator_get_default_mod_mask() & accel_mod
-        return ev
+    def a_delete_keypress():
+        """Return (keyval, state) for a Delete keypress."""
+        keyval, accel_mod = Gtk.accelerator_parse("Delete")
+        state = Gtk.accelerator_get_default_mod_mask() & accel_mod
+        return keyval, state
 
     @staticmethod
     def _fake_browser_pack(b):
-        app.window.get_child().pack_start(b, True, True, 0)
+        b.set_vexpand(True)
+        app.window.get_child().prepend(b)
 
     class MockConfirmerAccepting:
         RESPONSE_INVOKE = Gtk.ResponseType.YES
@@ -678,10 +689,10 @@ def show_sorted(playlist: Playlist, confirmer) -> tuple[PlaylistsBrowser, SongLi
     browser = PlaylistsBrowser(playlist.songs_lib, confirmer)
     window = Gtk.Window()
     window.songlist = songlist = SongList(playlist.songs_lib)
-    box = Gtk.VBox()
-    box.add(browser)
-    box.add(songlist)
-    window.add(box)
+    box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL)
+    box.append(browser)
+    box.append(songlist)
+    window.set_child(box)
     browser.connect("songs-selected", lambda _b, songs, _s: songlist.set_songs(songs))
     browser._select_playlist(playlist)
     run_gtk_loop()

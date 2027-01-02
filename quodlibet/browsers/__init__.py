@@ -63,7 +63,7 @@ def init() -> None:
         raise SystemExit("Default browser not found!") from e
 
 
-def name(browser: Browser) -> BrowserName:
+def name(browser: type[Browser]) -> BrowserName:
     """Return the name of the browser"""
 
     return browser.keys[0]

@@ -3,7 +3,9 @@
 # the Free Software Foundation; either version 2 of the License, or
 # (at your option) any later version.
 
-from gi.repository import Gtk
+from unittest.mock import Mock
+
+from gi.repository import Gdk, Gio, Gtk
 
 from quodlibet import config
 from quodlibet.browsers.tracks import TrackList
@@ -18,6 +20,7 @@ from quodlibet.qltk.songlist import (
 )
 from quodlibet.qltk.songlistcolumns import SongListColumn
 from tests import TestCase, run_gtk_loop
+from tests.helper import activate_menu_item, dummy_path, visible
 
 
 class TSongList(TestCase):
@@ -259,16 +262,99 @@ class TSongList(TestCase):
         librarian.destroy()
         self.lib.librarian = None
 
+    def test_column_header_has_context_menu_gesture(self):
+        self.songlist.set_column_headers(["artist", "title"])
+        for column in self.songlist.get_columns():
+            gestures = [
+                c
+                for c in column.get_button().observe_controllers()
+                if isinstance(c, Gtk.GestureClick)
+                and c.get_button() == Gdk.BUTTON_SECONDARY
+            ]
+            assert len(gestures) == 1, f"{column.header_name} has {len(gestures)}"
+
+    def _drop_on_first_row(self, songs):
+        files = [Gio.File.new_for_path(s("~filename")) for s in songs]
+        area = self.songlist.get_cell_area(Gtk.TreePath(0), None)
+        x, y = self.songlist.convert_bin_window_to_widget_coords(area.x + 1, area.y + 1)
+        return self.songlist._on_drop(None, Gdk.FileList.new_from_list(files), x, y)
+
+    def test_dragging_within_the_list_moves_rows_and_signals(self):
+        songs = [AudioFile({"~filename": dummy_path(f"/dev/{n}")}) for n in "abc"]
+        self.lib.add(songs)
+        self.songlist.set_column_headers(["title"])
+        self.songlist.set_songs(songs, sorted=True)
+        dropped = []
+        self.songlist.connect("songs-dropped", lambda *_: dropped.append(True))
+        with visible(self.songlist):
+            self.songlist.get_selection().select_path(Gtk.TreePath(2))
+            self.songlist._on_drag_prepare(None, 0, 0)
+            self.songlist._on_drag_begin(None, None)
+            assert self._drop_on_first_row([songs[2]])
+        assert self.songlist.get_songs() == [songs[2], songs[0], songs[1]]
+        assert dropped
+
+    def test_dropping_from_elsewhere_inserts_rows(self):
+        songs = [AudioFile({"~filename": dummy_path(f"/dev/{n}")}) for n in "abc"]
+        self.lib.add(songs)
+        self.songlist.set_column_headers(["title"])
+        self.songlist.set_songs(songs[:2], sorted=True)
+        with visible(self.songlist):
+            assert self._drop_on_first_row([songs[2]])
+        assert self.songlist.get_songs() == [songs[2], songs[0], songs[1]]
+
+    def test_drops_are_only_accepted_when_enabled(self):
+        drop = Mock()
+        drop.get_formats.return_value = Gdk.ContentFormats.new_for_gtype(Gdk.FileList)
+        self.songlist.disable_drop()
+        assert not self.songlist._on_drop_accept(None, drop)
+        self.songlist.enable_drop()
+        assert self.songlist._on_drop_accept(None, drop)
+
     def test_replaygain_columns_are_in_the_header_menu(self):
+        self.addCleanup(setattr, SongList, "headers", SongList.headers)
+        self.addCleanup(set_columns, get_columns())
         self.songlist.set_column_headers(["artist"])
         menu = self.songlist._menu(self.songlist.get_columns()[0])
-        submenus = {
-            item.get_label(): [i.get_label() for i in item.get_submenu()]
-            for item in menu
-            if item.get_submenu()
-        }
-        assert "Track Gain" in submenus["_Track Headers"]
-        assert "Album Gain" in submenus["_Album Headers"]
+        assert activate_menu_item(menu, "Track Headers", "Track Gain")
+        assert activate_menu_item(menu, "Album Headers", "Album Gain")
+        gains = {"~#replaygain_track_gain", "~#replaygain_album_gain"}
+        assert gains <= set(SongList.headers)
+
+    def test_column_header_menu_pops_up(self):
+        self.songlist.set_column_headers(["artist"])
+        column = self.songlist.get_columns()[0]
+        with visible(self.songlist):
+            self.songlist._popup_header_menu(column.get_button(), column, 0, 0)
+
+    def test_column_header_menu_survives_the_column_rebuild_it_causes(self):
+        self.addCleanup(setattr, SongList, "headers", SongList.headers)
+        self.addCleanup(set_columns, get_columns())
+        SongList.headers = ["~#track", "title", "artist"]
+        self.songlist.set_column_headers(SongList.headers)
+        column = self.songlist.get_columns()[1]
+
+        with visible(self.songlist):
+            self.songlist._popup_header_menu(column.get_button(), column, 0, 0)
+            menu = self.songlist._header_menu
+            # not the header button, which a rebuild destroys
+            assert menu.get_parent() is self.songlist
+            assert menu.activate_action("menu.toggle-header-artist", None)
+            assert menu.get_parent() is self.songlist
+
+    def test_column_header_menu_actions_toggle_headers(self):
+        self.addCleanup(setattr, SongList, "headers", SongList.headers)
+        self.addCleanup(set_columns, get_columns())
+        SongList.headers = ["~#track", "title", "artist"]
+        self.songlist.set_column_headers(SongList.headers)
+        popover = self.songlist._menu(self.songlist.get_columns()[1])
+
+        assert popover.activate_action("menu.toggle-header-artist", None)
+        assert "artist" not in SongList.headers
+
+        # a tied tag, whose ~ has to survive the action name round trip
+        assert popover.activate_action("menu.toggle-sub-_7ealbum_7ediscsubtitle", None)
+        assert "~album~discsubtitle" in SongList.headers
 
     def test_get_columns_migrated(self):
         assert not config.get("settings", "headers", None)
@@ -307,14 +393,27 @@ class TSongList(TestCase):
     def test_check_sensible_menu_items(self):
         col = SongListColumn("title")
 
-        menu = self.songlist._menu(col)
-        submenus = [item.get_submenu() for item in menu.get_children()]
-        names = {
-            item.get_label()
-            for child in submenus
-            if child and not isinstance(child, Gtk.SeparatorMenuItem)
-            for item in child.get_children()
-        }
+        popover = self.songlist._menu(col)
+        menu_model = popover.get_menu_model()
+
+        def collect_submenu_item_labels(model):
+            """Collect all item labels from submenus in a Gio.Menu model."""
+            labels = set()
+            for i in range(model.get_n_items()):
+                submenu = model.get_item_link(i, Gio.MENU_LINK_SUBMENU)
+                if submenu is not None:
+                    for j in range(submenu.get_n_items()):
+                        label = submenu.get_item_attribute_value(
+                            j, Gio.MENU_ATTRIBUTE_LABEL, None
+                        )
+                        if label is not None:
+                            labels.add(label.get_string())
+                section = model.get_item_link(i, Gio.MENU_LINK_SECTION)
+                if section is not None:
+                    labels |= collect_submenu_item_labels(section)
+            return labels
+
+        names = collect_submenu_item_labels(menu_model)
         assert {"Title", "Genre", "Comment", "Artist"} < names
 
     def tearDown(self):

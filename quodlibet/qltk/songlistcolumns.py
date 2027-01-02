@@ -8,7 +8,7 @@
 # the Free Software Foundation; either version 2 of the License, or
 # (at your option) any later version.
 
-from gi.repository import Gtk, Pango, GLib, Gio
+from gi.repository import Gtk, Graphene, Pango, GLib, Gio
 from quodlibet.fsn import fsn2text
 
 from quodlibet.util.string.date import format_date
@@ -17,8 +17,7 @@ from quodlibet import util
 from quodlibet import config
 from quodlibet import app
 from quodlibet.pattern import Pattern
-from quodlibet.qltk.views import TreeViewColumnButton
-from quodlibet.qltk import add_css
+from quodlibet.qltk.views import TreeViewColumn
 from quodlibet.util.path import unexpand
 from quodlibet.util.songwrapper import SongWrapper, check_wrapper_changed
 from quodlibet.formats._audio import FILESYSTEM_TAGS
@@ -49,53 +48,32 @@ def create_songlist_column(model: Gtk.TreeModel, t):
     return WideTextColumn(t)
 
 
-def _highlight_current_cell(cr, background_area, cell_area, flags):
-    """Draws a 'highlighting' background for the cell. Look depends on
-    the active theme.
-    """
-
-    # Use drawing code/CSS for Entry (reason being that it looks best here)
-    dummy_widget = Gtk.Entry()
-    style_context = dummy_widget.get_style_context()
-    style_context.save()
-    # Make it less prominent
-    state = Gtk.StateFlags.INSENSITIVE | Gtk.StateFlags.BACKDROP
-    style_context.set_state(state)
-    color = style_context.get_border_color(state)
-    add_css(
-        dummy_widget,
-        "* { border-color: rgba(%d, %d, %d, 0.3); }"
-        % (color.red * 255, color.green * 255, color.blue * 255),
-    )
-    ba = background_area
-    ca = cell_area
-    # Draw over the left and right border so we don't see the rounded corners
-    # and borders. Use height for the overshoot as rounded corners + border
-    # should never be larger than the height..
-    # Ideally we would draw over the whole background but the cell area only
-    # redraws the cell_area so we get leftover artifacts if we draw
-    # above/below.
-    draw_area = (ba.x - ca.height, ca.y, ba.width + ca.height * 2, ca.height)
-    cr.save()
-    cr.new_path()
-    cr.rectangle(ba.x, ca.y, ba.width, ca.height)
-    cr.clip()
-    Gtk.render_background(style_context, cr, *draw_area)
-    Gtk.render_frame(style_context, cr, *draw_area)
-    cr.restore()
-    style_context.restore()
-
-
 class SongListCellAreaBox(Gtk.CellAreaBox):
+    """Tints the background of the playing song's row"""
+
+    HIGHLIGHT_ALPHA = 0.1
+
     highlight = False
 
-    def do_render(
-        self, context, widget, cr, background_area, cell_area, flags, paint_focus
+    def do_snapshot(
+        self, context, widget, snapshot, background_area, cell_area, flags, paint_focus
     ):
         if self.highlight and not flags & Gtk.CellRendererState.SELECTED:
-            _highlight_current_cell(cr, background_area, cell_area, flags)
-        return Gtk.CellAreaBox.do_render(
-            self, context, widget, cr, background_area, cell_area, flags, paint_focus
+            color = widget.get_style_context().get_color()
+            color.alpha *= self.HIGHLIGHT_ALPHA
+            area = background_area
+            snapshot.append_color(
+                color, Graphene.Rect().init(area.x, area.y, area.width, area.height)
+            )
+        Gtk.CellAreaBox.do_snapshot(
+            self,
+            context,
+            widget,
+            snapshot,
+            background_area,
+            cell_area,
+            flags,
+            paint_focus,
         )
 
     def do_apply_attributes(self, tree_model, iter_, is_expander, is_expanded):
@@ -105,7 +83,7 @@ class SongListCellAreaBox(Gtk.CellAreaBox):
         )
 
 
-class SongListColumn(TreeViewColumnButton):
+class SongListColumn(TreeViewColumn):
     can_edit = False
     """Whether this column can support editing"""
 
@@ -184,6 +162,9 @@ class TextColumn(SongListColumn):
         return text_width + 8 + cell_pad
 
     def _check_width_update(self):
+        if self.get_tree_view() is None:
+            # Detached before the deferred check ran, so there's nothing to size
+            return
         width = self._cell_width("abc 123")
         if self._last_width == width:
             self._force_update = False
@@ -298,6 +279,7 @@ class NonSynthTextColumn(WideTextColumn):
             editable.set_text(self._fetch_value(model, model.get_iter(path)))
 
     def __row_edited(self, render, path, new: str, model: Gtk.TreeModel) -> None:
+        self.__stop_editing(render)
         tag = self.header_name
         song = SongWrapper(model[path][0])
         if new == song.get(tag, ""):
@@ -313,10 +295,15 @@ class NonSynthTextColumn(WideTextColumn):
         check_wrapper_changed(app.librarian, [song])
         model.path_changed(path)
 
+    def __stop_editing(self, render) -> None:
+        # Otherwise activating any row would edit it instead of playing it
+        render.props.editable = False
+
     def __init__(self, model, tag):
         super().__init__(tag)
         self._render.connect("editing-started", self.__editing_started, model)
         self._render.connect("edited", self.__row_edited, model)
+        self._render.connect("editing-canceled", self.__stop_editing)
 
     def _fetch_value(self, model, iter_):
         return model.get_value(iter_).get(self.header_name, "")
@@ -521,7 +508,9 @@ class CurrentColumn(SongListColumn):
         self.pack_start(self._render, True)
         self._render.set_property("xalign", 0.5)
 
-        self.set_fixed_width(24)
+        # Wider than the icon needs, but a header button can't go below the
+        # theme's minimum and GTK4 complains loudly when asked to
+        self.set_fixed_width(30)
         self.set_expand(False)
         self.set_cell_data_func(self._render, self._cdf)
 

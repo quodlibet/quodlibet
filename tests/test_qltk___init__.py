@@ -3,17 +3,21 @@
 # the Free Software Foundation; either version 2 of the License, or
 # (at your option) any later version.
 
+import pytest
+
 from tests import TestCase
 
-from gi.repository import Gtk, Gdk
+from gi.repository import Gdk, GLib, Gtk
 from quodlibet.fsn import fsn2bytes
 
 from quodlibet.formats import AudioFile
+from quodlibet.formats.remote import RemoteFile
 from quodlibet import qltk
 from quodlibet.qltk.pluginwin import PluginWindow
 from quodlibet import util
 from quodlibet.plugins import PluginManager
 from tests.gtk_helpers import MockSelData
+from tests.helper import wait_until
 
 
 def test_is_instance_of_gtype_name():
@@ -21,6 +25,12 @@ def test_is_instance_of_gtype_name():
     assert qltk.is_instance_of_gtype_name(Gtk.Button(), "GtkWidget")
     assert not qltk.is_instance_of_gtype_name(Gtk.Button(), "GtkLabel")
     assert not qltk.is_instance_of_gtype_name(Gtk.Button(), "NopeNopeNope")
+
+
+@pytest.mark.skipif(not hasattr(Gtk, "FontRendering"), reason="needs GTK 4.16")
+def test_text_is_aligned_to_whole_pixels():
+    settings = Gtk.Settings.get_default()
+    assert settings.props.gtk_font_rendering == Gtk.FontRendering.MANUAL
 
 
 class TQltk(TestCase):
@@ -39,84 +49,57 @@ class TQltk(TestCase):
         self.assertEqual(qltk.get_top_parent(w), w)
         self.assertEqual(qltk.get_top_parent(l), None)
         w.destroy()
-        l.destroy()
 
     def test_gtp_packed(self):
         w = Gtk.Window()
         l = Gtk.Label()
-        w.add(l)
+        w.set_child(l)
         self.assertEqual(qltk.get_top_parent(w), w)
         self.assertEqual(qltk.get_top_parent(l), w)
         w.destroy()
-        l.destroy()
 
-    def test_is_accel(self):
-        e = Gdk.Event.new(Gdk.EventType.KEY_RELEASE)
-        assert not qltk.is_accel(e, "a")
+    def test_is_accel_pressed(self):
+        keyval = Gdk.KEY_Return
+        state = Gdk.ModifierType.CONTROL_MASK
+        assert qltk.is_accel_pressed(keyval, state, "<ctrl>Return")
+        assert qltk.is_accel_pressed(keyval, state, "a", "<ctrl>Return")
+        assert qltk.is_accel_pressed(keyval, state, "<ctrl>Return", "b")
+        assert not qltk.is_accel_pressed(keyval, state, "a", "b")
 
-        e = Gdk.Event.new(Gdk.EventType.KEY_PRESS)
-        e.keyval = Gdk.KEY_Return
-        e.state = Gdk.ModifierType.CONTROL_MASK
-        assert qltk.is_accel(e, "<ctrl>Return")
-
-        e = Gdk.Event.new(Gdk.EventType.KEY_PRESS)
-        e.keyval = Gdk.KEY_Return
-        e.state = Gdk.ModifierType.CONTROL_MASK
-        assert qltk.is_accel(e, "a", "<ctrl>Return")
-        assert qltk.is_accel(e, "<ctrl>Return", "b")
-        assert not qltk.is_accel(e, "a", "b")
-
-    def test_is_accel_invalid(self):
-        e = Gdk.Event.new(Gdk.EventType.KEY_PRESS)
+    def test_is_accel_pressed_invalid(self):
         with self.assertRaises(ValueError):
-            qltk.is_accel(e, "NOPE")
+            qltk.is_accel_pressed(Gdk.KEY_Return, Gdk.ModifierType(0), "NOPE")
 
-    def test_is_accel_primary(self):
-        e = Gdk.Event.new(Gdk.EventType.KEY_PRESS)
-        e.keyval = Gdk.KEY_Return
-        e.state = Gdk.ModifierType.CONTROL_MASK
+    def test_is_accel_pressed_primary(self):
         if not util.is_osx():
-            assert qltk.is_accel(e, "<Primary>Return")
-
-    def test_popup_menu_under_widget(self):
-        w = Gtk.Window()
-        l = Gtk.Label()
-        w.add(l)
-        m = Gtk.Menu()
-        m.attach_to_widget(l, None)
-        w.show_all()
-        qltk.popup_menu_under_widget(m, l, 1, 0)
-        w.destroy()
-        m.destroy()
+            assert qltk.is_accel_pressed(
+                Gdk.KEY_Return, Gdk.ModifierType.CONTROL_MASK, "<Primary>Return"
+            )
 
     def test_redraw_all(self):
         qltk.redraw_all_toplevels()
 
     def test_get_menu_item_top_parent(self):
-        item = Gtk.MenuItem()
-        menu = Gtk.Menu()
-        menu.append(item)
         window = Gtk.Window()
-        menu.attach_to_widget(window, None)
-        self.assertEqual(qltk.get_menu_item_top_parent(item), window)
+        box = Gtk.Box()
+        window.set_child(box)
+        label = Gtk.Label()
+        box.append(label)
+        self.assertEqual(qltk.get_menu_item_top_parent(label), window)
 
     def test_get_menu_item_top_parent_sub(self):
-        item = Gtk.MenuItem()
-        menu = Gtk.Menu()
-        menu.append(item)
         window = Gtk.Window()
-        menu.attach_to_widget(window, None)
-        sub = Gtk.Menu()
-        sub_item = Gtk.MenuItem()
-        sub.append(sub_item)
-        item.set_submenu(sub)
-        self.assertEqual(qltk.get_menu_item_top_parent(sub_item), window)
+        box = Gtk.Box()
+        window.set_child(box)
+        inner = Gtk.Box()
+        box.append(inner)
+        label = Gtk.Label()
+        inner.append(label)
+        self.assertEqual(qltk.get_menu_item_top_parent(label), window)
 
     def test_get_menu_item_top_parent_unattached(self):
-        item = Gtk.MenuItem()
-        menu = Gtk.Menu()
-        menu.append(item)
-        assert qltk.get_menu_item_top_parent(item) is None
+        label = Gtk.Label()
+        assert qltk.get_menu_item_top_parent(label) is None
 
     def test_show_uri_with_existing_window(self):
         PluginManager.instance = PluginManager()
@@ -140,3 +123,31 @@ class Tselection_data(TestCase):
         assert sel.data == fsn2bytes("foo", "utf-8")
 
         assert qltk.selection_get_filenames(sel) == ["foo"]
+
+
+def test_dragged_songs_keep_their_library_keys(tmp_path):
+    path = str(tmp_path / "a b.mp3")
+    songs = [AudioFile({"~filename": path}), RemoteFile("http://example.com/a.mp3")]
+    dropped = []
+
+    def on_read(clipboard, result):
+        files = clipboard.read_value_finish(result)
+        dropped.extend(qltk.dropped_filenames(files))
+
+    clipboard = Gdk.Display.get_default().get_clipboard()
+    clipboard.set_content(qltk.songs_drag_content(songs))
+    clipboard.read_value_async(Gdk.FileList, GLib.PRIORITY_DEFAULT, None, on_read)
+    wait_until(lambda: bool(dropped), "the files are read")
+    assert dropped == [path, "http://example.com/a.mp3"]
+
+
+def test_theme_overrider_drops_the_old_themes_provider():
+    settings = Gtk.Settings.get_default()
+    before = settings.props.gtk_theme_name
+    overrider = qltk.ThemeOverrider()
+    provider = Gtk.CssProvider()
+    overrider.register_provider(before, provider)
+    settings.props.gtk_theme_name = "another theme"
+    overrider._update_providers()
+    assert provider not in overrider._active_providers
+    settings.props.gtk_theme_name = before

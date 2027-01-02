@@ -19,5 +19,11 @@ class TSeekBar(PluginTestCase):
         del self.mod
 
     def test_create(self):
-        SeekBar = self.mod.SeekBar
-        SeekBar(NullPlayer(), SongLibrary()).destroy()
+        self.mod.SeekBar(NullPlayer(), SongLibrary())
+
+    def test_destroying_stops_the_tracker(self):
+        player = NullPlayer()
+        bar = self.mod.SeekBar(player, SongLibrary())
+        bar.destroy()
+        player.paused = False
+        assert bar._tracker._TimeTracker__id is None

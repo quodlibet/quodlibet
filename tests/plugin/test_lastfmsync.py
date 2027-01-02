@@ -9,6 +9,8 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 from unittest.mock import patch
 
+from gi.repository import Gtk
+
 from tests.plugin import PluginTestCase
 
 
@@ -31,3 +33,11 @@ class TLastFMSync(PluginTestCase):
 
             with shelve.open(self.plugin.CACHE_PATH) as shelf:
                 assert shelf["user"].username == "user"
+
+    def test_window_opens_over_its_parent(self):
+        parent = Gtk.Window()
+        window = self.mod.LastFMSyncWindow(parent)
+        assert window.get_title() == "Last.fm Sync"
+        assert window.get_transient_for() is parent
+        window.destroy()
+        parent.destroy()

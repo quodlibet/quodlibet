@@ -500,33 +500,28 @@ class QLScrobbler(EventPlugin):
                     _("Authentication successful."), Gtk.MessageType.INFO
                 )
 
-        box = Gtk.VBox(spacing=12)
+        box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=12)
 
         # first frame
-        table = Gtk.Table(n_rows=5, n_columns=2)
-        table.props.expand = False
-        table.set_col_spacings(6)
-        table.set_row_spacings(6)
+        table = Gtk.Grid()
+        table.set_hexpand(False)
+        table.set_vexpand(False)
+        table.set_column_spacing(6)
+        table.set_row_spacing(6)
 
         labels = []
         label_names = [_("_Service:"), _("_URL:"), _("User_name:"), _("_Password:")]
         for idx, name in enumerate(label_names):
             label = Gtk.Label(label=name)
-            label.set_alignment(0.0, 0.5)
+            label.set_xalign(0.0)
             label.set_use_underline(True)
-            table.attach(
-                label,
-                0,
-                1,
-                idx,
-                idx + 1,
-                xoptions=Gtk.AttachOptions.FILL | Gtk.AttachOptions.SHRINK,
-            )
+            table.attach(label, 0, idx, 1, 1)
             labels.append(label)
 
         row = 0
         service_combo = Gtk.ComboBoxText()
-        table.attach(service_combo, 1, 2, row, row + 1)
+        service_combo.set_hexpand(True)
+        table.attach(service_combo, 1, row, 1, 1)
         cur_service = plugin_config.get("service")
 
         # Translators: Other service
@@ -546,7 +541,8 @@ class QLScrobbler(EventPlugin):
         entry.connect("changed", changed, "url")
         service_combo.connect("changed", combo_changed, entry)
         service_combo.emit("changed")
-        table.attach(entry, 1, 2, row, row + 1)
+        entry.set_hexpand(True)
+        table.attach(entry, 1, row, 1, 1)
         labels[row].set_mnemonic_widget(entry)
         row += 1
 
@@ -554,7 +550,8 @@ class QLScrobbler(EventPlugin):
         entry = UndoEntry()
         entry.set_text(plugin_config.get("username"))
         entry.connect("changed", changed, "username")
-        table.attach(entry, 1, 2, row, row + 1)
+        entry.set_hexpand(True)
+        table.attach(entry, 1, row, 1, 1)
         labels[row].set_mnemonic_widget(entry)
         row += 1
 
@@ -563,22 +560,25 @@ class QLScrobbler(EventPlugin):
         entry.set_text(plugin_config.get("password"))
         entry.set_visibility(False)
         entry.connect("changed", changed, "password")
-        table.attach(entry, 1, 2, row, row + 1)
+        entry.set_hexpand(True)
+        table.attach(entry, 1, row, 1, 1)
         labels[row].set_mnemonic_widget(entry)
         row += 1
 
         # verify data
         button = qltk.Button(_("_Verify account data"), Icons.DIALOG_INFORMATION)
         button.connect("clicked", check_login)
-        table.attach(button, 0, 2, 4, 5)
+        button.set_hexpand(True)
+        table.attach(button, 0, 4, 2, 1)
 
-        box.pack_start(qltk.Frame(_("Account"), child=table), True, True, 0)
+        box.append(qltk.Frame(_("Account"), child=table))
 
         # second frame
-        table = Gtk.Table(n_rows=4, n_columns=2)
-        table.props.expand = False
-        table.set_col_spacings(6)
-        table.set_row_spacings(6)
+        table = Gtk.Grid()
+        table.set_hexpand(False)
+        table.set_vexpand(False)
+        table.set_column_spacing(6)
+        table.set_row_spacing(6)
 
         label_names = [
             _("_Artist pattern:"),
@@ -589,16 +589,9 @@ class QLScrobbler(EventPlugin):
         labels = []
         for idx, name in enumerate(label_names):
             label = Gtk.Label(label=name)
-            label.set_alignment(0.0, 0.5)
+            label.set_xalign(0.0)
             label.set_use_underline(True)
-            table.attach(
-                label,
-                0,
-                1,
-                idx,
-                idx + 1,
-                xoptions=Gtk.AttachOptions.FILL | Gtk.AttachOptions.SHRINK,
-            )
+            table.attach(label, 0, idx, 1, 1)
             labels.append(label)
 
         row = 0
@@ -606,7 +599,8 @@ class QLScrobbler(EventPlugin):
         entry = UndoEntry()
         entry.set_text(plugin_config.get("artistpat"))
         entry.connect("changed", changed, "artistpat")
-        table.attach(entry, 1, 2, row, row + 1)
+        entry.set_hexpand(True)
+        table.attach(entry, 1, row, 1, 1)
         entry.set_tooltip_text(
             _(
                 "The pattern used to format "
@@ -621,7 +615,8 @@ class QLScrobbler(EventPlugin):
         entry = UndoEntry()
         entry.set_text(plugin_config.get("titlepat"))
         entry.connect("changed", changed, "titlepat")
-        table.attach(entry, 1, 2, row, row + 1)
+        entry.set_hexpand(True)
+        table.attach(entry, 1, row, 1, 1)
         entry.set_tooltip_text(
             _(
                 "The pattern used to format "
@@ -636,7 +631,8 @@ class QLScrobbler(EventPlugin):
         entry.set_text(plugin_config.get("exclude"))
         entry.set_tooltip_text(_("Songs matching this filter will not be submitted"))
         entry.connect("changed", changed, "exclude")
-        table.attach(entry, 1, 2, row, row + 1)
+        entry.set_hexpand(True)
+        table.attach(entry, 1, row, 1, 1)
         labels[row].set_mnemonic_widget(entry)
         row += 1
 
@@ -644,8 +640,9 @@ class QLScrobbler(EventPlugin):
         offline = plugin_config.ConfigCheckButton(
             _("_Offline mode (don't submit anything)"), "offline", populate=True
         )
-        table.attach(offline, 0, 2, row, row + 1)
+        offline.set_hexpand(True)
+        table.attach(offline, 0, row, 2, 1)
 
-        box.pack_start(qltk.Frame(_("Submission"), child=table), True, True, 0)
+        box.append(qltk.Frame(_("Submission"), child=table))
 
         return box
