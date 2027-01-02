@@ -113,7 +113,7 @@ class ResultComboBox(Gtk.ComboBox):
             )
             cell.set_property("markup", markup)
 
-        self.append(render, True)
+        self.pack_start(render, True)
         self.set_cell_data_func(render, celldata, None)
 
 
@@ -355,7 +355,7 @@ class SearchWindow(Dialog):
         self._qthread = QueryThread()
         self.current_release = None
 
-        super().__init__(_("MusicBrainz lookup"))
+        super().__init__(title=_("MusicBrainz lookup"))
 
         self.add_button(_("_Cancel"), Gtk.ResponseType.REJECT)
         self.add_icon_button(_("_Save"), Icons.DOCUMENT_SAVE, Gtk.ResponseType.ACCEPT)
@@ -374,7 +374,7 @@ class SearchWindow(Dialog):
 
         hb = Gtk.Box()
         hb.set_spacing(8)
-        sq = self.search_query = Gtk.Entry()
+        sq = self.search_query = Gtk.Entry(hexpand=True)
         sq.connect("activate", self._do_query)
 
         sq.set_text(build_query(album))
@@ -382,7 +382,7 @@ class SearchWindow(Dialog):
         lbl = Gtk.Label(label=_("_Query:"))
         lbl.set_use_underline(True)
         lbl.set_mnemonic_widget(sq)
-        stb = self.search_button = Gtk.Button(_("S_earch"), use_underline=True)
+        stb = self.search_button = Gtk.Button(label=_("S_earch"), use_underline=True)
         stb.connect("clicked", self._do_query)
         hb.append(lbl)
         hb.append(sq)
@@ -396,22 +396,20 @@ class SearchWindow(Dialog):
         rhb = Gtk.Box()
         rl = Gtk.Label()
         rl.set_markup(_("Results <i>(drag to reorder)</i>"))
+        rl.set_hexpand(True)
         rl.set_xalign(0)
         rl.set_yalign(0.5)
         rhb.append(rl)
         rl = self.result_label = Gtk.Label(label="")
         rhb.append(rl)
         vb.append(rhb)
-        sw = Gtk.ScrolledWindow()
+        sw = Gtk.ScrolledWindow(vexpand=True)
         sw.set_policy(Gtk.PolicyType.AUTOMATIC, Gtk.PolicyType.ALWAYS)
         rtv = self.result_treeview = ResultTreeView(self.album)
         set_margins(rtv, 8)
         sw.set_child(rtv)
         vb.append(sw)
 
-        # TODO: remove deprecated get_action_area
-        # https://developer.gnome.org/gtk3/stable/GtkDialog.html#gtk-dialog-get-action-area
-        set_margins(self.get_action_area(), 4)
         self.get_content_area().append(vb)
         self.connect("response", self._on_response)
         self.connect("destroy", self._on_destroy)
@@ -423,7 +421,7 @@ class SearchWindow(Dialog):
 
     def _on_response(self, widget, response):
         if response != Gtk.ResponseType.ACCEPT:
-            self.close()
+            self.destroy()
             return
 
         self._save()
@@ -444,7 +442,7 @@ class SearchWindow(Dialog):
             )
             apply_to_song(meta, song)
 
-        self.close()
+        self.destroy()
 
     def _do_query(self, *args):
         """Search for album using the query text."""

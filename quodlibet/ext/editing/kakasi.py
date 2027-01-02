@@ -31,7 +31,7 @@ class Kakasi(RenameFilesPlugin, Gtk.CheckButton):
     __gsignals__ = {"preview": (GObject.SignalFlags.RUN_LAST, None, ())}
 
     def __init__(self):
-        super().__init__(_("Romanize _Japanese text"), use_underline=True)
+        super().__init__(label=_("Romanize _Japanese text"), use_underline=True)
         connect_obj(self, "toggled", self.emit, "preview")
 
     @property

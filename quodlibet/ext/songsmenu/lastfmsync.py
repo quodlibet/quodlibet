@@ -204,7 +204,7 @@ class LastFMSyncCache:
 
 class LastFMSyncWindow(qltk.Dialog):
     def __init__(self, parent):
-        super().__init__(_("Last.fm Sync"), parent)
+        super().__init__(title=_("Last.fm Sync"), transient_for=parent)
         self.add_button(_("_Cancel"), Gtk.ResponseType.REJECT)
         self.add_icon_button(_("_Save"), Icons.DOCUMENT_SAVE, Gtk.ResponseType.ACCEPT)
         set_margins(self, 5)
@@ -280,7 +280,7 @@ class LastFMSync(SongsMenuPlugin):
         if resp == Gtk.ResponseType.ACCEPT:
             cache.update_songs(songs)
         self.running = False
-        self.destroy()
+        self.dialog.destroy()
 
     @classmethod
     def PluginPreferences(cls, win):

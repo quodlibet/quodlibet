@@ -622,7 +622,7 @@ class ListChoiceDialog(Gtk.Dialog):
     """
 
     def __init__(self, parent, rows):
-        Gtk.Dialog.__init__(self, title=_("Completion"), transient_for=parent, flags=0)
+        Gtk.Dialog.__init__(self, title=_("Completion"), transient_for=parent)
         self.set_default_size(400, 250)
 
         listbox = Gtk.ListBox()
@@ -650,13 +650,11 @@ class ListChoiceDialog(Gtk.Dialog):
 
         listbox.connect("row-activated", self.on_row_click)
 
-        scroll = Gtk.ScrolledWindow()
+        scroll = Gtk.ScrolledWindow(vexpand=True)
         scroll.set_child(listbox)
 
         content = self.get_content_area()
         content.append(scroll)
-
-        self.get_action_area().hide()
 
     def on_row_click(self, listbox, row):
         self.response(row.get_index())

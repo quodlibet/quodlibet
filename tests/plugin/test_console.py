@@ -9,6 +9,7 @@
 from gi.repository import Gdk, Gtk
 
 from quodlibet.formats import AudioFile
+from quodlibet.qltk import find_widgets
 from quodlibet.util.songwrapper import SongWrapper
 from tests.plugin import PluginTestCase
 
@@ -71,3 +72,10 @@ class TConsole(PluginTestCase):
         assert key.emit("key-pressed", Gdk.KEY_Return, 0, 0)
         assert console.namespace["answer"] == 42
         plugin.disabled()
+
+    def test_completion_dialog_lists_the_choices(self):
+        parent = Gtk.Window()
+        dialog = self.mod.ListChoiceDialog(parent, [("a", "int"), ("b", "str")])
+        assert len(find_widgets(dialog, Gtk.ListBoxRow)) == 2
+        dialog.destroy()
+        parent.destroy()

@@ -14,12 +14,12 @@ from quodlibet.qltk import set_margins
 class GetPlayerDialog(Gtk.Dialog):
     def __init__(self, parent, players, current=0):
         title = _("Choose Squeezebox player")
-        super().__init__(title, parent)
+        super().__init__(title=title, transient_for=parent)
         set_margins(self, 6)
         self.set_resizable(False)
         self.add_button(_("_Cancel"), Gtk.ResponseType.CANCEL)
         self.add_button(_("_OK"), Gtk.ResponseType.OK)
-        self.vbox.set_spacing(6)
+        self.get_content_area().set_spacing(6)
         self.set_default_response(Gtk.ResponseType.OK)
 
         box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=6)
@@ -35,7 +35,7 @@ class GetPlayerDialog(Gtk.Dialog):
         player_combo.set_active(current)
         self._val = player_combo
         box.append(self._val)
-        self.vbox.append(box)
+        self.get_content_area().append(box)
 
     def run(self, text=""):
         self.show()
