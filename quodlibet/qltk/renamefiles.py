@@ -335,15 +335,8 @@ class RenameFiles(Gtk.Box):
             old_name = entry.name
             old_pathfile = song["~filename"]
             new_name = entry.new_name
-            new_pathfile = ""
-            # ensure target is a full path
-            if os.path.abspath(new_name) != os.path.abspath(
-                os.path.join(os.getcwd(), new_name)
-            ):
-                new_pathfile = new_name
-            else:
-                # must be a relative pattern, so prefix the path
-                new_pathfile = os.path.join(os.path.dirname(old_pathfile), new_name)
+            # A relative name is relative to the song, a full path is kept as is
+            new_pathfile = os.path.join(os.path.dirname(old_pathfile), new_name)
 
             try:
                 library.rename(song, text2fsn(new_name), changed=was_changed)

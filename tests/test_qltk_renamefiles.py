@@ -9,7 +9,7 @@ from pathlib import Path
 
 from gi.repository import Gtk, GObject
 
-from tests import TestCase, mkdtemp
+from tests import TestCase, mkdtemp, skipIf
 
 from quodlibet.fsn import fsnative
 
@@ -24,6 +24,7 @@ from quodlibet.qltk.renamefiles import (
     RenameFiles,
     ReplaceColons,
 )
+from quodlibet.util import is_windows
 
 
 class TFilter(TestCase):
@@ -331,6 +332,22 @@ class TMoveArt(TestCase):
         target_files = glob.glob(os.path.join(target, "*jpg*"))
         count_target = len(target_files)
         assert count_target == 1, "expected to overwrite existing target arg"
+
+    @skipIf(is_windows(), "Windows can't remove the working directory")
+    def test_rename_after_working_directory_is_removed(self):
+        config.set("rename", "move_art", True)
+        config.set("rename", "remove_empty_dirs", True)
+        self.filenames = {"cover.jpg"}
+        source, _ = self.source_target(self.root_path, "artist", "album")
+        os.makedirs(source)
+        self.addCleanup(os.chdir, os.getcwd())
+        os.chdir(source)
+
+        self.moveart_set()
+        assert not os.path.exists(source)
+
+        _, target = self.moveart_set(album="album2")
+        assert set(os.listdir(target)) == {"title_1.mp3", "cover.jpg"}
 
     def test_multi_source(self):
         config.set("rename", "move_art", True)

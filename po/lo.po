@@ -97,7 +97,7 @@ msgstr "ເພງທີ່ບໍ່ມີອັລບັ້ມ"
 #: quodlibet/browsers/covergrid/prefs.py:50
 #: quodlibet/browsers/playlists/prefs.py:38
 #: quodlibet/ext/songsmenu/brainz/widgets.py:105
-#: quodlibet/qltk/information.py:339 quodlibet/util/collection.py:262
+#: quodlibet/qltk/information.py:339 quodlibet/util/collection.py:273
 #, python-format
 msgid "%d track"
 msgid_plural "%d tracks"
@@ -106,7 +106,7 @@ msgstr[0] "%d ແທຣັກ"
 #: quodlibet/browsers/albums/prefs.py:49
 #: quodlibet/browsers/covergrid/prefs.py:51
 #: quodlibet/ext/songsmenu/brainz/widgets.py:104
-#: quodlibet/qltk/information.py:338 quodlibet/util/collection.py:267
+#: quodlibet/qltk/information.py:338 quodlibet/util/collection.py:278
 #, python-format
 msgid "%d disc"
 msgid_plural "%d discs"
@@ -161,7 +161,7 @@ msgstr "ຕົວທ່ອງຄັງເພງ"
 #: quodlibet/browsers/_base.py:269 quodlibet/ext/songsmenu/console.py:46
 #: quodlibet/ext/songsmenu/refresh.py:30 quodlibet/qltk/exfalsowindow.py:254
 #: quodlibet/qltk/information.py:520 quodlibet/qltk/maskedbox.py:66
-#: quodlibet/util/collection.py:575
+#: quodlibet/util/collection.py:588
 #, python-format
 msgid "%d song"
 msgid_plural "%d songs"
@@ -196,7 +196,7 @@ msgstr "ມີຫຼາຍຄ່າ %s"
 msgid "_Custom"
 msgstr "_ກຳນົດເອງ"
 
-#: quodlibet/browsers/collection/prefs.py:88 quodlibet/browsers/iradio.py:380
+#: quodlibet/browsers/collection/prefs.py:88 quodlibet/browsers/iradio.py:377
 #: quodlibet/browsers/paned/prefs.py:121
 #: quodlibet/browsers/playlists/menu.py:88 quodlibet/browsers/podcasts.py:258
 #: quodlibet/qltk/bookmarks.py:79 quodlibet/qltk/cbes.py:56
@@ -331,8 +331,8 @@ msgstr ""
 "ທີ່ຕັ້ງຕໍ່ໄປນີ້ບໍ່ສາມາດໂຫຼດໄດ້:\n"
 "%s"
 
-#: quodlibet/browsers/iradio.py:233 quodlibet/browsers/iradio.py:276
-#: quodlibet/browsers/iradio.py:518
+#: quodlibet/browsers/iradio.py:233 quodlibet/browsers/iradio.py:273
+#: quodlibet/browsers/iradio.py:515
 msgid "Internet Radio"
 msgstr "ວິທະຍຸອິນເຕີເນັດ"
 
@@ -340,209 +340,209 @@ msgstr "ວິທະຍຸອິນເຕີເນັດ"
 msgid "Add stations"
 msgstr "ເພີ່ມສະຖານີ"
 
-#: quodlibet/browsers/iradio.py:276
+#: quodlibet/browsers/iradio.py:273
 msgid "Downloading station list"
 msgstr "ກຳລັງດາວໂຫຼດລາຍຊື່ສະຖານີ"
 
-#: quodlibet/browsers/iradio.py:378
+#: quodlibet/browsers/iradio.py:375
 msgid "New Station"
 msgstr "ສະຖານີໃໝ່"
 
-#: quodlibet/browsers/iradio.py:379
+#: quodlibet/browsers/iradio.py:376
 msgid "Enter the location of an Internet radio station:"
 msgstr "ປ້ອນທີ່ຕັ້ງຂອງສະຖານີວິທະຍຸອິນເຕີເນັດ:"
 
-#: quodlibet/browsers/iradio.py:400
+#: quodlibet/browsers/iradio.py:397
 msgid "Electronic"
 msgstr "ອີເລັກທຣອນນິກ"
 
-#: quodlibet/browsers/iradio.py:404
+#: quodlibet/browsers/iradio.py:401
 msgid "Hip Hop / Rap"
 msgstr "ຮິບຮັອບ / ແຣັບ"
 
-#: quodlibet/browsers/iradio.py:405
+#: quodlibet/browsers/iradio.py:402
 msgid "Oldies"
 msgstr "ເພງເກົ່າ"
 
-#: quodlibet/browsers/iradio.py:406
+#: quodlibet/browsers/iradio.py:403
 msgid "R&B"
 msgstr "ອາແອນບີ"
 
-#: quodlibet/browsers/iradio.py:407
+#: quodlibet/browsers/iradio.py:404
 msgid "Japanese"
 msgstr "ຍີ່ປຸ່ນ"
 
-#: quodlibet/browsers/iradio.py:408
+#: quodlibet/browsers/iradio.py:405
 msgid "Indian"
 msgstr "ອິນເດຍ"
 
-#: quodlibet/browsers/iradio.py:410
+#: quodlibet/browsers/iradio.py:407
 msgid "Religious"
 msgstr "ສາສະໜາ"
 
-#: quodlibet/browsers/iradio.py:413
+#: quodlibet/browsers/iradio.py:410
 msgid "Charts"
 msgstr "ເພງຮິດ"
 
-#: quodlibet/browsers/iradio.py:414
+#: quodlibet/browsers/iradio.py:411
 msgid "Turkish"
 msgstr "ຕວກກີ"
 
-#: quodlibet/browsers/iradio.py:415
+#: quodlibet/browsers/iradio.py:412
 msgid "Reggae / Dancehall"
 msgstr "ເຣກເກ / ແດນຊ໌ຮໍ"
 
-#: quodlibet/browsers/iradio.py:416
+#: quodlibet/browsers/iradio.py:413
 msgid "Latin"
 msgstr "ລາຕິນ"
 
-#: quodlibet/browsers/iradio.py:417
+#: quodlibet/browsers/iradio.py:414
 msgid "College Radio"
 msgstr "ວິທະຍຸມະຫາວິທະຍາໄລ"
 
-#: quodlibet/browsers/iradio.py:418
+#: quodlibet/browsers/iradio.py:415
 msgid "Talk / News"
 msgstr "ສົນທະນາ / ຂ່າວ"
 
-#: quodlibet/browsers/iradio.py:419
+#: quodlibet/browsers/iradio.py:416
 msgid "Ambient"
 msgstr "ແອມບຽນ"
 
-#: quodlibet/browsers/iradio.py:420
+#: quodlibet/browsers/iradio.py:417
 msgid "Jazz"
 msgstr "ແຈສ"
 
-#: quodlibet/browsers/iradio.py:421 quodlibet/ext/events/equalizer.py:139
+#: quodlibet/browsers/iradio.py:418 quodlibet/ext/events/equalizer.py:139
 msgid "Classical"
 msgstr "ຄລາສສິກ"
 
-#: quodlibet/browsers/iradio.py:422 quodlibet/ext/events/equalizer.py:227
+#: quodlibet/browsers/iradio.py:419 quodlibet/ext/events/equalizer.py:227
 msgid "Pop"
 msgstr "ປັອບ"
 
-#: quodlibet/browsers/iradio.py:423
+#: quodlibet/browsers/iradio.py:420
 msgid "Alternative"
 msgstr "ອັລເທີເນທີຟ"
 
-#: quodlibet/browsers/iradio.py:424
+#: quodlibet/browsers/iradio.py:421
 msgid "Metal"
 msgstr "ເມທັລ"
 
-#: quodlibet/browsers/iradio.py:425
+#: quodlibet/browsers/iradio.py:422
 msgid "Country"
 msgstr "ຄັນທຣີ"
 
-#: quodlibet/browsers/iradio.py:426
+#: quodlibet/browsers/iradio.py:423
 msgid "News"
 msgstr "ຂ່າວ"
 
-#: quodlibet/browsers/iradio.py:427
+#: quodlibet/browsers/iradio.py:424
 msgid "Schlager"
 msgstr "ຊລັກເກີ"
 
-#: quodlibet/browsers/iradio.py:428
+#: quodlibet/browsers/iradio.py:425
 msgid "Funk"
 msgstr "ຟັງຄ໌"
 
-#: quodlibet/browsers/iradio.py:429
+#: quodlibet/browsers/iradio.py:426
 msgid "Indie"
 msgstr "ອິນດີ້"
 
-#: quodlibet/browsers/iradio.py:430
+#: quodlibet/browsers/iradio.py:427
 msgid "Blues"
 msgstr "ບລູສ໌"
 
-#: quodlibet/browsers/iradio.py:431
+#: quodlibet/browsers/iradio.py:428
 msgid "Soul"
 msgstr "ໂຊລ"
 
-#: quodlibet/browsers/iradio.py:432
+#: quodlibet/browsers/iradio.py:429
 msgid "Lounge"
 msgstr "ເລົາຈ໌"
 
-#: quodlibet/browsers/iradio.py:433
+#: quodlibet/browsers/iradio.py:430
 msgid "Punk"
 msgstr "ພັງຄ໌"
 
-#: quodlibet/browsers/iradio.py:434
+#: quodlibet/browsers/iradio.py:431
 msgid "Reggaeton"
 msgstr "ເຣກເກທອນ"
 
-#: quodlibet/browsers/iradio.py:435
+#: quodlibet/browsers/iradio.py:432
 msgid "Slavic"
 msgstr "ສະລາວິກ"
 
-#: quodlibet/browsers/iradio.py:436
+#: quodlibet/browsers/iradio.py:433
 msgid "Greek"
 msgstr "ກຣີກ"
 
-#: quodlibet/browsers/iradio.py:437
+#: quodlibet/browsers/iradio.py:434
 msgid "Gothic"
 msgstr "ກັອດທິກ"
 
-#: quodlibet/browsers/iradio.py:438 quodlibet/ext/events/equalizer.py:95
+#: quodlibet/browsers/iradio.py:435 quodlibet/ext/events/equalizer.py:95
 msgid "Rock"
 msgstr "ຣັອກ"
 
-#: quodlibet/browsers/iradio.py:496
+#: quodlibet/browsers/iradio.py:493
 msgid "Would you like to load a list of popular radio stations?"
 msgstr "ທ່ານຕ້ອງການໂຫຼດລາຍຊື່ສະຖານີວິທະຍຸຍອດນິຍົມບໍ່?"
 
-#: quodlibet/browsers/iradio.py:503
+#: quodlibet/browsers/iradio.py:500
 msgid "_Load Stations"
 msgstr "_ໂຫຼດສະຖານີ"
 
-#: quodlibet/browsers/iradio.py:519
+#: quodlibet/browsers/iradio.py:516
 msgid "_Internet Radio"
 msgstr "ວິທະຍຸ_ອິນເຕີເນັດ"
 
-#: quodlibet/browsers/iradio.py:609
+#: quodlibet/browsers/iradio.py:606
 msgid "All Stations"
 msgstr "ສະຖານີທັງໝົດ"
 
 #. Translators: Favorite radio stations
-#: quodlibet/browsers/iradio.py:612 quodlibet/browsers/soundcloud/main.py:77
+#: quodlibet/browsers/iradio.py:609 quodlibet/browsers/soundcloud/main.py:77
 msgid "Favorites"
 msgstr "ລາຍການທີ່ມັກ"
 
-#: quodlibet/browsers/iradio.py:619
+#: quodlibet/browsers/iradio.py:616
 msgid "No Category"
 msgstr "ບໍ່ມີໝວດໝູ່"
 
-#: quodlibet/browsers/iradio.py:675
+#: quodlibet/browsers/iradio.py:672
 msgid "_Add Station…"
 msgstr "_ເພີ່ມສະຖານີ…"
 
-#: quodlibet/browsers/iradio.py:677
+#: quodlibet/browsers/iradio.py:674
 msgid "_Update Stations"
 msgstr "_ອັບເດດສະຖານີ"
 
-#: quodlibet/browsers/iradio.py:863
+#: quodlibet/browsers/iradio.py:860
 msgid "No stations found"
 msgstr "ບໍ່ພົບສະຖານີ"
 
-#: quodlibet/browsers/iradio.py:864
+#: quodlibet/browsers/iradio.py:861
 #, python-format
 msgid "No Internet radio stations were found at %s."
 msgstr "ບໍ່ພົບສະຖານີວິທະຍຸອິນເຕີເນັດທີ່ %s."
 
-#: quodlibet/browsers/iradio.py:877
+#: quodlibet/browsers/iradio.py:874
 msgid "Nothing to add"
 msgstr "ບໍ່ມີຫຍັງໃຫ້ເພີ່ມ"
 
-#: quodlibet/browsers/iradio.py:878
+#: quodlibet/browsers/iradio.py:875
 msgid "All stations listed are already in your library."
 msgstr "ທຸກສະຖານີທີ່ມີໃນລາຍການແມ່ນຢູ່ໃນຄັງເພງຂອງທ່ານແລ້ວ."
 
-#: quodlibet/browsers/iradio.py:901
+#: quodlibet/browsers/iradio.py:898
 msgid "Add to Favorites"
 msgstr "ເພີ່ມເຂົ້າໃນລາຍການທີ່ມັກ"
 
-#: quodlibet/browsers/iradio.py:905
+#: quodlibet/browsers/iradio.py:902
 msgid "Remove from Favorites"
 msgstr "ລຶບອອກຈາກລາຍການທີ່ມັກ"
 
-#: quodlibet/browsers/iradio.py:1010
+#: quodlibet/browsers/iradio.py:1007
 #, python-format
 msgid "%(count)d station"
 msgid_plural "%(count)d stations"
@@ -743,7 +743,7 @@ msgid "_Save Order"
 msgstr "_ຕາມລຳດັບ"
 
 #: quodlibet/browsers/playlists/util.py:89
-#: quodlibet/browsers/playlists/util.py:179 quodlibet/util/collection.py:632
+#: quodlibet/browsers/playlists/util.py:179 quodlibet/util/collection.py:650
 msgid "New Playlist"
 msgstr "ລາຍການເພງໃໝ່"
 
@@ -1633,29 +1633,29 @@ msgstr "ເພງກ່ອມນອນ"
 msgid "Fades out and pauses your music."
 msgstr "ຄ່ອຍໆຫຼຸດສຽງລົງ ແລະ ຢຸດເພງຂອງທ່ານ."
 
-#: quodlibet/ext/events/discord_status.py:78
+#: quodlibet/ext/events/discord_status.py:69
 msgid "Discord status message"
 msgstr "ຂໍ້ຄວາມສະຖານະ Discord"
 
-#: quodlibet/ext/events/discord_status.py:79
+#: quodlibet/ext/events/discord_status.py:70
 msgid "Discord Status Message"
 msgstr "ຂໍ້ຄວາມສະຖານະ Discord"
 
-#: quodlibet/ext/events/discord_status.py:81
+#: quodlibet/ext/events/discord_status.py:72
 msgid ""
 "Change your Discord status message according to what you're currently "
 "listening to."
 msgstr "ປ່ຽນຂໍ້ຄວາມສະຖານະ Discord ຂອງທ່ານຕາມສິ່ງທີ່ທ່ານກຳລັງຟັງຢູ່."
 
-#: quodlibet/ext/events/discord_status.py:204
+#: quodlibet/ext/events/discord_status.py:192
 msgid "(Paused)"
 msgstr "(ຢຸດຊົ່ວຄາວ)"
 
-#: quodlibet/ext/events/discord_status.py:311
+#: quodlibet/ext/events/discord_status.py:299
 msgid "Status Line #1"
 msgstr "ແຖວສະຖານະ #1"
 
-#: quodlibet/ext/events/discord_status.py:323
+#: quodlibet/ext/events/discord_status.py:311
 msgid "Status Line #2"
 msgstr "ແຖວສະຖານະ #2"
 
@@ -5062,18 +5062,18 @@ msgstr "ກຳລັງລຶບໄຟລ໌ອອກຈາກຄັງເພງ
 msgid "Adding watches for %s"
 msgstr "ກຳລັງເພີ່ມການຕິດຕາມສຳລັບ %s"
 
-#: quodlibet/library/playlist.py:80
+#: quodlibet/library/playlist.py:85
 #, python-format
 msgid ""
 "No library songs found in legacy playlist %(filename)r (of size %(size).1f "
 "kB)."
 msgstr "ບໍ່ພົບເພງໃນຄັງເພງຈາກລາຍການຫຼິ້ນຮູບແບບເກົ່າ %(filename)r (ຂະໜາດ %(size).1f kB)."
 
-#: quodlibet/library/playlist.py:86
+#: quodlibet/library/playlist.py:91
 msgid "Have you changed library root dir(s), but not this playlist?"
 msgstr "ເຈົ້າໄດ້ປ່ຽນໂຟນເດີຫຼັກຂອງຄັງເພງ ແຕ່ບໍ່ໄດ້ປ່ຽນລາຍການຫຼິ້ນນີ້ແມ່ນບໍ່?"
 
-#: quodlibet/library/playlist.py:105
+#: quodlibet/library/playlist.py:110
 #, python-format
 msgid "%d playlist failed to convert"
 msgid_plural "%d playlists failed to convert"
@@ -6649,7 +6649,7 @@ msgstr "ສະແກນໂຟນເດີ"
 msgid "Advanced"
 msgstr "ຂັ້ນສູງ"
 
-#: quodlibet/qltk/properties.py:170 quodlibet/util/collection.py:346
+#: quodlibet/qltk/properties.py:170 quodlibet/util/collection.py:357
 #, python-format
 msgid "%(title)s and %(count)d more"
 msgid_plural "%(title)s and %(count)d more"
@@ -7425,15 +7425,15 @@ msgstr ""
 "\n"
 "ໄປທີ່ <a href='%(url)s'>ເວັບໄຊທ໌</a>"
 
-#: quodlibet/util/collection.py:342
+#: quodlibet/util/collection.py:353
 msgid "Empty Playlist"
 msgstr "ລາຍການຫຼິ້ນຫວ່າງເປົ່າ"
 
-#: quodlibet/util/collection.py:449
+#: quodlibet/util/collection.py:460
 msgid "Playlists must have a name"
 msgstr "ລາຍການຫຼິ້ນຕ້ອງມີຊື່"
 
-#: quodlibet/util/collection.py:671
+#: quodlibet/util/collection.py:689
 #, python-format
 msgid "A playlist named %(name)s already exists at %(path)s"
 msgstr "ມີລາຍການຫຼິ້ນຊື່ %(name)s ຢູ່ແລ້ວໃນ %(path)s"
