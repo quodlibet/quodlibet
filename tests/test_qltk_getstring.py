@@ -43,7 +43,6 @@ class TGetStringDialog(TestCase):
         clipboard.set_content(Gdk.ContentProvider.new_for_value(value))
         ret = self.gsd2.run(text="24", clipboard=True, test=True)
         self.assertEqual(ret, "42")
-        clipboard.set_content(None)
 
     def tearDown(self):
         self.gsd1.destroy()
