@@ -79,8 +79,7 @@ class FingerprintDialog(Window):
 
         pool = FingerPrintPool()
 
-        bbox = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL)
-        bbox.set_layout(Gtk.ButtonBoxStyle.END)
+        bbox = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, halign=Gtk.Align.END)
         bbox.set_spacing(6)
         self.__submit = submit = Button(_("_Submit"))
         submit.set_sensitive(False)

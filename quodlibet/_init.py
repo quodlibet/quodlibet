@@ -286,10 +286,6 @@ def _init_gtk():  # noqa: C901
     assert os.path.exists(theme_search_path)
     theme.add_search_path(theme_search_path)
 
-    # GTK4: ButtonBox removed - set_layout is a no-op on regular Box
-    if not hasattr(Gtk.Box, "set_layout"):
-        Gtk.Box.set_layout = lambda self, layout: None
-
     # GTK4: Image.new_from_icon_name() only takes icon_name, not size
     _orig_image_new_from_icon_name = Gtk.Image.new_from_icon_name
 
@@ -380,20 +376,6 @@ def _init_gtk():  # noqa: C901
         pass
 
     Gtk.ImageMenuItem = ImageMenuItem
-
-    # GTK4: ButtonBoxStyle removed (ButtonBox removed)
-    if not hasattr(Gtk, "ButtonBoxStyle"):
-        from enum import IntEnum
-
-        class ButtonBoxStyle(IntEnum):
-            SPREAD = 0
-            EDGE = 1
-            START = 2
-            END = 3
-            CENTER = 4
-            EXPAND = 5
-
-        Gtk.ButtonBoxStyle = ButtonBoxStyle
 
     # GTK4: cairo_surface_create_from_pixbuf moved
     if not hasattr(Gdk, "cairo_surface_create_from_pixbuf"):

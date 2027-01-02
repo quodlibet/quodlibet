@@ -107,9 +107,8 @@ class TrackNumbers(Gtk.Box):
         w.set_vexpand(True)
         self.append(w)
 
-        bbox = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL)
+        bbox = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, halign=Gtk.Align.END)
         bbox.set_spacing(6)
-        bbox.set_layout(Gtk.ButtonBoxStyle.END)
         save = Button(_("_Save"), Icons.DOCUMENT_SAVE)
         self.save = save
         connect_obj(save, "clicked", self.__save_files, prop, model, library)

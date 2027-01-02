@@ -262,8 +262,7 @@ class SearchWindow(Window):
 
         outer_box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=12)
 
-        bbox = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL)
-        bbox.set_layout(Gtk.ButtonBoxStyle.END)
+        bbox = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, halign=Gtk.Align.END)
         bbox.set_spacing(6)
         self.__save = save = Button(_("_Save"), Icons.DOCUMENT_SAVE)
         save.connect("clicked", self.__on_save)

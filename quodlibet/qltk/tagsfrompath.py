@@ -152,8 +152,7 @@ class TagsFromPath(Gtk.Box):
         # Save button
         self.save = qltk.Button(_("_Save"), Icons.DOCUMENT_SAVE)
         self.save.show()
-        bbox = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL)
-        bbox.set_layout(Gtk.ButtonBoxStyle.END)
+        bbox = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, halign=Gtk.Align.END)
         bbox.append(self.save)
         self.append(bbox)
 

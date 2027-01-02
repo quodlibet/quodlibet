@@ -561,7 +561,6 @@ class EditTags(Gtk.Box):
         buttonbox = Gtk.Box(spacing=18)
         bbox1 = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL)
         bbox1.set_spacing(9)
-        bbox1.set_layout(Gtk.ButtonBoxStyle.START)
         add = qltk.Button(_("_Add…"), Icons.LIST_ADD)
         add.set_focus_on_click(False)
         self._add = add
@@ -578,9 +577,8 @@ class EditTags(Gtk.Box):
 
         # Revert and save buttons
         # Both can have customised translated text (and thus accels)
-        bbox2 = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL)
+        bbox2 = Gtk.Box(hexpand=True, halign=Gtk.Align.END)
         bbox2.set_spacing(9)
-        bbox2.set_layout(Gtk.ButtonBoxStyle.END)
         # Translators: Revert button in the tag editor
         revert = Button(C_("edittags", "_Revert"), Icons.DOCUMENT_REVERT)
 

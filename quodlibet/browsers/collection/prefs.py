@@ -196,9 +196,8 @@ class Preferences(qltk.UniqueWindow):
         cancel = Button(_("_Cancel"))
         cancel.connect("clicked", lambda x: self.destroy())
 
-        box = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL)
+        box = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, halign=Gtk.Align.END)
         box.set_spacing(6)
-        box.set_layout(Gtk.ButtonBoxStyle.END)
         box.append(apply)
         self.use_header_bar()
         if not self.has_close_button():

@@ -96,8 +96,6 @@ class _KeyValueEditor(qltk.Window):
         close = qltk.Button(_("_Close"), Icons.WINDOW_CLOSE)
         if not self.has_close_button():
             bbox.append(close)
-        else:
-            bbox.set_layout(Gtk.ButtonBoxStyle.START)
         self.get_child().append(bbox)
 
         selection = view.get_selection()

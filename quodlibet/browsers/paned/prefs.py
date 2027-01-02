@@ -246,7 +246,7 @@ class Preferences(qltk.UniqueWindow):
 
         box = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL)
         box.set_spacing(6)
-        box.set_layout(Gtk.ButtonBoxStyle.EDGE)
+        equal_width.set_hexpand(True)
         box.append(equal_width)
         box.append(apply_)
         self.use_header_bar()

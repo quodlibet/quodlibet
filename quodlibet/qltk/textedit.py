@@ -166,8 +166,7 @@ class TextEdit(qltk.UniqueWindow):
         vbox = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=12)
         close = Button(_("_Close"), Icons.WINDOW_CLOSE)
         close.connect("clicked", lambda *x: self.destroy())
-        b = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL)
-        b.set_layout(Gtk.ButtonBoxStyle.END)
+        b = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, halign=Gtk.Align.END)
         b.append(close)
 
         self.box = box = self.Box(default, **kwargs)

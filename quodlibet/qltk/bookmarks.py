@@ -121,7 +121,7 @@ class EditBookmarksPane(Gtk.Box):
             self.close = qltk.Button(_("_Close"), Icons.WINDOW_CLOSE)
             hbox.append(self.close)
         else:
-            hbox.set_layout(Gtk.ButtonBoxStyle.END)
+            hbox.set_halign(Gtk.Align.END)
         self.append(hbox)
 
         connect_obj(add, "clicked", self.__add, model, time, name)

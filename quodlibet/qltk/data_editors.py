@@ -300,7 +300,6 @@ class TagListEditor(qltk.Window):
 
         # Add and Remove buttons
         vbbox = Gtk.Box(orientation=Gtk.Orientation.VERTICAL)
-        vbbox.set_layout(Gtk.ButtonBoxStyle.START)
         vbbox.set_spacing(6)
         add = Button(_("_Add…"), Icons.LIST_ADD)
         add.connect("clicked", self.__add)
@@ -315,12 +314,11 @@ class TagListEditor(qltk.Window):
         vbox.append(hbox)
 
         # Close buttons
-        bbox = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL)
+        bbox = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, halign=Gtk.Align.END)
         self.remove_but = Button(_("_Remove"), Icons.LIST_REMOVE)
         self.remove_but.set_sensitive(False)
         close = Button(_("_Close"), Icons.WINDOW_CLOSE)
         connect_obj(close, "clicked", qltk.Window.destroy, self)
-        bbox.set_layout(Gtk.ButtonBoxStyle.END)
         if not self.has_close_button():
             bbox.append(close)
             vbox.append(bbox)

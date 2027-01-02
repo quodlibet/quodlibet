@@ -127,8 +127,9 @@ class PreferencesWindow(UniqueWindow):
                 l.set_use_underline(True)
                 hbox.append(others)
                 vbox.append(hbox)
-                b = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL)
-                b.set_layout(Gtk.ButtonBoxStyle.END)
+                b = Gtk.Box(
+                    orientation=Gtk.Orientation.HORIZONTAL, halign=Gtk.Align.END
+                )
                 b.append(edit_button)
                 vbox.append(b)
                 return qltk.Frame(_("Visible Columns"), child=vbox), buttons
@@ -170,8 +171,9 @@ class PreferencesWindow(UniqueWindow):
                 apply.connect("clicked", self.__apply, buttons)
                 # Apply on destroy, else config gets mangled
                 self.connect("destroy", self.__apply, buttons)
-                b = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL)
-                b.set_layout(Gtk.ButtonBoxStyle.END)
+                b = Gtk.Box(
+                    orientation=Gtk.Orientation.HORIZONTAL, halign=Gtk.Align.END
+                )
                 b.append(apply)
                 return b
 
@@ -911,8 +913,9 @@ class PreferencesWindow(UniqueWindow):
 
         close = Button(_("_Close"), Icons.WINDOW_CLOSE)
         connect_obj(close, "clicked", lambda x: x.destroy(), self)
-        button_box = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL)
-        button_box.set_layout(Gtk.ButtonBoxStyle.END)
+        button_box = Gtk.Box(
+            orientation=Gtk.Orientation.HORIZONTAL, halign=Gtk.Align.END
+        )
         button_box.append(close)
 
         self.use_header_bar()
