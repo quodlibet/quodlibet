@@ -7,9 +7,11 @@ import os
 from tests import TestCase
 from .helper import visible
 
-from gi.repository import Gtk
+from gi.repository import Gdk, Gtk
 
-from quodlibet.qltk.songlistcolumns import create_songlist_column
+from quodlibet.library import SongLibrary
+from quodlibet.qltk.songlist import SongList
+from quodlibet.qltk.songlistcolumns import SongListCellAreaBox, create_songlist_column
 from quodlibet.qltk.songmodel import PlaylistModel
 from quodlibet.formats import AudioFile
 import quodlibet.config
@@ -124,3 +126,26 @@ class TSongListColumns(TestCase):
         column = self._create_col("~#added")
         text = self._render_column(column, **{"~#added": stamp})
         self.assertNotEqual(text, "19990501 23:11:59 PLAINTEXT")
+
+
+def test_only_the_playing_row_is_highlighted():
+    quodlibet.config.init()
+    songs = [AudioFile({"~filename": f"/{i}", "title": "x"}) for i in range(2)]
+    songlist = SongList(SongLibrary())
+    songlist.model.set(songs)
+    colors = []
+
+    class Snapshot(Gtk.Snapshot):
+        def append_color(self, color, bounds):
+            colors.append((color.alpha, bounds.get_height()))
+
+    area = SongListCellAreaBox()
+    rect = Gdk.Rectangle()
+    rect.width, rect.height = 50, 20
+    songlist.model.go_to(songs[1])
+    for row in songlist.model:
+        area.apply_attributes(songlist.model, row.iter, False, False)
+        area.snapshot(area.create_context(), songlist, Snapshot(), rect, rect, 0, False)
+    ((alpha, height),) = colors
+    assert 0 < alpha < 0.5
+    assert height == 20

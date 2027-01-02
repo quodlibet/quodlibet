@@ -8,7 +8,7 @@
 # the Free Software Foundation; either version 2 of the License, or
 # (at your option) any later version.
 
-from gi.repository import Gtk, Pango, GLib, Gio
+from gi.repository import Gtk, Graphene, Pango, GLib, Gio
 from quodlibet.fsn import fsn2text
 
 from quodlibet.util.string.date import format_date
@@ -18,7 +18,6 @@ from quodlibet import config
 from quodlibet import app
 from quodlibet.pattern import Pattern
 from quodlibet.qltk.views import TreeViewColumn
-from quodlibet.qltk import add_css
 from quodlibet.util.path import unexpand
 from quodlibet.formats._audio import FILESYSTEM_TAGS
 from quodlibet.qltk.x import CellRendererPixbuf
@@ -48,53 +47,32 @@ def create_songlist_column(model: Gtk.TreeModel, t):
     return WideTextColumn(t)
 
 
-def _highlight_current_cell(cr, background_area, cell_area, flags):
-    """Draws a 'highlighting' background for the cell. Look depends on
-    the active theme.
-    """
-
-    # Use drawing code/CSS for Entry (reason being that it looks best here)
-    dummy_widget = Gtk.Entry()
-    style_context = dummy_widget.get_style_context()
-    style_context.save()
-    # Make it less prominent
-    state = Gtk.StateFlags.INSENSITIVE | Gtk.StateFlags.BACKDROP
-    style_context.set_state(state)
-    color = style_context.get_border_color(state)
-    add_css(
-        dummy_widget,
-        "* { border-color: rgba(%d, %d, %d, 0.3); }"
-        % (color.red * 255, color.green * 255, color.blue * 255),
-    )
-    ba = background_area
-    ca = cell_area
-    # Draw over the left and right border so we don't see the rounded corners
-    # and borders. Use height for the overshoot as rounded corners + border
-    # should never be larger than the height..
-    # Ideally we would draw over the whole background but the cell area only
-    # redraws the cell_area so we get leftover artifacts if we draw
-    # above/below.
-    draw_area = (ba.x - ca.height, ca.y, ba.width + ca.height * 2, ca.height)
-    cr.save()
-    cr.new_path()
-    cr.rectangle(ba.x, ca.y, ba.width, ca.height)
-    cr.clip()
-    Gtk.render_background(style_context, cr, *draw_area)
-    Gtk.render_frame(style_context, cr, *draw_area)
-    cr.restore()
-    style_context.restore()
-
-
 class SongListCellAreaBox(Gtk.CellAreaBox):
+    """Tints the background of the playing song's row"""
+
+    HIGHLIGHT_ALPHA = 0.1
+
     highlight = False
 
-    def do_render(
-        self, context, widget, cr, background_area, cell_area, flags, paint_focus
+    def do_snapshot(
+        self, context, widget, snapshot, background_area, cell_area, flags, paint_focus
     ):
         if self.highlight and not flags & Gtk.CellRendererState.SELECTED:
-            _highlight_current_cell(cr, background_area, cell_area, flags)
-        return Gtk.CellAreaBox.do_render(
-            self, context, widget, cr, background_area, cell_area, flags, paint_focus
+            color = widget.get_style_context().get_color()
+            color.alpha *= self.HIGHLIGHT_ALPHA
+            area = background_area
+            snapshot.append_color(
+                color, Graphene.Rect().init(area.x, area.y, area.width, area.height)
+            )
+        Gtk.CellAreaBox.do_snapshot(
+            self,
+            context,
+            widget,
+            snapshot,
+            background_area,
+            cell_area,
+            flags,
+            paint_focus,
         )
 
     def do_apply_attributes(self, tree_model, iter_, is_expander, is_expanded):
