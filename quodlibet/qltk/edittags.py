@@ -24,7 +24,7 @@ from quodlibet.qltk import Icons, set_margins
 from quodlibet.qltk._editutils import EditingPluginHandler, OverwriteWarning
 from quodlibet.qltk._editutils import WriteFailedError
 from quodlibet.qltk.ccb import ConfigCheckButton
-from quodlibet.qltk.completion import LibraryValueCompletion
+from quodlibet.qltk.completion import LibraryValueCompletion, set_editor_completion
 from quodlibet.qltk.models import ObjectStore
 from quodlibet.qltk.tagscombobox import TagsComboBox, TagsComboBoxEntry
 from quodlibet.qltk.views import RCMHintedTreeView, TreeViewColumn, BaseView
@@ -1128,7 +1128,7 @@ class EditTags(Gtk.Box):
         if not editable.get_completion():
             tag = model[path][0].tag
             completion = LibraryValueCompletion(tag, library)
-            editable.set_completion(completion)
+            set_editor_completion(editable, completion)
 
         if isinstance(editable, Gtk.Entry):
             comment = model[path][0].value
@@ -1143,4 +1143,4 @@ class EditTags(Gtk.Box):
             if tags is True:
                 tags = USER_TAGS
             completion = qltk.EntryCompletion(tags)
-            editable.set_completion(completion)
+            set_editor_completion(editable, completion)
