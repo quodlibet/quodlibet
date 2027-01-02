@@ -7,7 +7,7 @@
 # the Free Software Foundation; either version 2 of the License, or
 # (at your option) any later version.
 
-from gi.repository import Gtk, Gdk, Gio, GLib, Pango
+from gi.repository import Gtk, Gdk, GLib, Pango
 
 from quodlibet import qltk
 from quodlibet import util
@@ -309,8 +309,7 @@ class CollectionBrowser(Browser, util.InstanceTracker):
         songs = self.__get_selected_songs()
         if not songs:
             return None
-        files = [Gio.File.new_for_path(s("~filename")) for s in songs]
-        return Gdk.ContentProvider.new_for_value(Gdk.FileList.new_from_list(files))
+        return qltk.songs_drag_content(songs)
 
     def __popup(self, view, library):
         songs = self.__get_selected_songs(view.get_selection())

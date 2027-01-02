@@ -10,6 +10,7 @@
 import os
 import signal
 import socket
+from collections.abc import Iterable
 from urllib.parse import urlparse
 
 import gi
@@ -18,9 +19,10 @@ gi.require_version("Gtk", "4.0")
 
 from gi.repository import Gtk
 from gi.repository import Gdk
-from gi.repository import GLib, GObject, Graphene, PangoCairo
+from gi.repository import Gio, GLib, GObject, Graphene, PangoCairo
 from quodlibet.fsn import fsn2bytes, bytes2fsn, uri2fsn
 
+from quodlibet.formats import AudioFile
 from quodlibet.util import print_d, print_w, is_windows, is_osx, InstanceTracker
 
 
@@ -162,6 +164,24 @@ def selection_get_filenames(selection_data):
 
     items = selection_data.get_data().split(b"\x00")
     return [bytes2fsn(i, "utf-8") for i in items]
+
+
+def songs_drag_content(songs: Iterable[AudioFile]) -> Gdk.ContentProvider:
+    """Drag data for songs, which other apps see as a list of files"""
+
+    files = [
+        Gio.File.new_for_path(song("~filename"))
+        if song.is_file
+        else Gio.File.new_for_uri(song("~filename"))
+        for song in songs
+    ]
+    return Gdk.ContentProvider.new_for_value(Gdk.FileList.new_from_list(files))
+
+
+def dropped_filenames(files: Gdk.FileList) -> list[str]:
+    """The library keys of dropped files: paths, or URIs for remote ones"""
+
+    return [f.get_path() or f.get_uri() for f in files.get_files()]
 
 
 class Destroyable:

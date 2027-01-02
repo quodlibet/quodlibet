@@ -407,8 +407,7 @@ class CoverGrid(Browser, util.InstanceTracker, DisplayPatternMixin):
         songs = self.__get_selected_songs()
         if not songs:
             return None
-        files = [Gio.File.new_for_path(s("~filename")) for s in songs]
-        return Gdk.ContentProvider.new_for_value(Gdk.FileList.new_from_list(files))
+        return qltk.songs_drag_content(songs)
 
     def __child_activated(self, view, position):
         self.songs_activated()

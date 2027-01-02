@@ -775,7 +775,9 @@ class QuodLibetWindow(Window, PersistentWindowMixin, AppWindow):
     def __on_drop_uri(self, target, value, x, y):
         if not isinstance(value, str):
             return False
-        uris = [u.strip() for u in value.splitlines() if u.strip()]
+        return self.__add_uris([u.strip() for u in value.splitlines() if u.strip()])
+
+    def __add_uris(self, uris: list[str]):
         error_uri = None
         for uri in uris:
             try:
@@ -784,7 +786,7 @@ class QuodLibetWindow(Window, PersistentWindowMixin, AppWindow):
                 filename = None
             if filename is not None:
                 continue  # local files handled by the FileList drop target
-            if app.player.can_play_uri(uri):
+            if self.__player.can_play_uri(uri):
                 if uri not in self.__library:
                     self.__library.add([RemoteFile(uri)])
             else:
@@ -798,16 +800,18 @@ class QuodLibetWindow(Window, PersistentWindowMixin, AppWindow):
                 escape_desc=False,
             ).run()
             return False
-        return True
+        return self.__add_uris(uris)
 
     def __songlist_key_press(self, controller, keyval, keycode, state):
         return self.browser.key_pressed(keyval, state)
 
     def __songlist_songs_dropped(self, view):
         if self.browser.can_reorder:
+        uris: list[str] = []
             songs = view.get_songs()
             self.browser.reordered(songs)
         self.songlist.clear_sort()
+                uris.append(f.get_uri())
 
     def __wire_shortcuts(self, player):
         """Attach keyboard shortcuts that drive the action group."""

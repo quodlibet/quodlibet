@@ -457,7 +457,7 @@ class PlaylistsBrowser(Browser, DisplayPatternMixin, InstanceTracker):
         if not isinstance(value, Gdk.FileList):
             return False
         view = target.get_widget()
-        filenames = [f.get_path() for f in value.get_files() if f.get_path()]
+        filenames = qltk.dropped_filenames(value)
         songs = []
         for fn in filenames:
             song = self.songs_lib.get(fn)
@@ -489,8 +489,7 @@ class PlaylistsBrowser(Browser, DisplayPatternMixin, InstanceTracker):
                 songs += model[itr][0].songs
         if not songs:
             return None
-        files = [Gio.File.new_for_path(s("~filename")) for s in songs]
-        return Gdk.ContentProvider.new_for_value(Gdk.FileList.new_from_list(files))
+        return qltk.songs_drag_content(songs)
 
     def _select_playlist(self, playlist, scroll=False):
         view = self._view

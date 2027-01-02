@@ -769,8 +769,7 @@ class AlbumList(Browser, util.InstanceTracker, VisibleUpdate, DisplayPatternMixi
         songs = self.__get_selected_songs()
         if not songs:
             return None
-        files = [Gio.File.new_for_path(s("~filename")) for s in songs]
-        return Gdk.ContentProvider.new_for_value(Gdk.FileList.new_from_list(files))
+        return qltk.songs_drag_content(songs)
 
     def __play_selection(self, view, indices, col):
         self.songs_activated()

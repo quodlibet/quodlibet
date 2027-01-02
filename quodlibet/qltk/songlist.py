@@ -277,13 +277,7 @@ class SongListDnDMixin(GObject.GObject):
         self._drag_songs = songs
         self._drag_paths = paths
 
-        # Create file list for drag data
-        print_d(f"DnD: Creating FileList for {len(songs)} songs")
-        files = [Gio.File.new_for_path(song("~filename")) for song in songs]
-        file_list = Gdk.FileList.new_from_list(files)
-        provider = Gdk.ContentProvider.new_for_value(file_list)
-        print_d(f"DnD: ContentProvider created: {provider}")
-        return provider
+        return qltk.songs_drag_content(songs)
 
     def _on_drag_begin(self, source, drag):
         """Handle drag begin - check modifiers, set icon."""
@@ -344,8 +338,7 @@ class SongListDnDMixin(GObject.GObject):
         if not isinstance(value, Gdk.FileList):
             return False
 
-        files = value.get_files()
-        filenames = [f.get_path() for f in files if f.get_path()]
+        filenames = qltk.dropped_filenames(value)
         if not filenames:
             return False
 

@@ -285,7 +285,7 @@ class QueueExpander(qltk.Destroyable, Gtk.Expander):
     def __drop(self, target, value, x, y):
         if not isinstance(value, Gdk.FileList):
             return False
-        filenames = [f.get_path() for f in value.get_files() if f.get_path()]
+        filenames = qltk.dropped_filenames(value)
         if not filenames:
             return False
 

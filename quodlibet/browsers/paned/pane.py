@@ -8,7 +8,7 @@
 
 import operator
 
-from gi.repository import GLib, Gtk, Pango, Gdk, Gio
+from gi.repository import GLib, Gtk, Pango, Gdk
 
 from quodlibet import qltk
 from quodlibet.qltk.views import AllTreeView, TreeViewColumn
@@ -174,8 +174,7 @@ class Pane(AllTreeView):
         songs = self.__get_selected_songs(sort=True)
         if not songs:
             return None
-        files = [Gio.File.new_for_path(s("~filename")) for s in songs]
-        return Gdk.ContentProvider.new_for_value(Gdk.FileList.new_from_list(files))
+        return qltk.songs_drag_content(songs)
 
     def __popup_menu(self, view, library):
         songs = self.__get_selected_songs(sort=True)

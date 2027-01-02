@@ -7,15 +7,17 @@ import pytest
 
 from tests import TestCase
 
-from gi.repository import Gtk, Gdk
+from gi.repository import Gdk, GLib, Gtk
 from quodlibet.fsn import fsn2bytes
 
 from quodlibet.formats import AudioFile
+from quodlibet.formats.remote import RemoteFile
 from quodlibet import qltk
 from quodlibet.qltk.pluginwin import PluginWindow
 from quodlibet import util
 from quodlibet.plugins import PluginManager
 from tests.gtk_helpers import MockSelData
+from tests.helper import wait_until
 
 
 def test_is_instance_of_gtype_name():
@@ -121,3 +123,31 @@ class Tselection_data(TestCase):
         assert sel.data == fsn2bytes("foo", "utf-8")
 
         assert qltk.selection_get_filenames(sel) == ["foo"]
+
+
+def test_dragged_songs_keep_their_library_keys(tmp_path):
+    path = str(tmp_path / "a b.mp3")
+    songs = [AudioFile({"~filename": path}), RemoteFile("http://example.com/a.mp3")]
+    dropped = []
+
+    def on_read(clipboard, result):
+        files = clipboard.read_value_finish(result)
+        dropped.extend(qltk.dropped_filenames(files))
+
+    clipboard = Gdk.Display.get_default().get_clipboard()
+    clipboard.set_content(qltk.songs_drag_content(songs))
+    clipboard.read_value_async(Gdk.FileList, GLib.PRIORITY_DEFAULT, None, on_read)
+    wait_until(lambda: bool(dropped), "the files are read")
+    assert dropped == [path, "http://example.com/a.mp3"]
+
+
+def test_theme_overrider_drops_the_old_themes_provider():
+    settings = Gtk.Settings.get_default()
+    before = settings.props.gtk_theme_name
+    overrider = qltk.ThemeOverrider()
+    provider = Gtk.CssProvider()
+    overrider.register_provider(before, provider)
+    settings.props.gtk_theme_name = "another theme"
+    overrider._update_providers()
+    assert provider not in overrider._active_providers
+    settings.props.gtk_theme_name = before

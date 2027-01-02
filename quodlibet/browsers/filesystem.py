@@ -14,7 +14,7 @@ import os
 from typing import TypeVar
 from collections.abc import Iterable
 
-from gi.repository import Gtk, Gdk, Gio
+from gi.repository import Gtk, Gdk
 from quodlibet.fsn import fsn2bytes, bytes2fsn
 
 from quodlibet import config
@@ -143,8 +143,7 @@ class FileSystem(Browser, Gtk.Box):
             ).run()
             return None
         self.__add_songs(view, self._only_known(songs))
-        files = [Gio.File.new_for_path(s("~filename")) for s in songs]
-        return Gdk.ContentProvider.new_for_value(Gdk.FileList.new_from_list(files))
+        return qltk.songs_drag_content(songs)
 
     def can_filter_tag(self, key):
         return key == "~dirname"
