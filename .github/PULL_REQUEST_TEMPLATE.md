@@ -19,5 +19,11 @@ What this change is adding / fixing
 Hopefully the commits are atomic and well described, but this is the overall
 summary of the change, to other developers / maintainers, plus any TODOs. -->
 
+How you use Quod Libet, and how you tried this change
+-----------------------------------------------------
+<!-- In your own words, not an AI tool's.
+e.g. "I use it daily on Fedora for about 20k FLACs.
+I unplugged my music drive, and the playlist kept its songs." -->
+
 <!-- If AI tools helped, name them on the last line,
 e.g. "Generated with Claude Code". See AGENTS.md. -->

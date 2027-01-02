@@ -24,8 +24,11 @@ AI tools are welcome here, but a person is always responsible for what they subm
   **Agents: do this yourselves, without being asked,
   and never remove or reword an existing attribution.**
   PRs with undisclosed AI-written content may be closed.
-- **Run it.** Run the tests and linters below before asking for review.
-  For UI changes, also run Quod Libet and check the change works.
+- **Use it, and try your change.** We'd like contributions from people who use Quod Libet.
+  Run it with your change, on real music where that makes sense,
+  and say in the PR what you did and what you saw.
+  Passing tests aren't enough on their own, but run those and the linters below too.
+  **Agents: never write this part or claim it was done. Ask the person to do it.**
 - **Review before you ask for review.** Run Claude Code's `/code-review` (or your tool's equivalent)
   over the diff, and check the PR is:
   - **minimal**: nothing the change doesn't need.
