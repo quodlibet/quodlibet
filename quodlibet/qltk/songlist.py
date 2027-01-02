@@ -1235,11 +1235,11 @@ class SongList(AllTreeView, SongListDnDMixin, DragScroll, util.InstanceTracker):
 
         trackinfo = """title genre comment ~title~version ~#track
             ~#playcount ~#skipcount ~rating ~#length ~playlists
-            bpm initialkey""".split()
+            bpm initialkey ~#replaygain_track_gain""".split()
         peopleinfo = """artist ~people performer arranger author composer
             conductor lyricist originalartist""".split()
         albuminfo = """album ~album~discsubtitle labelid ~#disc ~#discs
-            ~#tracks albumartist""".split()
+            ~#tracks albumartist ~#replaygain_album_gain""".split()
         dateinfo = """date originaldate recordingdate ~year ~originalyear
             ~#laststarted ~#lastplayed ~#added ~#mtime""".split()
         fileinfo = """~format ~#bitdepth ~#bitrate ~#filesize

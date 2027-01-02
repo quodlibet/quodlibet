@@ -18,7 +18,7 @@ from quodlibet.qltk.songlist import (
 )
 from quodlibet.qltk.songlistcolumns import SongListColumn
 from tests import TestCase, run_gtk_loop
-from tests.helper import dummy_path, visible
+from tests.helper import activate_menu_item, dummy_path, visible
 
 
 class TSongList(TestCase):
@@ -300,6 +300,16 @@ class TSongList(TestCase):
         with visible(self.songlist):
             assert self._drop_on_first_row([songs[2]])
         assert self.songlist.get_songs() == [songs[2], songs[0], songs[1]]
+
+    def test_replaygain_columns_are_in_the_header_menu(self):
+        self.addCleanup(setattr, SongList, "headers", SongList.headers)
+        self.addCleanup(set_columns, get_columns())
+        self.songlist.set_column_headers(["artist"])
+        menu = self.songlist._menu(self.songlist.get_columns()[0])
+        assert activate_menu_item(menu, "Track Headers", "Track Gain")
+        assert activate_menu_item(menu, "Album Headers", "Album Gain")
+        gains = {"~#replaygain_track_gain", "~#replaygain_album_gain"}
+        assert gains <= set(SongList.headers)
 
     def test_column_header_menu_pops_up(self):
         self.songlist.set_column_headers(["artist"])
