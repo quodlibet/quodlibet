@@ -310,11 +310,13 @@ class SoundcloudApiClient(RestApi):
                 self._get(
                     path, self._on_track_playlist_stream_data, song, return_json=False
                 )
-        else:
-            uri = json["http_mp3_128_url"]
+        elif uri := json.get("http_mp3_128_url"):
             path = urlparse(uri).path
             if path:
                 self._head(path, self._on_track_head_response, song)
+        else:
+            # e.g. previews, for tracks needing a subscription
+            print_w(f"No playable stream for {song('title')!r}, only {sorted(json)}")
 
     @json_callback
     def _on_track_data(self, json, is_favorite: bool | None = None) -> None:
