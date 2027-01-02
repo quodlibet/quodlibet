@@ -11,7 +11,7 @@ import shutil
 import unicodedata
 from pathlib import Path
 
-from gi.repository import Gtk, Pango, GLib
+from gi.repository import Gio, Gtk, Pango, GLib
 from quodlibet.fsn import fsn2text
 
 from quodlibet import _
@@ -436,8 +436,6 @@ class SyncToDevice(EventPlugin, PluginConfigMixin):
             action=Gtk.FileChooserAction.SELECT_FOLDER,
             select_multiple=False,
             create_folders=True,
-            local_only=False,
-            show_hidden=True,
         )
         dialog.add_buttons(
             _("_Cancel"), Gtk.ResponseType.CANCEL, _("_Save"), Gtk.ResponseType.OK
@@ -448,7 +446,7 @@ class SyncToDevice(EventPlugin, PluginConfigMixin):
         # make that path the default
         destination_entry_text = self.destination_entry.get_text()
         if destination_entry_text != "":
-            dialog.set_current_folder(destination_entry_text)
+            dialog.set_current_folder(Gio.File.new_for_path(destination_entry_text))
 
         # Show the dialog and get the selected path
         response = dialog.run()

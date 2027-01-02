@@ -20,7 +20,9 @@ from quodlibet.formats import AudioFile
 from quodlibet.plugins import PM
 from quodlibet.qltk import get_children
 from quodlibet.qltk.ccb import ConfigCheckButton
+from quodlibet.util import is_osx
 from quodlibet.util.path import strip_win32_incompat_from_path
+from tests import skipIf
 from tests.plugin import PluginTestCase
 
 
@@ -203,6 +205,17 @@ class TSyncToDevice(PluginTestCase):
 
     def _start_plugin(self):
         return self.plugin.PluginPreferences(self.gtk_window)
+
+    @skipIf(is_osx(), "file choosers crash on macOS")
+    def test_choosing_a_destination_path(self):
+        chosen = os.path.join(self.path_dest, "chosen")
+        with (
+            patch.object(Gtk.FileChooserDialog, "set_current_folder"),
+            patch.object(Gtk.Dialog, "run", return_value=Gtk.ResponseType.OK),
+            patch.object(self.module, "chooser_path", return_value=chosen),
+        ):
+            self.plugin._select_destination_path(None)
+        assert self.dest_entry.get_text() == chosen
 
     def _make_query_config(self, label):
         return (

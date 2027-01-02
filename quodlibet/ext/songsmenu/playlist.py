@@ -12,7 +12,7 @@
 
 import os
 
-from gi.repository import Gtk
+from gi.repository import Gio, Gtk
 from os.path import relpath
 
 from quodlibet.plugins.playlist import PlaylistPlugin
@@ -49,9 +49,10 @@ class PlaylistExport(PlaylistPlugin, SongsMenuPlugin):
 
     def __save_playlist_ui(self, songs, name=None):
         dialog = Gtk.FileChooserDialog(
-            self.PLUGIN_NAME, None, Gtk.FileChooserAction.SAVE
+            title=self.PLUGIN_NAME,
+            transient_for=self.plugin_window,
+            action=Gtk.FileChooserAction.SAVE,
         )
-        dialog.set_show_hidden(False)
         dialog.set_create_folders(True)
         dialog.add_button(_("_Cancel"), Gtk.ResponseType.CANCEL)
         dialog.add_button(_("_Save"), Gtk.ResponseType.OK)
@@ -71,9 +72,9 @@ class PlaylistExport(PlaylistPlugin, SongsMenuPlugin):
         ffilter.add_pattern("*.pls")
         dialog.add_filter(ffilter)
 
-        dialog.set_current_folder(lastfolder)
+        dialog.set_current_folder(Gio.File.new_for_path(lastfolder))
 
-        diag_cont = dialog.get_child()
+        diag_cont = dialog.get_content_area()
         hbox_path = Gtk.Box()
         combo_path = Gtk.ComboBoxText()
         hbox_path.append(combo_path)
