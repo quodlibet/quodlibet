@@ -10,7 +10,8 @@ Read it first, and update it if a step has changed.
 This skill covers what the checklist can't: writing the changelog, and what to check on the way.
 
 Ask the maintainer before each of these, every time:
-pushing to `main` or a `quodlibet-x.y` branch, merging PRs, pushing a `release-*` tag, publishing a release.
+pushing to `main` or a `quodlibet-x.y` branch, merging PRs, pushing a `release-*` tag, publishing a release,
+updating the website.
 They also choose the release title. Until then, leave `TITLE GOES HERE`.
 
 ## Changelog
@@ -61,3 +62,26 @@ Work on a branch, and only add the new section: never edit the sections of past 
 - If the macOS job was "cancelled" with no steps, GitHub had no Mac free, so rerun it.
   Otherwise, read its log.
 - People have tried those builds, on macOS and Windows too.
+
+## Release notes
+
+These go in the draft GitHub release, and are shorter than the changelog: the title, *Highlights* and a thank-you.
+For the thank-you, suggest a few people by what users will notice, not just commit counts.
+GitHub can list the first-time contributors (check it, as it can miss some):
+
+```sh
+gh api -X POST repos/quodlibet/quodlibet/releases/generate-notes \
+  -f tag_name=release-x.y.z -f previous_tag_name=release-$LAST --jq .body
+```
+
+## After publishing
+
+1. **Check the signatures:** `gpg --verify` each `.sig`, against the key in `docs/downloads.rst`.
+2. **Update the docs.** They're built from `main`, so open a PR against it that:
+   - copies the new `NEWS.rst` section and the `appdata.xml.in` release lines from the tag
+   - adds the release to `dev-utils/release_db/make.py`, then runs it from that directory to update `docs/tables/`.
+     Don't commit the `appcast/` directory it creates.
+3. **Update the website's appcast** once those docs are live, as it links to them.
+   `dev-utils/release_db/update.sh` pushes straight to the website.
+4. **Draft the announcements** for the maintainer to post.
+5. **List the issues the release fixes** that are still open, for the maintainer to close.

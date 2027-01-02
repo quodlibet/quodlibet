@@ -100,6 +100,8 @@ On default branch
 ^^^^^^^^^^^^^^^^^
 
 * Cherry-pick ``NEWS`` commit
+* Add the release to ``dev-utils/release_db/make.py``, and run it to update the download tables.
+  The docs are built from this branch
 
 
 External
