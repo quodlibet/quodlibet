@@ -1,6 +1,7 @@
 # Copyright 2004-2011 Joe Wreschnig, Michael Urman, Steven Robertson,
 #           2011-2014 Christoph Reiter
 #           2020-2022 Nick Boultbee
+#                2026 Quod Libet contributors
 #
 # This program is free software; you can redistribute it and/or modify
 # it under the terms of the GNU General Public License as published by
@@ -79,6 +80,12 @@ class GstPlayerPreferences(Gtk.VBox):
                 "with some GStreamer versions"
             ),
         )
+        reconnect_button = ConfigSwitch(
+            _("Automatically reconnect internet radio"),
+            "player",
+            "gst_reconnect_radio",
+            populate=True,
+        )
         jack_button = ConfigSwitch(
             _("Use JACK for playback if available"),
             "player",
@@ -107,6 +114,7 @@ class GstPlayerPreferences(Gtk.VBox):
         hb = self._create_buffer_box(buffer_label, scale)
         self.pack_start(hb, False, False, 0)
         self.pack_start(gapless_button, False, False, 0)
+        self.pack_start(reconnect_button, False, False, 0)
 
         if not is_windows():
             self.pack_start(jack_button, False, False, 0)
