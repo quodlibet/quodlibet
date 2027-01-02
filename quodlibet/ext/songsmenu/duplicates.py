@@ -20,11 +20,12 @@ from quodlibet.plugins import PluginConfigMixin
 from quodlibet.plugins.songshelpers import any_song, is_finite
 from quodlibet.plugins.songsmenu import SongsMenuPlugin
 from quodlibet.qltk.ccb import ConfigCheckButton
+from quodlibet.qltk.delete import trash_songs
 from quodlibet.qltk.edittags import AudioFileGroup
 from quodlibet.qltk.entry import UndoEntry
 from quodlibet.qltk.songsmenu import SongsMenu
 from quodlibet.qltk.views import RCMHintedTreeView
-from quodlibet.qltk import Icons, Button, set_margins
+from quodlibet.qltk import Icons, Button, is_accel_pressed, set_margins
 from quodlibet.util import connect_obj, connect_destroy
 from quodlibet.util.i18n import numeric_phrase
 from quodlibet.util.string.filter import remove_diacritics, remove_punctuation
@@ -48,13 +49,20 @@ class DuplicateSongsView(RCMHintedTreeView):
                     selected.append(child[0])
             else:
                 selected.append(row[0])
-        return selected
+        # A group can be selected along with its own songs
+        return list(dict.fromkeys(selected))
 
     def menu(self, library):
         songs = self.get_selected_songs()
         if not songs:
             return None
         return SongsMenu(library, songs, delete=True, plugins=False, playlists=False)
+
+    def __key_pressed(self, _controller, keyval, _keycode, state):
+        if is_accel_pressed(keyval, state, "<Primary>Delete"):
+            trash_songs(self, self.get_selected_songs(), app.library.librarian)
+            return True
+        return False
 
     def __select_song(self, player, path, col):
         if len(path) == 1:
@@ -121,6 +129,9 @@ class DuplicateSongsView(RCMHintedTreeView):
     def __init__(self, model):
         super().__init__(model)
         connect_obj(self, "row-activated", self.__select_song, app.player)
+        key_controller = Gtk.EventControllerKey()
+        key_controller.connect("key-pressed", self.__key_pressed)
+        self.add_controller(key_controller)
         # Selecting multiple is a nice feature it turns out.
         self.get_selection().set_mode(Gtk.SelectionMode.MULTIPLE)
 
