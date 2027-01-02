@@ -81,6 +81,19 @@ class Dialog(Gtk.Dialog):
         self.add_action_widget(button, response_id)
         return button
 
+    def destroy(self):
+        super().destroy()
+        # See Window.destroy()
+        self.run_dispose()
+
+    def do_close_request(self):
+        """Funnel window-manager closes through destroy(), like Window,
+        after emitting the response for them."""
+
+        Gtk.Dialog.do_close_request(self)
+        self.destroy()
+        return Gdk.EVENT_STOP
+
 
 class Window(Gtk.Window):
     """Base window class the keeps track of all window instances.

@@ -223,8 +223,6 @@ class CoverArtWindow(qltk.Dialog, PersistentWindowMixin):
             manager.connect("searches-complete", self._finished),
         ]
         self._cancellable = cancellable = Gio.Cancellable()
-        # As a Dialog, ::destroy alone isn't reliable while Python holds a reference
-        self.connect("close-request", self._cleanup)
         self.connect("destroy", self._cleanup)
 
         # Do the search
