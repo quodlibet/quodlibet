@@ -58,7 +58,9 @@ class SoundcloudLibrary(SongLibrary[K, "SoundcloudFile"]):
 
         if not query.is_parsable:
             return current
-        self.client.get_tracks(query.terms)
+        # Without terms, we'd get the latest tracks from everybody
+        if query.terms:
+            self.client.get_tracks(query.terms)
         filtered = query.filter(current)
         print_d("Filtered %d results to %d" % (len(current), len(filtered)))
         return filtered
