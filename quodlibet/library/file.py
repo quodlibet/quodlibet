@@ -573,16 +573,9 @@ class WatchedFileLibraryMixin(FileLibrary):
                                 f"Couldn't remove all: {gone - actually_gone}",
                                 self._name,
                             )
-            else:
-                print_d(
-                    f"Unhandled event {event.value_nick} on {file_path} ({other_path})",
-                    self._name,
-                )
-                return
         except Exception:
             print_w("Failed to run file monitor callback", self._name)
             print_exc()
-        print_d(f"Finished handling {event.value_nick}", self._name)
 
     def is_monitored_dir(self, path: Path) -> bool:
         return path in self._monitors
