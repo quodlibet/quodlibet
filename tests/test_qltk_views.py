@@ -7,6 +7,7 @@ from unittest.mock import Mock
 
 from tests import TestCase
 from quodlibet.qltk.views import (
+    HintedTreeView,
     AllTreeView,
     BaseView,
     TreeViewColumn,
@@ -17,7 +18,7 @@ from quodlibet.qltk.views import (
 )
 import quodlibet.config
 from quodlibet.util import is_windows
-from gi.repository import Gtk, Gdk
+from gi.repository import Gtk, Gdk, Pango
 
 import pytest
 
@@ -312,3 +313,20 @@ class TTreeViewColumn(TestCase):
         area = Gtk.CellAreaBox()
         tvc = TreeViewColumn(cell_area=area)
         self.assertEqual(tvc.get_area(), area)
+
+
+def test_only_cut_off_cells_have_their_full_text_as_a_hint():
+    view = HintedTreeView(model=Gtk.ListStore(str))
+    renderer = Gtk.CellRendererText(ellipsize=Pango.EllipsizeMode.END)
+    column = Gtk.TreeViewColumn("x", renderer, text=0)
+    column.set_sizing(Gtk.TreeViewColumnSizing.FIXED)
+    column.set_fixed_width(80)
+    view.append_column(column)
+    view.get_model().append(["a & b " * 20])
+    view.get_model().append(["a"])
+    with visible(view, 80, 200):
+        long, short = (
+            view._truncated_cell(row.path, column, 5) for row in view.props.model
+        )
+    assert long == (renderer, "a &amp; b " * 20)
+    assert short is None

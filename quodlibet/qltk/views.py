@@ -13,6 +13,7 @@ import os
 from gi.repository import Gtk, Gdk, GObject, Graphene, Pango, GLib
 
 from quodlibet import print_e
+from quodlibet import util
 from quodlibet import config
 from quodlibet.qltk import (
     Destroyable,
@@ -23,131 +24,6 @@ from quodlibet.qltk import (
 )
 
 from .util import GSignals
-
-
-class TreeViewHints(Gtk.Window):
-    """Handle 'hints' for treeviews. This includes expansions of truncated
-    columns, and in the future, tooltips."""
-
-    class _MinLabel(Gtk.Label):
-        def do_measure(self, orientation, for_size):
-            min_, _nat, min_base, nat_base = Gtk.Label.do_measure(
-                self, orientation, for_size
-            )
-            if orientation == Gtk.Orientation.HORIZONTAL:
-                # baselines are only meaningful when measuring vertically
-                return 0, min_, -1, -1
-            return min_, _nat, min_base, nat_base
-
-    # Note: hover tooltips on truncated TreeView cells are not yet wired up
-    # for GTK4. The original GTK3 motion handler relied on bin_window and
-    # convert_bin_window_to_widget_coords, both removed. A future pass should
-    # attach a Gtk.EventControllerMotion and compute positions in widget
-    # coordinates.
-
-    def __init__(self):
-        try:
-            # gtk+ 3.20
-            TreeViewHints.set_css_name("tooltip")
-        except AttributeError:
-            pass
-
-        super().__init__()
-        self.__clabel = Gtk.Label()
-        self.__clabel.set_valign(0.5)
-        self.__clabel.set_ellipsize(Pango.EllipsizeMode.NONE)
-
-        self.__label = label = self._MinLabel()
-        label.set_valign(0.5)
-        label.set_ellipsize(Pango.EllipsizeMode.NONE)
-        self.set_child(label)
-
-        context = self.get_style_context()
-        context.add_class("tooltip")
-        context.add_class("ql-tooltip")
-
-        self.set_can_focus(False)
-        # Hint window must not intercept pointer events; events should reach
-        # the view underneath.
-        self.set_can_target(False)
-        self.set_resizable(False)
-        self.set_name("gtk-tooltip")
-
-        self.__handlers = {}
-        self.__current_path = self.__current_col = None
-        self.__current_renderer = None
-        self.__view = None
-        self.__hide_id = None
-
-    def connect_view(self, view):
-        # don't depend on padding set by theme, we need the text coordinates
-        # to match in all cases
-        self._style_provider = style_provider = Gtk.CssProvider()
-        style_provider.load_from_data(b"""
-            .ql-tooltip * {
-                border-width: 0px;
-                padding: 0px;
-            }
-            .ql-tooltip {
-                padding: 0px;
-            }
-        """)
-
-        # somehow this doesn't apply if we set it on the window, only
-        # if set for the screen. gets reverted again in disconnect_view()
-        Gtk.StyleContext.add_provider_for_display(
-            Gdk.Display.get_default(),
-            style_provider,
-            Gtk.STYLE_PROVIDER_PRIORITY_APPLICATION,
-        )
-
-        # Hide the hint on view-level events. Motion/showing the hint itself
-        # is currently disabled — see the TODO on the class.
-        self.__handlers[view] = [
-            view.connect("unmap", self.__undisplay),
-        ]
-        scroll_controller = Gtk.EventControllerScroll.new(
-            Gtk.EventControllerScrollFlags.BOTH_AXES
-        )
-        scroll_controller.connect("scroll", self.__undisplay)
-        view.add_controller(scroll_controller)
-        key_controller = Gtk.EventControllerKey()
-        key_controller.connect("key-pressed", self.__undisplay)
-        view.add_controller(key_controller)
-
-    def disconnect_view(self, view):
-        try:
-            for handler in self.__handlers[view]:
-                view.disconnect(handler)
-            del self.__handlers[view]
-        except KeyError:
-            pass
-        # Hide if the active treeview is going away
-        if view is self.__view:
-            self.__undisplay()
-        self.set_transient_for(None)
-
-        if self.__hide_id:
-            GLib.source_remove(self.__hide_id)
-            self.__hide_id = None
-            self.set_visible(False)
-
-        Gtk.StyleContext.remove_provider_for_display(
-            Gdk.Display.get_default(), self._style_provider
-        )
-
-    def __undisplay(self, *args, **kwargs):
-        if not self.__view:
-            return
-
-        if self.__current_renderer and self.__edit_id:
-            self.__current_renderer.disconnect(self.__edit_id)
-        self.__current_renderer = self.__edit_id = None
-        self.__current_path = self.__current_col = None
-        self.__view = None
-
-        self.__hide_id = None
-        self.set_visible(False)
 
 
 class DragScroll:
@@ -772,16 +648,58 @@ class HintedTreeView(BaseView):
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
         if self.supports_hints():
-            try:
-                tvh = HintedTreeView.hints
-            except AttributeError:
-                tvh = HintedTreeView.hints = TreeViewHints()
-            tvh.connect_view(self)
+            self.set_has_tooltip(True)
+            self.connect("query-tooltip", self.__query_tooltip)
 
-    def destroy(self):
-        if self.supports_hints() and hasattr(type(self), "hints"):
-            type(self).hints.disconnect_view(self)
-        super().destroy()
+    def __query_tooltip(self, view, x, y, keyboard_mode, tooltip):
+        if keyboard_mode:
+            return False
+        x, y = self.convert_widget_to_bin_window_coords(x, y)
+        found = self.get_path_at_pos(x, y)
+        if found is None:
+            return False
+        path, column, cell_x, _cell_y = found
+        hint = self._truncated_cell(path, column, cell_x)
+        if hint is None:
+            return False
+        renderer, markup = hint
+        tooltip.set_markup(markup)
+        self.set_tooltip_cell(tooltip, path, column, renderer)
+        return True
+
+    def _truncated_cell(
+        self, path: Gtk.TreePath, column: Gtk.TreeViewColumn, cell_x: float
+    ) -> tuple[Gtk.CellRendererText, str] | None:
+        """The renderer at `cell_x` and its full text as markup, if it's cut off"""
+
+        model = self.get_model()
+        column.cell_set_cell_data(model, model.get_iter(path), False, False)
+        cell_width = self.get_cell_area(path, column).width
+        for renderer in column.get_cells():
+            offset, width = column.cell_get_position(renderer)
+            if offset <= cell_x < offset + width:
+                break
+        else:
+            return None
+        if (
+            not isinstance(renderer, Gtk.CellRendererText)
+            or renderer.props.editing
+            or renderer.props.ellipsize == Pango.EllipsizeMode.NONE
+        ):
+            return None
+
+        # The last renderer in a column can claim more than the cell has
+        _minimum, natural = renderer.get_preferred_width(self)
+        if natural <= min(width, cell_width - offset):
+            return None
+
+        # The markup property is write-only, so columns keep a copy of it
+        markup = getattr(renderer, "markup", None)
+        if markup is None:
+            return renderer, util.escape(renderer.props.text or "")
+        if isinstance(markup, int):
+            markup = model[path][markup]
+        return renderer, markup
 
     def set_tooltip_text(self, *args, **kwargs):
         print_e(
