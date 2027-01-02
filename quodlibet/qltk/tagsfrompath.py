@@ -167,7 +167,7 @@ class TagsFromPath(Gtk.Box):
             child.show()
 
     def __filter_preview(self, *args):
-        Gtk.Button.clicked(self.preview)
+        self.preview.emit("clicked")
 
     def __filter_changed(self, *args):
         self._changed(self.combo.get_child())

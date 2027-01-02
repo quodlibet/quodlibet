@@ -373,3 +373,17 @@ class TMoveArt(TestCase):
         self.moveart_set()
         target_files = glob.glob(os.path.join(target, "*.jpg"))
         assert len(target_files) == 2, "album art should be merged"
+
+
+def test_changing_a_filter_updates_the_preview(tmp_path):
+    song = Song(str(tmp_path), 0)
+    parent = Renamer()
+    parent.add_songs([song])
+    renamer = parent.renamer
+    renamer.combo.get_child().set_text("New Name")
+    renamer._preview([song])
+    lowercase = next(f for f in renamer.filter_box.filters if isinstance(f, Lowercase))
+
+    lowercase.set_active(True)
+
+    assert [row[0].new_name for row in renamer.view.get_model()] == ["new name.mp3"]
