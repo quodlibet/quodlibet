@@ -67,7 +67,7 @@ class TRPaned:
         p.set_shrink_end_child(True)
         p.set_relative(0.5)
         with visible(p) as p:
-            self.assertAlmostEqual(p.get_position(), 100, delta=5)
+            self.assertAlmostEqual(p.get_position(), p.get_width() / 2, delta=5)
 
 
 class RHPaned(TestCase, TRPaned):

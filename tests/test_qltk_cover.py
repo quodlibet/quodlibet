@@ -45,15 +45,17 @@ class TCoverImage(TestCase):
     def test_big_window_updates_with_the_song(self):
         cover = CoverImage()
         window = Gtk.Window(child=cover)
-        cover.set_image(open(self.fn, "rb"))
+        image = open(self.fn, "rb")
+        cover.set_image(image)
         cover._CoverImage__song = AudioFile({"~filename": "woo"})
         cover._CoverImage__show_cover(AudioFile({"~filename": "woo"}))
         first = cover._CoverImage__current_bci
-        cover.update_bci(open(self.fn, "rb"))
+        cover.update_bci(image)
         assert cover._CoverImage__current_bci not in (None, first)
         cover.update_bci(None)
         assert cover._CoverImage__current_bci is None
         window.destroy()
+        image.close()
 
     def test_resize(self):
         w = ResizeImage(False)

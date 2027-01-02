@@ -25,7 +25,8 @@ from quodlibet.qltk.edittags import (
     EditTagsPluginHandler,
 )
 from quodlibet.qltk.properties import SongProperties
-from tests import TestCase, init_fake_app, destroy_fake_app, run_gtk_loop
+from quodlibet.util import is_windows
+from tests import TestCase, init_fake_app, destroy_fake_app, run_gtk_loop, skipIf
 from tests.helper import activate_menu_item, visible, wait_until
 
 
@@ -123,6 +124,7 @@ class TEditTags(TestCase):
         wait_until(lambda: bool(texts), "the clipboard is read")
         assert texts == ["Person"]
 
+    @skipIf(is_windows(), "no primary selection")
     def test_middle_click_pastes_primary_selection_into_value(self):
         song = AudioFile({"~filename": "/dev/null", "artist": "Person"})
         props = SongProperties(app.library, [song], app.window)

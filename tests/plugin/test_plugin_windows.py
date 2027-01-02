@@ -12,6 +12,7 @@ from quodlibet.ext.songsmenu.editplaycount import EditPlaycount
 from quodlibet.ext.songsmenu.replaygain import RGDialog, UpdateMode
 from quodlibet.ext.songsmenu.tapbpm import TapBpm
 from quodlibet.formats import AudioFile
+from quodlibet.util import is_osx
 
 
 @pytest.fixture
@@ -27,6 +28,7 @@ def test_replaygain(parent):
     dialog.destroy()
 
 
+@pytest.mark.skipif(is_osx(), reason="file choosers crash on macOS")
 def test_export_to_folder(parent):
     dialog = ExportToFolderDialog(parent, "<title>")
     assert dialog.get_transient_for() is parent

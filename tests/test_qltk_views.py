@@ -5,7 +5,7 @@
 
 from unittest.mock import Mock
 
-from tests import TestCase
+from tests import TestCase, run_gtk_loop
 from quodlibet.qltk.views import (
     HintedTreeView,
     AllTreeView,
@@ -265,6 +265,7 @@ class TRCMTreeView(TestCase):
         menu = Gtk.PopoverMenu()
         with visible(self.c, 200, 200):
             self.c.set_cursor(Gtk.TreePath((2,)))
+            run_gtk_loop()
             assert self.c.popup_menu(menu, Gdk.BUTTON_SECONDARY, 0)
             assert menu.get_parent() is self.c.get_root()
             # not the view's centre, which is where an unpositioned popover goes

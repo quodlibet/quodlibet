@@ -18,7 +18,7 @@ from quodlibet.qltk.songlist import (
 )
 from quodlibet.qltk.songlistcolumns import SongListColumn
 from tests import TestCase, run_gtk_loop
-from tests.helper import visible
+from tests.helper import dummy_path, visible
 
 
 class TSongList(TestCase):
@@ -278,7 +278,7 @@ class TSongList(TestCase):
         return self.songlist._on_drop(None, Gdk.FileList.new_from_list(files), x, y)
 
     def test_dragging_within_the_list_moves_rows_and_signals(self):
-        songs = [AudioFile({"~filename": f"/dev/{n}"}) for n in "abc"]
+        songs = [AudioFile({"~filename": dummy_path(f"/dev/{n}")}) for n in "abc"]
         self.lib.add(songs)
         self.songlist.set_column_headers(["title"])
         self.songlist.set_songs(songs, sorted=True)
@@ -293,7 +293,7 @@ class TSongList(TestCase):
         assert dropped
 
     def test_dropping_from_elsewhere_inserts_rows(self):
-        songs = [AudioFile({"~filename": f"/dev/{n}"}) for n in "abc"]
+        songs = [AudioFile({"~filename": dummy_path(f"/dev/{n}")}) for n in "abc"]
         self.lib.add(songs)
         self.songlist.set_column_headers(["title"])
         self.songlist.set_songs(songs[:2], sorted=True)
