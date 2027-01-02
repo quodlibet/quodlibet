@@ -8,7 +8,6 @@
 import os
 import shutil
 
-from gi.repository import Gtk
 from quodlibet.browsers import Browser
 
 from quodlibet.library import SongLibrary
@@ -135,21 +134,15 @@ class TPlaylistPlugins(TestCase):
         self.pm.rescan()
         plug = self.pm.plugins[0]
         self.pm.enable(plug, True)
-        menu = Gtk.PopoverMenu()
         with capture_output():
-            self.handler.populate_menu(menu, None, self.mock_browser, [TEST_PLAYLIST])
-        self.assertEqual(
-            len(menu.get_children()), 0, msg="Shouldn't have enabled a broken plugin"
-        )
+            items = self.handler.menu_items(None, self.mock_browser, [TEST_PLAYLIST])
+        assert not items, "Shouldn't have enabled a broken plugin"
 
-    def test_populate_menu(self):
+    def test_menu_items(self):
         plugin = Plugin(FakePlaylistPlugin)
         self.handler.plugin_enable(plugin)
-        menu = Gtk.PopoverMenu()
-        self.handler.populate_menu(menu, None, self.mock_browser, [TEST_PLAYLIST])
-        # Don't forget the separator
-        num = len(menu.get_children()) - 1
-        self.assertEqual(num, 1, msg="Need 1 plugin not %d" % num)
+        items = self.handler.menu_items(None, self.mock_browser, [TEST_PLAYLIST])
+        assert [item.label for item in items] == [FakePlaylistPlugin.PLUGIN_NAME]
 
     def test_handling_playlists_without_confirmation(self):
         plugin = Plugin(FakePlaylistPlugin)

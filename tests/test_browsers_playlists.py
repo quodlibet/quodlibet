@@ -47,6 +47,7 @@ from tests import (
     run_gtk_loop,
 )
 from tests.gtk_helpers import MockSelData
+from tests.helper import activate_menu_item
 from tests.test_browsers_search import SONGS
 from .helper import dummy_path, __, temp_filename
 
@@ -543,6 +544,15 @@ class TPlaylistsBrowser(TestCase):
                 assert [pl.name for pl in b.playlists()] == ["Small", "Big"]
         finally:
             quodlibet.config.set("browsers", "playlists_sort_descending", "false")
+
+    def test_right_click_menu_can_delete_the_playlist(self):
+        b = self.bar
+        menus = []
+        b._view.popup_menu = lambda menu, *_args: menus.append(menu) or True
+        b._view.emit("popup-menu")
+        before = b.playlists()
+        assert activate_menu_item(menus[0], "_Delete")
+        assert b.playlists() == before[1:]
 
     def test_playlist_deletion_ACCEPT(self):
         b = self.bar

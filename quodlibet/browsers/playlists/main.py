@@ -24,7 +24,7 @@ from quodlibet.library.playlist import PlaylistLibrary
 from quodlibet.plugins.playlist import PLAYLIST_HANDLER
 from quodlibet.qltk import Icons
 from quodlibet.qltk.chooser import choose_files, create_chooser_filter
-from quodlibet.qltk.songsmenu import MenuItemSpec
+from quodlibet.qltk.actionmenu import MenuItemSpec
 from quodlibet.qltk.completion import LibraryTagCompletion
 from quodlibet.qltk.information import Information
 from quodlibet.qltk.menubutton import MenuButton
@@ -35,8 +35,8 @@ from quodlibet.qltk.searchbar import SearchBarBox
 from quodlibet.qltk.songlist import SongList
 from quodlibet.qltk.songsmenu import SongsMenu
 from quodlibet.qltk.views import RCMHintedTreeView
-from quodlibet.qltk.x import ScrolledWindow, Align, MenuItem, SymbolicIconImage
-from quodlibet.util import connect_obj, InstanceTracker
+from quodlibet.qltk.x import ScrolledWindow, Align, SymbolicIconImage
+from quodlibet.util import InstanceTracker
 from quodlibet.util.collection import Playlist
 from quodlibet.util.dprint import print_d, print_w
 from quodlibet.util.library import background_filter
@@ -507,34 +507,29 @@ class PlaylistsBrowser(Browser, DisplayPatternMixin, InstanceTracker):
             return None
         songs = list(model[itr][0])
         songs = [s for s in songs if isinstance(s, AudioFile)]
-        menu = SongsMenu(library, songs, playlists=False, remove=False, ratings=False)
-        menu.preseparate()
-
-        def _remove(model, itr):
-            playlist = model[itr][0]
-            response = confirm_remove_playlist_dialog_invoke(
-                self, playlist, self.Confirmer
-            )
-            if response:
-                playlist.delete()
-            else:
-                print_d("Playlist removal cancelled through prompt")
-
-        rem = MenuItem(_("_Delete"), Icons.EDIT_DELETE)
-        connect_obj(rem, "activate", _remove, model, itr)
-        menu.prepend(rem)
-
-        def _rename(path):
-            self._start_rename(path)
-
-        ren = qltk.MenuItem(_("_Rename"), Icons.EDIT)
-        # TODO GTK4: show the F2 accel once this is a Gio.Menu
-        connect_obj(ren, "activate", _rename, model.get_path(itr))
-        menu.prepend(ren)
-
         playlist = model[itr][0]
-        PLAYLIST_HANDLER.populate_menu(menu, library, self, [playlist])
+        path = model.get_path(itr)
+        items = [
+            [
+                MenuItemSpec(
+                    _("_Rename"), lambda _parent: self._start_rename(path), accel="F2"
+                ),
+                MenuItemSpec(
+                    _("_Delete"), lambda _parent: self._confirm_remove(playlist)
+                ),
+            ],
+            PLAYLIST_HANDLER.menu_items(library, self, [playlist]),
+        ]
+        menu = SongsMenu(
+            library, songs, playlists=False, remove=False, ratings=False, items=items
+        )
         return view.popup_menu(menu, 0, GLib.CURRENT_TIME)
+
+    def _confirm_remove(self, playlist):
+        if confirm_remove_playlist_dialog_invoke(self, playlist, self.Confirmer):
+            playlist.delete()
+        else:
+            print_d("Playlist removal cancelled through prompt")
 
     def _start_rename(self, path):
         view = self._view
