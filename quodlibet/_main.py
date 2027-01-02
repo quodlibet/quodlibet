@@ -265,6 +265,8 @@ def set_application_info(app):
     GLib.idle_add(set_process_title, app.process_name)
 
     assert app.id
+    # https://honk.sigxcpu.org/con/GTK__and_the_application_id.html
+    GLib.set_prgname(app.id)
     assert app.name
     GLib.set_application_name(app.name)
 
