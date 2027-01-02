@@ -17,6 +17,7 @@ from quodlibet import app
 from quodlibet import qltk
 from quodlibet.browsers._base import BrowserError
 from quodlibet.browsers.playlists import PlaylistsBrowser
+from quodlibet.browsers.playlists.main import PreferencesButton
 from quodlibet.browsers.playlists.prefs import DEFAULT_PATTERN_TEXT, Preferences
 from quodlibet.browsers.playlists.util import (
     _name_for,
@@ -546,8 +547,11 @@ class TPlaylistsBrowser(TestCase):
             quodlibet.config.set("browsers", "playlists_sort_descending", "false")
 
     def test_preferences_window_opens(self):
-        window = Preferences(self.bar)
-        assert window.get_child()
+        button = PreferencesButton(self.bar)
+        [menu] = qltk.find_widgets(button, Gtk.PopoverMenu)
+        assert activate_menu_item(menu, "_Preferences")
+        [window] = [w for w in Preferences.windows if isinstance(w, Preferences)]
+        assert window.is_visible()
         window.destroy()
 
     def test_right_click_menu_can_delete_the_playlist(self):

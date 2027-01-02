@@ -2,17 +2,20 @@
 
 """Plugin windows that have no other tests: each should open over its parent"""
 
-from unittest.mock import patch
+from unittest.mock import Mock, patch
 
 import pytest
 from gi.repository import Gtk
 
 from quodlibet.ext.playlist.export_to_folder import ExportToFolderDialog
+from quodlibet.ext.songsmenu.console import ConsoleWindow, PyConsole
 from quodlibet.ext.songsmenu.editplaycount import EditPlaycount
-from quodlibet.ext.songsmenu.replaygain import RGDialog, UpdateMode
+from quodlibet.ext.songsmenu.filterall import FilterAll, SelectionWindow
+from quodlibet.ext.songsmenu.replaygain import ReplayGain, RGDialog
 from quodlibet.ext.songsmenu.tapbpm import TapBpm
 from quodlibet.formats import AudioFile
 from quodlibet.util import is_osx
+from quodlibet.util.songwrapper import list_wrapper
 
 
 @pytest.fixture
@@ -22,10 +25,36 @@ def parent():
     window.destroy()
 
 
+def close_visible(kind: type[Gtk.Window]) -> None:
+    """Checks there is one visible window of that kind, and closes it"""
+    [window] = [
+        w for w in Gtk.Window.list_toplevels() if isinstance(w, kind) and w.is_visible()
+    ]
+    window.destroy()
+
+
 def test_replaygain(parent):
-    dialog = RGDialog([], parent, UpdateMode.ALWAYS)
-    assert dialog.get_transient_for() is parent
-    dialog.destroy()
+    plugin = ReplayGain([])
+    plugin.plugin_window = parent
+    plugin.plugin_albums([])
+    with patch.object(plugin, "plugin_finish") as save_tags:
+        close_visible(RGDialog)
+    save_tags.assert_called_once()
+
+
+def test_python_console():
+    song = AudioFile({"~filename": "/a"})
+    PyConsole([song]).plugin_songs(list_wrapper([song]))
+    close_visible(ConsoleWindow)
+
+
+def test_filter_on_any_tag(parent):
+    song = AudioFile({"~filename": "/a", "artist": "b"})
+    parent.browser = Mock()
+    plugin = FilterAll([song])
+    plugin.plugin_window = parent
+    plugin.plugin_songs([song])
+    close_visible(SelectionWindow)
 
 
 @pytest.mark.skipif(is_osx(), reason="file choosers crash on macOS")

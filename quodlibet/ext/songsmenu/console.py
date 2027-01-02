@@ -51,6 +51,7 @@ class PyConsole(SongsMenuPlugin):
                 plugin_name=self.PLUGIN_NAME, songs=desc, app=app.name
             )
         )
+        win.show()
 
 
 class PyConsoleSidebar(EventPlugin, UserInterfacePlugin):

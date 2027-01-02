@@ -67,11 +67,6 @@ class FingerprintDialog(Window):
         expand.set_resize_toplevel(True)
         expand.set_child(stats)
 
-        def expand_cb(expand, *args):
-            self.resize(self.get_size()[0], 1)
-
-        stats.connect("unmap", expand_cb)
-
         box.append(expand)
 
         self.__fp_results = {}

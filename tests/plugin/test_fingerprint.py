@@ -20,6 +20,8 @@ else:
     vorbisdec = Gst.ElementFactory.find("vorbisdec")
 
 
+from gi.repository import Gtk
+
 from quodlibet import config
 from quodlibet.formats import MusicFile
 from tests import get_data_path, skipUnless, run_gtk_loop
@@ -43,6 +45,15 @@ class TFingerprint(PluginTestCase):
         search = import_module(f"{self.mod.__name__}.search")
         window = search.SearchWindow([], title="Fingerprints")
         assert window.get_title() == "Fingerprints"
+        window.destroy()
+
+    def test_submit_window_opens(self):
+        config.set("plugins", "fingerprint_acoustid_api_key", "key")
+        plugin = self.plugins["AcoustidSubmit"].cls([])
+        before = Gtk.Window.list_toplevels()
+        plugin.plugin_songs([])
+        [window] = set(Gtk.Window.list_toplevels()) - set(before)
+        assert window.is_visible()
         window.destroy()
 
     def test_analyze_silence(self):

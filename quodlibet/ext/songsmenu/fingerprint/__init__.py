@@ -69,7 +69,7 @@ class AcoustidSubmit(SongsMenuPlugin):
                 ),
             ).run()
         else:
-            FingerprintDialog(songs)
+            FingerprintDialog(songs).show()
 
     @classmethod
     def PluginPreferences(cls, win):

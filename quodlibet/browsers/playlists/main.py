@@ -759,7 +759,7 @@ class PreferencesButton(Gtk.Box):
         super().__init__()
 
         prefs_action = Gio.SimpleAction.new("preferences", None)
-        prefs_action.connect("activate", lambda *a: Preferences(browser))
+        prefs_action.connect("activate", lambda *a: Preferences(browser).show())
         actions = Gio.SimpleActionGroup()
         actions.add_action(prefs_action)
 

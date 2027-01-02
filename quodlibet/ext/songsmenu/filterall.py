@@ -33,7 +33,7 @@ class SelectionWindow(Window):
         toggle_column = Gtk.TreeViewColumn("", toggle, active=0)
         column = Gtk.TreeViewColumn(_("Tag"), text, text=1)
 
-        view = Gtk.TreeView(model)
+        view = Gtk.TreeView(model=model)
         view.append_column(toggle_column)
         view.append_column(column)
 
@@ -95,4 +95,4 @@ class FilterAll(SongsMenuPlugin):
                 values.update(song.list(key))
             filters[key] = build_filter_query(key, values)
 
-        SelectionWindow(filters, browser, parent=self.plugin_window)
+        SelectionWindow(filters, browser, parent=self.plugin_window).show()

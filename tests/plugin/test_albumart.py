@@ -5,6 +5,8 @@
 # the Free Software Foundation; either version 2 of the License, or
 # (at your option) any later version.
 
+from unittest.mock import patch
+
 from gi.repository import Gdk, GdkPixbuf
 
 from quodlibet.formats import AudioFile
@@ -41,6 +43,12 @@ class TAlbumArt(PluginTestCase):
     def testAlbumArtWindow(self):
         AlbumArtWindow(self.songs)
         # GTK4: destroy() removed, widgets cleaned up automatically
+
+    def test_plugin_shows_its_window(self):
+        with patch.object(AlbumArtWindow, "start_search"):
+            window = self.plugin.plugin_album(self.songs)
+        assert window.is_visible()
+        window.destroy()
 
     def testCoverArea(self):
         CoverArea(None, self.songs[0])

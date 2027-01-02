@@ -944,4 +944,6 @@ class DownloadAlbumArt(SongsMenuPlugin, PluginConfigMixin):
         return frame
 
     def plugin_album(self, songs):
-        return AlbumArtWindow(songs)
+        window = AlbumArtWindow(songs)
+        window.show()
+        return window
