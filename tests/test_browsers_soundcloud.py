@@ -14,6 +14,7 @@ from quodlibet import const
 from quodlibet.browsers.soundcloud import SoundcloudBrowser
 from quodlibet.browsers.soundcloud.api import SoundcloudApiClient
 from quodlibet.browsers.soundcloud.query import SoundcloudQuery, convert_time
+from quodlibet.formats import AudioFile
 from quodlibet.query import QueryType
 from quodlibet.util.dprint import print_d
 from tests.test_browsers__base import TBrowserBase
@@ -99,3 +100,11 @@ class TestHttpsDefault(TestCase):
     def test_setup_default(self):
         msg = "API client should use HTTPS"
         assert SoundcloudApiClient().root.startswith("https://"), msg
+
+    def test_tracks_with_only_a_preview_are_skipped(self):
+        client = SoundcloudApiClient()
+        uris = []
+        client.connect("stream-uri-received", lambda *args: uris.append(args))
+        streams = {"preview_mp3_128_url": "https://api.soundcloud.com/preview"}
+        client._on_track_stream_urls_data(None, streams, AudioFile({"title": "x"}))
+        assert not uris
