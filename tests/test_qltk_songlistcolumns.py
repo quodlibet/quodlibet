@@ -4,8 +4,11 @@
 # (at your option) any later version.
 
 import os
-from tests import TestCase
-from .helper import visible
+
+import pytest
+
+from tests import TestCase, destroy_fake_app, get_data_path, init_fake_app
+from .helper import get_temp_copy, visible, wait_until
 
 from gi.repository import Gdk, Gtk
 
@@ -13,7 +16,7 @@ from quodlibet.library import SongLibrary
 from quodlibet.qltk.songlist import SongList
 from quodlibet.qltk.songlistcolumns import SongListCellAreaBox, create_songlist_column
 from quodlibet.qltk.songmodel import PlaylistModel
-from quodlibet.formats import AudioFile
+from quodlibet.formats import AudioFile, MusicFile
 import quodlibet.config
 
 import datetime
@@ -156,3 +159,50 @@ def test_only_the_playing_row_is_highlighted():
     ((alpha, height),) = colors
     assert 0 < alpha < 0.5
     assert height == 20
+
+
+@pytest.fixture
+def song():
+    init_fake_app()
+    filename = get_temp_copy(get_data_path("silence-44-s.flac"))
+    song = MusicFile(filename)
+    song["artist"] = "Foo\nBar, Baz"
+    song.write()
+    yield song
+    os.unlink(filename)
+    destroy_fake_app()
+
+
+def _editable_column(song, tag):
+    model = PlaylistModel()
+    model.append(row=[song])
+    return create_songlist_column(model, tag).get_cells()[0]
+
+
+@pytest.mark.parametrize("new", ["Quux", "Foo\nQuux", ""])
+def test_editing_in_place_saves_to_the_file(song, new):
+    _editable_column(song, "artist").emit("edited", "0", new)
+    wait_until(
+        lambda: MusicFile(song["~filename"]).get("artist", "") == new,
+        "the new artist is saved",
+    )
+    assert song.get("artist", "") == new
+
+
+def test_editing_in_place_starts_with_separate_values(song):
+    entry = Gtk.Entry()
+    _editable_column(song, "artist").emit("editing-started", entry, "0")
+    assert entry.get_text() == "Foo\nBar, Baz"
+
+
+def test_confirming_an_unchanged_value_leaves_the_song_alone(song):
+    before = dict(song)
+    _editable_column(song, "artist").emit("edited", "0", song["artist"])
+    assert dict(song) == before
+
+
+def test_editing_ends_when_confirming_an_unchanged_value(song):
+    renderer = _editable_column(song, "artist")
+    renderer.props.editable = True
+    renderer.emit("edited", "0", song["artist"])
+    assert not renderer.props.editable

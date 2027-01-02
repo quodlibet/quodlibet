@@ -12,13 +12,14 @@ from gi.repository import Gtk, Graphene, Pango, GLib, Gio
 from quodlibet.fsn import fsn2text
 
 from quodlibet.util.string.date import format_date
-from quodlibet import _, print_d
+from quodlibet import _, print_d, print_w
 from quodlibet import util
 from quodlibet import config
 from quodlibet import app
 from quodlibet.pattern import Pattern
 from quodlibet.qltk.views import TreeViewColumn
 from quodlibet.util.path import unexpand
+from quodlibet.util.songwrapper import SongWrapper, check_wrapper_changed
 from quodlibet.formats._audio import FILESYSTEM_TAGS
 from quodlibet.qltk.x import CellRendererPixbuf
 
@@ -270,11 +271,29 @@ class NonSynthTextColumn(WideTextColumn):
 
     can_edit = True
 
+    def __editing_started(
+        self, render, editable: Gtk.CellEditable, path: str, model: Gtk.TreeModel
+    ) -> None:
+        # Edit the actual text, as multiple values are shown joined with commas
+        if isinstance(editable, Gtk.Entry):
+            editable.set_text(self._fetch_value(model, model.get_iter(path)))
+
     def __row_edited(self, render, path, new: str, model: Gtk.TreeModel) -> None:
-        print_d(f"Trying to edit {self.header_name} to {new!r}")
-        model[path][0][self.header_name] = new
-        model.path_changed(path)
         self.__stop_editing(render)
+        tag = self.header_name
+        song = SongWrapper(model[path][0])
+        if new == song.get(tag, ""):
+            return
+        if not song.can_change(tag):
+            print_w(f"{song('~filename')} doesn't support changing {tag}")
+            return
+        print_d(f"Changing {tag} to {new!r}")
+        if new:
+            song[tag] = new
+        else:
+            del song[tag]
+        check_wrapper_changed(app.librarian, [song])
+        model.path_changed(path)
 
     def __stop_editing(self, render) -> None:
         # Otherwise activating any row would edit it instead of playing it
@@ -282,6 +301,7 @@ class NonSynthTextColumn(WideTextColumn):
 
     def __init__(self, model, tag):
         super().__init__(tag)
+        self._render.connect("editing-started", self.__editing_started, model)
         self._render.connect("edited", self.__row_edited, model)
         self._render.connect("editing-canceled", self.__stop_editing)
 
