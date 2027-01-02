@@ -121,3 +121,25 @@ For old releases see the `full file listing <https://github.com/quodlibet/quodli
 .. include:: tables/osx_exfalso.rst
 
 For old releases see the `full file listing <https://github.com/quodlibet/quodlibet/releases>`__.
+
+
+Updating
+--------
+
+Quod Libet does not check for updates itself.
+How you update depends on how you installed it:
+
+* If you installed it from your distribution, Flatpak or another package
+  repository, update it the same way as your other packages.
+  Your settings and library are kept.
+* On Windows and macOS, download the new version from this page and
+  install it over the existing installation.
+  Your settings and library are kept, as they are stored separately
+  from the application.
+* The Windows portable version keeps its settings in its own folder,
+  so extract the new version to a new folder and copy your settings
+  over, or check the release notes for what to keep.
+
+Before updating, check the
+`release notes <https://github.com/quodlibet/quodlibet/releases>`__
+for any breaking changes or steps that need to be done by hand.
