@@ -18,15 +18,9 @@ class MenuButton(Gtk.MenuButton):
     def __init__(self, widget=None, arrow=False, down=True):
         super().__init__()
 
-        bbox = Gtk.Box(spacing=3)
         if widget:
-            bbox.append(widget)
-        if arrow:
-            # GTK4: Gtk.Arrow is removed, MenuButton has built-in arrow support
-            # Just use the icon-name property instead
-            pass
-
-        self.set_child(bbox)
+            self.set_child(widget)
+        self.set_always_show_arrow(arrow)
         self.set_direction(Gtk.ArrowType.DOWN if down else Gtk.ArrowType.UP)
 
     def get_menu(self):
