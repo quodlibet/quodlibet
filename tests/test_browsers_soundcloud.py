@@ -4,8 +4,9 @@
 # (at your option) any later version.
 
 import time
+from unittest.mock import patch
 
-from tests import TestCase
+from tests import TestCase, run_gtk_loop
 
 from gi.repository import Gtk
 
@@ -13,6 +14,7 @@ from quodlibet import config
 from quodlibet import const
 from quodlibet.browsers.soundcloud import SoundcloudBrowser
 from quodlibet.browsers.soundcloud.api import SoundcloudApiClient
+from quodlibet.browsers.soundcloud.util import State
 from quodlibet.browsers.soundcloud.query import SoundcloudQuery, convert_time
 from quodlibet.formats import AudioFile
 from quodlibet.query import QueryType
@@ -88,6 +90,19 @@ class TestMenu(TBrowserBase):
         assert "_Rating" in items
         assert "_Information" in items, "Should have included Information"
         assert "_Edit…" not in items, "Shouldn't have included edit"
+
+    def test_expired_login_offers_logging_in_again(self):
+        self.b.login_state = State.LOGGED_IN
+        self.b.update_connect_button()
+        client = self.b.api_client
+        with patch.object(client, "get_favorites"), patch.object(client, "get_tracks"):
+            self.b.view.set_cursor(Gtk.TreePath(1))
+            client.log_out()
+            run_gtk_loop()
+        assert self.b.login_state == State.LOGGED_OUT
+        assert self.b.login_button.get_tooltip_text() == "Log in to Soundcloud"
+        _, selected = self.b.view.get_selection().get_selected_rows()
+        assert [path.to_string() for path in selected] == ["0"]
 
 
 class TestHttpsDefault(TestCase):

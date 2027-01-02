@@ -151,6 +151,7 @@ class SoundcloudApiClient(RestApi):
             ),
         ),
         "authenticated": (GObject.SignalFlags.RUN_LAST, None, (object,)),
+        "logged-out": (GObject.SignalFlags.RUN_LAST, None, ()),
     }
 
     def __init__(self):
@@ -192,6 +193,7 @@ class SoundcloudApiClient(RestApi):
         self.access_token = None
         self.user_id = None
         self.save_auth()
+        self.emit("logged-out")
 
     def get_tokens(self, code):
         print_d("Getting access token...")
