@@ -763,6 +763,7 @@ class QuodLibetWindow(Window, PersistentWindowMixin, AppWindow):
         return None
 
     def __destroy(self, *args):
+        self.playlist.destroy()
         self.qexpander.queue.destroy()
 
         # The tray icon plugin tries to unhide QL because it gets disabled
