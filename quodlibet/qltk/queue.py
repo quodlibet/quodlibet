@@ -34,7 +34,8 @@ from quodlibet.util import (
 from quodlibet.qltk import Icons, add_css, is_accel_pressed
 from quodlibet.qltk.ccb import ConfigCheckMenuItem
 from quodlibet.qltk.songlist import SongList
-from quodlibet.qltk.songsmenu import SongsMenu, MenuItemSpec
+from quodlibet.qltk.actionmenu import MenuItemSpec
+from quodlibet.qltk.songsmenu import SongsMenu
 from quodlibet.qltk.menubutton import SmallMenuButton
 from quodlibet.qltk.songmodel import PlaylistModel
 from quodlibet.qltk.playorder import OrderInOrder, OrderShuffle
@@ -43,7 +44,6 @@ from quodlibet.qltk.x import (
     SymbolicIconImage,
     SmallImageButton,
     SmallImageToggleButton,
-    MenuItem,
     RadioMenuItem,
 )
 from quodlibet.qltk.songlistcolumns import CurrentColumn
@@ -144,37 +144,28 @@ class QueueExpander(qltk.Destroyable, Gtk.Expander):
         toggle.set_margin_start(3)
         outer.append(toggle)
 
-        mode_menu = Gtk.Popover()
-        mode_menu_box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=3)
-        mode_menu_box.set_margin_start(6)
-        mode_menu_box.set_margin_end(6)
-        mode_menu_box.set_margin_top(6)
-        mode_menu_box.set_margin_bottom(6)
-        mode_menu.set_child(mode_menu_box)
-
         norm_mode_item = RadioMenuItem(
             label=_("Ephemeral"),
             tooltip_text=_("Remove songs from the queue after playing them"),
             group=None,
         )
-        mode_menu_box.append(norm_mode_item)
+        menu_box.append(norm_mode_item)
         norm_mode_item.set_active(True)
-        norm_mode_item.connect("toggled", lambda _: self.__keep_songs_enable(False))
 
         keep_mode_item = RadioMenuItem(
             label=_("Persistent"),
             tooltip_text=_("Keep songs in the queue after playing them"),
             group=norm_mode_item,
         )
-        mode_menu_box.append(keep_mode_item)
-        keep_mode_item.connect("toggled", lambda b: self.__keep_songs_enable(True))
+        menu_box.append(keep_mode_item)
+        keep_mode_item.connect(
+            "toggled", lambda b: self.__keep_songs_enable(b.get_active())
+        )
         keep_mode_item.set_active(
             config.getboolean("memory", "queue_keep_songs", False)
         )
 
-        mode_item = MenuItem(_("Mode"), Icons.SYSTEM_RUN)
-        # GTK4: TODO - Implement submenu using Gio.Menu
-        menu_box.append(mode_item)
+        menu_box.append(Gtk.Separator())
 
         rand_checkbox = ConfigCheckMenuItem(
             _("_Random"), "memory", "shufflequeue", populate=True
