@@ -3,13 +3,13 @@
 # the Free Software Foundation; either version 2 of the License, or
 # (at your option) any later version.
 
-from gi.repository import Gtk
+from gi.repository import GdkPixbuf, Gtk
 
 from quodlibet.qltk import x
 from quodlibet.qltk import Icons, find_widgets
 
 from . import TestCase
-from .helper import visible
+from .helper import visible, wait_until
 
 
 class Notebook(TestCase):
@@ -81,3 +81,15 @@ class THighlightToggleButton(TestCase):
         w.set_active(False)
         with visible(w):
             pass
+
+
+def test_web_image_shows_the_full_size_image(tmp_path):
+    path = tmp_path / "logo.png"
+    GdkPixbuf.Pixbuf.new(GdkPixbuf.Colorspace.RGB, False, 8, 104, 30).savev(
+        str(path), "png", [], []
+    )
+    image = x.WebImage(path.as_uri())
+    wait_until(
+        lambda: image.get_paintable().get_intrinsic_width() == 104, "the image loads"
+    )
+    assert image.measure(Gtk.Orientation.HORIZONTAL, -1).natural == 104

@@ -366,8 +366,8 @@ class CellRendererPixbuf(Gtk.CellRendererPixbuf):
         super().__init__(*args, **kwargs)
 
 
-class WebImage(Gtk.Image):
-    """A Gtk.Image which loads the image over HTTP in the background
+class WebImage(Gtk.Picture):
+    """A Gtk.Picture which loads the image over HTTP in the background
     and displays it when available.
     """
 
@@ -379,14 +379,26 @@ class WebImage(Gtk.Image):
             height (int): a height to reserve for the image or -1
         """
 
-        super().__init__()
+        super().__init__(content_fit=Gtk.ContentFit.SCALE_DOWN)
 
         self._cancel = Cancellable()
         call_async(self._fetch_image, self._cancel, self._finished, (url,))
         self.connect("destroy", self._on_destroy)
         self.set_size_request(width, height)
-        self.set_from_icon_name("image-loading")
-        self.set_icon_size(Gtk.IconSize.NORMAL)
+        self._set_icon("image-loading")
+
+    def _set_icon(self, name: str) -> None:
+        theme = Gtk.IconTheme.get_for_display(self.get_display())
+        self.set_paintable(
+            theme.lookup_icon(
+                name,
+                None,
+                16,
+                self.get_scale_factor(),
+                self.get_direction(),
+                Gtk.IconLookupFlags(0),
+            )
+        )
 
     def _on_destroy(self, *args):
         self._cancel.cancel()
@@ -409,10 +421,9 @@ class WebImage(Gtk.Image):
 
     def _finished(self, pixbuf):
         if pixbuf is None:
-            self.set_from_icon_name("image-missing")
-            self.set_icon_size(Gtk.IconSize.NORMAL)
+            self._set_icon("image-missing")
         else:
-            self.set_from_pixbuf(pixbuf)
+            self.set_paintable(Gdk.Texture.new_for_pixbuf(pixbuf))
 
 
 class HighlightToggleButton(Gtk.ToggleButton):

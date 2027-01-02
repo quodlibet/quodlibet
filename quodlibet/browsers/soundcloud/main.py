@@ -19,7 +19,7 @@ from quodlibet.qltk.completion import LibraryTagCompletion
 from quodlibet.qltk.searchbar import SearchBarBox
 from quodlibet.qltk.songsmenu import SongsMenu
 from quodlibet.qltk.views import RCMHintedTreeView
-from quodlibet.qltk.x import Align, ScrolledWindow, WebImage
+from quodlibet.qltk.x import Align, ScrolledWindow
 from quodlibet.util import (
     connect_destroy,
     DeferredSignal,
@@ -158,11 +158,10 @@ class SoundcloudBrowser(Browser, util.InstanceTracker):
         return self.api_client.online
 
     def _create_header(self):
-        hbox = Gtk.Box()
-        button = Gtk.Button()
+        hbox = Gtk.Box(margin_start=6, margin_end=6)
+        button = Gtk.Button(label=SOUNDCLOUD_NAME, has_frame=False, hexpand=True)
         button.connect("clicked", lambda _: website(SITE_URL))
         button.set_tooltip_text(_("Go to %s") % SITE_URL)
-        button.set_child(self._logo_image)
         hbox.append(button)
         return hbox
 
@@ -190,10 +189,6 @@ class SoundcloudBrowser(Browser, util.InstanceTracker):
         but.set_sensitive(False)
         tooltip, icon = self._login_state_data[self.login_state]
         but.set_tooltip_text(tooltip)
-        child = but.get_child()
-        if child:
-            print_d("Removing old image...")
-            but.remove(child)
         but.set_child(icon if icon else Gtk.Label(label=tooltip))
 
         but.get_child().show()
@@ -227,7 +222,9 @@ class SoundcloudBrowser(Browser, util.InstanceTracker):
             self.update_connect_button()
 
         hbox = Gtk.Box()
-        self.login_button = login = Gtk.Button()
+        self.login_button = login = Gtk.Button(
+            has_frame=False, hexpand=True, halign=Gtk.Align.CENTER
+        )
         self.update_connect_button()
         login.connect("clicked", clicked_login)
         hbox.append(login)
@@ -480,12 +477,6 @@ class SoundcloudBrowser(Browser, util.InstanceTracker):
             _("Quod Libet is now connected, %s!") % name,
         )
         msg.run()
-
-    @cached_property
-    def _logo_image(self):
-        return WebImage(
-            "https://developers.soundcloud.com/assets/logo_black.png", 104, 16
-        )
 
     @cached_property
     def _login_state_data(self):
