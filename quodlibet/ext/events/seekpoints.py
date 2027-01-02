@@ -39,7 +39,7 @@ class SeekPointsPlugin(EventPlugin, PluginConfigMixin):
         self._tracker.connect("tick", self._on_tick)
 
     def disabled(self):
-        self._tracker = None
+        self._tracker.destroy()
 
     def plugin_on_song_started(self, song):
         """Seeks to point A if it exists, and also fetches the bookmarks of the

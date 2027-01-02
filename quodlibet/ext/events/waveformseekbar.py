@@ -29,7 +29,7 @@ from quodlibet.plugins import (
     MissingGstreamerElementPluginError,
 )
 from quodlibet.plugins.events import EventPlugin
-from quodlibet.qltk import Align, add_css
+from quodlibet.qltk import Align, Destroyable, add_css
 from quodlibet.qltk import Icons
 from quodlibet.qltk.seekbutton import TimeLabel
 from quodlibet.qltk.tracker import TimeTracker
@@ -66,7 +66,7 @@ class Config:
 CONFIG = Config()
 
 
-class WaveformSeekBar(Gtk.Box):
+class WaveformSeekBar(Destroyable, Gtk.Box):
     """A widget containing labels and the seekbar."""
 
     def __init__(self, player, library):
@@ -204,8 +204,8 @@ class WaveformSeekBar(Gtk.Box):
 
     def _on_destroy(self, *args):
         self._clean_pipeline()
-        self._label_tracker = None
-        self._redraw_tracker = None
+        self._label_tracker.destroy()
+        self._redraw_tracker.destroy()
 
     def _on_tick_label(self, tracker, player):
         self._update_label(player)
@@ -664,6 +664,7 @@ class WaveformSeekBarPlugin(EventPlugin):
 
     def disabled(self):
         app.window.set_seekbar_widget(None)
+        self._bar.destroy()
         self._bar = None
 
     def PluginPreferences(self, parent):

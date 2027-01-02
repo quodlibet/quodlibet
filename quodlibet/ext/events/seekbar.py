@@ -15,11 +15,11 @@ from quodlibet.plugins.events import EventPlugin
 from quodlibet.qltk import Icons
 from quodlibet.qltk.seekbutton import TimeLabel
 from quodlibet.qltk.tracker import TimeTracker
-from quodlibet.qltk import Align
+from quodlibet.qltk import Align, Destroyable
 from quodlibet.util import connect_destroy
 
 
-class SeekBar(Gtk.Box):
+class SeekBar(Destroyable, Gtk.Box):
     def __init__(self, player, library):
         super().__init__()
 
@@ -52,7 +52,7 @@ class SeekBar(Gtk.Box):
         self._tracker.tick()
 
     def _on_destroy(self, *args):
-        self._tracker = None
+        self._tracker.destroy()
 
     @contextlib.contextmanager
     def _inhibit(self):
@@ -126,4 +126,5 @@ class SeekBarPlugin(EventPlugin):
 
     def disabled(self):
         app.window.set_seekbar_widget(None)
+        self._bar.destroy()
         del self._bar
