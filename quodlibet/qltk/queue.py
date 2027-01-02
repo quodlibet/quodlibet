@@ -16,7 +16,7 @@ from gi.repository import Gtk, Gdk, Pango, GLib
 
 from quodlibet.library.base import Library
 from quodlibet.player._base import BasePlayer
-from quodlibet.fsn import bytes2fsn, fsn2bytes
+from quodlibet.fsn import bytes2fsn, fsn2bytes, fsnative
 
 import quodlibet
 from quodlibet import ngettext, _, print_e, print_w, print_d
@@ -287,7 +287,7 @@ class QueueExpander(Gtk.Expander):
             state_icon.stop()
 
     def __clear_queue(self, activator):
-        self.model.clear()
+        self.queue.clear()
 
     def __keep_songs_enable(self, enabled):
         config.set("memory", "queue_keep_songs", enabled)
@@ -390,6 +390,10 @@ class PlayQueue(SongList):
     _MAX_PENDING = 5
     """Maximum number of queue items to leave unpersisted (batching)"""
 
+    _missing: list[tuple[int, fsnative]]
+    """The queued songs on unmounted drives, in queue order.
+    Each has the number of available songs before it, and its filename."""
+
     def __init__(
         self,
         library: Library,
@@ -400,6 +404,7 @@ class PlayQueue(SongList):
         self._updated_time = time.time()
         self.autosave_interval = autosave_interval_secs
         self._pending = 0
+        self._missing = []
         keep_song = config.getboolean("memory", "queue_keep_songs", False)
         if keep_song:
             self.set_first_column_type(CurrentColumn)
@@ -419,6 +424,13 @@ class PlayQueue(SongList):
             return True
 
         self.connect("destroy", self.__destroy)
+        # Before the handlers that save, so that they see the right places
+        self._inserted_sig = connect_destroy(
+            self.model, "row-inserted", self.__row_inserted
+        )
+        connect_destroy(self.model, "row-deleted", self.__row_deleted)
+        self.connect("songs-removed", self.__songs_removed)
+        connect_destroy(library.librarian or library, "added", self.__songs_added)
         if self.autosave_interval:
             self._tid = GLib.timeout_add(self.autosave_interval * 1000, write)
         else:
@@ -466,11 +478,58 @@ class PlayQueue(SongList):
                 continue
             filenames.append(filename)
 
-        if library.librarian:
-            library = library.librarian
-        songs = filter(None, map(library.get, filenames))
-        for song in songs:
-            self.model.append([song])
+        songs = library.librarian or library
+        for filename in filenames:
+            song = songs.get(filename)
+            if song:
+                self.model.append([song])
+            elif library.masked(filename):
+                self._missing.append((len(self.model), filename))
+
+    def clear(self):
+        """Empties the queue, including any songs on unmounted drives"""
+        self._missing.clear()
+        self.model.clear()
+
+    def _get_filenames(self) -> list[fsnative]:
+        """The filenames of all queued songs, including missing ones"""
+        filenames = [row[0]["~filename"] for row in self.model]
+        for position, filename in reversed(self._missing):
+            filenames.insert(position, filename)
+        return filenames
+
+    def __row_inserted(self, _model, path, _iter):
+        index = path.get_indices()[0]
+        self._missing = [(p + (p > index), name) for p, name in self._missing]
+
+    def __row_deleted(self, _model, path):
+        index = path.get_indices()[0]
+        self._missing = [(p - (p > index), name) for p, name in self._missing]
+
+    def __songs_removed(self, _view, songs):
+        """Remembers the places of songs whose drive is gone.
+        Called before their rows are removed."""
+        gone = {song for song in songs if not song.mounted()}
+        for index, song in enumerate(self.model.itervalues()):
+            if song in gone:
+                self._missing.append((index, song["~filename"]))
+        # Stable, so songs that were already missing stay ahead at the same place
+        self._missing.sort(key=lambda entry: entry[0])
+
+    def __songs_added(self, _library, songs):
+        """Puts songs back in their places when their drive returns"""
+        if not self._missing:
+            return
+        available = {song("~filename"): song for song in songs}
+        # Only inserting rows, and dealing with their places here
+        with self.model.handler_block(self._inserted_sig):
+            # Backwards, so that only places already dealt with need to move
+            for i, (position, filename) in reversed(list(enumerate(self._missing))):
+                song = available.get(filename)
+                if song:
+                    later = self._missing[i + 1 :]
+                    self._missing[i:] = [(p + 1, name) for p, name in later]
+                    self.model.insert(position, [song])
 
     def _write(self, _widget: Gtk.Widget, model: QueueModel, force=False):
         diff = time.time() - self._updated_time
@@ -478,7 +537,7 @@ class PlayQueue(SongList):
             self._pending += 1
             return
         print_d(f"Saving play queue after {diff:.0f}s")
-        filenames = [row[0]["~filename"] for row in model]
+        filenames = self._get_filenames()
         try:
             with open(QUEUE, "wb") as f:
                 for filename in filenames:
