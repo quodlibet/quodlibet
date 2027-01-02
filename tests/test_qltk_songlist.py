@@ -3,6 +3,8 @@
 # the Free Software Foundation; either version 2 of the License, or
 # (at your option) any later version.
 
+from unittest.mock import Mock
+
 from gi.repository import Gdk, Gio, Gtk
 
 from quodlibet import config
@@ -300,6 +302,14 @@ class TSongList(TestCase):
         with visible(self.songlist):
             assert self._drop_on_first_row([songs[2]])
         assert self.songlist.get_songs() == [songs[2], songs[0], songs[1]]
+
+    def test_drops_are_only_accepted_when_enabled(self):
+        drop = Mock()
+        drop.get_formats.return_value = Gdk.ContentFormats.new_for_gtype(Gdk.FileList)
+        self.songlist.disable_drop()
+        assert not self.songlist._on_drop_accept(None, drop)
+        self.songlist.enable_drop()
+        assert self.songlist._on_drop_accept(None, drop)
 
     def test_replaygain_columns_are_in_the_header_menu(self):
         self.addCleanup(setattr, SongList, "headers", SongList.headers)

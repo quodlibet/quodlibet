@@ -212,6 +212,7 @@ class SongListDnDMixin(GObject.GObject):
         """Set up drag source and drop target controllers."""
         print_d("DnD: setup_drop called")
         self._dnd_library = library
+        self._drop_enabled = True
         self._drop_by_row = True
         self._force_copy = False
         self._drag_iters = []
@@ -242,11 +243,13 @@ class SongListDnDMixin(GObject.GObject):
 
     def enable_drop(self, by_row=True):
         """Enable drop, optionally positioning by row."""
+        self._drop_enabled = True
         self._drop_by_row = by_row
         self._force_copy = False
 
     def disable_drop(self):
-        """Disable drop target."""
+        """Refuse drops. Songs can still be dragged out."""
+        self._drop_enabled = False
 
     # --- Drag Source callbacks ---
 
@@ -318,7 +321,7 @@ class SongListDnDMixin(GObject.GObject):
         """Check if we can accept this drop."""
         formats = drop.get_formats()
         # Accept if it contains file URIs
-        return formats.contain_gtype(Gdk.FileList)
+        return self._drop_enabled and formats.contain_gtype(Gdk.FileList)
 
     def _on_drop_motion(self, target, x, y):
         """Handle motion during drop - highlight drop position."""
