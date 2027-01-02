@@ -18,6 +18,7 @@ from quodlibet import config
 from quodlibet.qltk import (
     Destroyable,
     is_accel_pressed,
+    get_children,
     get_top_parent,
     popup_menu_at,
     get_primary_accel_mod,
@@ -170,6 +171,32 @@ class BaseView(Destroyable, Gtk.TreeView):
         self.add_controller(event_controller)
 
         self._setup_selection_signal()
+
+    def do_size_allocate(self, width, height, baseline):
+        Gtk.TreeView.do_size_allocate(self, width, height, baseline)
+        for child in get_children(self):
+            if isinstance(child, Gtk.CellEditable):
+                self.__place_over_cursor_row(child, height)
+
+    def __place_over_cursor_row(self, editor, height):
+        """Moves an inline editor to its row.
+
+        GTK ignores the column headers, and puts it about a row too high.
+        """
+        # TODO GTK4: remove once https://gitlab.gnome.org/GNOME/gtk/-/issues/7090
+        #  is fixed in all the GTK versions we support
+
+        path, column = self.get_cursor()
+        if path is None:
+            return
+        cell = self.get_cell_area(path, column)
+        _, y = self.convert_bin_window_to_widget_coords(cell.x, cell.y)
+        _, bounds = editor.compute_bounds(self)
+        area = Gdk.Rectangle()
+        area.x, area.width = int(bounds.get_x()), int(bounds.get_width())
+        area.height = int(bounds.get_height())
+        area.y = min(y + (cell.height - area.height) // 2, height - area.height)
+        editor.size_allocate(area, -1)
 
     def _setup_selection_signal(self):
         # Forwards selection changed events except in case row-activated

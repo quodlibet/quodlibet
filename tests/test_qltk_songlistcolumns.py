@@ -92,6 +92,13 @@ class TSongListColumns(TestCase):
         column = self._create_col("artist")
         self._render_column(column)
 
+    def test_editing_ends_when_cancelled(self):
+        column = create_songlist_column(Gtk.ListStore(object), "artist")
+        [renderer] = column.get_cells()
+        renderer.props.editable = True
+        renderer.emit("editing-canceled")
+        assert not renderer.props.editable
+
     def test_people(self):
         column = self._create_col("~people")
         self._render_column(column)

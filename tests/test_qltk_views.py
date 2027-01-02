@@ -17,13 +17,14 @@ from quodlibet.qltk.views import (
     DragIconTreeView,
 )
 import quodlibet.config
+from quodlibet.qltk import get_children
 from quodlibet.util import is_windows
 from gi.repository import Gtk, Gdk, Graphene, Pango
 
 import pytest
 
 from . import skipIf
-from .helper import send_key_click, visible, send_button_click, realized
+from .helper import send_key_click, visible, send_button_click, realized, wait_until
 
 
 def _fill_view(view):
@@ -334,3 +335,20 @@ def test_only_cut_off_cells_have_their_full_text_as_a_hint():
         )
     assert long == (renderer, "a &amp; b " * 20)
     assert short is None
+
+
+def test_inline_editor_covers_its_row():
+    view = BaseView(model=Gtk.ListStore(str))
+    for name in "abc":
+        view.get_model().append([name])
+    renderer = Gtk.CellRendererText(editable=True)
+    column = Gtk.TreeViewColumn("Name", renderer, text=0)
+    view.append_column(column)
+    with visible(view, 200, 200):
+        view.set_cursor(Gtk.TreePath(1), column, start_editing=True)
+        [editor] = [c for c in get_children(view) if isinstance(c, Gtk.CellEditable)]
+        wait_until(lambda: editor.get_height() > 0, "the editor is placed")
+        row = view.get_cell_area(Gtk.TreePath(1), column)
+        _, top = view.convert_bin_window_to_widget_coords(row.x, row.y)
+        _, bounds = editor.compute_bounds(view)
+        assert bounds.get_center().y == pytest.approx(top + row.height / 2, abs=2)

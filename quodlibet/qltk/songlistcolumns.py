@@ -274,10 +274,16 @@ class NonSynthTextColumn(WideTextColumn):
         print_d(f"Trying to edit {self.header_name} to {new!r}")
         model[path][0][self.header_name] = new
         model.path_changed(path)
+        self.__stop_editing(render)
+
+    def __stop_editing(self, render) -> None:
+        # Otherwise activating any row would edit it instead of playing it
+        render.props.editable = False
 
     def __init__(self, model, tag):
         super().__init__(tag)
         self._render.connect("edited", self.__row_edited, model)
+        self._render.connect("editing-canceled", self.__stop_editing)
 
     def _fetch_value(self, model, iter_):
         return model.get_value(iter_).get(self.header_name, "")
