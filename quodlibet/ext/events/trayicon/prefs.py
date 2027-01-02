@@ -68,7 +68,7 @@ class Preferences(Gtk.Box):
 
         revert = Gtk.Button()
         revert.set_child(
-            Gtk.Image.new_from_icon_name(Icons.DOCUMENT_REVERT, Gtk.IconSize.LARGE)
+            Gtk.Image.new_from_icon_name(Icons.DOCUMENT_REVERT, Gtk.IconSize.NORMAL)
         )
         revert.connect("clicked", on_reverted)
         entry_box.append(revert)

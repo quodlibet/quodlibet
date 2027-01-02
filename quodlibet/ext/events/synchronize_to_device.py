@@ -374,7 +374,7 @@ class SyncToDevice(EventPlugin, PluginConfigMixin):
         :param icon_name: An icon name or None.
         :return: A HBox containing an icon followed by a label.
         """
-        image = Gtk.Image.new_from_icon_name(icon_name, Gtk.IconSize.LARGE)
+        image = Gtk.Image.new_from_icon_name(icon_name, Gtk.IconSize.NORMAL)
         label = Gtk.Label(label=text, xalign=0.0, yalign=0.5, wrap=True)
 
         hbox = Gtk.Box(spacing=self.spacing_large)

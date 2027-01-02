@@ -6,7 +6,7 @@
 from gi.repository import Gtk
 
 from quodlibet.qltk import x
-from quodlibet.qltk import Icons
+from quodlibet.qltk import Icons, find_widgets
 
 from . import TestCase
 from .helper import visible
@@ -45,6 +45,10 @@ class MenuItem(TestCase):
 class Button(TestCase):
     def test_ctr(self):
         assert x.Button("foo", Icons.EDIT_FIND)
+
+    def test_icon_is_button_sized(self):
+        [image] = find_widgets(x.Button("foo", Icons.EDIT_FIND), Gtk.Image)
+        assert image.get_icon_size() == Gtk.IconSize.NORMAL
 
     def test_icon_button_mnemonic_targets_button(self):
         button = x.Button("_Remove", Icons.LIST_REMOVE)

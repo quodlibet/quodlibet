@@ -102,7 +102,7 @@ class ExFalsoWindow(Window, PersistentWindowMixin, AppWindow):
         menu.add_item(_("_Preferences"), prefs_cb)
 
         menu_button = MenuButton(
-            SymbolicIconImage(Icons.OPEN_MENU, Gtk.IconSize.LARGE),
+            SymbolicIconImage(Icons.OPEN_MENU, Gtk.IconSize.NORMAL),
             arrow=True,
             down=False,
         )

@@ -60,7 +60,7 @@ class PlaybackStatusIcon(Gtk.Box):
 
     def _set(self, name):
         if name not in self._icons:
-            image = SymbolicIconImage(name, Gtk.IconSize.LARGE)
+            image = SymbolicIconImage(name, Gtk.IconSize.NORMAL)
             self._icons[name] = image
         else:
             image = self._icons[name]

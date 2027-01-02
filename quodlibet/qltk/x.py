@@ -249,7 +249,7 @@ def _Button(
 def Button(
     label: str | None,
     icon_name: str | None = None,
-    size: Gtk.IconSize = Gtk.IconSize.LARGE,
+    size: Gtk.IconSize = Gtk.IconSize.NORMAL,
 ):
     """A Button with a custom label and stock image. It should pack
     exactly like a stock button.
@@ -259,7 +259,7 @@ def Button(
 
 
 def ToggleButton(
-    label: str, icon_name: str | None = None, size: Gtk.IconSize = Gtk.IconSize.LARGE
+    label: str, icon_name: str | None = None, size: Gtk.IconSize = Gtk.IconSize.NORMAL
 ):
     """A ToggleButton with a custom label and stock image. It should pack
     exactly like a stock button.
@@ -386,7 +386,7 @@ class WebImage(Gtk.Image):
         self.connect("destroy", self._on_destroy)
         self.set_size_request(width, height)
         self.set_from_icon_name("image-loading")
-        self.set_icon_size(Gtk.IconSize.LARGE)
+        self.set_icon_size(Gtk.IconSize.NORMAL)
 
     def _on_destroy(self, *args):
         self._cancel.cancel()
@@ -410,7 +410,7 @@ class WebImage(Gtk.Image):
     def _finished(self, pixbuf):
         if pixbuf is None:
             self.set_from_icon_name("image-missing")
-            self.set_icon_size(Gtk.IconSize.LARGE)
+            self.set_icon_size(Gtk.IconSize.NORMAL)
         else:
             self.set_from_pixbuf(pixbuf)
 
