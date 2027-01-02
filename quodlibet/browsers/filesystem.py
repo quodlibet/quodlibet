@@ -92,9 +92,8 @@ class FileSystem(Browser, Gtk.Box):
 
     def __init__(self, library):
         super().__init__()
-        sw = ScrolledWindow()
+        sw = ScrolledWindow(hexpand=True, vexpand=True)
         sw.set_policy(Gtk.PolicyType.AUTOMATIC, Gtk.PolicyType.AUTOMATIC)
-        sw.set_vexpand(True)
 
         dt = MainDirectoryTree(folders=get_scan_dirs())
 
