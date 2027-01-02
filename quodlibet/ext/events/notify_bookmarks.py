@@ -87,11 +87,10 @@ class BookmarkNotify(EventPlugin, PluginConfigMixin):
     def _show(self, ts: int, line: str) -> None:
         if not self.song:
             return
-        msg = f"♪ {format_time(ts)}: <b>{line.strip()}</b> ♪"
-        print_d(msg)
-        line = GLib.markup_escape_text(line)
+        print_d(f"♪ {format_time(ts)}: {line.strip()} ♪")
+        line = GLib.markup_escape_text(line.strip())
         notif = Notify.Notification.new(
-            f"Quodlibet – {self.song('title')}",
+            self.song("title"),
             f"<b>{line}</b> @ {format_time(ts)}",
             "user-idle",
         )
