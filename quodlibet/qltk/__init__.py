@@ -252,11 +252,11 @@ def menu_popup(menu, shell, item, func, *args):
         # Ensure menu has a parent and parent is in a window
         parent = menu.get_parent()
         if parent is None:
-            print("Warning: PopoverMenu has no parent, cannot popup")
+            print_w("PopoverMenu has no parent, cannot popup")
             return None
         root = parent.get_root()
         if root is None:
-            print("Warning: PopoverMenu parent not in window, cannot popup")
+            print_w("PopoverMenu parent not in window, cannot popup")
             return None
         # Ensure menu box is set as child before showing (for append compat).
         # Model-based menus render from their model, so never clobber those.
@@ -548,8 +548,8 @@ class ThemeOverrider:
 
         for provider in list(self._active_providers):
             if provider not in wanted_providers:
-                Gtk.StyleContext.remove_provider_for_screen(
-                    Gdk.Screen.get_default(), provider
+                Gtk.StyleContext.remove_provider_for_display(
+                    Gdk.Display.get_default(), provider
                 )
             self._active_providers.remove(provider)
 
