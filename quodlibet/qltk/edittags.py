@@ -347,7 +347,7 @@ class AddTagDialog(Dialog):
         self.__tag.set_hexpand(True)
         table.attach(self.__tag, 1, 0, 1, 1)
 
-        self.__val = Gtk.Entry()
+        self.__val = Gtk.Entry(hexpand=True)
         self.__val.set_completion(LibraryValueCompletion("", library))
         label = Gtk.Label()
         label.set_text(_("_Value:"))
