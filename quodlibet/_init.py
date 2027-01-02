@@ -226,7 +226,7 @@ def _init_g():
 def _fix_trimmed_text(settings):
     """Stop GTK trimming the top pixel line of tall letters such as É.
 
-    See https://gitlab.gnome.org/GNOME/gtk/-/issues/8535
+    See https://gitlab.gnome.org/GNOME/gtk/-/work_items/7400
     """
 
     from gi.repository import Gdk, Gtk
