@@ -108,7 +108,7 @@ msgstr "Dainos nėra albume"
 #: quodlibet/browsers/covergrid/prefs.py:50
 #: quodlibet/browsers/playlists/prefs.py:38
 #: quodlibet/ext/songsmenu/brainz/widgets.py:105
-#: quodlibet/qltk/information.py:339 quodlibet/util/collection.py:262
+#: quodlibet/qltk/information.py:339 quodlibet/util/collection.py:273
 #, python-format
 msgid "%d track"
 msgid_plural "%d tracks"
@@ -119,7 +119,7 @@ msgstr[2] "%d takelių"
 #: quodlibet/browsers/albums/prefs.py:49
 #: quodlibet/browsers/covergrid/prefs.py:51
 #: quodlibet/ext/songsmenu/brainz/widgets.py:104
-#: quodlibet/qltk/information.py:338 quodlibet/util/collection.py:267
+#: quodlibet/qltk/information.py:338 quodlibet/util/collection.py:278
 #, python-format
 msgid "%d disc"
 msgid_plural "%d discs"
@@ -178,7 +178,7 @@ msgstr "Bibliotekos naršyklė"
 #: quodlibet/browsers/_base.py:269 quodlibet/ext/songsmenu/console.py:46
 #: quodlibet/ext/songsmenu/refresh.py:30 quodlibet/qltk/exfalsowindow.py:254
 #: quodlibet/qltk/information.py:520 quodlibet/qltk/maskedbox.py:66
-#: quodlibet/util/collection.py:575
+#: quodlibet/util/collection.py:588
 #, python-format
 msgid "%d song"
 msgid_plural "%d songs"
@@ -215,7 +215,7 @@ msgstr "Kelios lauko %s reikšmės"
 msgid "_Custom"
 msgstr "_Individualus"
 
-#: quodlibet/browsers/collection/prefs.py:88 quodlibet/browsers/iradio.py:380
+#: quodlibet/browsers/collection/prefs.py:88 quodlibet/browsers/iradio.py:377
 #: quodlibet/browsers/paned/prefs.py:121
 #: quodlibet/browsers/playlists/menu.py:88 quodlibet/browsers/podcasts.py:258
 #: quodlibet/qltk/bookmarks.py:79 quodlibet/qltk/cbes.py:56
@@ -359,8 +359,8 @@ msgstr ""
 "grojaraščiai. Šios vietos negali būti įkeltos:\n"
 "%s"
 
-#: quodlibet/browsers/iradio.py:233 quodlibet/browsers/iradio.py:276
-#: quodlibet/browsers/iradio.py:518
+#: quodlibet/browsers/iradio.py:233 quodlibet/browsers/iradio.py:273
+#: quodlibet/browsers/iradio.py:515
 msgid "Internet Radio"
 msgstr "Interneto radijas"
 
@@ -369,211 +369,211 @@ msgstr "Interneto radijas"
 msgid "Add stations"
 msgstr "Visos stotys"
 
-#: quodlibet/browsers/iradio.py:276
+#: quodlibet/browsers/iradio.py:273
 msgid "Downloading station list"
 msgstr "Atsiunčiamas stočių sąrašas"
 
-#: quodlibet/browsers/iradio.py:378
+#: quodlibet/browsers/iradio.py:375
 msgid "New Station"
 msgstr "Nauja stotis"
 
-#: quodlibet/browsers/iradio.py:379
+#: quodlibet/browsers/iradio.py:376
 msgid "Enter the location of an Internet radio station:"
 msgstr "Įveskite Interneto radijo stočių adresą:"
 
-#: quodlibet/browsers/iradio.py:400
+#: quodlibet/browsers/iradio.py:397
 msgid "Electronic"
 msgstr "Elektroninė"
 
-#: quodlibet/browsers/iradio.py:404
+#: quodlibet/browsers/iradio.py:401
 msgid "Hip Hop / Rap"
 msgstr "Hiphopas / Repas"
 
-#: quodlibet/browsers/iradio.py:405
+#: quodlibet/browsers/iradio.py:402
 msgid "Oldies"
 msgstr "Senesnė muzika"
 
-#: quodlibet/browsers/iradio.py:406
+#: quodlibet/browsers/iradio.py:403
 msgid "R&B"
 msgstr "R&B"
 
-#: quodlibet/browsers/iradio.py:407
+#: quodlibet/browsers/iradio.py:404
 msgid "Japanese"
 msgstr "Japonų"
 
-#: quodlibet/browsers/iradio.py:408
+#: quodlibet/browsers/iradio.py:405
 msgid "Indian"
 msgstr "Indų"
 
-#: quodlibet/browsers/iradio.py:410
+#: quodlibet/browsers/iradio.py:407
 msgid "Religious"
 msgstr "Religinė"
 
-#: quodlibet/browsers/iradio.py:413
+#: quodlibet/browsers/iradio.py:410
 msgid "Charts"
 msgstr "Topai"
 
-#: quodlibet/browsers/iradio.py:414
+#: quodlibet/browsers/iradio.py:411
 msgid "Turkish"
 msgstr "Turkų"
 
-#: quodlibet/browsers/iradio.py:415
+#: quodlibet/browsers/iradio.py:412
 msgid "Reggae / Dancehall"
 msgstr "Regis / „Šokių salės“ regis"
 
-#: quodlibet/browsers/iradio.py:416
+#: quodlibet/browsers/iradio.py:413
 msgid "Latin"
 msgstr "Lotynų"
 
-#: quodlibet/browsers/iradio.py:417
+#: quodlibet/browsers/iradio.py:414
 msgid "College Radio"
 msgstr "Koledžų radijo stotys"
 
-#: quodlibet/browsers/iradio.py:418
+#: quodlibet/browsers/iradio.py:415
 msgid "Talk / News"
 msgstr "Pokalbiai / Žinios"
 
-#: quodlibet/browsers/iradio.py:419
+#: quodlibet/browsers/iradio.py:416
 msgid "Ambient"
 msgstr "Ambientinė"
 
-#: quodlibet/browsers/iradio.py:420
+#: quodlibet/browsers/iradio.py:417
 msgid "Jazz"
 msgstr "Džiazas"
 
-#: quodlibet/browsers/iradio.py:421 quodlibet/ext/events/equalizer.py:139
+#: quodlibet/browsers/iradio.py:418 quodlibet/ext/events/equalizer.py:139
 msgid "Classical"
 msgstr "Klasikinė"
 
-#: quodlibet/browsers/iradio.py:422 quodlibet/ext/events/equalizer.py:227
+#: quodlibet/browsers/iradio.py:419 quodlibet/ext/events/equalizer.py:227
 msgid "Pop"
 msgstr "Pop"
 
-#: quodlibet/browsers/iradio.py:423
+#: quodlibet/browsers/iradio.py:420
 msgid "Alternative"
 msgstr "Alternatyvioji"
 
-#: quodlibet/browsers/iradio.py:424
+#: quodlibet/browsers/iradio.py:421
 msgid "Metal"
 msgstr "Metalas"
 
-#: quodlibet/browsers/iradio.py:425
+#: quodlibet/browsers/iradio.py:422
 msgid "Country"
 msgstr "Kantri"
 
-#: quodlibet/browsers/iradio.py:426
+#: quodlibet/browsers/iradio.py:423
 msgid "News"
 msgstr "Žinios"
 
-#: quodlibet/browsers/iradio.py:427
+#: quodlibet/browsers/iradio.py:424
 msgid "Schlager"
 msgstr "Šlageriai"
 
-#: quodlibet/browsers/iradio.py:428
+#: quodlibet/browsers/iradio.py:425
 msgid "Funk"
 msgstr "Fank"
 
-#: quodlibet/browsers/iradio.py:429
+#: quodlibet/browsers/iradio.py:426
 msgid "Indie"
 msgstr "Indie"
 
-#: quodlibet/browsers/iradio.py:430
+#: quodlibet/browsers/iradio.py:427
 msgid "Blues"
 msgstr "Bliuzas"
 
-#: quodlibet/browsers/iradio.py:431
+#: quodlibet/browsers/iradio.py:428
 msgid "Soul"
 msgstr "Soul"
 
-#: quodlibet/browsers/iradio.py:432
+#: quodlibet/browsers/iradio.py:429
 msgid "Lounge"
 msgstr "Lounge"
 
-#: quodlibet/browsers/iradio.py:433
+#: quodlibet/browsers/iradio.py:430
 msgid "Punk"
 msgstr "Pank"
 
-#: quodlibet/browsers/iradio.py:434
+#: quodlibet/browsers/iradio.py:431
 msgid "Reggaeton"
 msgstr "Regetonas"
 
-#: quodlibet/browsers/iradio.py:435
+#: quodlibet/browsers/iradio.py:432
 msgid "Slavic"
 msgstr "Slavų"
 
-#: quodlibet/browsers/iradio.py:436
+#: quodlibet/browsers/iradio.py:433
 msgid "Greek"
 msgstr "Graikų"
 
-#: quodlibet/browsers/iradio.py:437
+#: quodlibet/browsers/iradio.py:434
 msgid "Gothic"
 msgstr "Gotikinė"
 
-#: quodlibet/browsers/iradio.py:438 quodlibet/ext/events/equalizer.py:95
+#: quodlibet/browsers/iradio.py:435 quodlibet/ext/events/equalizer.py:95
 msgid "Rock"
 msgstr "Rokas"
 
-#: quodlibet/browsers/iradio.py:496
+#: quodlibet/browsers/iradio.py:493
 msgid "Would you like to load a list of popular radio stations?"
 msgstr ""
 
-#: quodlibet/browsers/iradio.py:503
+#: quodlibet/browsers/iradio.py:500
 #, fuzzy
 msgid "_Load Stations"
 msgstr "_Atnaujinti stotis"
 
-#: quodlibet/browsers/iradio.py:519
+#: quodlibet/browsers/iradio.py:516
 msgid "_Internet Radio"
 msgstr "_Interneto radijas"
 
-#: quodlibet/browsers/iradio.py:609
+#: quodlibet/browsers/iradio.py:606
 msgid "All Stations"
 msgstr "Visos stotys"
 
 #. Translators: Favorite radio stations
-#: quodlibet/browsers/iradio.py:612 quodlibet/browsers/soundcloud/main.py:77
+#: quodlibet/browsers/iradio.py:609 quodlibet/browsers/soundcloud/main.py:77
 msgid "Favorites"
 msgstr "Mėgstamiausios"
 
-#: quodlibet/browsers/iradio.py:619
+#: quodlibet/browsers/iradio.py:616
 msgid "No Category"
 msgstr "Be kategorijos"
 
-#: quodlibet/browsers/iradio.py:675
+#: quodlibet/browsers/iradio.py:672
 #, fuzzy
 msgid "_Add Station…"
 msgstr "Nauja stotis"
 
-#: quodlibet/browsers/iradio.py:677
+#: quodlibet/browsers/iradio.py:674
 msgid "_Update Stations"
 msgstr "_Atnaujinti stotis"
 
-#: quodlibet/browsers/iradio.py:863
+#: quodlibet/browsers/iradio.py:860
 msgid "No stations found"
 msgstr "Nerasta stočių"
 
-#: quodlibet/browsers/iradio.py:864
+#: quodlibet/browsers/iradio.py:861
 #, python-format
 msgid "No Internet radio stations were found at %s."
 msgstr "Jokių Interneto radijo stočių nerasta %s."
 
-#: quodlibet/browsers/iradio.py:877
+#: quodlibet/browsers/iradio.py:874
 msgid "Nothing to add"
 msgstr ""
 
-#: quodlibet/browsers/iradio.py:878
+#: quodlibet/browsers/iradio.py:875
 msgid "All stations listed are already in your library."
 msgstr "Visos šios stotys jau yra Jūsų bibliotekoje."
 
-#: quodlibet/browsers/iradio.py:901
+#: quodlibet/browsers/iradio.py:898
 msgid "Add to Favorites"
 msgstr "Pridėti prie Mėgstamiausių"
 
-#: quodlibet/browsers/iradio.py:905
+#: quodlibet/browsers/iradio.py:902
 msgid "Remove from Favorites"
 msgstr "Pašalinti iš Mėgstamiausių"
 
-#: quodlibet/browsers/iradio.py:1010
+#: quodlibet/browsers/iradio.py:1007
 #, python-format
 msgid "%(count)d station"
 msgid_plural "%(count)d stations"
@@ -788,7 +788,7 @@ msgid "_Save Order"
 msgstr "Iš _eilės"
 
 #: quodlibet/browsers/playlists/util.py:89
-#: quodlibet/browsers/playlists/util.py:179 quodlibet/util/collection.py:632
+#: quodlibet/browsers/playlists/util.py:179 quodlibet/util/collection.py:650
 msgid "New Playlist"
 msgstr "Naujas grojaraštis"
 
@@ -1715,33 +1715,33 @@ msgstr ""
 msgid "Fades out and pauses your music."
 msgstr ""
 
-#: quodlibet/ext/events/discord_status.py:78
+#: quodlibet/ext/events/discord_status.py:69
 #, fuzzy
 msgid "Discord status message"
 msgstr "Atšaukti žymių pakeitimus?"
 
-#: quodlibet/ext/events/discord_status.py:79
+#: quodlibet/ext/events/discord_status.py:70
 #, fuzzy
 msgid "Discord Status Message"
 msgstr "Atšaukti žymių pakeitimus?"
 
-#: quodlibet/ext/events/discord_status.py:81
+#: quodlibet/ext/events/discord_status.py:72
 msgid ""
 "Change your Discord status message according to what you're currently "
 "listening to."
 msgstr ""
 
-#: quodlibet/ext/events/discord_status.py:204
+#: quodlibet/ext/events/discord_status.py:192
 #, fuzzy
 msgid "(Paused)"
 msgstr "Groti/Pristabdyti"
 
-#: quodlibet/ext/events/discord_status.py:311
+#: quodlibet/ext/events/discord_status.py:299
 #, fuzzy
 msgid "Status Line #1"
 msgstr "Kelio šablonai"
 
-#: quodlibet/ext/events/discord_status.py:323
+#: quodlibet/ext/events/discord_status.py:311
 #, fuzzy
 msgid "Status Line #2"
 msgstr "Kelio šablonai"
@@ -5260,18 +5260,18 @@ msgstr "Naikinti aktyvius naršyklių filtrus"
 msgid "Adding watches for %s"
 msgstr ""
 
-#: quodlibet/library/playlist.py:80
+#: quodlibet/library/playlist.py:85
 #, python-format
 msgid ""
 "No library songs found in legacy playlist %(filename)r (of size %(size).1f "
 "kB)."
 msgstr ""
 
-#: quodlibet/library/playlist.py:86
+#: quodlibet/library/playlist.py:91
 msgid "Have you changed library root dir(s), but not this playlist?"
 msgstr ""
 
-#: quodlibet/library/playlist.py:105
+#: quodlibet/library/playlist.py:110
 #, python-format
 msgid "%d playlist failed to convert"
 msgid_plural "%d playlists failed to convert"
@@ -6985,7 +6985,7 @@ msgstr "Peržvelgiami aplankai"
 msgid "Advanced"
 msgstr ""
 
-#: quodlibet/qltk/properties.py:170 quodlibet/util/collection.py:346
+#: quodlibet/qltk/properties.py:170 quodlibet/util/collection.py:357
 #, python-format
 msgid "%(title)s and %(count)d more"
 msgid_plural "%(title)s and %(count)d more"
@@ -7820,16 +7820,16 @@ msgid ""
 "Visit the <a href='%(url)s'>website</a>"
 msgstr ""
 
-#: quodlibet/util/collection.py:342
+#: quodlibet/util/collection.py:353
 #, fuzzy
 msgid "Empty Playlist"
 msgstr "Importuoti grojaraštį"
 
-#: quodlibet/util/collection.py:449
+#: quodlibet/util/collection.py:460
 msgid "Playlists must have a name"
 msgstr ""
 
-#: quodlibet/util/collection.py:671
+#: quodlibet/util/collection.py:689
 #, fuzzy, python-format
 msgid "A playlist named %(name)s already exists at %(path)s"
 msgstr "Grojaraštis vardu %s jau egzistuoja."
