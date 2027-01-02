@@ -131,6 +131,16 @@ class TQuodLibetWindow(TestCase):
         assert {name.split("::")[0] for name in accels} <= actions
         window.destroy()
 
+    def test_browsers_fill_the_window(self):
+        window = QuodLibetWindow(app.library, app.player, headless=True)
+        for name in ("AudioFeeds", "FileSystem", "SearchBar"):
+            window.select_browser(name, app.library, app.player)
+            run_gtk_loop()
+            assert window.songpane.compute_expand(Gtk.Orientation.VERTICAL)
+            container = window.songpane.get_parent()
+            assert container.compute_expand(Gtk.Orientation.HORIZONTAL), name
+        window.destroy()
+
     def test_number_keys_switch_browser(self):
         window = QuodLibetWindow(app.library, app.player, headless=True)
         window.show()
